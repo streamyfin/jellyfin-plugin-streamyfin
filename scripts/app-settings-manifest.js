@@ -69,6 +69,7 @@ const RESHAPED = {
 // A list is either { label, value } pairs, or, with `translated`, a record from each value
 // to the translation key its label is shown under, read from the app's English strings.
 const HERO = path.join('components', 'home', 'HomeHeroCarousel.tsx');
+const CAST_RECEIVER = path.join('components', 'settings', 'CastReceiverSettings.tsx');
 const CHOICES = {
     preferedLanguage: {
         file: 'i18n.ts',
@@ -80,6 +81,7 @@ const CHOICES = {
     },
     hiddenHomeHeroSections: { file: HERO, name: 'SECTION_LABEL_KEYS', translated: true, offeredBy: [HERO] },
     hiddenHomeHeroMediaTypes: { file: HERO, name: 'MEDIA_LABEL_KEYS', translated: true, offeredBy: [HERO] },
+    castReceiverChannel: { file: CAST_RECEIVER, name: 'CHANNEL_LABEL_KEYS', translated: true, offeredBy: [CAST_RECEIVER] },
 };
 
 /** The app's English string for a translation key such as "home.next_up". */
