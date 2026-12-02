@@ -19,6 +19,21 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 [Collection(StaticLibrary.Name)]
 public class MediaNotificationTests
 {
+    /// <summary>A replacement names the episode and uses the device's language.</summary>
+    [Fact]
+    public void AReplacedEpisodeNamesTheEpisodeInFrench()
+    {
+        var show = new Series { Id = Guid.NewGuid(), Name = "Example" };
+        var season = new Season { Id = Guid.NewGuid(), SeriesId = show.Id, IndexNumber = 1 };
+        var episode = new Episode { Id = Guid.NewGuid(), SeriesId = show.Id, SeasonId = season.Id, IndexNumber = 2 };
+        var message = WithLibrary([show, season, episode], () => ItemAddedService.EpisodesMessage(
+            new LocalizationHelper(null, null), season, show, episode, episode, 1,
+            new Audience(CultureInfo.GetCultureInfo("fr"), null), null, updated: true));
+
+        Assert.Equal("Épisode mis à jour", message.Title);
+        Assert.Equal("Example, S01E02", message.Body);
+    }
+
     /// <summary>
     /// An episode with a number but no season is named by its series and number.
     /// </summary>
