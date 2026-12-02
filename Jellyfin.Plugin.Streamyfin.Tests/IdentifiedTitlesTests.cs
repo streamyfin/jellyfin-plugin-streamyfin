@@ -18,6 +18,19 @@ public class IdentifiedTitlesTests
 {
     private static readonly TimeSpan TenMinutes = TimeSpan.FromMinutes(10);
 
+    /// <summary>An identification seen during the arrival delay is used even without a wait.</summary>
+    [Fact]
+    public void ARememberedMovieIsUsedWhenTheMessageDoesNotWait()
+    {
+        using var held = new IdentifiedTitles(new TestClock(), _ => { }, remember: title => title is Movie);
+        var stale = Movie();
+        var identified = Movie("603", stale.Id);
+        BaseItem? sent = null;
+        held.Updated(identified);
+        held.Send(stale, TimeSpan.Zero, Counting(item => sent = item));
+        Assert.Same(identified, sent);
+    }
+
     private static Movie Movie(string? tmdb = null, Guid? id = null)
     {
         var movie = new Movie { Id = id ?? Guid.NewGuid() };

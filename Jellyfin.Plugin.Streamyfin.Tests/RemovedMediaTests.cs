@@ -11,6 +11,16 @@ public class RemovedMediaTests
 {
     private static readonly DateTime Now = new(2026, 12, 2, 12, 0, 0, DateTimeKind.Utc);
 
+    /// <summary>Less frequent cleanup never extends the matching window.</summary>
+    [Fact]
+    public void ExpiredRemovalDoesNotMatchBetweenSweeps()
+    {
+        var removed = new RemovedMedia();
+        removed.Remember(new Movie { Path = "/movies/Example/old.mkv" }, Now);
+        removed.Remember(new Movie { Path = "/movies/Other/old.mkv" }, Now.AddMinutes(10));
+        Assert.False(removed.Take(new Movie { Path = "/movies/Example/new.mkv" }, Now.AddMinutes(10).AddSeconds(1)));
+    }
+
     [Fact]
     public void ANewFileInTheSameMovieFolderReplacesTheRemovedOne()
     {

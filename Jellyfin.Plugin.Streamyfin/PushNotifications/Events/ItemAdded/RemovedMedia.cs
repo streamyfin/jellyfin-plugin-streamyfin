@@ -14,6 +14,7 @@ internal sealed class RemovedMedia
     private static readonly TimeSpan Window = TimeSpan.FromMinutes(10);
     private readonly Dictionary<string, DateTime> _removed = new(StringComparer.Ordinal);
     private readonly object _gate = new();
+    private DateTime _nextSweep = DateTime.MinValue;
 
     internal void Remember(BaseItem item, DateTime now)
     {
@@ -25,9 +26,14 @@ internal sealed class RemovedMedia
 
         lock (_gate)
         {
-            foreach (var old in _removed.Where(pair => now - pair.Value > Window).Select(pair => pair.Key).ToArray())
+            if (now >= _nextSweep)
             {
-                _removed.Remove(old);
+                foreach (var old in _removed.Where(pair => now - pair.Value > Window).Select(pair => pair.Key).ToArray())
+                {
+                    _removed.Remove(old);
+                }
+
+                _nextSweep = now.AddMinutes(1);
             }
 
             _removed[key] = now;
