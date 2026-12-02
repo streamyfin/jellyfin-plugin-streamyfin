@@ -477,9 +477,8 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         foreach (var episode in episodes)
         {
             _replacements.TryRemove(episode.Id, out var replacement);
-            var laterRemoval = _removed.Take(episode, DateTime.UtcNow);
-            var existing = _libraryManager.GetItemById(episode.Id) is Episode current && _known.Observe(current);
-            replacements[episode.Id] = replacement || laterRemoval || existing;
+            var current = _libraryManager.GetItemById(episode.Id) as Episode;
+            replacements[episode.Id] = EpisodeWasReplaced(episode, current, replacement, _removed, _known, DateTime.UtcNow);
         }
 
         if (episodes.Count == 0) return Task.CompletedTask;
@@ -505,6 +504,26 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             series,
             stopping ? TimeSpan.Zero : IdWait(series, AwaitedTitles.Tv),
             identified => SendEpisodes(seasonId, ids, first, identified, since, replacements));
+    }
+
+    /// <summary>Classifies an episode without consuming a removal for an arrival that is gone.</summary>
+    /// <param name="added">The episode gathered when it arrived.</param>
+    /// <param name="current">The episode read back from the library, or null when it is gone.</param>
+    /// <param name="replacement">Whether the arrival was already identified as a replacement.</param>
+    /// <param name="removed">Recently removed media.</param>
+    /// <param name="known">The current media inventory.</param>
+    /// <param name="now">When the batch is classified.</param>
+    /// <returns>Whether the episode is a replacement.</returns>
+    internal static bool EpisodeWasReplaced(Episode added, Episode? current, bool replacement, RemovedMedia removed, KnownMedia known, DateTime now)
+    {
+        if (current is null)
+        {
+            return replacement;
+        }
+
+        var laterRemoval = removed.Take(added, now);
+        var existing = known.Observe(current);
+        return replacement || laterRemoval || existing;
     }
 
     // Everything is read back here, when the message goes, rather than when the batch closed:

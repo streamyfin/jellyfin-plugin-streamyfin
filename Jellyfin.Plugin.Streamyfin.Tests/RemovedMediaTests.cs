@@ -1,4 +1,5 @@
 using System;
+using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Entities.TV;
@@ -10,6 +11,22 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 public class RemovedMediaTests
 {
     private static readonly DateTime Now = new(2026, 12, 2, 12, 0, 0, DateTimeKind.Utc);
+
+    /// <summary>A vanished arrival does not consume the removal needed by its replacement.</summary>
+    [Fact]
+    public void ADeletedEpisodeLeavesTheRemovalForTheNextArrival()
+    {
+        var removed = new RemovedMedia();
+        var known = new KnownMedia();
+        var season = Guid.NewGuid();
+        var old = new Episode { Id = Guid.NewGuid(), SeasonId = season, IndexNumber = 1 };
+        var replacement = new Episode { Id = Guid.NewGuid(), SeasonId = season, IndexNumber = 1 };
+        removed.Remember(old, Now);
+
+        Assert.False(ItemAddedService.EpisodeWasReplaced(old, null, false, removed, known, Now));
+        Assert.True(ItemAddedService.EpisodeWasReplaced(old, null, true, removed, known, Now));
+        Assert.True(ItemAddedService.EpisodeWasReplaced(replacement, replacement, false, removed, known, Now));
+    }
 
     /// <summary>Less frequent cleanup never extends the matching window.</summary>
     [Fact]
