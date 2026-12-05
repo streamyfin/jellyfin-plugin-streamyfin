@@ -263,6 +263,15 @@ describe("createForm", () => {
         expect(form.toSettings().home).toEqual({ value: stored.value, locked: true });
     });
 
+    test("a composite setting with no tab of its own is sent to the Yaml tab", () => {
+        const quality = field("remotePlaybackQuality", "Composite", { group: "Quality", title: "Chromecast quality" });
+        const { mount } = mountForm({}, { fields: [quality] });
+
+        const link = row(mount, "remotePlaybackQuality").querySelector(".sf-note a");
+        expect(link.getAttribute("href")).toBe("#/configurationpage?name=Yaml");
+        expect(row(mount, "remotePlaybackQuality").textContent).not.toContain("Home tab");
+    });
+
     test("a composite setting with no stored value cannot be turned on here", () => {
         const { mount } = mountForm();
 

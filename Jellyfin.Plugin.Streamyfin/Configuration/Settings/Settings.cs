@@ -32,6 +32,22 @@ public class LibraryOptions
     public bool showStats { get; set; } = true;
 };
 
+// The app's remotePlaybackQuality, as much of it as an administrator can mean: the quality per
+// kind of receiver. Its byTarget and known are keyed by the receivers one device found, so they
+// are left out, and the app reads them as empty while the lock holds.
+public class RemotePlaybackQuality
+{
+    [Display(Name = "Per kind of receiver")]
+    public RemoteQualityByKind byKind { get; set; } = new();
+}
+
+// Only Chromecast: the one kind the app's settings page offers a quality for.
+public class RemoteQualityByKind
+{
+    [Display(Name = "Chromecast")]
+    public RemoteQuality? cast { get; set; }
+}
+
 /// <summary>
 /// A language the app can be pointed at.
 /// </summary>
@@ -551,6 +567,13 @@ public class Settings
     [Display(Name = "Adapt during playback", Description = "Auto only. Steps the quality down when a stream stalls, and back up once the connection allows. Read by the app 0.56 and later")]
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<bool>? autoBitrateAdapt { get; set; } // = true;
+
+    // The app applies it only when locked (streamyfin#2580): unlocked, it would be written over
+    // the receivers this device met and their own qualities, so the app ignores it. No default.
+    [NotNull]
+    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Set on the Yaml tab, under byKind.cast. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]
     [Display(Name = "Max auto play episode count", Description = "For the app before 0.56: how many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. The app 0.56 reads this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked")]
