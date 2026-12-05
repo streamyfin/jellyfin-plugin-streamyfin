@@ -42,12 +42,6 @@ public class SettingsParityTests
             + "there is nothing an administrator could put in it.",
         ["playbackSpeedPerShow"] =
             "Not a setting. A map the player writes by itself, keyed by series id.",
-        ["remotePlaybackQuality"] =
-            "Mostly one device's own. byTarget is keyed by the ids of the receivers this "
-            + "device found, and known is the list of them its settings page shows, so "
-            + "neither means anything on another device. Only byKind, a quality per kind of "
-            + "receiver, could be an administrator's, and the object needs a control of its "
-            + "own on the dashboard before any of it can be declared.",
         ["videoPlayer"] =
             "Picks the engine and the controls for every platform at once: ExoPlayer, which "
             + "Android TV needs for HDR, also moves every iPhone off the native controls. A "

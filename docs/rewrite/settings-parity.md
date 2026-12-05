@@ -209,10 +209,14 @@ one. Once the app reads the keys, the parity tests ask for the entry to go.
 **Remote playback quality, streamyfin#2572.** `remotePlaybackQuality` is the quality a cast
 plays at: one per kind of receiver in `byKind`, one per receiver in `byTarget`, keyed by the id
 this device's discovery lists, and `known`, the receivers this device connected to, which its
-settings page lists. The last two belong to one device, so only `byKind` could be an
-administrator's. It stays in `NotDeclared` with that reason: declared whole, a lock would freeze a
-device's own list of receivers, and the object would need a control of its own on the dashboard.
-The manifest records it from that pull request on, with its default of nothing set.
+settings page lists. The last two belong to one device, so the plugin declares `byKind` alone, and
+of it `cast`, the one kind the app's page offers a quality for, as the keys the app stores: `Auto`,
+`Max`, `8 Mb/s` down to `250 Kb/s`. Since streamyfin#2580 the app applies it only when locked: an
+unlocked value would be written over the device's own receivers, so the app never seeds it, and
+its default is never empty, so it is never a fallback either. Locked, it is applied on top when
+the app reads its settings, `byTarget` and `known` read as empty, and the device's own come back
+once it is unlocked. No default, so nothing changes until an administrator locks one. The form
+offers no control for the object: it is written on the Yaml tab, as `byKind.cast`.
 
 ## The manifest, and the test that reads it
 
