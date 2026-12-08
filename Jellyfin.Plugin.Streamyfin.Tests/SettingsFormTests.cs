@@ -322,6 +322,10 @@ public class SettingsFormTests
     [InlineData("holdToSpeedRate", 0.25, 3, 0.25)]
     [InlineData("audioLookaheadCount", 1, 5, null)]
     [InlineData("audioMaxCacheSizeMB", 100, 2048, null)]
+    // The app offers 5, 10, 15, 30, 45 and 60 seconds, and 0.5 to 3 for the speed, 0.9 among them.
+    [InlineData("audiobookSkipBackSeconds", 5, 60, 5.0)]
+    [InlineData("audiobookSkipForwardSeconds", 5, 60, 5.0)]
+    [InlineData("audiobookPlaybackRate", 0.5, 3, 0.05)]
     [InlineData("nextEpisodesDownloadCount", 3, 10, null)]
     [InlineData("mpvCacheSeconds", 5, 120, 5.0)]
     [InlineData("mpvDemuxerMaxBytes", 50, 500, 25.0)]
@@ -345,6 +349,28 @@ public class SettingsFormTests
 
         Assert.Null(field.Minimum);
         Assert.Null(field.Maximum);
+    }
+
+    /// <summary>
+    /// The audiobook settings have a section of their own right after Music, as in the
+    /// app's settings, with the rows and the two groups of the app's Audiobooks page.
+    /// </summary>
+    [Fact]
+    public void TheAudiobookSettingsFollowTheAppsPage()
+    {
+        var fields = SettingsForm.Describe();
+        var categories = fields.Select(f => f.Category).Distinct().ToList();
+
+        Assert.Equal(categories.IndexOf("Music") + 1, categories.IndexOf("Audiobooks"));
+        Assert.Equal(
+            [
+                ("audiobookSkipBackSeconds", "Playback"),
+                ("audiobookSkipForwardSeconds", "Playback"),
+                ("audiobookPlaybackRate", "Playback"),
+                ("audiobookAutoRewind", "Playback"),
+                ("audiobookCacheNextPart", "Downloads and cache"),
+            ],
+            fields.Where(f => f.Category == "Audiobooks").Select(f => (f.Key, f.Group)));
     }
 
     /// <summary>

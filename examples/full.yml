@@ -403,6 +403,27 @@ settings:
     locked: false
     value: off  # Plays songs at a matched loudness: off, track or album
 
+  # ==================== Audiobooks ====================
+  audiobookSkipBackSeconds:
+    locked: false
+    value: 15  # Seconds the skip back button goes back in a book, 5 to 60. The app offers 5, 10, 15, 30, 45 and 60
+
+  audiobookSkipForwardSeconds:
+    locked: false
+    value: 30  # Seconds the skip forward button goes ahead in a book, 5 to 60. The app offers 5, 10, 15, 30, 45 and 60
+
+  audiobookPlaybackRate:
+    locked: false
+    value: 1  # The speed books play at, 0.5 to 3. The app offers 14 speeds and takes any other
+
+  audiobookAutoRewind:
+    locked: false
+    value: true  # Go back a few seconds when a book resumes, more the longer the pause was
+
+  audiobookCacheNextPart:
+    locked: false
+    value: true  # Fetch the next part of a book in several files ahead, into the audio cache: a part of at most 200 MB and half the cache, online only
+
   # ==================== Downloads ====================
   # For series a user set to keep their next episodes downloaded.
   nextEpisodesDownloadCount:
