@@ -67,6 +67,16 @@
         <value>{0} added</value>
         <comment>0 = Media type</comment>
     </data>
+    <data name="ItemUpdatedTitle" xml:space="preserve">
+        <value>{0} updated</value>
+        <comment>0 = Media type; a replacement file arrived</comment>
+    </data>
+    <data name="EpisodeUpdatedTitle" xml:space="preserve">
+        <value>Episode updated</value>
+    </data>
+    <data name="EpisodesUpdatedTitle" xml:space="preserve">
+        <value>Episodes updated</value>
+    </data>
     <data name="AwaitedTitleArrivedTitle" xml:space="preserve">
         <value>Now on the server</value>
         <comment>Title of the notification about a movie or a show the person asked to be told about</comment>

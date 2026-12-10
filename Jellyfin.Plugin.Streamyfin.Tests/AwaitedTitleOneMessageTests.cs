@@ -15,6 +15,20 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 /// </summary>
 public class AwaitedTitleOneMessageTests
 {
+    /// <summary>Slow arrivals cannot prevent held title messages from starting at shutdown.</summary>
+    [Fact]
+    public async Task ShutdownStartsBothQueuesWithoutWaitingForTheOther()
+    {
+        var arrivals = new TaskCompletionSource();
+        var order = new List<string>();
+        var stopping = ItemAddedService.FlushPending(
+            () => { order.Add("held"); return Task.CompletedTask; },
+            () => { order.Add("arrivals"); return arrivals.Task; });
+        Assert.Equal(["held", "arrivals"], order);
+        Assert.False(stopping.IsCompleted);
+        arrivals.SetResult();
+        await stopping;
+    }
     private static User Person(string name) => new(name, "Default", "Default") { Id = Guid.NewGuid() };
 
     /// <summary>

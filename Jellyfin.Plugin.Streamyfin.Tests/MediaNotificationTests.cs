@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Reflection;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
@@ -19,6 +21,46 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 [Collection(StaticLibrary.Name)]
 public class MediaNotificationTests
 {
+    /// <summary>Repeated add events cannot erase a previously detected replacement.</summary>
+    [Fact]
+    public void RepeatedEpisodeEventsKeepTheReplacementClassification()
+    {
+        var replacements = new ConcurrentDictionary<Guid, bool>();
+        var episode = Guid.NewGuid();
+        ItemAddedService.RememberReplacement(replacements, episode, true);
+        ItemAddedService.RememberReplacement(replacements, episode, false);
+        Assert.True(replacements[episode]);
+    }
+    /// <summary>A mixed batch keeps additions and replacements separate after removals.</summary>
+    [Fact]
+    public void SurvivingEpisodesAreGroupedByTheirOwnArrivalType()
+    {
+        var replaced = new Episode { Id = Guid.NewGuid() };
+        var added = new Episode { Id = Guid.NewGuid() };
+        var statuses = new Dictionary<Guid, bool> { [replaced.Id] = true, [added.Id] = false };
+        var groups = ItemAddedService.EpisodeGroups([replaced, added], statuses).ToDictionary(group => group.Key, group => group.ToArray());
+        Assert.Equal([replaced], groups[true]);
+        Assert.Equal([added], groups[false]);
+
+        var remaining = ItemAddedService.EpisodeGroups([replaced], statuses).Single();
+        Assert.True(remaining.Key);
+        Assert.Equal([replaced], remaining.ToArray());
+    }
+    /// <summary>A replacement names the episode and uses the device's language.</summary>
+    [Fact]
+    public void AReplacedEpisodeNamesTheEpisodeInFrench()
+    {
+        var show = new Series { Id = Guid.NewGuid(), Name = "Example" };
+        var season = new Season { Id = Guid.NewGuid(), SeriesId = show.Id, IndexNumber = 1 };
+        var episode = new Episode { Id = Guid.NewGuid(), SeriesId = show.Id, SeasonId = season.Id, IndexNumber = 2 };
+        var message = WithLibrary([show, season, episode], () => ItemAddedService.EpisodesMessage(
+            new LocalizationHelper(null, null), season, show, episode, episode, 1,
+            new Audience(CultureInfo.GetCultureInfo("fr"), null), null, updated: true));
+
+        Assert.Equal("Épisode mis à jour", message.Title);
+        Assert.Equal("Example, S01E02", message.Body);
+    }
+
     /// <summary>
     /// An episode with a number but no season is named by its series and number.
     /// </summary>
