@@ -60,6 +60,7 @@ public class SettingsFormTests
     [InlineData("hiddenLibraries", SettingsControl.List)]
     [InlineData("defaultAudioLanguage", SettingsControl.Language)]
     [InlineData("home", SettingsControl.Composite)]
+    [InlineData("remotePlaybackQuality", SettingsControl.Composite)]
     public void TheControlFollowsTheValueType(string key, SettingsControl expected)
     {
         Assert.Equal(expected, Field(key).Control);
