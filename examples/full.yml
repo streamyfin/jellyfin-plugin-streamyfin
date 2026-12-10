@@ -295,6 +295,10 @@ settings:
     locked: false
     value: false  # Apps before 0.56: only some Chromecast models decode HEVC. 0.56 lets Jellyfin's receiver decide
 
+  castReceiverChannel:
+    locked: false
+    value: stable  # or beta, the Streamyfin receiver a cast launches; left out, each device follows the receiver its app version names
+
   # ==================== Device-bound and consent ====================
   # The five mpv settings describe what a device can do rather
   # than what a user prefers. Locking a value chosen for a phone also applies it

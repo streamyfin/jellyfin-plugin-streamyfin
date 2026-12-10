@@ -752,6 +752,16 @@ public class Settings
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<bool>? enableH265ForChromecast { get; set; } // = false;
 
+    // A string rather than a declared enum, as hiddenHomeHeroSections is: an enum would make
+    // an administrator's YAML fail to load the day the app adds a channel the plugin does
+    // not know yet. No default: the app follows the receiver its build names until the
+    // user, or a lock here, picks one.
+    [NotNull]
+    [Display(Name = "Cast receiver", Description = "The Streamyfin receiver a cast launches. Beta gets every change first and can break. Left empty, each device follows the receiver its app version names")]
+    [SettingScope("Playback controls", Group = "Cast")]
+    [Choices(typeof(CastReceiverChannels))]
+    public Lockable<string>? castReceiverChannel { get; set; }
+
     // The five mpv settings describe what a device can do rather than
     // what a user prefers. An administrator running a homogeneous fleet has a real
     // reason to fix them; one who locks a value chosen for a phone also applies it to a

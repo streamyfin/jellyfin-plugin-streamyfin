@@ -206,6 +206,13 @@ turned on from now on starts with, and a series keeps its own after that, locked
 only is the network's member 0, the app's default, so a lock written without a value is that
 one. Once the app reads the keys, the parity tests ask for the entry to go.
 
+**The Cast receiver, streamyfin#2646.** `castReceiverChannel` is the Streamyfin receiver a cast
+launches, `stable` or `beta`, which gets every change first. It is a string offered from a list, as
+`hiddenHomeHeroSections` is, so an administrator's YAML still loads the day the app adds a channel,
+and the generator reads the list from `CHANNEL_LABEL_KEYS` in the app's `CastReceiverSettings.tsx`.
+It has no default: left empty, each device follows the receiver its app version names. Locked, the
+app greys its own row and launches the administrator's channel.
+
 ## The manifest, and the test that reads it
 
 `Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json` lists what the app
