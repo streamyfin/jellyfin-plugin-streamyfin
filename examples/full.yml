@@ -38,7 +38,13 @@ settings:
   autoBitrateAdapt:
     locked: false
     value: true  # steps down when a stream stalls, and back up once the connection allows
-  
+
+  remotePlaybackQuality:
+    locked: true  # applied only when locked; unlocked, the app ignores it
+    value:
+      byKind:
+        cast: "4 Mb/s"  # what every device casts to a Chromecast at: Auto, Max, or a cap from 8 Mb/s down to 250 Kb/s
+
   maxAutoPlayEpisodeCount:
     locked: false
     value: 3  # Apps before 0.56: episodes played in a row on their own, up to 7; 0 or -1 for no limit
