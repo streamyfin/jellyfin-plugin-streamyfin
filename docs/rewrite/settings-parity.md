@@ -40,7 +40,7 @@ all pick it up with no further change.
 **50 of the 52 are decided as declarable.** Two are not. One of the 50,
 `downloadQuality`, needs a matching app change before it can land, for the reason
 given under the type rules below. These are the first study's numbers, on the 52
-settings the app had then; the manifest records 97 now, and the keys taken out since are
+settings the app had then; the manifest records the app's keys of today, and the keys taken out since are
 under "Six keys left again" and "The app 0.56" below.
 
 `playbackSpeedPerMedia` and `playbackSpeedPerShow` stay out. They are not
@@ -196,6 +196,19 @@ floor up to 2000 Mb/s, in steps of 1 Mb/s. The app greys only `autoBitrateAdapt`
 locked: its three lists stay open, and a value picked there changes nothing, as the app drops a
 write to a locked key. The same manifest says the app reads an empty `defaultBitrate` as Auto,
 which the plugin serves since #305.
+
+**Audiobooks, streamyfin#2532.** The app's audiobook player came with five settings on an
+Audiobooks page of its own, after Music: `audiobookSkipBackSeconds`, `audiobookSkipForwardSeconds`,
+`audiobookPlaybackRate` and `audiobookAutoRewind` in its Playback group, `audiobookCacheNextPart` in
+Downloads and cache. The plugin gives them the same section, after Music, with the same two groups.
+All five are declared without a default, so the app keeps its own, 15 and 30 seconds, a speed of 1,
+on and on, until an administrator sets one. The bounds are the ends of the app's lists: 5 to 60
+seconds in steps of 5, which holds its 5, 10, 15, 30, 45 and 60, and a speed of 0.5 to 3 in steps of
+0.05, which holds its 0.9 and 1.25. The app takes a value off its lists, and its page then ticks
+none of its choices. Locked, the app greys the five rows of its page. The player's own speed menu
+stays open: a speed picked there plays, and is not kept, as the app drops a write to a locked key.
+The next part is cached ahead only online and only when it is at most 200 MB and half the audio
+cache, `audioMaxCacheSizeMB`.
 
 **Ahead of the app: next episodes.** `nextEpisodesDownloadCount`, `nextEpisodesNetwork` and
 `nextEpisodesDeleteAnyDownload` are declared for streamyfin#2275, before the app reads them, so

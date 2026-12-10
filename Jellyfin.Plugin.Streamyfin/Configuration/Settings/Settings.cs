@@ -386,6 +386,39 @@ public class Settings
     [Bounds(100, 2048)]
     public Lockable<int>? audioMaxCacheSizeMB { get; set; } // = 500;
 
+    // Audiobooks, streamyfin/streamyfin#2532: the app's Audiobooks page, after Music, with
+    // its two groups. No default: the app keeps its own until an administrator sets one.
+    [NotNull]
+    [Display(Name = "Skip back", Description = "Seconds the skip back button goes back in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(5, 60)]
+    [Step(5)]
+    public Lockable<int>? audiobookSkipBackSeconds { get; set; } // = 15;
+
+    [NotNull]
+    [Display(Name = "Skip forward", Description = "Seconds the skip forward button goes ahead in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(5, 60)]
+    [Step(5)]
+    public Lockable<int>? audiobookSkipForwardSeconds { get; set; } // = 30;
+
+    [NotNull]
+    [Display(Name = "Playback speed", Description = "The speed books play at. The app offers 14 speeds from 0.5 to 3, and takes any other. Locked, the player's speed menu still changes the speed, without keeping it in the settings")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(0.5, 3)]
+    [Step(0.05)]
+    public Lockable<double>? audiobookPlaybackRate { get; set; } // = 1;
+
+    [NotNull]
+    [Display(Name = "Rewind on resume", Description = "Go back a few seconds when a book resumes, more the longer the pause was")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    public Lockable<bool>? audiobookAutoRewind { get; set; } // = true;
+
+    [NotNull]
+    [Display(Name = "Cache the next part", Description = "Fetch the next part of a book in several files ahead, into the audio cache shared with music. Only a part of at most 200 MB and half of the audio cache, and only online")]
+    [SettingScope("Audiobooks", Group = "Downloads and cache")]
+    public Lockable<bool>? audiobookCacheNextPart { get; set; } // = true;
+
     // "Keep next episodes downloaded": a user turns it on per series in the app's
     // download sheet. Each such series keeps its own count once on, and the sheet lets a
     // person pick another whatever the lock: the count here is the one it starts with.

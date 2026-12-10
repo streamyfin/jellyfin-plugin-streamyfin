@@ -18,6 +18,7 @@ const ICONS = {
     "Audio and subtitles": [["path", "M2 10h3l3 3V3L5 6H2z"]],
     "Media segment skip": [["path", "M4 3v10l8-5z"]],
     "Music": [["circle", { cx: "5", cy: "12", r: "2" }], ["path", "M7 12V4l6-1.5V10"]],
+    "Audiobooks": [["path", "M8 4C6.5 3 4.5 2.5 2 2.5V12c2.5 0 4.5.5 6 1.5 1.5-1 3.5-1.5 6-1.5V2.5c-2.5 0-4.5.5-6 1.5zM8 4v9.5"]],
     "Downloads": [["path", "M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10"]],
     "Plugins": [["path", "M6 2v3M10 2v3M3 5h10v8H3z"]],
     "Security": [["path", "M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4z"]],
