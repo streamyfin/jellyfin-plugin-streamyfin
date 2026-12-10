@@ -20,8 +20,31 @@ settings:
   
   defaultBitrate:
     locked: false
-    value: null  # null = Max quality, or specify bitrate (e.g., 250000, 500000, 1000000, 2000000)
-  
+    value: null  # null = the app's default, Auto (Max in the apps before Auto); Max, or a bitrate (e.g., 250000, 500000, 1000000, 2000000)
+
+  # How Auto measures, app 0.56. Only Auto reads these four.
+  autoBitrateRatio:
+    locked: false
+    value: 0.7  # the share of the measured speed a stream may take, 0.1 to 1
+
+  autoBitrateTtlMinutes:
+    locked: false
+    value: 60  # minutes before Auto measures again
+
+  autoBitrateInNetworkMin:
+    locked: false
+    value: 140000000  # the least a stream gets on the server's network, in bit/s; 0 for none
+
+  autoBitrateAdapt:
+    locked: false
+    value: true  # steps down when a stream stalls, and back up once the connection allows
+
+  remotePlaybackQuality:
+    locked: true  # applied only when locked; unlocked, the app ignores it
+    value:
+      byKind:
+        cast: "4 Mb/s"  # what every device casts to a Chromecast at: Auto, Max, or a cap from 8 Mb/s down to 250 Kb/s
+
   maxAutoPlayEpisodeCount:
     locked: false
     value: 3  # Apps before 0.56: episodes played in a row on their own, up to 7; 0 or -1 for no limit
@@ -345,6 +368,10 @@ settings:
   nativeVideoPlayerAndroidTV:
     locked: false
     value: false
+
+  matchRefreshRate:
+    locked: false
+    value: false  # Android TV with the native player: switch the display to the video's frame rate, app 0.56
   
   confirmBeforeStoppingPlayback:
     locked: false
@@ -386,6 +413,27 @@ settings:
   musicNormalizationMode:
     locked: false
     value: off  # Plays songs at a matched loudness: off, track or album
+
+  # ==================== Audiobooks ====================
+  audiobookSkipBackSeconds:
+    locked: false
+    value: 15  # Seconds the skip back button goes back in a book, 5 to 60. The app offers 5, 10, 15, 30, 45 and 60
+
+  audiobookSkipForwardSeconds:
+    locked: false
+    value: 30  # Seconds the skip forward button goes ahead in a book, 5 to 60. The app offers 5, 10, 15, 30, 45 and 60
+
+  audiobookPlaybackRate:
+    locked: false
+    value: 1  # The speed books play at, 0.5 to 3. The app offers 14 speeds and takes any other
+
+  audiobookAutoRewind:
+    locked: false
+    value: true  # Go back a few seconds when a book resumes, more the longer the pause was
+
+  audiobookCacheNextPart:
+    locked: false
+    value: true  # Fetch the next part of a book in several files ahead, into the audio cache: a part of at most 200 MB and half the cache, online only
 
   # ==================== Downloads ====================
   # For series a user set to keep their next episodes downloaded.

@@ -32,6 +32,22 @@ public class LibraryOptions
     public bool showStats { get; set; } = true;
 };
 
+// The app's remotePlaybackQuality, as much of it as an administrator can mean: the quality per
+// kind of receiver. Its byTarget and known are keyed by the receivers one device found, so they
+// are left out, and the app reads them as empty while the lock holds.
+public class RemotePlaybackQuality
+{
+    [Display(Name = "Per kind of receiver")]
+    public RemoteQualityByKind byKind { get; set; } = new();
+}
+
+// Only Chromecast: the one kind the app's settings page offers a quality for.
+public class RemoteQualityByKind
+{
+    [Display(Name = "Chromecast")]
+    public RemoteQuality? cast { get; set; }
+}
+
 /// <summary>
 /// A language the app can be pointed at.
 /// </summary>
@@ -386,6 +402,39 @@ public class Settings
     [Bounds(100, 2048)]
     public Lockable<int>? audioMaxCacheSizeMB { get; set; } // = 500;
 
+    // Audiobooks, streamyfin/streamyfin#2532: the app's Audiobooks page, after Music, with
+    // its two groups. No default: the app keeps its own until an administrator sets one.
+    [NotNull]
+    [Display(Name = "Skip back", Description = "Seconds the skip back button goes back in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(5, 60)]
+    [Step(5)]
+    public Lockable<int>? audiobookSkipBackSeconds { get; set; } // = 15;
+
+    [NotNull]
+    [Display(Name = "Skip forward", Description = "Seconds the skip forward button goes ahead in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(5, 60)]
+    [Step(5)]
+    public Lockable<int>? audiobookSkipForwardSeconds { get; set; } // = 30;
+
+    [NotNull]
+    [Display(Name = "Playback speed", Description = "The speed books play at. The app offers 14 speeds from 0.5 to 3, and takes any other. Locked, the player's speed menu still changes the speed, without keeping it in the settings")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(0.5, 3)]
+    [Step(0.05)]
+    public Lockable<double>? audiobookPlaybackRate { get; set; } // = 1;
+
+    [NotNull]
+    [Display(Name = "Rewind on resume", Description = "Go back a few seconds when a book resumes, more the longer the pause was")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    public Lockable<bool>? audiobookAutoRewind { get; set; } // = true;
+
+    [NotNull]
+    [Display(Name = "Cache the next part", Description = "Fetch the next part of a book in several files ahead, into the audio cache shared with music. Only a part of at most 200 MB and half of the audio cache, and only online")]
+    [SettingScope("Audiobooks", Group = "Downloads and cache")]
+    public Lockable<bool>? audiobookCacheNextPart { get; set; } // = true;
+
     // "Keep next episodes downloaded": a user turns it on per series in the app's
     // download sheet. Each such series keeps its own count once on, and the sheet lets a
     // person pick another whatever the lock: the count here is the one it starts with.
@@ -530,7 +579,44 @@ public class Settings
     [NotNull]
     [Display(Name = "Default playback quality")]
     [SettingScope("Playback controls", Group = "Quality")]
-    public Lockable<Bitrate?>? defaultBitrate { get; set; } // = null/MAX;
+    public Lockable<Bitrate?>? defaultBitrate { get; set; } // = null: the app's default, Auto;
+
+    // The four rows the app puts under the default quality, which only Auto reads. The app
+    // offers a few values of each and takes any other one, so the bounds are wider than its
+    // list and stop where a value stops making sense. No default, as for the other keys of the
+    // app 0.56: the app keeps its own until an administrator sets one.
+    [NotNull]
+    [Display(Name = "Share of the measured speed", Description = "Auto only. How much of the speed Auto measures to the server a stream may take, from 0.1 to 1. The app offers 0.5 to 0.9. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    [Bounds(0.1, 1)]
+    [Step(0.05)]
+    public Lockable<double>? autoBitrateRatio { get; set; } // = 0.7;
+
+    [NotNull]
+    [Display(Name = "Measure again after", Description = "Auto only. How long a measure is used before Auto measures again, in minutes. The app offers 15, 30, 60, 240 and 1440. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    [Bounds(5, 1440)]
+    [Step(5)]
+    public Lockable<int>? autoBitrateTtlMinutes { get; set; } // = 60;
+
+    [NotNull]
+    [Display(Name = "Minimum in the server's network", Description = "Auto only. The least a stream gets when the device is on the server's network, in bits per second: 140000000 is 140 Mb/s, 0 is none. A short measure ends before a local network is up to speed. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    [Bounds(0, 2_000_000_000)]
+    [Step(1_000_000)]
+    public Lockable<int>? autoBitrateInNetworkMin { get; set; } // = 140000000;
+
+    [NotNull]
+    [Display(Name = "Adapt during playback", Description = "Auto only. Steps the quality down when a stream stalls, and back up once the connection allows. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    public Lockable<bool>? autoBitrateAdapt { get; set; } // = true;
+
+    // The app applies it only when locked (streamyfin#2580): unlocked, it would be written over
+    // the receivers this device met and their own qualities, so the app ignores it. No default.
+    [NotNull]
+    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Set on the Yaml tab, under byKind.cast. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]
     [Display(Name = "Max auto play episode count", Description = "For the app before 0.56: how many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. The app 0.56 reads this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked")]
@@ -830,6 +916,17 @@ public class Settings
                       + "the engine each device is set to, MPV or ExoPlayer.")]
     [SettingScope("Playback controls", Group = "Video player")]
     public Lockable<bool>? nativeVideoPlayerAndroidTV { get; set; } // = false;
+
+    // The app reads it only on Android TV with the native player, which three settings and
+    // the platform decide together, so no single toggle can be named for [DependsOn]. No
+    // default, like the four Auto rows.
+    [NotNull]
+    [Display(
+        Name = "Match display refresh rate",
+        Description = "Android TV only, with the native player. Switches the display to the video's frame rate. Off by default: "
+                      + "most screens go black for a moment when the rate changes. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Video player")]
+    public Lockable<bool>? matchRefreshRate { get; set; } // = false;
 
     [NotNull]
     [Display(Name = "Confirm before stopping playback", Description = "Apple TV and Android TV only. Ask \"Stop playback?\" before Back leaves the player, rather than stopping straight away. Read by the app 0.56 and later; the apps before it always ask")]

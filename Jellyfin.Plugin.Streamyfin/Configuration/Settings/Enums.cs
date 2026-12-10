@@ -75,10 +75,16 @@ public enum ImageStyle
     cover
 };
 
-// Labelled and ordered as the app's quality picker, BITRATES in BitrateSelector.tsx:
-// Max, which is null here, then the fastest first. The values are what travels.
+// Labelled and ordered as the app's quality picker, BITRATES in constants/Playback.ts: Max,
+// then the fastest first. The values are what travels, except Max, which the app reads by its
+// key. No value at all leaves the app its own default, Auto, which measures the connection.
+// Max is stored as the largest number: a build rolled back to sends it as a number, which the
+// app takes as a cap no stream reaches. 0 would be a cap of 0, which Jellyfin's transcoding
+// raises to 64 kb/s.
 public enum Bitrate
 {
+    [Display(Name = "Max")]
+    Max = int.MaxValue,
     [Display(Name = "8 Mb/s")]
     _8MB = 8000000,
     [Display(Name = "4 Mb/s")]
@@ -91,6 +97,52 @@ public enum Bitrate
     _500KB = 500000,
     [Display(Name = "250 Kb/s")]
     _250KB = 250000,
+};
+
+// The quality a cast plays at, stored by the app as the key of its PLAYBACK_BITRATES: Auto,
+// which measures the link to the server, then the caps, Max being none. Keys, not bitrates.
+[JsonConverter(typeof(StringEnumConverter))]
+public enum RemoteQuality
+{
+    [EnumMember(Value = "Auto")]
+    [JsonStringEnumMemberName("Auto")]
+    [Display(Name = "Auto")]
+    Auto,
+
+    [EnumMember(Value = "Max")]
+    [JsonStringEnumMemberName("Max")]
+    [Display(Name = "Max")]
+    Max,
+
+    [EnumMember(Value = "8 Mb/s")]
+    [JsonStringEnumMemberName("8 Mb/s")]
+    [Display(Name = "8 Mb/s")]
+    _8MB,
+
+    [EnumMember(Value = "4 Mb/s")]
+    [JsonStringEnumMemberName("4 Mb/s")]
+    [Display(Name = "4 Mb/s")]
+    _4MB,
+
+    [EnumMember(Value = "2 Mb/s")]
+    [JsonStringEnumMemberName("2 Mb/s")]
+    [Display(Name = "2 Mb/s")]
+    _2MB,
+
+    [EnumMember(Value = "1 Mb/s")]
+    [JsonStringEnumMemberName("1 Mb/s")]
+    [Display(Name = "1 Mb/s")]
+    _1MB,
+
+    [EnumMember(Value = "500 Kb/s")]
+    [JsonStringEnumMemberName("500 Kb/s")]
+    [Display(Name = "500 Kb/s")]
+    _500KB,
+
+    [EnumMember(Value = "250 Kb/s")]
+    [JsonStringEnumMemberName("250 Kb/s")]
+    [Display(Name = "250 Kb/s")]
+    _250KB,
 };
 
 // These enums were removed from Jellyfin.Data.Enums in Jellyfin 10.11

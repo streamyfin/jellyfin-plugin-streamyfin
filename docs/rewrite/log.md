@@ -8,6 +8,172 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-11-26, 0.70.1.0 released
+
+develop's head, 643692f, went to main as a fast-forward, with no merge commit, so main's tree was
+develop's. Create release, with 0.70.1.0 typed in since the computed number would have been 0.71.0.0,
+published both builds. The manifest's two entries carry the zips' checksums, `targetAbi` 10.11.9.0 and
+12.0.0.0, and a fresh Jellyfin 10.11.11 and 12.4 each installed its own build from the catalogue and
+loaded it, with Auto, Max and the five new settings in the form. The release commit came back to
+develop as a fast-forward too. `release-notes-0.70.1.md` now holds the text as published, with two
+screenshots of the released build. #306, the lock on the player's gestures, waits for the app's
+streamyfin#2440 and is not in it.
+
+## 2026-11-26, the plugin declares Auto's four rows and the refresh rate matching
+
+Five keys the app's develop reads had no plugin pull request yet, as streamyfin#2556, which adds
+the parity check to the app's pull requests, notes: Auto's `autoBitrateRatio`, `autoBitrateTtlMinutes`, `autoBitrateInNetworkMin` and
+`autoBitrateAdapt`, and Android TV's `matchRefreshRate`. They are declared without a default, as
+the app 0.56 that reads them is not out yet, in the order the app shows them, which a form test
+holds. The manifest is regenerated from the app's develop at 9c49bf0, which also records that the
+app reads an empty `defaultBitrate` as Auto.
+
+On the beta's Jellyfin 12.4.0 instance, its stored configuration gave the app nothing for the five,
+so the app keeps its own. Locked through the YAML tab, the app received `{"locked": true, "value":
+0.5}`, 15, 0, `false` and `true`, and a share of 1.5 was refused with `Share of the measured speed
+accepts 0.1 to 1, and this is 1.5.` Not seen on a device: the app applying them, read in its code,
+where a locked key wins over the person's value and a write to one is dropped.
+
+## 2026-11-25, an event that waits says how long
+
+#293, the two leftovers the second full review of #292 found on the wait between two of the same
+event. `BaseEvent.GetRecentEventThreshold` fell back to 5 seconds, so an event that called
+`HasRecentlyProcessed` without saying its wait waited that long, with no field on the
+Notifications tab and nothing checking it. The fallback now throws, and a test holds the events
+that say their wait to the five whose block carries `[RecentEventWait]`, each reading its own.
+
+The cleanup each of those five runs first read every remembered event each time, and since #292
+each stays as long as the longest wait in force, 5 minutes by default for a refused sign in. It now
+runs at most once a minute. An entry kept a minute longer changes nothing, as an event compares
+its own time to its wait. The minute is counted on `Environment.TickCount64`, which never goes
+back: on the wall clock, a clock set back would have held every cleanup until it caught up while
+the entries piled up. On the beta's Jellyfin 12.4.0 instance with the build, two wrong
+passwords for a test account told the administrators once, and three sign ins of another, the
+second 0.16 s after the first and the third 6 s later, went through the session start twice.
+
+## 2026-11-25, a Yaml value of the wrong type names its setting
+
+#283. A document that gave a setting a value of the wrong type was refused in the deserializer's
+words, which name a CLR type and not the setting, so on a long document only the line and column
+led to the mistake. `YamlWrongType` now finds what the reader stopped on: one setting's `value`, its
+`locked`, or the setting written as a bare value, and says the setting's title, its path and what
+it takes, as the bounds checks do. A setting written under the name it also answers to, such as
+`autoLoginSeerr`, is named under that name. Anything else keeps the deserializer's words, a value
+with a tag the reader does not know included: `!unknown 10` has its tag to fix, not its type.
+A whole number too large for its type is told the range it takes, the setting's own bounds when
+it has them, `from 0 to 60` for `99999999999`, rather than that it is not a whole number. A choice
+lists the names a document is written with, `gpu-next` and not `GpuNext`, and the value shown
+stays on one line.
+
+It reads the document event by event with YamlDotNet's parser rather than as a tree. The first
+version loaded a `YamlStream` and walked its nodes, which overflowed the stack on the 200,000 lists
+deep document `HostileYamlTests` sends and would have walked the aliases of the expanding one once
+for every use; the event reader goes no deeper than 64 levels and never expands an alias. On the
+beta's Jellyfin 12.4.0 instance, the four documents of the issue and a quality named `fast` were
+refused with the new sentences, where 0.70.0.0 said `No node deserializer was able to deserialize
+the node into type System.Int32` and `Requested value 'fast' was not found`.
+
+## 2026-11-25, the release workflows read every page of releases and wait for each other
+
+#250. Both workflows counted the releases on a tag from the newest hundred, `gh release list
+--limit 100`, so past a hundred releases a draft an earlier attempt left read as absent, and a
+rerun created a second release beside it. They now read every page with `gh api --paginate
+--slurp`. On the repository, with 20 to a page, the oldest release, `0.1`, is on page 4 of 4 and
+the first page alone does not see it; with 100 to a page the 67 releases are one page and
+`0.70.0.0` counts 1.
+
+They also share one concurrency group, `publish-to-main`, with `queue: max`: an unstable build
+dispatched during a release waits for it instead of moving main under it, and a waiting run is
+not cancelled by the next one dispatched. A release dispatched during an unstable build still
+waits and is refused when main moved, since its release commit is made on top of the commit it
+was dispatched on. One script for the resume logic of both workflows, with one gh stand-in for
+both tests, is left to #317.
+
+## 2026-11-25, the second Home example lists new movies by date added too
+
+#311. "Libraries first" ended with Recently Added, a `latest` row with no type. On the beta, for an
+account that opens every library, Jellyfin 10.11.11 filled it with 18 movies of 20, while 12.4.0
+gave 9 series and 13.0.0 3 series, 3 seasons and an episode: no movie. It is now two rows, as in
+"Watching, then new": Recently Added Movies, an `items` row of movies by `DateCreated`, descending
+(20, newest first, on all three), and Recently Added Episodes, a `latest` row of episodes (10, 9
+and 7). The test over the examples now asks every `latest` row to name its types and none to name
+movies. Music and the other types the row could show no longer have a row in this example; the
+Home tab can add one.
+
+## 2026-11-25, the first Home example lists new movies by date added
+
+#310, for #307. The app asks for a `latest` row with `getLatestMedia`, the user, the types and the
+limit, and no library. On the beta, for an account that opens every library, Jellyfin 10.11.11
+answered it with 1 movie, 12.4.0 and 13.0.0 with none, so the app hid the row. The Latest Movies row
+of "Watching, then new" is now an `items` row, movies sorted by `DateCreated`, descending, which the
+app asks for with `getItems` and `recursive: true`: 20 movies, newest first, on all three. A server
+that loaded the example before keeps its row.
+
+The same pass found the "Recently Added" row of "Libraries first", a `latest` row with no type,
+filled with series, seasons and episodes only on 12.4.0 and 13.0.0, where 10.11.11 gives 18 movies
+of 20. An `items` row would list every episode on its own, so it stays, in #311.
+
+`release-notes-0.70.0.md` follows the release text again: on 2026-11-25 the release got shorter
+highlights and its pull requests in a folded list. #306, the master switch over the player's
+gestures, waits for streamyfin/streamyfin#2440 to land in the app before it is merged.
+
+## 2026-11-25, the empty playback quality is the app's own default
+
+The app's Auto quality (streamyfin/streamyfin#2388) measures the connection to the server and
+becomes the app's default. It reads the plugin's empty `defaultBitrate`, which Jellyfin leaves out
+of the JSON, as that default. The plugin labelled the empty value Max, so the form now says Auto,
+and Max is a member of `Bitrate` of its own, sent to the app by its key, `Max`, which the app finds
+in its qualities whatever its version. It is stored as the largest `int`: 0.70.0.0, rolled back to,
+sends a stored quality as its number, and the app takes that one as a cap no stream reaches, where 0
+was a cap of 0, which Jellyfin's transcoding raises to 64 kb/s.
+
+CodeRabbit's review of the app pull request found the case this leaves: an administrator who
+locked the empty value meant Max, the only meaning it had. At its first start 0.70.1 locks
+such a quality at Max, once, behind the `locked-max-bitrate` marker, so that an administrator who
+locks the app's default afterwards keeps it. At the server's level an unlocked empty value was the
+app's default then too, and stays empty.
+
+A group or a person who held it empty is set at Max at that start too, locked or not, as those
+levels win over the server's and hold only what an administrator picked there: the released app
+pre-filled Max from an unlocked empty value. A row that does not parse is left as it is and
+logged, and so is one whose save fails, so neither holds back the rows after it nor the marker: a
+second pass could not tell an old empty value from the app's default chosen since. A backup says
+its empty quality is the app's Auto (`emptyBitrateIsAuto`) once the carry-over is done: a file
+without it is older, or was taken before, and its restore carries it the same way.
+
+The full review of #305 found the rollback, the unlocked rows above the server, the failed save and
+the backup taken too early. It also found what this leaves: an administrator who goes back to
+0.70.0.0 and chooses Max there stores it empty, and the marker keeps the next start from carrying
+it, which the 0.70.1 notes say. Its other points were wording, and two it left: the routes'
+wiring to the carry-over is reached by no test, and the app's reader of `Max` takes that key only,
+which only the plugin writes.
+
+This waited for 0.70.0.0 and goes out in 0.70.1. Its line moved from the 0.70.0 notes, kept as
+published, to `release-notes-0.70.1.md`.
+
+## 2026-11-24, the generator reads the app's develop again
+
+The weekly App parity check had failed since 2026-11-02 on an error rather than on a difference, so
+it said nothing about what the app had moved. Three things in the app's develop stopped the
+generator, one behind the other. The default of `autoBitrateTtlMinutes` is
+`BITRATE_DETECTION_TTL_MS / 60_000` (streamyfin/streamyfin#2388), a constant of another module
+divided, and the generator only ran arithmetic on literals: it now works out `+ - * / % **` when
+both sides read as numbers, wherever they come from. `normalizePluginValue` now returns
+`AUTO_BITRATE` for the empty quality the plugin sends, and the generator handed it three names: it
+now gets every name `settings.ts` imports from the app's own modules, each read from its source the
+first time it is asked for, so the next import needs nothing here, and the note on `defaultBitrate`
+says null is Auto. A package's code is still not run for it. Arithmetic on a built-in such as
+`Math.PI * 2` goes to `runPure` as before.
+Last, the TV settings screen moved to `app/(auth)/(tabs)/(more)/settings.tv.tsx` with the Expo SDK
+58 move (streamyfin/streamyfin#2458), and `CHOICES` still named the old path.
+
+The manifest is not regenerated here. The app's develop now has five settings the plugin does not
+declare, `autoBitrateAdapt`, `autoBitrateInNetworkMin`, `autoBitrateRatio`, `autoBitrateTtlMinutes`
+(streamyfin/streamyfin#2388 and #2482) and `matchRefreshRate` (streamyfin/streamyfin#2418), and Auto
+as its default quality, which #305 brings in. Until they are declared the check fails on that
+difference, which is what it is for. The app now runs the generator on each of its own pull
+requests too, so the next one is seen before it lands.
+
 ## 2026-11-24, 0.70.0.0 released
 
 The last pass ran on the beta with release candidate 7 (develop 15c92e3) and the app as the stores

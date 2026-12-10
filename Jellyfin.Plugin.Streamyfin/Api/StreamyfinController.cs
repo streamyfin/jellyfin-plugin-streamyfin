@@ -219,7 +219,7 @@ public class StreamyfinController : ControllerBase
       // The message and what caused it, not the stack, with where in the document YamlDotNet
       // gave up, which is the useful half. This string is shown to an administrator in a
       // banner above the editor.
-      return (null, Because(e));
+      return (null, Because(e, yaml));
     }
   }
 
@@ -505,6 +505,8 @@ public class StreamyfinController : ControllerBase
     return new JsonStringResult(_serializationHelperService.SerializeToJson(new ConfigurationBackup
     {
       Plugin = StreamyfinPlugin.Instance!.Version.ToString(),
+      // Not before the start-up carry-over is done: until then a stored empty quality may mean Max.
+      EmptyBitrateIsAuto = database.HasMarker(ImportMarker.LockedMaxBitrate),
       TakenAt = DateTimeOffset.UtcNow,
       Config = StreamyfinPlugin.Instance!.Settings.Current,
       Groups = [.. GroupsWithMembers()],
@@ -568,6 +570,9 @@ public class StreamyfinController : ControllerBase
     {
       return BadRequest(new RestoreReport { Problem = targetingProblem });
     }
+
+    // A file older than the explicit Max meant Max by a quality it locked empty.
+    backup.CarryLockedMaxOver();
 
     // Everything it carries is checked before anything is written, so a file with one
     // bad level does not leave the server half restored.
@@ -1409,13 +1414,16 @@ public class StreamyfinController : ControllerBase
   private const string UserIdClaim = "Jellyfin-UserId";
   private const string IsApiKeyClaim = "Jellyfin-IsApiKey";
 
-  private static string Because(Exception thrown)
+  private static string Because(Exception thrown, string? yaml = null)
   {
     var said = thrown.Message;
     Mark? where = null;
+    var overflowed = false;
 
     for (var one = thrown; one is not null; one = one.InnerException)
     {
+      overflowed |= one is OverflowException;
+
       if (!ReferenceEquals(one, thrown))
       {
         said += " " + one.Message;
@@ -1429,6 +1437,13 @@ public class StreamyfinController : ControllerBase
       {
         where = start;
       }
+    }
+
+    // The deserializer names the CLR type it could not make, not the setting: where the place
+    // is one setting's value or lock, the sentence names the setting and what it takes.
+    if (where is { } stopped && yaml is not null && YamlWrongType.Describe(yaml, stopped, overflowed) is { } named)
+    {
+      said = named;
     }
 
     return where is { } mark ? $"Line {mark.Line}, column {mark.Column}: {said}" : said;

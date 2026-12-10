@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
 
 namespace Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 
@@ -71,6 +73,20 @@ public static class SettingsValidation
                     "{0} needs a whole http or https address, and this is \"{1}\".",
                     descriptor.DisplayName ?? descriptor.Key,
                     address));
+            }
+
+            // The Yaml reader takes any number for an enum, and the numbers below are only a
+            // setting's own value, never one inside its block: 4000000 under byKind.cast was
+            // stored, and the app, which reads a key, cast at Auto without a word.
+            if (value is RemotePlaybackQuality { byKind.cast: { } cast } && !Enum.IsDefined(cast))
+            {
+                problems.Add(string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0} takes one of the qualities the app offers ({1}), and this is {2}.",
+                    descriptor.DisplayName ?? descriptor.Key,
+                    string.Join(", ", typeof(RemoteQuality).GetFields(BindingFlags.Public | BindingFlags.Static)
+                        .Select(field => field.GetCustomAttribute<EnumMemberAttribute>()?.Value ?? field.Name)),
+                    Convert.ToInt64(cast, CultureInfo.InvariantCulture)));
             }
 
             if (!IsNumber(value))

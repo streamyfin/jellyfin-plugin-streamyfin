@@ -60,9 +60,28 @@ public class SettingsFormTests
     [InlineData("hiddenLibraries", SettingsControl.List)]
     [InlineData("defaultAudioLanguage", SettingsControl.Language)]
     [InlineData("home", SettingsControl.Composite)]
+    [InlineData("remotePlaybackQuality", SettingsControl.Composite)]
     public void TheControlFollowsTheValueType(string key, SettingsControl expected)
     {
         Assert.Equal(expected, Field(key).Control);
+    }
+
+    /// <summary>
+    /// Auto's four rows follow the default quality, in the order the app puts them under
+    /// it, as the form draws a group in declaration order.
+    /// </summary>
+    [Fact]
+    public void AutosRowsFollowTheDefaultQuality()
+    {
+        var quality = SettingsForm.Describe()
+            .Where(f => f.Category == "Playback controls" && f.Group == "Quality")
+            .Select(f => f.Key)
+            .SkipWhile(key => key != "defaultBitrate")
+            .Take(5);
+
+        Assert.Equal(
+            ["defaultBitrate", "autoBitrateRatio", "autoBitrateTtlMinutes", "autoBitrateInNetworkMin", "autoBitrateAdapt"],
+            quality);
     }
 
     /// <summary>
@@ -200,7 +219,7 @@ public class SettingsFormTests
     [Theory]
     [InlineData("subtitleMode", "Default,Smart,OnlyForced,Always,None")]
     [InlineData("skipIntro", "auto,ask,none")]
-    [InlineData("defaultBitrate", ",_8MB,_4MB,_2MB,_1MB,_500KB,_250KB")]
+    [InlineData("defaultBitrate", ",Max,_8MB,_4MB,_2MB,_1MB,_500KB,_250KB")]
     [InlineData("nextEpisodesNetwork", "any,wifi,home")]
     public void AChoiceListFollowsTheAppsOrder(string key, string expected)
     {
@@ -208,15 +227,18 @@ public class SettingsFormTests
     }
 
     /// <summary>
-    /// The playback quality keeps its "no cap" choice, which the app reads as null.
+    /// The playback quality's empty value leaves the app its own default, Auto, which
+    /// measures the connection; Max, no cap, is a choice of its own.
     /// </summary>
     [Fact]
-    public void ThePlaybackQualityOffersNoCap()
+    public void ThePlaybackQualityOffersTheAppsDefaultThenMax()
     {
         var options = Field("defaultBitrate").Options;
 
-        Assert.Equal("Max", options[0].Label);
+        Assert.Equal("Auto", options[0].Label);
         Assert.Null(options[0].Value);
+        Assert.Equal("Max", options[1].Label);
+        Assert.Equal("Max", options[1].Value);
     }
 
     /// <summary>
@@ -301,6 +323,10 @@ public class SettingsFormTests
     [InlineData("holdToSpeedRate", 0.25, 3, 0.25)]
     [InlineData("audioLookaheadCount", 1, 5, null)]
     [InlineData("audioMaxCacheSizeMB", 100, 2048, null)]
+    // The app offers 5, 10, 15, 30, 45 and 60 seconds, and 0.5 to 3 for the speed, 0.9 among them.
+    [InlineData("audiobookSkipBackSeconds", 5, 60, 5.0)]
+    [InlineData("audiobookSkipForwardSeconds", 5, 60, 5.0)]
+    [InlineData("audiobookPlaybackRate", 0.5, 3, 0.05)]
     [InlineData("nextEpisodesDownloadCount", 3, 10, null)]
     [InlineData("mpvCacheSeconds", 5, 120, 5.0)]
     [InlineData("mpvDemuxerMaxBytes", 50, 500, 25.0)]
@@ -324,6 +350,28 @@ public class SettingsFormTests
 
         Assert.Null(field.Minimum);
         Assert.Null(field.Maximum);
+    }
+
+    /// <summary>
+    /// The audiobook settings have a section of their own right after Music, as in the
+    /// app's settings, with the rows and the two groups of the app's Audiobooks page.
+    /// </summary>
+    [Fact]
+    public void TheAudiobookSettingsFollowTheAppsPage()
+    {
+        var fields = SettingsForm.Describe();
+        var categories = fields.Select(f => f.Category).Distinct().ToList();
+
+        Assert.Equal(categories.IndexOf("Music") + 1, categories.IndexOf("Audiobooks"));
+        Assert.Equal(
+            [
+                ("audiobookSkipBackSeconds", "Playback"),
+                ("audiobookSkipForwardSeconds", "Playback"),
+                ("audiobookPlaybackRate", "Playback"),
+                ("audiobookAutoRewind", "Playback"),
+                ("audiobookCacheNextPart", "Downloads and cache"),
+            ],
+            fields.Where(f => f.Category == "Audiobooks").Select(f => (f.Key, f.Group)));
     }
 
     /// <summary>
