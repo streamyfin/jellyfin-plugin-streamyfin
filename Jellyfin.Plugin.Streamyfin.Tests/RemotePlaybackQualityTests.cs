@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Jellyfin.Plugin.Streamyfin.Configuration;
+using Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 using Xunit;
 using YamlDotNet.Core;
 
@@ -58,5 +59,25 @@ public class RemotePlaybackQualityTests
 
         // At the value's line, the sixth, and not at the key's: the plugin knows the key.
         Assert.Equal(6, refused.Start.Line);
+    }
+
+    /// <summary>
+    /// A number that names no quality is refused on save, as a key the app does not offer is.
+    /// </summary>
+    /// <remarks>
+    /// The Yaml reader takes any number for an enum, and the validation of numbers only reads a
+    /// setting's own value, not one inside its block: 4000000 was stored, served as a number,
+    /// and the app, which reads a key, cast at Auto with no word to the administrator.
+    /// </remarks>
+    [Fact]
+    public void ANumberThatNamesNoQualityIsRefusedOnSave()
+    {
+        var problem = SettingsValidation.Check(Read("4000000").settings);
+
+        Assert.NotNull(problem);
+        Assert.Contains("Chromecast quality", problem);
+        Assert.Contains("4000000", problem);
+        Assert.Contains("(Auto, Max, 8 Mb/s, 4 Mb/s, 2 Mb/s, 1 Mb/s, 500 Kb/s, 250 Kb/s)", problem);
+        Assert.Null(SettingsValidation.Check(Read("\"4 Mb/s\"").settings));
     }
 }
