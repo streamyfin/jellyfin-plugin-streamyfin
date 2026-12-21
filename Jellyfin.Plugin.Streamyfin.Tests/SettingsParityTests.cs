@@ -31,12 +31,6 @@ public class SettingsParityTests
     /// </remarks>
     private static readonly Dictionary<string, string> NotDeclared = new(StringComparer.Ordinal)
     {
-        ["downloadQuality"] =
-            "Declared once the app can read it back. The app types it as DownloadOption, "
-            + "which is { label, value }, and the generic fallback in normalizePluginValue "
-            + "only rebuilds { key, value }, so a value declared today would arrive in a "
-            + "shape the app cannot use. Either the plugin sends the scalar and the app "
-            + "gains a normalizer case, or DownloadOption gains a key.",
         ["playbackSpeedPerMedia"] =
             "Not a setting. A map the player writes by itself, keyed by item id, so "
             + "there is nothing an administrator could put in it.",
@@ -48,18 +42,6 @@ public class SettingsParityTests
             + "value set for one platform changes the others, so each device keeps its own, "
             + "and the plugin declares the two switches that each name one platform, "
             + "nativeVideoPlayerTV and nativeVideoPlayerAndroidTV.",
-        ["deviceProfile"] =
-            "Read nowhere. The app builds the device profile from the active player since "
-            + "ac9bcbcb (2024-10-15), so a value set here did nothing on any platform.",
-        ["mediaListCollectionIds"] =
-            "Read nowhere. Its last reader, the large carousel, was unmounted in cc2e6341 "
-            + "(2025-09-29, #1098) and deleted in a36a0643 (2026-08-18, #1984).",
-        ["usePopularPlugin"] =
-            "Read nowhere. Only the large carousel read it, unmounted in cc2e6341 "
-            + "(2025-09-29, #1098) and deleted in a36a0643 (2026-08-18, #1984).",
-        ["showHomeTitles"] =
-            "Read nowhere. It entered the app's Settings type in e173d51d (2024-09-04), and "
-            + "no screen has read it since.",
     };
 
     /// <summary>
@@ -619,8 +601,8 @@ public class SettingsParityTests
     /// A setting that gets declared retires the entry saying it would not be.
     /// </summary>
     /// <remarks>
-    /// Checking only that the key still exists misses this: <c>downloadQuality</c> is
-    /// excused today because the app cannot read it back. The day the app moves and the
+    /// Checking only that the key still exists misses this: <c>downloadQuality</c> was
+    /// excused once because the app could not read it back. The day the app moves and the
     /// property is written, the reason is spent, and an entry left behind covers the key
     /// again the moment the declaration is removed.
     /// </remarks>
