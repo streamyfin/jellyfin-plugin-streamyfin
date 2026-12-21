@@ -854,11 +854,12 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         }
 
         if (field.control === "Composite") {
-            // The home layout, the one shape left, has a tab of its own to edit it on.
+            // The home layout has a tab of its own to edit it on; any other shape is written on the Yaml tab.
+            const [tab, tabName] = field.key === "home" ? ["Home", "Home"] : ["Yaml", "Yaml Editor"];
             const foot = el("div", "sf-foot");
-            const note = el("span", "sf-note", "Edited on the Home tab. ");
-            const link = el("a", null, "Open the Home tab");
-            link.href = "#/configurationpage?name=Home";
+            const note = el("span", "sf-note", `Edited on the ${tabName} tab. `);
+            const link = el("a", null, `Open the ${tabName} tab`);
+            link.href = `#/configurationpage?name=${tab}`;
             note.appendChild(link);
             foot.appendChild(note);
             row.el.appendChild(foot);

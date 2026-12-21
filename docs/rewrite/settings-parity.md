@@ -40,7 +40,7 @@ all pick it up with no further change.
 **50 of the 52 are decided as declarable.** Two are not. One of the 50,
 `downloadQuality`, needs a matching app change before it can land, for the reason
 given under the type rules below. These are the first study's numbers, on the 52
-settings the app had then; the manifest records 97 now, and the keys taken out since are
+settings the app had then; the manifest records the app's keys of today, and the keys taken out since are
 under "Six keys left again" and "The app 0.56" below.
 
 `playbackSpeedPerMedia` and `playbackSpeedPerShow` stay out. They are not
@@ -197,6 +197,19 @@ locked: its three lists stay open, and a value picked there changes nothing, as 
 write to a locked key. The same manifest says the app reads an empty `defaultBitrate` as Auto,
 which the plugin serves since #305.
 
+**Audiobooks, streamyfin#2532.** The app's audiobook player came with five settings on an
+Audiobooks page of its own, after Music: `audiobookSkipBackSeconds`, `audiobookSkipForwardSeconds`,
+`audiobookPlaybackRate` and `audiobookAutoRewind` in its Playback group, `audiobookCacheNextPart` in
+Downloads and cache. The plugin gives them the same section, after Music, with the same two groups.
+All five are declared without a default, so the app keeps its own, 15 and 30 seconds, a speed of 1,
+on and on, until an administrator sets one. The bounds are the ends of the app's lists: 5 to 60
+seconds in steps of 5, which holds its 5, 10, 15, 30, 45 and 60, and a speed of 0.5 to 3 in steps of
+0.05, which holds its 0.9 and 1.25. The app takes a value off its lists, and its page then ticks
+none of its choices. Locked, the app greys the five rows of its page. The player's own speed menu
+stays open: a speed picked there plays, and is not kept, as the app drops a write to a locked key.
+The next part is cached ahead only online and only when it is at most 200 MB and half the audio
+cache, `audioMaxCacheSizeMB`.
+
 **Ahead of the app: next episodes.** `nextEpisodesDownloadCount`, `nextEpisodesNetwork` and
 `nextEpisodesDeleteAnyDownload` are declared for streamyfin#2275, before the app reads them, so
 the manifest leaves them out and `DeclaredAheadOfTheApp` names that pull request. They ship no
@@ -205,6 +218,18 @@ person's own settings, the apps that do not read the key included. The count is 
 turned on from now on starts with, and a series keeps its own after that, locked or not. Wi-Fi
 only is the network's member 0, the app's default, so a lock written without a value is that
 one. Once the app reads the keys, the parity tests ask for the entry to go.
+
+**Remote playback quality, streamyfin#2572.** `remotePlaybackQuality` is the quality a cast
+plays at: one per kind of receiver in `byKind`, one per receiver in `byTarget`, keyed by the id
+this device's discovery lists, and `known`, the receivers this device connected to, which its
+settings page lists. The last two belong to one device, so the plugin declares `byKind` alone, and
+of it `cast`, the one kind the app's page offers a quality for, as the keys the app stores: `Auto`,
+`Max`, `8 Mb/s` down to `250 Kb/s`. Since streamyfin#2580 the app applies it only when locked: an
+unlocked value would be written over the device's own receivers, so the app never seeds it, and
+its default is never empty, so it is never a fallback either. Locked, it is applied on top when
+the app reads its settings, `byTarget` and `known` read as empty, and the device's own come back
+once it is unlocked. No default, so nothing changes until an administrator locks one. The form
+offers no control for the object: it is written on the Yaml tab, as `byKind.cast`.
 
 **The Cast receiver, streamyfin#2646.** `castReceiverChannel` is the Streamyfin receiver a cast
 launches, `stable` or `beta`, which gets every change first. It is a string offered from a list, as
