@@ -6,9 +6,15 @@
 //
 //     bun scripts/app-settings-manifest.js <path to a streamyfin checkout>
 //
+// The app commits a settings manifest, utils/settings/settings-manifest.json, whose first
+// fields of each setting are this file. Where the checkout has one, it is what is written,
+// checked against the app's TypeScript: the two disagreeing stops the run. Once settings.ts
+// no longer holds the settings, the app having moved them into its registry, the manifest
+// is taken alone. Where there is no manifest, the TypeScript is read alone, as before.
+//
 // Bun rather than node: the app's settingsOverrides.ts is loaded as it is, TypeScript
-// and all. The checkout needs its node_modules, for the values the app takes from a
-// package.
+// and all. Reading the TypeScript needs the checkout's node_modules, for the values the
+// app takes from a package.
 
 const fs = require('fs');
 const path = require('path');
@@ -102,6 +108,9 @@ const PLATFORM = Symbol('platform');
 const NONE = Symbol('none');
 
 class Unreadable extends Error {}
+// settings.ts no longer holds the settings: the app has moved them into its registry, and
+// only its manifest says them now.
+class Moved extends Unreadable {}
 
 /**
  * One module of the app, read rather than run: its constants, enums and imports.
@@ -143,12 +152,12 @@ function readSettings(source, appRoot) {
 
     const shape = module.declarations.get('Settings')?.type;
     if (!shape || !ts.isTypeLiteralNode(shape)) {
-        throw new Unreadable(`${SETTINGS} has no "type Settings = { ... }" to read`);
+        throw new Moved(`${SETTINGS} has no "type Settings = { ... }" to read`);
     }
 
     const defaults = module.consts.get('defaultValues');
     if (!defaults || !ts.isObjectLiteralExpression(defaults)) {
-        throw new Unreadable(`${SETTINGS} has no "defaultValues" object to read`);
+        throw new Moved(`${SETTINGS} has no "defaultValues" object to read`);
     }
 
     const written = new Map();
@@ -854,13 +863,14 @@ function choiceList(list, where) {
 }
 
 /**
- * The manifest for one checkout of the app.
+ * The manifest as the app's TypeScript gives it: the reading this script did before the
+ * app committed a manifest of its own.
  *
  * @param {string} appRoot The checkout.
  * @param {object} [options] `before`: the manifest until now, whose old names are tried.
  * @returns {Array<object>} The entries, in the order they are written.
  */
-function buildManifest(appRoot, { before = [] } = {}) {
+function readTypeScript(appRoot, { before = [] } = {}) {
     const entries = readSettings(fs.readFileSync(path.join(appRoot, SETTINGS), 'utf8'), appRoot);
     const oldNames = before.flatMap((one) => one.wireNames ?? []).filter((name) => !name.includes('.'));
     const wireNames = readWireNames(require(path.join(appRoot, OVERRIDES)), oldNames);
@@ -880,6 +890,208 @@ function buildManifest(appRoot, { before = [] } = {}) {
     }));
 }
 
+// The settings manifest the app commits. Each of its settings starts with the fields this
+// repository's file holds, the same names and meaning, and goes on with fields for the
+// app's own screens, which this file leaves out. A new schema comes here first.
+const APP_MANIFEST = path.join('utils', 'settings', 'settings-manifest.json');
+const APP_MANIFEST_SCHEMA = 1;
+const FIELDS = ['key', 'type', 'default', 'hasDefault', 'noDefaultReason', 'wireDefault', 'wireNote'];
+// Written only on the settings that have them.
+const FIELDS_WHERE_THEY_EXIST = ['wireNames', 'options'];
+
+class Disagreement extends Error {}
+
+const byKey = (a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+
+/**
+ * This repository's file as the app's manifest gives it: each setting's first fields, in
+ * their order, sorted by key.
+ *
+ * @param {string} appRoot The checkout.
+ * @returns {Array<object>|null} The entries, or null when the checkout has no manifest.
+ */
+function readAppManifest(appRoot) {
+    const where = path.join(appRoot, APP_MANIFEST);
+    if (!fs.existsSync(where)) {
+        return null;
+    }
+
+    let manifest;
+    try {
+        manifest = JSON.parse(fs.readFileSync(where, 'utf8'));
+    } catch (error) {
+        throw new Unreadable(`${APP_MANIFEST} is not JSON: ${error.message}`);
+    }
+    // An unknown schema stops the run rather than fall back on the TypeScript, which the
+    // app may have stopped keeping in step.
+    const schema = isPlainObject(manifest) ? manifest.schema : undefined;
+    if (schema !== APP_MANIFEST_SCHEMA) {
+        throw new Unreadable(
+            `${APP_MANIFEST} is schema ${JSON.stringify(schema) ?? 'nothing'}, and this script reads schema `
+            + `${APP_MANIFEST_SCHEMA}: teach it the new schema first`);
+    }
+    if (!Array.isArray(manifest.settings)) {
+        throw new Unreadable(`${APP_MANIFEST} has no list of settings`);
+    }
+
+    const seen = new Set();
+    return manifest.settings
+        .map((setting, index) => {
+            if (!isPlainObject(setting) || typeof setting.key !== 'string' || setting.key === '') {
+                throw new Unreadable(`${APP_MANIFEST}: settings[${index}] has no key`);
+            }
+            const { key } = setting;
+            if (seen.has(key)) {
+                throw new Unreadable(`${APP_MANIFEST} lists ${key} twice`);
+            }
+            seen.add(key);
+
+            const entry = {};
+            for (const field of FIELDS) {
+                if (!hasOwn(setting, field)) {
+                    throw new Unreadable(`${APP_MANIFEST}: ${key} has no ${field}`);
+                }
+                if (!FIELD_KINDS[field](setting[field])) {
+                    throw new Unreadable(`${APP_MANIFEST}: ${key}.${field} is ${JSON.stringify(setting[field])}`);
+                }
+                entry[field] = setting[field];
+            }
+            // Written as the TypeScript reading writes them, which is what SettingsParityTests reads.
+            if (setting.wireNames !== undefined && setting.wireNames !== null) {
+                entry.wireNames = wireNameList(setting.wireNames, `${APP_MANIFEST}: ${key}.wireNames`);
+            }
+            if (setting.options !== undefined && setting.options !== null) {
+                entry.options = choiceList(setting.options, `${APP_MANIFEST}: ${key}.options`);
+            }
+            return entry;
+        })
+        .sort(byKey);
+}
+
+// What each of the first fields may hold. `default` and `wireDefault` may hold any value.
+const FIELD_KINDS = {
+    key: (value) => typeof value === 'string',
+    type: (value) => typeof value === 'string' && value !== '',
+    default: () => true,
+    hasDefault: (value) => typeof value === 'boolean',
+    noDefaultReason: (value) => [null, 'none', 'platform'].includes(value),
+    wireDefault: () => true,
+    wireNote: (value) => value === null || typeof value === 'string',
+};
+
+/** A setting's other names: strings, each once, sorted. */
+function wireNameList(names, where) {
+    if (!Array.isArray(names) || names.length === 0
+        || names.some((name) => typeof name !== 'string' || name === '')
+        || new Set(names).size !== names.length) {
+        throw new Unreadable(`${where} is not a list of names, each once`);
+    }
+    return [...names].sort();
+}
+
+/** Where two readings of the app part, one line per setting or field. */
+function disagreements(fromManifest, fromTypeScript) {
+    const manifest = new Map(fromManifest.map((one) => [one.key, one]));
+    const typescript = new Map(fromTypeScript.map((one) => [one.key, one]));
+    const keys = [...new Set([...manifest.keys(), ...typescript.keys()])].sort();
+
+    const lines = [];
+    for (const key of keys) {
+        if (!typescript.has(key)) {
+            lines.push(`${key}: in the manifest only`);
+        } else if (!manifest.has(key)) {
+            lines.push(`${key}: in the TypeScript only`);
+        } else {
+            for (const field of [...FIELDS, ...FIELDS_WHERE_THEY_EXIST]) {
+                const said = JSON.stringify(manifest.get(key)[field]) ?? 'nothing';
+                const read = JSON.stringify(typescript.get(key)[field]) ?? 'nothing';
+                if (said !== read) {
+                    lines.push(`${key}.${field}: ${said} in the manifest, ${read} in the TypeScript`);
+                }
+            }
+        }
+    }
+    return lines;
+}
+
+/**
+ * What one checkout of the app says, and where it was read.
+ *
+ * The app's manifest when it has one, checked against its TypeScript until settings.ts no
+ * longer holds the settings. The TypeScript alone when there is no manifest, as before.
+ *
+ * @param {string} appRoot The checkout.
+ * @param {object} [options] `before`: the manifest until now, whose old names are tried.
+ * @returns {{entries: Array<object>, from: 'manifest'|'typescript', checked: boolean, note: string|null}}
+ *     `checked` when both were read and agree; `note` says why the TypeScript was not read.
+ */
+function readApp(appRoot, { before = [] } = {}) {
+    const fromManifest = readAppManifest(appRoot);
+    const hasTypeScript = fs.existsSync(path.join(appRoot, SETTINGS));
+
+    if (!fromManifest) {
+        if (!hasTypeScript) {
+            throw new Unreadable(`the checkout has neither ${APP_MANIFEST} nor ${SETTINGS}: is it the app?`);
+        }
+        return { entries: readTypeScript(appRoot, { before }), from: 'typescript', checked: false, note: null };
+    }
+
+    const alone = (note) => ({ entries: fromManifest, from: 'manifest', checked: false, note });
+    if (!hasTypeScript) {
+        return alone(`${SETTINGS} is not in the checkout`);
+    }
+    let fromTypeScript;
+    try {
+        fromTypeScript = readTypeScript(appRoot, { before });
+    } catch (error) {
+        // The app moves its settings into the registry before this script drops the
+        // TypeScript reading. That move ends the reading; anything else that stops it is a
+        // break to see, so it stops the run as it did before the manifest.
+        if (!(error instanceof Moved)) throw error;
+        return alone(`the TypeScript no longer holds the settings: ${error.message}`);
+    }
+
+    const parted = disagreements(fromManifest, fromTypeScript);
+    if (parted.length > 0) {
+        throw new Disagreement(
+            `${APP_MANIFEST} and the app's TypeScript disagree, so neither is taken:\n`
+            + parted.map((line) => `  ${line}`).join('\n'));
+    }
+    return { entries: fromManifest, from: 'manifest', checked: true, note: null };
+}
+
+/**
+ * The manifest for one checkout of the app.
+ *
+ * @param {string} appRoot The checkout.
+ * @param {object} [options] `before`: the manifest until now, whose old names are tried.
+ * @returns {Array<object>} The entries, in the order they are written.
+ */
+const buildManifest = (appRoot, options) => readApp(appRoot, options).entries;
+
+/** The file as it is written: two spaces, and a final newline. */
+const serialize = (entries) => `${JSON.stringify(entries, null, 2)}\n`;
+
+/**
+ * What a run says it read. Under GitHub Actions, the manifest taken alone is also a
+ * warning on the run, since a check that passes is rarely opened.
+ */
+function report({ from, checked, note }, { githubActions = false } = {}) {
+    if (from === 'typescript') {
+        return [`Read from the app's TypeScript: the checkout has no ${APP_MANIFEST}`];
+    }
+    if (checked) {
+        return [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, and the TypeScript agrees`];
+    }
+    const lines = [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, alone: ${note}`];
+    if (githubActions) {
+        // A workflow command's message escapes these three, or a newline ends it.
+        const message = note.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+        lines.push(`::warning title=The app's TypeScript was not read::${message}`);
+    }
+    return lines;
+}
+
 if (require.main === module) {
     const appRoot = process.argv[2];
     if (!appRoot) {
@@ -888,8 +1100,12 @@ if (require.main === module) {
     }
 
     const before = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : [];
-    const entries = buildManifest(path.resolve(appRoot), { before });
-    fs.writeFileSync(MANIFEST, `${JSON.stringify(entries, null, 2)}\n`);
+    const reading = readApp(path.resolve(appRoot), { before });
+    const { entries } = reading;
+    fs.writeFileSync(MANIFEST, serialize(entries));
+    for (const line of report(reading, { githubActions: process.env.GITHUB_ACTIONS === 'true' })) {
+        console.log(line);
+    }
 
     const was = new Map(before.map((one) => [one.key, JSON.stringify(one)]));
     const now = new Map(entries.map((one) => [one.key, JSON.stringify(one)]));
@@ -899,4 +1115,6 @@ if (require.main === module) {
     console.log(`${entries.length} settings written to ${path.relative(process.cwd(), MANIFEST)}`);
 }
 
-module.exports = { buildManifest, readSettings, readWireNames, Unreadable };
+module.exports = {
+    buildManifest, Disagreement, readApp, readSettings, readWireNames, report, serialize, Unreadable,
+};

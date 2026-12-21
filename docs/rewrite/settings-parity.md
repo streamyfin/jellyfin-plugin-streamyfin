@@ -239,19 +239,44 @@ offers no control for the object: it is written on the Yaml tab, as `byKind.cast
 
 `Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json` lists what the app
 reads: every key, its type, and its default, with an explicit marker for the keys
-that have none. It is generated from the app's `utils/atoms/settings.ts`,
+that have none. It is generated from a checkout of the app,
 committed, and embedded in the test assembly rather than copied to the output
 directory, so reading it does not depend on which directory `dotnet test` was
 invoked from. It is the same device as `ApiSurfaceTests._legacyRoutes`, where a
 checked-in list turns a promise into something a build can fail on, and editing
 the list is the deliberate act.
 
-`scripts/app-settings-manifest.js` writes it, from a checkout of the app with its
-`node_modules`:
+`scripts/app-settings-manifest.js` writes it, from a checkout of the app:
 
 ```sh
 bun scripts/app-settings-manifest.js ../streamyfin
 ```
+
+**What it reads, and in what order.** The app commits a settings manifest of its own,
+`utils/settings/settings-manifest.json`, schema 1 (streamyfin#2593), built from its
+settings registry. Each of its settings starts with the fields this file holds, with the
+same names and meaning, and goes on with what the app's screens need: titles, pages,
+controls, bounds. Those first fields, in their order and written the same way, are this
+file byte for byte, so a change to the other fields leaves it as it is.
+
+1. **A checkout with that manifest**: the script writes its first fields, after checking
+   them against the app's TypeScript, read as described below. Where the two disagree,
+   the run stops with one line per setting and field, such as
+   `rewindSkipTime.default: 10 in the manifest, 15 in the TypeScript`, and writes nothing.
+2. **The manifest, and a `utils/atoms/settings.ts` that no longer holds the settings**
+   (no `type Settings = { ... }`, or no `defaultValues` object), or none at all: the
+   manifest alone. The app moves both into its registry before this script drops the
+   TypeScript reading, and this is the way out of it. The run says so, and under GitHub
+   Actions it is also a warning on the run, so a check that passes still shows it. Any
+   other reason the TypeScript cannot be read stops the run, as it did before the
+   manifest: a reading that breaks by mistake must show, not turn the check off.
+3. **No manifest**, as on the app's `develop` until streamyfin#2593 lands: the TypeScript
+   alone, as before. The weekly check reads that `develop`, so it keeps doing what it did.
+4. **A manifest of a schema other than 1** stops the run rather than fall back on the
+   TypeScript. A new schema comes to this script first.
+
+The run prints which of these it took. Only the TypeScript reading needs the checkout's
+`node_modules`.
 
 The script that wrote the first manifest was not kept, and regenerating that
 manifest from the app of the same day showed what it had guessed. It recorded
@@ -340,11 +365,12 @@ The test compares the plugin against the manifest. It cannot see the app. A key
 added to the app's `settingsAtom` is invisible here until the manifest is
 regenerated, so this closes the gap and does not keep it closed by itself.
 
-Closing it properly needs the manifest generated on the app's side and published,
-which is app work and belongs to its own part. Until then, regenerating the
-manifest is a step in reviewing any app pull request that touches
-`utils/atoms/settings.ts`, and the CodeRabbit instruction below is what makes
-that visible rather than remembered.
+Closing it properly needs the manifest generated on the app's side and published.
+The app's half is the manifest it commits (streamyfin#2593), which a test there keeps
+current, and which the script reads first. Even so, this repository sees an app change
+only once its own file is regenerated, so regenerating the manifest stays a step in
+reviewing any app pull request that touches the app's settings, and the CodeRabbit
+instruction below is what makes that visible rather than remembered.
 
 ### The review instruction
 
