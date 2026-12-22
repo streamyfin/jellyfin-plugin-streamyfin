@@ -79,6 +79,17 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
     internal static DateTime ToldSince(DateTime began) => began - TimeSpan.FromSeconds(30);
 
     /// <summary>
+    /// How long a new item message waits for its title's metadata, as the administrator set it.
+    /// </summary>
+    /// <param name="seconds">What the configuration says, which may be nothing.</param>
+    /// <returns>
+    /// The wait: a minute when nothing is set, or when what is set is something the server could
+    /// not count; ten minutes at most.
+    /// </returns>
+    internal static TimeSpan WaitForTitleMetadata(double? seconds) =>
+        Seconds(seconds, ItemAddedNotificationConfiguration.UsualWaitForTitleMetadata, ItemAddedNotificationConfiguration.LongestWaitForTitleMetadata);
+
+    /// <summary>
     /// How long a new item message may wait for its title's id, as the administrator set it.
     /// </summary>
     /// <param name="seconds">What the configuration says, which may be nothing.</param>

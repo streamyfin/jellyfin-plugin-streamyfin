@@ -624,7 +624,8 @@ notifications:
   itemAdded:
     enabled: true
     enabledLibraries: []    # Notify when new content is added
-    waitForTitleId: 600     # While somebody waits for a title: seconds a new item waits for its TMDB or TVDB id, 0 = does not wait for it
+    waitForTitleMetadata: 60  # Seconds a new title's message waits, after its minute, for Jellyfin's metadata: its name, poster and rating. 0 = does not wait for them
+    waitForTitleId: 600     # Seconds it waits for its TMDB or TVDB id while somebody waits for a title, and an account with parental control for the title's rating. 0 = waits for neither
     copiesWithin: 3600      # A copy of a title, or a movie added twice, leaves out who was told about it within these seconds, 0 = never
     # Episodes are automatically grouped by season to reduce spam
 
