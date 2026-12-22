@@ -99,6 +99,46 @@ public class ToldMoviesTests
         Assert.False(_told.Knows(Film("/movies/film-4k.mkv", tmdb: 19), _alex, _hour));
     }
 
+    /// <summary>
+    /// Two messages in flight that both fail tell nobody, whichever fails first.
+    /// </summary>
+    /// <param name="earlierFirst">Whether the earlier one is the first to fail.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TwoMessagesThatDidNotGoToldNobody(bool earlierFirst)
+    {
+        var film = Film("/movies/Example/film.mkv", tmdb: 19);
+        var earlier = _told.Add(film, [_alex], _hour);
+        _clock.Advance(TimeSpan.FromSeconds(1));
+        var later = _told.Add(film, [_alex], _hour);
+
+        (earlierFirst ? earlier : later)();
+        Assert.True(_told.Knows(film, _alex, _hour));
+        (earlierFirst ? later : earlier)();
+        Assert.False(_told.Knows(film, _alex, _hour));
+    }
+
+    /// <summary>
+    /// A file told about before its id was known, then added again with it, makes a copy known by
+    /// that id, for as long as the first message counts and unless it did not go.
+    /// </summary>
+    [Fact]
+    public void AnIdThatCameWithTheSecondArrivalFindsACopy()
+    {
+        var undo = _told.Add(Film("/movies/Example/film.mkv"), [_alex], _hour);
+        _clock.Advance(TimeSpan.FromMinutes(50));
+        var copy = Film("/movies-4k/Example/film.mkv", tmdb: 19);
+        Assert.False(_told.Knows(copy, _alex, _hour));
+
+        Assert.True(_told.Knows(Film("/movies/Example/film.mkv", tmdb: 19), _alex, _hour));
+        Assert.True(_told.Knows(copy, _alex, _hour));
+        Assert.False(_told.Knows(copy, _dana, _hour));
+
+        undo();
+        Assert.False(_told.Knows(copy, _alex, _hour));
+    }
+
     private static Movie Film(string path, int? tmdb = null) => new()
     {
         Id = Guid.NewGuid(),

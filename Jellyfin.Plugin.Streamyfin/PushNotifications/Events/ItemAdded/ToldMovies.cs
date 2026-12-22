@@ -24,7 +24,7 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
     // with room to spare: a record is kept that much past the window.
     private static readonly TimeSpan _held = TimeSpan.FromHours(2);
     private readonly object _gate = new();
-    private readonly Dictionary<(string Movie, Guid Person), (TimeSpan At, string? File)> _told = [];
+    private readonly Dictionary<(string Movie, Guid Person), Told> _told = [];
     // Counted from a timestamp, which a change of the server's clock does not move.
     private readonly long _origin = time.GetTimestamp();
     private TimeSpan _nextSweep;
@@ -45,8 +45,7 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
     internal Action Add(Movie movie, IEnumerable<Guid> people, TimeSpan within)
     {
         var known = KeysOf(movie);
-        List<((string Movie, Guid Person) Key, (TimeSpan At, string? File)? Before)> noted = [];
-        (TimeSpan At, string? File) mine;
+        List<Told> noted = [];
 
         lock (_gate)
         {
@@ -62,13 +61,13 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
                 _nextSweep = now + TimeSpan.FromMinutes(1);
             }
 
-            mine = (now, movie.Path);
             foreach (var person in people)
             {
                 foreach (var key in known)
                 {
-                    noted.Add(((key, person), _told.TryGetValue((key, person), out var before) ? before : null));
-                    _told[(key, person)] = mine;
+                    var told = new Told(now, movie.Path, _told.GetValueOrDefault((key, person)));
+                    noted.Add(told);
+                    _told[(key, person)] = told;
                 }
             }
         }
@@ -77,18 +76,7 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
         {
             lock (_gate)
             {
-                // Only what still says this message: a later one has its own.
-                foreach (var (key, before) in noted.Where(one => _told.TryGetValue(one.Key, out var now) && now == mine))
-                {
-                    if (before is { } earlier)
-                    {
-                        _told[key] = earlier;
-                    }
-                    else
-                    {
-                        _told.Remove(key);
-                    }
-                }
+                noted.ForEach(told => told.Failed = true);
             }
         };
     }
@@ -112,10 +100,36 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
         lock (_gate)
         {
             var now = Now();
-            return known.Any(key => _told.TryGetValue((key, person), out var told)
-                && now - told.At <= within + held
-                && (told.File == movie.Path || (told.File is { } file && there(file))));
+            var told = known
+                .Select(key => Standing(key, person))
+                .FirstOrDefault(told => told is not null
+                    && now - told.At <= within + held
+                    && (told.File == movie.Path || (told.File is { } file && there(file))));
+            if (told is null)
+            {
+                return false;
+            }
+
+            // An id this file got since its message is one more thing to know a later copy by.
+            foreach (var key in known.Where(key => told.File == movie.Path && Standing(key, person) is null))
+            {
+                _told[(key, person)] = told;
+            }
+
+            return true;
         }
+    }
+
+    // The last message about it that went, or may still go.
+    private Told? Standing(string movie, Guid person)
+    {
+        var told = _told.GetValueOrDefault((movie, person));
+        while (told is { Failed: true })
+        {
+            told = told.Before;
+        }
+
+        return told;
     }
 
     private TimeSpan Now() => time.GetElapsedTime(_origin);
@@ -128,5 +142,16 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
         if (tmdb is not null) keys.Add($"tmdb:{tmdb}");
         if (tvdb is not null) keys.Add($"tvdb:{tvdb}");
         return keys;
+    }
+
+    private sealed class Told(TimeSpan at, string? file, Told? before)
+    {
+        internal TimeSpan At { get; } = at;
+
+        internal string? File { get; } = file;
+
+        internal Told? Before { get; } = before;
+
+        internal bool Failed { get; set; }
     }
 }
