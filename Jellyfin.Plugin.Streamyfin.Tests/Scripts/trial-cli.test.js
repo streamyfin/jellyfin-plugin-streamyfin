@@ -2,7 +2,7 @@
 // what it says. Everything it does to the world goes through the stand-in of trial-bench.js.
 
 import { afterAll, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fromOld, long, main, moves, short, update } from "../../scripts/trial";
 import { bench, build, clean, folder, jellyfin, keeping, keepingOld, SAMPLE } from "./trial-bench";
@@ -204,4 +204,40 @@ test("the long trial is four scenarios, in this order", async () => {
         "== update from 0.68.1.0 on jellyfin/jellyfin:10.11 with jf11",
         "== Jellyfin moves from jellyfin/jellyfin:10.11 to jellyfin/jellyfin:12 with jf11",
     ]);
+});
+
+const line = (repeat) => ["short", "--image", "jellyfin/jellyfin:12", "--target", "jf11", "--plugin", build(), "--version", "0.71.0.0", "--logs", folder("logs-"), ...(repeat === undefined ? [] : ["--repeat", repeat])];
+const started = (tools) => tools.ran.filter(([, verb]) => verb === "start").length;
+
+test.each([[undefined, 1], ["", 1], ["1", 1], ["20", 20]])("--repeat %p starts %i servers", async (repeat, servers) => {
+    const tools = bench({ answers: jellyfin() });
+
+    expect(await main(line(repeat), tools)).toBe(0);
+    expect(started(tools)).toBe(servers);
+});
+
+test.each(["0", "-1", "abc", "1.5"])("--repeat %p is refused before anything starts", async (repeat) => {
+    const tools = bench({ answers: jellyfin() });
+
+    expect(await main(line(repeat), tools)).toBe(2);
+    expect(tools.said.join("\n")).toContain("--repeat takes a whole number, 1 or more");
+    expect(started(tools)).toBe(0);
+});
+
+test("the first server that fails ends the repeats", async () => {
+    let asked = 0;
+    const tools = bench({ answers: jellyfin({ "GET /Plugins": () => [200, ++asked === 3 ? [] : [{ Name: "Streamyfin", Version: "0.71.0.0", Status: "Active" }]] }) });
+
+    expect(await main(line("20"), tools)).toBe(1);
+    expect(started(tools)).toBe(3);
+});
+
+test("each repeat says which it is, and keeps a log of its own when it fails", async () => {
+    let asked = 0;
+    const tools = bench({ answers: jellyfin({ "GET /Plugins": () => [200, ++asked === 2 ? [] : [{ Name: "Streamyfin", Version: "0.71.0.0", Status: "Active" }]] }) });
+    const logs = folder("logs-");
+    await main([...line("3").slice(0, -3), logs, "--repeat", "3"], tools);
+
+    expect(tools.said.filter((said) => said.startsWith("== "))).toEqual(["== jf11 on jellyfin/jellyfin:12 (1 of 3)", "== jf11 on jellyfin/jellyfin:12 (2 of 3)"]);
+    expect(readdirSync(logs)).toEqual(["jf11-on-jellyfin-jellyfin-12-2.log"]);
 });

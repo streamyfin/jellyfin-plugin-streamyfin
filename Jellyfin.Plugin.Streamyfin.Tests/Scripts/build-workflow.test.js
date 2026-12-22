@@ -133,6 +133,12 @@ describe("the trial on a real server", () => {
         expect(trial.run).toContain('--plugin "builds/Jellyfin.Plugin.Streamyfin-$build"');
     });
 
+    test("the trial can be repeated from the form, and is run once by everything else", () => {
+        expect(build.on.workflow_dispatch.inputs.repeat).toMatchObject({ required: false, default: "1", type: "string" });
+        expect(trial.env).toEqual({ REPEAT: "${{ inputs.repeat }}" });
+        expect(trial.run).toContain('--repeat "$REPEAT"');
+    });
+
     test("needs no secret and no write, so the pull request of a fork runs it", () => {
         expect(JSON.stringify(build.jobs.abi)).not.toContain("secrets.");
         expect(build.jobs.abi.permissions).toBeUndefined();

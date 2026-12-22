@@ -23,7 +23,7 @@ const KNOWN_DIFFERENCES = require('./known-differences.json');
 const KNOWN_LOG_ENTRIES = require('./known-log-entries.json');
 
 const USAGE = [
-    'usage: node scripts/trial short --image <image> --target <jf11|jf12> --plugin <folder> [--version <version>] --logs <folder>',
+    'usage: node scripts/trial short --image <image> --target <jf11|jf12> --plugin <folder> [--version <version>] --logs <folder> [--repeat <times>]',
     '       node scripts/trial long --image11 <image> --image12 <image> --jf11 <folder> --jf12 <folder> [--version <version>] --logs <folder>',
 ].join('\n');
 
@@ -155,11 +155,11 @@ async function playTable(tools, made, people, title, problems) {
     tools.summary(`### ${title}\n\n${problem}. As this server answers them:\n\n\`\`\`json\n${differing.join('\n')}\n\`\`\`\n`);
 }
 
-async function short(tools, { image, target, plugin, version, logs }) {
-    const title = `${target} on ${image}`;
+async function short(tools, { image, target, plugin, version, logs, turn = '' }) {
+    const title = `${target} on ${image}${turn && ` (${turn})`}`;
     tools.say(`== ${title}`);
 
-    return onServer(tools, { name: `${target}-on-${image}`, logs }, async (held, problems) => {
+    return onServer(tools, { name: `${target}-on-${image}${turn && `-${turn.split(' ')[0]}`}`, logs }, async (held, problems) => {
         held.server = await server.create(tools, image);
         await server.putPlugin(tools, held.server, { folder: plugin, version, abi: await abiOf(tools, target) });
 
@@ -354,8 +354,20 @@ async function sayTools(tools) {
     tools.say(`tools: docker ${docker.stdout.trim()}, node ${process.version}, unzip ${await found('unzip', ['-v'])}, sqlite3 ${await found('sqlite3', ['--version'])}`);
 }
 
+// A new server each time, up to the first that fails: that one is what there is to look into.
+async function repeated(tools, { repeat, ...given }) {
+    for (let i = 1; i < repeat; i++) {
+        const result = await short(tools, { ...given, turn: `${i} of ${repeat}` });
+        if (!result.ok) {
+            return result;
+        }
+    }
+
+    return short(tools, { ...given, turn: repeat > 1 ? `${repeat} of ${repeat}` : '' });
+}
+
 const COMMANDS = {
-    short: { trial: short, needs: ['image', 'target', 'plugin', 'logs'] },
+    short: { trial: repeated, needs: ['image', 'target', 'plugin', 'logs'], takes: ['repeat'] },
     long: { trial: long, needs: ['image11', 'image12', 'jf11', 'jf12', 'logs'] },
 };
 
@@ -364,15 +376,25 @@ function read([command, ...rest]) {
         throw new Error(`${command ?? 'nothing'} is not a trial`);
     }
 
-    const { trial, needs } = COMMANDS[command];
-    const { values } = parseArgs({ args: rest, options: Object.fromEntries([...needs, 'version'].map((name) => [name, { type: 'string' }])) });
+    const { trial, needs, takes = [] } = COMMANDS[command];
+    const { values } = parseArgs({
+        // Written --repeat=-1, or parseArgs takes the value for an option of its own.
+        args: rest.flatMap((arg, i) => (arg === '--repeat' && i + 1 < rest.length ? [`--repeat=${rest[i + 1]}`] : rest[i - 1] === '--repeat' ? [] : [arg])),
+        options: Object.fromEntries([...needs, ...takes, 'version'].map((name) => [name, { type: 'string' }])),
+    });
     for (const name of needs) {
         if (!values[name]) {
             throw new Error(`--${name} is missing`);
         }
     }
 
-    return { trial, values };
+    // Empty for every event but a run started from the form, which is every pull request.
+    const repeat = values.repeat || '1';
+    if (!/^[1-9]\d*$/.test(repeat)) {
+        throw new Error('--repeat takes a whole number, 1 or more');
+    }
+
+    return { trial, values: { ...values, repeat: Number(repeat) } };
 }
 
 async function main(argv, tools) {

@@ -9,6 +9,12 @@ on:
   # By hand: gh workflow run build.yml --ref <branch>, on a branch whose copy of this file
   # has the trigger, and the Run workflow button once it is on main.
   workflow_dispatch:
+    inputs:
+      repeat:
+        description: "How many times each build is started on each Jellyfin. More than once to measure how often the trial fails for no reason."
+        required: false
+        default: "1"
+        type: string
 
 permissions:
   contents: read
@@ -169,11 +175,13 @@ jobs:
       # having, so this runs whatever the check above said.
       - name: Start Jellyfin with each build
         if: ${{ !cancelled() && steps.jellyfin.outcome == 'success' }}
+        env:
+          REPEAT: ${{ inputs.repeat }}
         run: |
           failed=0
           for build in ${{ matrix.builds }}; do
             node scripts/trial short --image "jellyfin/jellyfin:${{ matrix.jellyfin }}" --target "$build" \
-              --plugin "builds/Jellyfin.Plugin.Streamyfin-$build" --logs trial-logs || failed=1
+              --plugin "builds/Jellyfin.Plugin.Streamyfin-$build" --logs trial-logs --repeat "$REPEAT" || failed=1
           done
           exit $failed
 

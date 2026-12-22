@@ -163,17 +163,21 @@ const plugin = () => {
             return [row.expect[CALLER[who]], route.endsWith("config/yaml") ? { value: "settings: {}\n" } : {}];
         };
     }
-    return answers;
+    return { answers, fresh: () => { made = false; } };
 };
 
 /** The answers of a fresh server that is well, with the plugin active. */
-export const jellyfin = (overrides = {}) => ({
+export const jellyfin = (overrides = {}, answered = plugin()) => ({
     "GET /System/Info/Public": [200, { Version: "12.4.0" }],
     "GET /Startup/Configuration": [200, {}],
     "POST /Startup/Configuration": [204],
-    "GET /Startup/User": [200, { Name: "root" }],
     "POST /Startup/User": [204],
     "POST /Startup/RemoteAccess": [204],
+    // The first thing asked of a new server, which has nothing of the one before.
+    "GET /Startup/User": () => {
+        answered.fresh();
+        return [200, { Name: "root" }];
+    },
     "POST /Startup/Complete": [204],
     "POST /Users/AuthenticateByName": ({ body }) => [200, { AccessToken: `${body.Username}-token`, User: { Id: `${body.Username}-id` } }],
     "GET /Plugins": [200, [{ Name: "Streamyfin", Version: "0.71.0.0", Status: "Active" }]],
@@ -185,7 +189,7 @@ export const jellyfin = (overrides = {}) => ({
     "POST /Users/{id}/Policy": [204],
     "POST /Auth/Keys": [204],
     "GET /Auth/Keys": [200, { Items: [{ AppName: "other", AccessToken: "other-token" }, { AppName: "trial", AccessToken: "key-token" }] }],
-    ...plugin(),
+    ...answered.answers,
     ...overrides,
 });
 
@@ -280,10 +284,10 @@ export const keeping = ({
         restarted = false;
         reads = 0;
     };
-    const table = plugin();
+    const answered = plugin();
+    const table = answered.answers;
     const answers = {
-        ...jellyfin(),
-        ...table,
+        ...jellyfin({}, answered),
         "GET /streamyfin/jellyfin-plugin-streamyfin/main/manifest.json": [200, [{ name: "Streamyfin", versions: CATALOGUE }]],
         ...Object.fromEntries(CATALOGUE.map((one) => [`GET ${new URL(one.sourceUrl).pathname}`, [200, `zip of ${one.version} ${/-(jf1\d)\.zip$/.exec(one.sourceUrl)?.[1] ?? ""}`]])),
         ...allowed(table, { ...storing(), ...served({ seen: () => changed(SEEN, restarted ? { ...before, ...after } : before) }) }),
