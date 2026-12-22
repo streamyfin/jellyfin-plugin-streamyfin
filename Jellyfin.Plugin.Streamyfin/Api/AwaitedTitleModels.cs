@@ -83,8 +83,12 @@ public sealed class AwaitedTitleDto
 
     /// <summary>Describes a row for the app.</summary>
     /// <param name="row">The row.</param>
+    /// <param name="maySayItIsHere">
+    /// Whether the caller may know that it arrived: not before Jellyfin knows that their parental
+    /// control lets them open it (#361).
+    /// </param>
     /// <returns>The description.</returns>
-    public static AwaitedTitleDto From(AwaitedTitle row)
+    public static AwaitedTitleDto From(AwaitedTitle row, bool maySayItIsHere)
     {
         ArgumentNullException.ThrowIfNull(row);
 
@@ -96,7 +100,7 @@ public sealed class AwaitedTitleDto
             Title = row.Title,
             Year = row.Year,
             AddedAt = row.AddedAt,
-            Arrived = row.ArrivedItemId is not null
+            Arrived = maySayItIsHere && row.ArrivedItemId is not null
         };
     }
 }

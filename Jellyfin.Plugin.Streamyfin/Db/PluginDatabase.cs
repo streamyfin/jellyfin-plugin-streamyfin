@@ -1191,8 +1191,11 @@ public class PluginDatabase
     /// <param name="mediaType">The kind of title that arrived.</param>
     /// <param name="tmdbId">Its TMDB id, when Jellyfin knows it.</param>
     /// <param name="tvdbId">Its TVDB id, when Jellyfin knows it.</param>
-    /// <param name="itemId">What arrived, kept for the people a pause holds back.</param>
-    /// <param name="decide">What each waiting row comes to.</param>
+    /// <param name="itemId">What arrived, kept for the people it is too early to tell.</param>
+    /// <param name="decide">
+    /// What each row not told yet comes to, also one held for another copy: whichever copy can be
+    /// told first ends the wait (#361).
+    /// </param>
     /// <returns>The rows to announce now, kept as told.</returns>
     /// <remarks>
     /// One transaction, so two arrivals of the same title at once, two episodes of a season
@@ -1213,7 +1216,7 @@ public class PluginDatabase
         }
 
         IQueryable<AwaitedTitle> Waiting(IQueryable<AwaitedTitle> rows) =>
-            OfTitle(rows, mediaType, tmdbId, tvdbId).Where(a => a.ArrivedItemId == null);
+            OfTitle(rows, mediaType, tmdbId, tvdbId).Where(a => a.AnnouncedAt == null);
 
         // Read first, without the write lock: a library scan adds thousands of items that
         // nobody waits for, and each would otherwise hold the lock for nothing.
@@ -1229,9 +1232,12 @@ public class PluginDatabase
     }
 
     /// <summary>
-    /// Settles the arrivals a pause held back.
+    /// Settles the arrivals held back, by a pause or until their metadata came.
     /// </summary>
-    /// <param name="decide">What each held row comes to now.</param>
+    /// <param name="decide">
+    /// What each held row comes to now. It names the copy to announce in the row's
+    /// <see cref="AwaitedTitle.ArrivedItemId"/>, when that is another one than the one held.
+    /// </param>
     /// <returns>The rows to announce now, kept as told.</returns>
     public List<AwaitedTitle> SettleHeld(Func<AwaitedTitle, AwaitedOutcome> decide)
     {
@@ -1423,19 +1429,24 @@ public class PluginDatabase
                     announce.Add(row);
                     // Kept as told rather than deleted, so the new item message about the same
                     // title leaves them out (#289). Forgotten a little over a day later.
-                    row.ArrivedItemId ??= arrived;
+                    row.ArrivedItemId = arrived ?? row.ArrivedItemId;
                     row.AnnouncedAt = now;
                     break;
                 case AwaitedOutcome.Drop:
                     context.AwaitedTitles.Remove(row);
                     break;
                 case AwaitedOutcome.Hold:
-                    // An arrival names what came; a row held already keeps what it names.
+                    // Which copy does not matter: the task looks at every one the library has.
                     row.ArrivedItemId ??= arrived;
                     break;
                 case AwaitedOutcome.KeepWaiting:
-                    // What came is not something they can open, or is gone: wait again.
-                    row.ArrivedItemId = null;
+                    // They cannot open what came, but another copy may be held for them: only the
+                    // task, which looks at every copy, has them wait again.
+                    if (arrived is null)
+                    {
+                        row.ArrivedItemId = null;
+                    }
+
                     break;
             }
         }

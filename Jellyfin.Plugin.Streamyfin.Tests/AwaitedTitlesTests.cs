@@ -11,18 +11,22 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 public class AwaitedTitlesTests
 {
     /// <summary>
-    /// What an arrival comes to for one person: told now, told after their pause, still
-    /// waiting for a copy they can open, or not waiting any more.
+    /// What an arrival comes to for one person: told now, told after their pause or once Jellyfin
+    /// knows whether they may open it, still waiting for a copy they can open, or not waiting any
+    /// more.
     /// </summary>
     [Theory]
-    [InlineData(true, true, true, false, AwaitedOutcome.Announce)]
-    [InlineData(true, true, true, true, AwaitedOutcome.Hold)]
-    [InlineData(true, true, false, false, AwaitedOutcome.KeepWaiting)]
-    [InlineData(true, true, false, true, AwaitedOutcome.KeepWaiting)]
-    [InlineData(true, false, true, false, AwaitedOutcome.Drop)]
-    [InlineData(false, true, true, false, AwaitedOutcome.Drop)]
-    public void WhatAnArrivalComesTo(bool exists, bool reaches, bool canOpen, bool paused, AwaitedOutcome expected) =>
-        Assert.Equal(expected, AwaitedTitles.Decide(exists, reaches, canOpen, paused));
+    [InlineData(true, true, true, true, false, AwaitedOutcome.Announce)]
+    [InlineData(true, true, true, true, true, AwaitedOutcome.Hold)]
+    [InlineData(true, true, true, false, false, AwaitedOutcome.KeepWaiting)]
+    [InlineData(true, true, true, false, true, AwaitedOutcome.KeepWaiting)]
+    [InlineData(true, true, false, true, false, AwaitedOutcome.Hold)]
+    [InlineData(true, true, false, false, false, AwaitedOutcome.Hold)]
+    [InlineData(true, false, true, true, false, AwaitedOutcome.Drop)]
+    [InlineData(true, false, false, true, false, AwaitedOutcome.Drop)]
+    [InlineData(false, true, true, true, false, AwaitedOutcome.Drop)]
+    public void WhatAnArrivalComesTo(bool exists, bool reaches, bool known, bool canOpen, bool paused, AwaitedOutcome expected) =>
+        Assert.Equal(expected, AwaitedTitles.Decide(exists, reaches, known, canOpen, paused));
 
     /// <summary>
     /// A title is checked before it is kept, and a refusal says what is wrong.

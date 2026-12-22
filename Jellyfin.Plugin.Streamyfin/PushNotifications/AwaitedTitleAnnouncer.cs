@@ -1,20 +1,24 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Jellyfin.Data.Enums;
+using Jellyfin.Database.Implementations.Entities;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.Db;
 using Jellyfin.Plugin.Streamyfin.Extensions;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
+using Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.models;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Library;
+using MediaBrowser.Model.Entities;
 using Microsoft.Extensions.Logging;
 
 namespace Jellyfin.Plugin.Streamyfin.PushNotifications;
@@ -35,7 +39,7 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications;
 /// </remarks>
 public class AwaitedTitleAnnouncer
 {
-    // The titles added before they had an id to match, until their metadata brings one.
+    // The titles added before their metadata, until it brings their id and their rating.
     private readonly PendingTitles _pending = new(TimeSpan.FromHours(24));
     private readonly ILibraryManager _libraryManager;
     private readonly IUserManager _userManager;
@@ -149,7 +153,7 @@ public class AwaitedTitleAnnouncer
     }
 
     /// <summary>
-    /// The title an update settles, among the ones watched for their ids.
+    /// The title an update settles, among the ones watched for their metadata.
     /// </summary>
     /// <param name="updated">What was updated.</param>
     /// <returns>The title, or <c>null</c>.</returns>
@@ -226,13 +230,14 @@ public class AwaitedTitleAnnouncer
     }
 
     /// <summary>
-    /// Forgets the titles watched for their ids, when the server stops.
+    /// Forgets the titles watched for their metadata, when the server stops.
     /// </summary>
     public void ForgetPending() => _pending.Clear();
 
     /// <summary>
     /// Settles a title's arrival and tells the people it is for, in the background. A title
-    /// without an id yet is watched until an update brings one.
+    /// without an id yet is watched until an update brings one, and one without its metadata
+    /// until it comes, for the accounts told only then.
     /// </summary>
     /// <param name="title">The movie or the show that arrived.</param>
     /// <remarks>Never throws: it runs inside the library's events, which must not fail the scan.</remarks>
@@ -242,9 +247,20 @@ public class AwaitedTitleAnnouncer
 
         try
         {
+            // Watched before it is settled: the metadata can come meanwhile.
+            var came = TitleMetadata.Came(title);
+            if (!came)
+            {
+                _pending.Add(title.Id, _time.GetUtcNow().UtcDateTime);
+            }
+
             if (Arrive(title) is { } sending)
             {
-                _pending.Take(title.Id, _time.GetUtcNow().UtcDateTime);
+                if (came)
+                {
+                    _pending.Take(title.Id, _time.GetUtcNow().UtcDateTime);
+                }
+
                 // Settled already: a message Expo did not take is held again, and the task tells
                 // them at its next run.
                 _ = Detached.Observe(sending, e => _logger.LogError(e, "Failed to tell who waited for {Title} that it arrived", title.Name.ForLog()));
@@ -271,9 +287,9 @@ public class AwaitedTitleAnnouncer
     /// <param name="copiesWithin">How long a copy of the title leaves out the people told about it.</param>
     /// <returns>
     /// The people who waited for the title: told about this item since the arrival began, about
-    /// another copy within the window before it, or held by a pause until it ends. Without its
-    /// ids, only those told or held about this very item. Nobody when the record cannot be read:
-    /// the message then goes to everyone.
+    /// another copy within the window before it, or held until a pause ends or its metadata
+    /// comes. Without its ids, only those told or held about this very item. Nobody when the
+    /// record cannot be read: the message then goes to everyone.
     /// </returns>
     public IReadOnlySet<Guid> Settle(BaseItem title, DateTime since, TimeSpan copiesWithin)
     {
@@ -340,9 +356,15 @@ public class AwaitedTitleAnnouncer
     }
 
     /// <summary>
-    /// Tells the people whose pause held an arrival back, once the pause is over.
+    /// Tells the people an arrival was held back from, once their pause is over or the title's
+    /// metadata says they may open it.
     /// </summary>
     /// <returns>How many were told.</returns>
+    /// <remarks>
+    /// Every copy the library has is looked at, not only the one held: that one may be gone,
+    /// replaced by a better file, or in a library the person may not open (#361). Read from the
+    /// database, since the library's cache can hand back a copy from before its metadata.
+    /// </remarks>
     public async Task<int> SettleHeld()
     {
         var database = StreamyfinPlugin.Instance?.Database;
@@ -351,28 +373,107 @@ public class AwaitedTitleAnnouncer
             return 0;
         }
 
+        // Before the rows are settled, which locks the plugin's database.
+        var copies = database.AllAwaitedTitles()
+            .Where(row => row.ArrivedItemId is not null)
+            .Select(TitleAwaited)
+            .Distinct()
+            .ToDictionary(title => title, title => CopiesOf(title.MediaType, title.Tmdb, title.Tvdb));
+
+        if (copies.Count == 0)
+        {
+            return 0;
+        }
+
         var decide = Deciding(database);
         var titles = new Dictionary<Guid, BaseItem>();
         var told = database.SettleHeld(row =>
         {
-            // Gone since it arrived: wait for it again.
-            if (row.ArrivedItemId is not { } id || _libraryManager.GetItemById(id) is not { } title)
+            // Held since the copies were read: the next run looks at it.
+            if (!copies.TryGetValue(TitleAwaited(row), out var here))
             {
-                return AwaitedOutcome.KeepWaiting;
+                return AwaitedOutcome.Hold;
             }
 
-            titles[id] = title;
-            return decide(row, title);
+            // Every copy closed to them or gone: wait for another one.
+            var outcome = AwaitedOutcome.KeepWaiting;
+            foreach (var copy in here)
+            {
+                switch (decide(row, copy))
+                {
+                    case AwaitedOutcome.Announce:
+                        titles[copy.Id] = copy;
+                        row.ArrivedItemId = copy.Id;
+                        return AwaitedOutcome.Announce;
+                    case AwaitedOutcome.Drop:
+                        return AwaitedOutcome.Drop;
+                    case AwaitedOutcome.Hold:
+                        outcome = AwaitedOutcome.Hold;
+                        break;
+                }
+            }
+
+            return outcome;
         });
 
         await AnnounceEach(
             told.GroupBy(row => row.ArrivedItemId!.Value),
             arrival => Announce(database, titles[arrival.Key], [.. arrival]),
-            (arrival, e) => _logger.LogError(e, "Could not announce {Title} after a pause", titles[arrival.Key].Name.ForLog()))
+            (arrival, e) => _logger.LogError(e, "Could not announce {Title}, which was held back", titles[arrival.Key].Name.ForLog()))
             .ConfigureAwait(false);
 
         return told.Count;
+
+        static (string MediaType, int Tmdb, int? Tvdb) TitleAwaited(AwaitedTitle row) => (row.MediaType, row.TmdbId, row.TvdbId);
     }
+
+    // The copies of a title the library has, a show counting with its first episode.
+    private List<BaseItem> CopiesOf(string mediaType, int tmdb, int? tvdb)
+    {
+        var ids = new Dictionary<string, string> { [nameof(MetadataProvider.Tmdb)] = tmdb.ToString(CultureInfo.InvariantCulture) };
+        if (tvdb is { } id)
+        {
+            ids[nameof(MetadataProvider.Tvdb)] = id.ToString(CultureInfo.InvariantCulture);
+        }
+
+        return [.. _libraryManager.GetItemList(new InternalItemsQuery
+        {
+            IncludeItemTypes = [mediaType == AwaitedTitles.Movie ? BaseItemKind.Movie : BaseItemKind.Series],
+            HasAnyProviderId = ids,
+            IsVirtualItem = false,
+            Recursive = true
+        }).Where(copy => copy is not Series || HasArrived(copy))];
+    }
+
+    /// <summary>
+    /// Whether Jellyfin knows enough of a title to say if an account may open it: always, but for
+    /// an account with parental control, which waits for the title's metadata (#361).
+    /// </summary>
+    /// <param name="user">The account.</param>
+    /// <param name="titles">The title, with its main movie when it is another version of one.</param>
+    /// <returns><c>true</c> when what the account may open will not change with the metadata.</returns>
+    internal static bool Knows(User user, IReadOnlyCollection<BaseItem> titles) =>
+        !NotificationHelper.HasParentalControl(user) || titles.All(TitleMetadata.Came);
+
+    /// <summary>
+    /// Whether a person may read in their list that a title held back for them is there: not
+    /// before Jellyfin knows that they may open it.
+    /// </summary>
+    /// <param name="user">The person.</param>
+    /// <param name="title">The title held, or <c>null</c> when it is gone.</param>
+    /// <returns><c>true</c> when it can be said.</returns>
+    internal static bool MaySayItIsHere(User user, BaseItem? title)
+    {
+        ArgumentNullException.ThrowIfNull(user);
+
+        return !NotificationHelper.HasParentalControl(user)
+            || (title is not null && Knows(user, [title]) && title.IsVisibleStandalone(user));
+    }
+
+    // The title, then its main movie when it is another version of one: Jellyfin copies the rating
+    // of that one to the others.
+    private List<BaseItem> WithMainMovie(BaseItem title) =>
+        title.OwnerId != Guid.Empty && _libraryManager.RetrieveItem(title.OwnerId) is { } main ? [title, main] : [title];
 
     /// <summary>
     /// Forgets who was told about which title, once the new item messages about those titles
@@ -460,13 +561,23 @@ public class AwaitedTitleAnnouncer
             var user = _userManager.GetUserById(row.UserId);
             var exists = user is not null && !user.IsDisabled();
             var mine = preferences.GetValueOrDefault(row.UserId);
+            var titles = WithMainMovie(title);
+            var known = !exists || Knows(user!, titles);
+
+            if (!known && row.ArrivedItemId is null)
+            {
+                _logger.LogInformation(
+                    "{Title} arrived before its metadata: an account with parental control waiting for it is told once Jellyfin knows whether it may open it",
+                    title.Name.ForLog());
+            }
 
             return AwaitedTitles.Decide(
                 personExists: exists,
                 reaches: exists
                     && targets.Reaches(NotificationEvents.AwaitedTitle, row.UserId, serverOn, inDefaultAudience: true)
                     && (mine?.Keeps(NotificationEvents.AwaitedTitle) ?? true),
-                canOpen: exists && title.IsVisibleStandalone(user!),
+                known: known,
+                canOpen: exists && NotificationHelper.CanOpenEvery(titles)(user!),
                 paused: mine?.IsPaused(now) ?? false);
         };
     }

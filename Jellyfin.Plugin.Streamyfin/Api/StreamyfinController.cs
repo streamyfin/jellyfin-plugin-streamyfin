@@ -1408,8 +1408,10 @@ public class StreamyfinController : ControllerBase
     return AwaitedFor(user);
   }
 
-  private static List<AwaitedTitleDto> AwaitedFor(User user) =>
-    [.. StreamyfinPlugin.Instance!.Database.GetAwaitedTitles(user.Id).Select(AwaitedTitleDto.From)];
+  private List<AwaitedTitleDto> AwaitedFor(User user) =>
+    [.. StreamyfinPlugin.Instance!.Database.GetAwaitedTitles(user.Id).Select(row => AwaitedTitleDto.From(
+      row,
+      row.ArrivedItemId is { } held && AwaitedTitleAnnouncer.MaySayItIsHere(user, _libraryManager.GetItemById(held))))];
 
   // Whether the person can already open the title here, found by its ids. A show counts
   // only with an episode in it: Sonarr makes a show's folder before anything is in it.

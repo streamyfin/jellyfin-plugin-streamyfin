@@ -32,9 +32,9 @@ public class AwaitedTitle
     public DateTime AddedAt { get; set; }
 
     /// <summary>
-    /// Gets or sets the item that arrived: held while the person has paused their
-    /// notifications, then kept with <see cref="AnnouncedAt"/> once they are told, or
-    /// <c>null</c> while the title has not arrived.
+    /// Gets or sets the item that arrived: held while the person has paused their notifications
+    /// or may not be told before its metadata came, then kept with <see cref="AnnouncedAt"/> once
+    /// they are told, or <c>null</c> while the title has not arrived.
     /// </summary>
     public Guid? ArrivedItemId { get; set; }
 
