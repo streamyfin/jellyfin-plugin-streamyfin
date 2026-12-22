@@ -18,6 +18,23 @@ public class IdentifiedTitlesTests
 {
     private static readonly TimeSpan TenMinutes = TimeSpan.FromMinutes(10);
 
+    /// <summary>
+    /// A movie removed and added again keeps its id, and the copy Jellyfin removed belongs to no
+    /// library: a message written from it could reach people who may not open the movie's.
+    /// </summary>
+    [Fact]
+    public void ACopyRemovedFromTheLibraryIsNotUsedAgain()
+    {
+        using var held = new IdentifiedTitles(new TestClock(), _ => { }, remember: title => title is Movie);
+        var removed = Movie("603");
+        var again = Movie(id: removed.Id);
+        BaseItem? sent = null;
+        held.Updated(removed);
+        held.Removed(removed.Id);
+        held.Send(again, TimeSpan.Zero, Counting(item => sent = item));
+        Assert.Same(again, sent);
+    }
+
     /// <summary>An identification seen during the arrival delay is used even without a wait.</summary>
     [Fact]
     public void ARememberedMovieIsUsedWhenTheMessageDoesNotWait()

@@ -216,7 +216,7 @@ holds back, or one told about such a title within that window, a new movie's mes
 Jellyfin knows the movie's TMDB or TVDB id, which is what tells who waited for it, and a batch of
 episodes of a new show waits for the show's id the same way. It goes as soon as the id comes, or
 as soon as Jellyfin's metadata came without one, ten minutes at most: "Wait for the title's id" on
-the Item added card sets another wait, up to an hour, and 0 sends at once. Jellyfin brings a new
+the Item added card sets another wait, up to an hour, and 0 does not wait for it. Jellyfin brings a new
 title's metadata in a walk over its whole library, so on a large one that can take minutes, and a
 refresh a metadata provider failed waits the whole wait. Everywhere else the message goes at once,
 as it always did. A message still waiting, and a batch of episodes still gathering, go out as the

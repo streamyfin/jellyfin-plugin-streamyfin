@@ -151,6 +151,20 @@ internal sealed class IdentifiedTitles : IDisposable
     }
 
     /// <summary>
+    /// Forgets the copy of a title kept for a later message, once the title is removed. Added
+    /// again under the same id, its message would come from the copy Jellyfin removed, which
+    /// belongs to no library any more.
+    /// </summary>
+    /// <param name="id">The title removed.</param>
+    public void Removed(Guid id)
+    {
+        lock (_gate)
+        {
+            _known.Remove(id);
+        }
+    }
+
+    /// <summary>
     /// Sends everything held, at once, when the server stops.
     /// </summary>
     /// <returns>The sends, to wait for; it does not fail for one that does.</returns>

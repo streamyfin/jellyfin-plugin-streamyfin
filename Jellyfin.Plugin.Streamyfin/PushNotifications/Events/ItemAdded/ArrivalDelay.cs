@@ -10,9 +10,11 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 internal sealed class ArrivalDelay : IDisposable
 {
     private readonly object _gate = new();
-    private readonly Queue<(DateTimeOffset Due, Func<Task> Send)> _waiting = new();
+    private readonly Queue<(TimeSpan Due, Func<Task> Send)> _waiting = new();
     private readonly HashSet<Task> _inFlight = [];
     private readonly TimeProvider _clock;
+    // Counted from a timestamp, which a change of the server's clock does not move.
+    private readonly long _origin;
     private readonly ITimer _timer;
     private readonly Action<Exception> _failed;
     private bool _stopped;
@@ -20,6 +22,7 @@ internal sealed class ArrivalDelay : IDisposable
     internal ArrivalDelay(TimeProvider clock, Action<Exception> failed)
     {
         _clock = clock;
+        _origin = clock.GetTimestamp();
         _failed = failed;
         _timer = clock.CreateTimer(_ => Fire(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
     }
@@ -30,7 +33,7 @@ internal sealed class ArrivalDelay : IDisposable
         {
             if (!_stopped)
             {
-                _waiting.Enqueue((_clock.GetUtcNow() + EpisodeTimer.Gathers, send));
+                _waiting.Enqueue((Now() + EpisodeTimer.Gathers, send));
                 if (_waiting.Count == 1)
                 {
                     Arm();
@@ -63,7 +66,7 @@ internal sealed class ArrivalDelay : IDisposable
         List<(Func<Task> Send, TaskCompletionSource Completion)> due = [];
         lock (_gate)
         {
-            var now = _clock.GetUtcNow();
+            var now = Now();
             while (_waiting.TryPeek(out var entry) && entry.Due <= now)
             {
                 var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -96,11 +99,13 @@ internal sealed class ArrivalDelay : IDisposable
         }
     }
 
+    private TimeSpan Now() => _clock.GetElapsedTime(_origin);
+
     private void Arm()
     {
         if (_waiting.TryPeek(out var entry))
         {
-            var delay = entry.Due - _clock.GetUtcNow();
+            var delay = entry.Due - Now();
             _timer.Change(delay > TimeSpan.Zero ? delay : TimeSpan.Zero, Timeout.InfiniteTimeSpan);
         }
     }

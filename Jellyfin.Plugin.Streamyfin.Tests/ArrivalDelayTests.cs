@@ -1,7 +1,6 @@
 using System;
 using System.Threading.Tasks;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
-using MediaBrowser.Controller.Entities.Movies;
 using Xunit;
 
 namespace Jellyfin.Plugin.Streamyfin.Tests;
@@ -10,19 +9,16 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 public class ArrivalDelayTests
 {
     [Fact]
-    public void ARemovalAfterTheAdditionIsRecognizedBeforeTheMessageGoes()
+    public void AMovieGoesAMinuteAfterItArrived()
     {
         var clock = new TestClock();
-        var removed = new RemovedMedia();
         using var delay = new ArrivalDelay(clock, _ => throw new InvalidOperationException());
-        var movie = new Movie { Path = "/movies/Example/new.mkv" };
-        bool? result = null;
-        delay.Add(() => { result = removed.Take(movie, clock.GetUtcNow().UtcDateTime); return Task.CompletedTask; });
-        clock.Advance(TimeSpan.FromSeconds(30));
-        removed.Remember(new Movie { Path = "/movies/Example/old.mkv" }, clock.GetUtcNow().UtcDateTime);
-        Assert.Null(result);
-        clock.Advance(TimeSpan.FromSeconds(30));
-        Assert.True(result);
+        var sent = 0;
+        delay.Add(() => { sent++; return Task.CompletedTask; });
+        clock.Advance(TimeSpan.FromSeconds(59));
+        Assert.Equal(0, sent);
+        clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.Equal(1, sent);
     }
 
     [Fact]

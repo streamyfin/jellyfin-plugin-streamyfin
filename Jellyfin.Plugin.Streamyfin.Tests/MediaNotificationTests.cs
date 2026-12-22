@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -21,28 +20,18 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 [Collection(StaticLibrary.Name)]
 public class MediaNotificationTests
 {
-    /// <summary>Repeated add events cannot erase a previously detected replacement.</summary>
-    [Fact]
-    public void RepeatedEpisodeEventsKeepTheReplacementClassification()
-    {
-        var replacements = new ConcurrentDictionary<Guid, bool>();
-        var episode = Guid.NewGuid();
-        ItemAddedService.RememberReplacement(replacements, episode, true);
-        ItemAddedService.RememberReplacement(replacements, episode, false);
-        Assert.True(replacements[episode]);
-    }
     /// <summary>A mixed batch keeps additions and replacements separate after removals.</summary>
     [Fact]
     public void SurvivingEpisodesAreGroupedByTheirOwnArrivalType()
     {
         var replaced = new Episode { Id = Guid.NewGuid() };
         var added = new Episode { Id = Guid.NewGuid() };
-        var statuses = new Dictionary<Guid, bool> { [replaced.Id] = true, [added.Id] = false };
-        var groups = ItemAddedService.EpisodeGroups([replaced, added], statuses).ToDictionary(group => group.Key, group => group.ToArray());
+        HashSet<Guid> updated = [replaced.Id];
+        var groups = ItemAddedService.EpisodeGroups([replaced, added], updated).ToDictionary(group => group.Key, group => group.ToArray());
         Assert.Equal([replaced], groups[true]);
         Assert.Equal([added], groups[false]);
 
-        var remaining = ItemAddedService.EpisodeGroups([replaced], statuses).Single();
+        var remaining = ItemAddedService.EpisodeGroups([replaced], updated).Single();
         Assert.True(remaining.Key);
         Assert.Equal([replaced], remaining.ToArray());
     }
