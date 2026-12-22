@@ -36,21 +36,31 @@ public class AwaitedTitleModelsTests
         Assert.Null(row.ArrivedItemId);
     }
 
+    private static AwaitedTitle Arrived() => new()
+    {
+        UserId = Guid.NewGuid(),
+        MediaType = "movie",
+        TmdbId = 603,
+        Title = "The Matrix",
+        AddedAt = Now,
+        ArrivedItemId = Guid.NewGuid()
+    };
+
+    /// <summary>
+    /// A title Jellyfin does not know yet whether the person may open is not said to be there
+    /// (#361).
+    /// </summary>
+    [Fact]
+    public void ATitleThePersonMayNotOpenIsNotSaidToBeThere() =>
+        Assert.False(AwaitedTitleDto.From(Arrived(), maySayItIsHere: false).Arrived);
+
     /// <summary>
     /// The app reads whether a title already arrived and waits for a pause to end.
     /// </summary>
     [Fact]
     public void TheAppReadsWhetherATitleAlreadyArrived()
     {
-        var dto = AwaitedTitleDto.From(new AwaitedTitle
-        {
-            UserId = Guid.NewGuid(),
-            MediaType = "movie",
-            TmdbId = 603,
-            Title = "The Matrix",
-            AddedAt = Now,
-            ArrivedItemId = Guid.NewGuid()
-        });
+        var dto = AwaitedTitleDto.From(Arrived(), maySayItIsHere: true);
 
         var json = _serialization.SerializeToJson(dto);
         // Read rather than matched as text: a Debug build writes the same JSON indented.

@@ -155,8 +155,7 @@ public class AwaitedTitlesStorageTests : IDisposable
     }
 
     /// <summary>
-    /// An arrival held by a pause stays listed as arrived, is not matched again, and is told
-    /// once the pause is over.
+    /// An arrival held by a pause stays listed as arrived, and is told once the pause is over.
     /// </summary>
     [Fact]
     public void AHeldArrivalWaitsForThePause()
@@ -166,13 +165,70 @@ public class AwaitedTitlesStorageTests : IDisposable
 
         Assert.Empty(_db.SettleArrival(AwaitedTitles.Movie, 603, null, item, _ => AwaitedOutcome.Hold));
         Assert.Equal(item, Assert.Single(_db.GetAwaitedTitles(_alice)).ArrivedItemId);
-        Assert.Empty(_db.SettleArrival(AwaitedTitles.Movie, 603, null, Guid.NewGuid(), _ => AwaitedOutcome.Announce));
 
         Assert.Empty(_db.SettleHeld(_ => AwaitedOutcome.Hold));
         var told = _db.SettleHeld(_ => AwaitedOutcome.Announce);
 
         Assert.Equal(item, Assert.Single(told).ArrivedItemId);
         Assert.Empty(_db.GetAwaitedTitles(_alice));
+    }
+
+    /// <summary>
+    /// A held arrival is told by whichever copy of the title can be told first, the one held or
+    /// another, and once.
+    /// </summary>
+    /// <param name="another">Whether another copy comes, a 4K one beside the main one.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AHeldArrivalIsToldByTheFirstCopyThatCanBe(bool another)
+    {
+        _db.AddAwaitedTitle(Matrix(_alice));
+        var held = Guid.NewGuid();
+        _db.SettleArrival(AwaitedTitles.Movie, 603, null, held, _ => AwaitedOutcome.Hold);
+        var item = another ? Guid.NewGuid() : held;
+
+        Assert.Equal(item, Assert.Single(_db.SettleArrival(AwaitedTitles.Movie, 603, null, item, _ => AwaitedOutcome.Announce)).ArrivedItemId);
+        Assert.Empty(_db.SettleArrival(AwaitedTitles.Movie, 603, null, held, _ => AwaitedOutcome.Announce));
+        Assert.Empty(_db.SettleHeld(_ => AwaitedOutcome.Announce));
+    }
+
+    /// <summary>
+    /// A copy the person cannot open leaves them held for the task, which looks at every copy and
+    /// alone has them wait again.
+    /// </summary>
+    [Fact]
+    public void OnlyTheTaskHasSomebodyHeldWaitAgain()
+    {
+        _db.AddAwaitedTitle(Matrix(_alice));
+        var held = Guid.NewGuid();
+        _db.SettleArrival(AwaitedTitles.Movie, 603, null, held, _ => AwaitedOutcome.Hold);
+
+        _db.SettleArrival(AwaitedTitles.Movie, 603, null, Guid.NewGuid(), _ => AwaitedOutcome.KeepWaiting);
+        Assert.Equal(held, Assert.Single(_db.GetAwaitedTitles(_alice)).ArrivedItemId);
+
+        _db.SettleHeld(_ => AwaitedOutcome.KeepWaiting);
+        Assert.Null(Assert.Single(_db.GetAwaitedTitles(_alice)).ArrivedItemId);
+    }
+
+    /// <summary>
+    /// The task can tell about another copy than the one held, and the row says which.
+    /// </summary>
+    [Fact]
+    public void TheTaskNamesTheCopyItTellsAbout()
+    {
+        _db.AddAwaitedTitle(Matrix(_alice));
+        var other = Guid.NewGuid();
+        _db.SettleArrival(AwaitedTitles.Movie, 603, null, Guid.NewGuid(), _ => AwaitedOutcome.Hold);
+
+        var told = _db.SettleHeld(row =>
+        {
+            row.ArrivedItemId = other;
+            return AwaitedOutcome.Announce;
+        });
+
+        Assert.Equal(other, Assert.Single(told).ArrivedItemId);
+        Assert.Equal(_alice, Assert.Single(LeftOutOfMatrix(other, DateTime.UtcNow.AddMinutes(-1))));
     }
 
     /// <summary>

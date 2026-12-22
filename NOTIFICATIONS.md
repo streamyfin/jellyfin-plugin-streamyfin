@@ -71,8 +71,14 @@ In an import larger than Jellyfin can describe within that wait, such an account
 the first titles only. A title a metadata provider failed on and no other provider rated counts
 as never described.
 
-The awaited title message does not wait for the rating: it goes once Jellyfin knows the title's
-id, which a folder name can give before the metadata does.
+The awaited title message waits for the metadata too, for these accounts only, and without an end:
+the title was asked for by name, so the request stays open. They are told by the update that brings
+the metadata, or by the scheduled task "Streamyfin awaited titles", which looks again at every copy
+of the title every 15 minutes, also after a restart. Until then the new item messages about that title leave them out too.
+If the title turns out to be one they may not open, they are not told and go on waiting for a copy
+they may open. Everyone else is told once Jellyfin knows the title's id, which a folder name can give
+before the metadata does. The two waits above do not change this. A title without an id is watched for a day,
+counted again from each restart: an id that comes later goes unnoticed.
 
 ## A file that replaces another
 

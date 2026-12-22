@@ -8,8 +8,9 @@ using Microsoft.Extensions.Logging;
 namespace Jellyfin.Plugin.Streamyfin.PushNotifications;
 
 /// <summary>
-/// Tells the people who paused their notifications about the titles they waited for that
-/// arrived meanwhile, once the pause is over (#225).
+/// Tells people about the titles they waited for that arrived before they could be told: during
+/// a pause of their notifications (#225), or before the title's metadata said whether their
+/// parental control lets them open it (#361).
 /// </summary>
 public class AwaitedTitlesTask : IScheduledTask
 {
@@ -19,7 +20,7 @@ public class AwaitedTitlesTask : IScheduledTask
     /// <summary>
     /// Initializes a new instance of the <see cref="AwaitedTitlesTask"/> class.
     /// </summary>
-    /// <param name="announcer">Settles what a pause held.</param>
+    /// <param name="announcer">Settles what was held back.</param>
     /// <param name="loggerFactory">The logger factory.</param>
     public AwaitedTitlesTask(AwaitedTitleAnnouncer announcer, ILoggerFactory loggerFactory)
     {
@@ -37,7 +38,7 @@ public class AwaitedTitlesTask : IScheduledTask
 
     /// <inheritdoc />
     public string Description =>
-        "Tells the people who paused their notifications about the titles they waited for that arrived meanwhile, and forgets, a little over a day later, who was told about which title.";
+        "Tells people about the titles they waited for that arrived while their notifications were paused, or before Jellyfin knew whether their parental control lets them open it, and forgets, a little over a day later, who was told about which title.";
 
     /// <inheritdoc />
     public string Category => "Streamyfin";
@@ -62,7 +63,7 @@ public class AwaitedTitlesTask : IScheduledTask
 
         if (told > 0)
         {
-            _logger.LogInformation("Told {Count} person(s) about a title that arrived during their pause", told);
+            _logger.LogInformation("Told {Count} person(s) about a title that arrived before they could be told", told);
         }
 
         progress.Report(100);
