@@ -254,6 +254,35 @@ public sealed class HeldMessagesTests : IDisposable
     }
 
     /// <summary>
+    /// A title new when its message came stays new for that message: a show's episodes can come
+    /// for close to two hours, and those running out during the wait must not pass for its
+    /// metadata, which would tell the accounts with parental control about a title nobody rated.
+    /// </summary>
+    /// <param name="before">How many seconds before the two hours are over the message comes.</param>
+    [Theory]
+    [InlineData(30)]
+    [InlineData(300)]
+    public void ATitleStaysNewWhileItsMessageWaits(int before)
+    {
+        var movie = NewMovie();
+        _clock.Advance(HeldMessages.NewFor - TimeSpan.FromSeconds(before));
+        Add(movie);
+
+        _clock.Advance(Minute);
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
+
+        // Another title comes, which sweeps the titles no longer new.
+        _clock.Advance(TimeSpan.FromSeconds(400));
+        NewMovie();
+        _held.Updated(movie.Id);
+        _clock.Advance(TenMinutes);
+
+        Assert.Single(_sent);
+        Assert.True(Logged(NotSent));
+    }
+
+    /// <summary>
     /// The message is about the title as the database has it at that look: no copy is kept from
     /// one look to the next.
     /// </summary>

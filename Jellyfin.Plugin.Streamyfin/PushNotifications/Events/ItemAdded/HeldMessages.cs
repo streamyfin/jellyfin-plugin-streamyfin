@@ -359,7 +359,7 @@ internal sealed class HeldMessages : IDisposable
         }
 
         var title = titles[0];
-        var settled = titles.All(read => !IsNew(read.Id, now) || TitleMetadata.Came(read));
+        var settled = titles.All(read => !IsNew(message, read.Id, now) || TitleMetadata.Came(read));
         var last = message.Entered + (message.MetadataWait > message.RatingWait ? message.MetadataWait : message.RatingWait);
 
         if (message.FirstWent)
@@ -454,11 +454,18 @@ internal sealed class HeldMessages : IDisposable
         return main != Guid.Empty && _read(main) is { } mainMovie ? [title, mainMovie] : [title];
     }
 
-    private bool IsNew(Guid title, TimeSpan now)
+    // Once new to a message, a title stays new to it: its two hours running out during the wait
+    // would pass for its metadata, and tell the accounts with parental control in doubt.
+    private bool IsNew(Message message, Guid title, TimeSpan now)
     {
         lock (_gate)
         {
-            return _new.TryGetValue(title, out var added) && now - added < NewFor;
+            if (_new.TryGetValue(title, out var added) && now - added < NewFor)
+            {
+                message.New.Add(title);
+            }
+
+            return message.New.Contains(title);
         }
     }
 
@@ -567,6 +574,9 @@ internal sealed class HeldMessages : IDisposable
 
         // The movie it is another version of, or an empty id.
         public Guid Main { get; set; }
+
+        // Which of its title and its main movie were new at one of its looks.
+        public HashSet<Guid> New { get; } = [];
 
         // An update came while it was looked at.
         public bool Woken { get; set; }
