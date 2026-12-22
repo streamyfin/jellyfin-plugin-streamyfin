@@ -268,7 +268,7 @@ bun scripts/app-settings-manifest.js ../streamyfin
 ```
 
 **What it reads, and in what order.** The app commits a settings manifest of its own,
-`utils/settings/settings-manifest.json`, schema 1 (streamyfin#2593), built from its
+`utils/settings/settings-manifest.json`, schema 1 (streamyfin#2742), built from its
 settings registry. Each of its settings starts with the fields this file holds, with the
 same names and meaning, and goes on with what the app's screens need: titles, pages,
 controls, bounds. Those first fields, in their order and written the same way, are this
@@ -285,7 +285,7 @@ file byte for byte, so a change to the other fields leaves it as it is.
    Actions it is also a warning on the run, so a check that passes still shows it. Any
    other reason the TypeScript cannot be read stops the run, as it did before the
    manifest: a reading that breaks by mistake must show, not turn the check off.
-3. **No manifest**, as on the app's `develop` until streamyfin#2593 lands: the TypeScript
+3. **No manifest**, as on the app's `develop` until streamyfin#2742 lands: the TypeScript
    alone, as before. The weekly check reads that `develop`, so it keeps doing what it did.
 4. **A manifest of a schema other than 1** stops the run rather than fall back on the
    TypeScript. A new schema comes to this script first.
@@ -381,7 +381,7 @@ added to the app's `settingsAtom` is invisible here until the manifest is
 regenerated, so this closes the gap and does not keep it closed by itself.
 
 Closing it properly needs the manifest generated on the app's side and published.
-The app's half is the manifest it commits (streamyfin#2593), which a test there keeps
+The app's half is the manifest it commits (streamyfin#2742), which a test there keeps
 current, and which the script reads first. Even so, this repository sees an app change
 only once its own file is regenerated, so regenerating the manifest stays a step in
 reviewing any app pull request that touches the app's settings, and the CodeRabbit
