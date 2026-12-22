@@ -34,6 +34,7 @@ public class AwaitedTitlesService : IHostedService
     {
         _libraryManager.ItemAdded += OnItemAdded;
         _libraryManager.ItemUpdated += OnItemUpdated;
+        _announcer.WatchUnidentified();
         return Task.CompletedTask;
     }
 

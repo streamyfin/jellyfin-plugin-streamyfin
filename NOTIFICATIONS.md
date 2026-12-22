@@ -253,7 +253,9 @@ the Item added card sets another wait, up to an hour, and 0 does not wait for it
 new title's metadata in a walk over its whole library, so on a large one that can take minutes, and a
 refresh a metadata provider failed waits the whole wait. Everywhere else the message does not wait
 for an id. A message still waiting, and a batch of episodes still gathering, go out as the
-server stops. A batch counts the episodes still in the library when it goes.
+server stops. A batch counts the episodes still in the library when it goes. A message that goes
+without the id cannot tell who waited for the title, so it reaches them too, and their own still
+comes with the id, also after a restart.
 
 If Expo turns an awaited title message away as too many, or the server cannot reach Expo, the
 scheduled task "Streamyfin awaited titles" sends it again at its next run, every 15 minutes. One

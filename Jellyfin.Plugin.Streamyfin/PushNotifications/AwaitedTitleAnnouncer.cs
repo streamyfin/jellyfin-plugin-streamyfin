@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Jellyfin.Data.Enums;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.Db;
 using Jellyfin.Plugin.Streamyfin.Extensions;
@@ -149,7 +150,77 @@ public class AwaitedTitleAnnouncer
     /// <param name="updated">What was updated.</param>
     /// <param name="nowUtc">Now.</param>
     /// <returns>The title, or <c>null</c>.</returns>
-    public BaseItem? SettledBy(BaseItem updated, DateTime nowUtc) => SettledBy(_pending, updated, nowUtc);
+    /// <remarks>
+    /// A show counts as arrived with its first episode, as when it is added. Asked once its id is
+    /// there, rather than for each show when the server starts, which would wait for the answers.
+    /// </remarks>
+    public BaseItem? SettledBy(BaseItem updated, DateTime nowUtc) =>
+        SettledBy(_pending, updated, nowUtc) is { } title && (updated is not Series || HasArrived(updated)) ? title : null;
+
+    /// <summary>
+    /// Watches the titles the library still has without an id, when the server starts: one added
+    /// before a restart would otherwise never be announced (#295).
+    /// </summary>
+    /// <remarks>
+    /// Asked once, rather than on each update of a scan. How long a title has been there is not
+    /// asked: Jellyfin dates it by its file, which can be years older. Never throws: the server
+    /// would not start.
+    /// </remarks>
+    public void WatchUnidentified()
+    {
+        try
+        {
+            var now = DateTime.UtcNow;
+            // One kind after the other, so shows that cannot be read leave the movies watched.
+            foreach (var kind in new[] { BaseItemKind.Movie, BaseItemKind.Series })
+            {
+                foreach (var id in Unidentified(kind))
+                {
+                    _pending.Add(id, now);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Could not read which titles have no id yet, so one added before the restart is not announced to who waits for it");
+        }
+
+        IReadOnlyList<Guid> Unidentified(BaseItemKind kind) => _libraryManager.GetItemIds(new InternalItemsQuery
+        {
+            IncludeItemTypes = [kind],
+            HasTmdbId = false,
+            HasTvdbId = false,
+            IsVirtualItem = false,
+            Recursive = true
+        });
+    }
+
+    // Whether a show watched for its id has both that and an episode. Called from the library's own
+    // events, so it never throws: a show whose episodes cannot be read is taken as arrived.
+    private bool HasArrived(BaseItem show)
+    {
+        if (IdsOf(show) is (null, null))
+        {
+            return false;
+        }
+
+        try
+        {
+            return _libraryManager.GetItemIds(new InternalItemsQuery
+            {
+                IncludeItemTypes = [BaseItemKind.Episode],
+                AncestorIds = [show.Id],
+                IsVirtualItem = false,
+                Recursive = true,
+                Limit = 1
+            }).Count > 0;
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Could not read whether {Title} has an episode, so it is taken as arrived", show.Name.ForLog());
+            return true;
+        }
+    }
 
     /// <summary>
     /// Forgets the titles watched for their ids, when the server stops.
