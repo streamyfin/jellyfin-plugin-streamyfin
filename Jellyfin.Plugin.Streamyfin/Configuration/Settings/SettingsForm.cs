@@ -90,6 +90,7 @@ public sealed record SettingsChoice(
 /// What the server does with the field left empty, said in the empty field. Left out when
 /// an empty field has nothing to say.
 /// </param>
+/// <param name="LockedOnly">Whether the app reads the setting only when it is locked.</param>
 public sealed record SettingsFormField(
     [property: JsonPropertyName("key")] string Key,
     [property: JsonPropertyName("category")] string? Category,
@@ -108,7 +109,8 @@ public sealed record SettingsFormField(
     [property: JsonPropertyName("address")] bool Address,
     [property: JsonPropertyName("parts")] IReadOnlyList<SettingsFormField>? Parts = null,
     [property: JsonPropertyName("appDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] JsonElement? AppDefault = null,
-    [property: JsonPropertyName("serverDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? ServerDefault = null);
+    [property: JsonPropertyName("serverDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? ServerDefault = null,
+    [property: JsonPropertyName("lockedOnly")] bool LockedOnly = false);
 
 /// <summary>
 /// The admin form, described in C# rather than inferred from a schema in the browser.
@@ -144,6 +146,8 @@ public static class SettingsForm
             : type.IsArray ? SettingsControl.List : SettingsControl.Select;
         var bounds = descriptor.Bounds;
         var step = descriptor.Property.GetCustomAttribute<StepAttribute>();
+        var parts = control == SettingsControl.Fields ? PartsOf(Nullable.GetUnderlyingType(type) ?? type) : null;
+        var appDefault = AppDefaults.For(descriptor.Key);
 
         return new SettingsFormField(
             Key: descriptor.Key,
@@ -161,8 +165,25 @@ public static class SettingsForm
             Integer: control == SettingsControl.Number && IsWhole(type),
             Probe: descriptor.Probe?.Kind.ToString(),
             Address: descriptor.IsWebAddress,
-            Parts: control == SettingsControl.Fields ? PartsOf(Nullable.GetUnderlyingType(type) ?? type) : null,
-            AppDefault: FormValue(AppDefaults.For(descriptor.Key), enumType));
+            Parts: parts,
+            // One that leaves a part empty, the remote quality's, is no choice to put back.
+            AppDefault: parts?.TrueForAll(part => Holds(appDefault, part.Key)) == false ? null : FormValue(appDefault, enumType),
+            LockedOnly: descriptor.Property.GetCustomAttribute<LockedOnlyAttribute>() is not null);
+    }
+
+    private static bool Holds(JsonElement? shape, string path)
+    {
+        foreach (var name in path.Split('.'))
+        {
+            if (shape is not { ValueKind: JsonValueKind.Object } at || !at.TryGetProperty(name, out var inside))
+            {
+                return false;
+            }
+
+            shape = inside;
+        }
+
+        return true;
     }
 
     // The app keeps a few choices as the numbers of its own enums, where the form names
@@ -227,7 +248,7 @@ public static class SettingsForm
         // A shape made only of switches and choices, a library's display options, is
         // drawn as those. One with fields of its own, the home layout, gets a control
         // written for it rather than a generic one that would describe it badly.
-        if (underlying.IsClass && Offered(underlying).Any() && Offered(underlying).All(IsSimplePart))
+        if (underlying.IsClass && SwitchesAndChoices(underlying) is not null)
         {
             return SettingsControl.Fields;
         }
@@ -242,26 +263,48 @@ public static class SettingsForm
             .Where(p => p.CanRead && p.CanWrite)
             .Where(p => p.GetCustomAttribute<System.ComponentModel.BrowsableAttribute>()?.Browsable != false);
 
-    private static bool IsSimplePart(PropertyInfo property) =>
-        property.PropertyType == typeof(bool) || property.PropertyType.IsEnum;
+    // The switches and choices a shape is made of, those of a shape inside it included, each by
+    // its path: byKind.cast. Null when it holds nothing, or anything else.
+    private static List<(string Path, PropertyInfo Property)>? SwitchesAndChoices(Type type)
+    {
+        var found = new List<(string Path, PropertyInfo Property)>();
+        foreach (var property in Offered(type))
+        {
+            if (property.PropertyType == typeof(bool) || EnumTypeOf(property.PropertyType) is not null)
+            {
+                found.Add((property.Name, property));
+            }
+            else if (property.PropertyType.IsClass && SwitchesAndChoices(property.PropertyType) is { } inside)
+            {
+                found.AddRange(inside.Select(part => ($"{property.Name}.{part.Path}", part.Property)));
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        return found.Count > 0 ? found : null;
+    }
 
     // One switch or one dropdown per member, labelled by its Display name.
     private static List<SettingsFormField> PartsOf(Type type) =>
-        Offered(type)
-            .Select(property => new SettingsFormField(
-                Key: property.Name,
+        SwitchesAndChoices(type)!
+            .Select(part => (part.Path, part.Property, Enum: EnumTypeOf(part.Property.PropertyType)))
+            .Select(part => new SettingsFormField(
+                Key: part.Path,
                 Category: null,
                 Group: null,
-                Title: property.GetCustomAttribute<DisplayAttribute>()?.Name ?? Humanize(property.Name),
+                Title: part.Property.GetCustomAttribute<DisplayAttribute>()?.Name ?? Humanize(part.Property.Name),
                 Description: null,
-                Control: property.PropertyType == typeof(bool) ? SettingsControl.Toggle : SettingsControl.Select,
+                Control: part.Enum is null ? SettingsControl.Toggle : SettingsControl.Select,
                 Lockable: false,
                 Minimum: null,
                 Maximum: null,
                 Step: null,
-                Options: property.PropertyType.IsEnum ? Choices(property.PropertyType, false) : _noOptions,
+                Options: part.Enum is null ? _noOptions : Choices(part.Enum, false),
                 // "imageStyle=cover": a part that matters only while another holds a value.
-                DependsOn: property.GetCustomAttribute<DependsOnAttribute>() is { } depends
+                DependsOn: part.Property.GetCustomAttribute<DependsOnAttribute>() is { } depends
                     ? depends.Value is null ? depends.Key : $"{depends.Key}={depends.Value}"
                     : null,
                 Integer: false,
