@@ -32,6 +32,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
     private readonly ArrivalDelay _arrivals;
     private readonly ShowRuns _runs = new(EpisodeTimer.Gathers);
     private readonly Replacements _replacements = new(TimeProvider.System);
+    private readonly ToldMovies _told = new();
 
     public ItemAddedService(ILibraryManager libraryManager,
         ILoggerFactory loggerFactory,
@@ -323,20 +324,21 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                 // arrival still belongs to it (#289).
                 var began = _runs.Add(episode.FindSeriesId(), DateTime.UtcNow);
 
-                _seasonItems.TryGetValue(seasonId, out var _countdown);
-
-                var countdown = _countdown ?? new EpisodeTimer(
-                    episodes: [],
-                    callback: _ => Gathered(seasonId, stopping: false),
-                    // On the timer's thread, where an exception nobody catches stops the server.
-                    failed: e => _logger.LogError(e, "Could not announce the episodes added to season {Season}", seasonId)
-                )
+                EpisodeTimer countdown;
+                do
                 {
-                    Began = began
-                };
+                    countdown = _seasonItems.GetOrAdd(seasonId, _ => new EpisodeTimer(
+                        episodes: [],
+                        callback: _ => Gathered(seasonId, stopping: false),
+                        // On the timer's thread, where an exception nobody catches stops the server.
+                        failed: e => _logger.LogError(e, "Could not announce the episodes added to season {Season}", seasonId))
+                    {
+                        Began = began
+                    });
+                }
+                // Closed since it was read, and out of the dictionary before that: the next one.
+                while (!countdown.Add(episode));
 
-                countdown.Add(episode);
-                _seasonItems.TryAdd(seasonId, countdown);
                 break;
             default:
                 _logger.LogInformation("Item type is not supported at this time. No notification will be sent out.");
@@ -392,33 +394,63 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         return Task.CompletedTask;
     }
 
-    private Task SendMovie(Guid movieId, BaseItem movie, DateTime added, Guid? library)
+    private async Task SendMovie(Guid movieId, BaseItem movie, DateTime added, Guid? library)
     {
         var updated = _replacements.Announced(movieId);
 
         // Read back: held until its id came, the movie may have gone meanwhile. What the message
         // says comes from the one handed in, which the update that brought the id left with
         // its metadata: the library may hand back a copy it read again before, without them.
-        if (_libraryManager.GetItemById(movieId) is not Movie there)
+        if (movie is not Movie about || _libraryManager.GetItemById(movieId) is not Movie there)
         {
-            return Task.CompletedTask;
+            return;
         }
 
         // The people who waited for it get the awaited title message instead, settled here
-        // (#289).
-        var awaited = _announcer.Settle(movie, ToldSince(added), CopiesWithin());
+        // (#289): their one message about it, whether or not Jellyfin adds it again.
+        var within = CopiesWithin();
+        var awaited = _announcer.Settle(movie, ToldSince(added), within);
+        var canOpen = NotificationHelper.CanOpenEvery([there]);
+        var sinceAdded = DateTime.UtcNow - added;
+        // The same movie added again says nothing new to who was told of it; a new file does
+        // (#308).
+        bool Knows(Guid person) => _told.Knows(about, person, within, sinceAdded > TimeSpan.Zero ? sinceAdded : TimeSpan.Zero);
 
-        return _notificationHelper.SendForEvent(
-            "itemAdded",
-            Config?.notifications?.ItemAdded,
-            byDefault: _ => true,
-            // Not negotiable, whatever a level says: a title only goes to
-            // somebody who may open it (#69). Asked of the library's own copy: the one handed
-            // in may have been removed and added again since, and one removed has no library
-            // left to keep anybody out of.
-            andAlso: LeaveOut(awaited, NotificationHelper.CanOpenEvery([there])),
-            write: audience => MovieMessage(movie, audience, updated),
-            subject: new NotificationSubject("itemAdded", library));
+        Action? undo = null;
+        Task<ExpoNotificationResponse?> sending;
+
+        // Who was told is asked and noted in one go, before the send first waits: two copies
+        // can be announced at the same moment.
+        lock (_told)
+        {
+            _told.Add(about, awaited.Where(person => !Knows(person)).ToList(), within);
+
+            sending = _notificationHelper.SendForEvent(
+                "itemAdded",
+                Config?.notifications?.ItemAdded,
+                byDefault: _ => true,
+                // Not negotiable, whatever a level says: a title only goes to
+                // somebody who may open it (#69). Asked of the library's own copy: the one handed
+                // in may have been removed and added again since, and one removed has no library
+                // left to keep anybody out of.
+                andAlso: LeaveOut(awaited, user => canOpen(user) && (updated || !Knows(user.Id))),
+                write: audience => MovieMessage(movie, audience, updated),
+                subject: new NotificationSubject("itemAdded", library),
+                telling: people => undo = _told.Add(about, people, within));
+        }
+
+        var taken = false;
+        try
+        {
+            taken = await sending.ConfigureAwait(false) is not null;
+        }
+        finally
+        {
+            if (!taken)
+            {
+                undo?.Invoke();
+            }
+        }
     }
 
     // An update can bring the id a held new item message waits for (#289). Only a movie's or a
@@ -499,12 +531,16 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
         _runs.Forget(DateTime.UtcNow);
 
-        // A copy, since the scan may still be adding to the countdown while this reads it.
-        var episodes = countdown.Snapshot();
+        // Closed, since the scan may still be adding to the countdown.
+        var episodes = countdown.Close();
         foreach (var episode in episodes)
         {
-            var current = _libraryManager.GetItemById(episode.Id) as Episode ?? episode;
-            _replacements.LookAgain(current, NumberOf(current));
+            // One that is gone replaces nothing: the message leaves it out, and the file that
+            // takes its place is the one that does.
+            if (_libraryManager.GetItemById(episode.Id) is Episode current)
+            {
+                _replacements.LookAgain(current, NumberOf(current));
+            }
         }
 
         if (episodes.Count == 0) return Task.CompletedTask;
