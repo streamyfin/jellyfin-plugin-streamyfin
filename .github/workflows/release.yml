@@ -153,7 +153,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for zip in dist/*.zip; do
-            gh attestation verify "$zip" --repo "$GITHUB_REPOSITORY" --signer-workflow "${GITHUB_WORKFLOW_REF%@*}" --source-digest "$GITHUB_SHA"
+            gh attestation verify "$zip" --repo "$GITHUB_REPOSITORY" --signer-workflow "${GITHUB_WORKFLOW_REF%%@*}" --source-digest "$GITHUB_SHA"
           done
 
       # One tag and one release carrying both artifacts. Two releases would mean

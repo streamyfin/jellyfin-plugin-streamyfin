@@ -199,7 +199,7 @@ jobs:
       - name: Check what the zips are signed for
         run: |
           for zip in dist/*.zip; do
-            gh attestation verify "$zip" --repo "$GITHUB_REPOSITORY" --signer-workflow "${GITHUB_WORKFLOW_REF%@*}" --source-digest "$GITHUB_SHA"
+            gh attestation verify "$zip" --repo "$GITHUB_REPOSITORY" --signer-workflow "${GITHUB_WORKFLOW_REF%%@*}" --source-digest "$GITHUB_SHA"
           done
 
       # Tagged `unstable-<version>` rather than `<version>`. next-version.js finds the

@@ -128,7 +128,7 @@ describe.each(workflows)("%s", (name) => {
 describe.each(workflows)("%s, the check of the attestations", (name) => {
     const { run } = Object.values(jobsOf(name)).flatMap((job) => job.steps).find((step) => step.name === "Check what the zips are signed for") ?? {};
 
-    const check = (zips, refused = "") => {
+    const check = (zips, refused = "", branch = "main") => {
         const root = mkdtempSync(join(tmpdir(), "attest-"));
         try {
             mkdirSync(join(root, "bin"));
@@ -145,7 +145,7 @@ describe.each(workflows)("%s, the check of the attestations", (name) => {
                     PATH: `${join(root, "bin")}:/usr/bin:/bin`,
                     GITHUB_REPOSITORY: "o/r",
                     GITHUB_SHA: "abc",
-                    GITHUB_WORKFLOW_REF: `o/r/.github/workflows/${name}@refs/heads/main`,
+                    GITHUB_WORKFLOW_REF: `o/r/.github/workflows/${name}@refs/heads/${branch}`,
                 },
             });
             return { exitCode, asked: readFileSync(join(root, "asked"), "utf8").trim().split("\n") };
@@ -159,6 +159,10 @@ describe.each(workflows)("%s, the check of the attestations", (name) => {
             `attestation verify dist/${zip} --repo o/r --signer-workflow o/r/.github/workflows/${name} --source-digest abc`;
 
         expect(check(["a.zip", "b.zip"])).toEqual({ exitCode: 0, asked: [wanted("a.zip"), wanted("b.zip")] });
+    });
+
+    test("asks for the workflow alone, also from a branch with an @ in its name", () => {
+        expect(check(["a.zip"], "", "fix/a@b")).toEqual(check(["a.zip"]));
     });
 
     test("stops on the first zip that does not check out, and on none at all", () => {
