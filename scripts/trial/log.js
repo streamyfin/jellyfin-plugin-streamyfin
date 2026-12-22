@@ -2,7 +2,8 @@
 // catalogue it cannot reach, or a warning new in a version out since yesterday, is not a bug of the
 // plugin. An error in a route, a migration or a start step of the plugin has its name in the trace.
 
-const DATED = /^\[\d\d:\d\d:\d\d\] \[([A-Z]{3})\]/;
+// [21:14:03] up to 10.11, [21:14:03.114] from 12.
+const DATED = /^\[\d\d:\d\d:\d\d(?:\.\d+)?\] \[([A-Z]{3})\]/;
 const PLUGIN = /streamyfin/i;
 
 // An entry is a dated line with the lines under it, which is where the trace of an exception is.

@@ -10,7 +10,7 @@
 {"route":"GET v1/notifications/events","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/notifications/sentences","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/backup","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
-{"route":"POST v1/backup","body":{},"expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":400,"key":400}},
+{"route":"POST v1/backup","body":"not a backup","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":400,"key":400}},
 {"route":"POST v1/integrations/probe","body":{"kind":"Seerr","url":"not a url"},"expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/integrations/health","expect":{"anonymous":401,"user":200,"limited":200,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/config/yaml","expect":{"anonymous":401,"user":200,"limited":200,"disabled":401,"admin":200,"key":200}},

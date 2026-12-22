@@ -44,3 +44,10 @@ test("every entry the repository expects says why", () => {
         expect(why.length).toBeGreaterThan(8);
     }
 });
+
+test("Jellyfin 12 dates its entries to the millisecond, and they are read all the same", () => {
+    const twelve = SAMPLE.replace(/^\[(\d\d:\d\d:\d\d)\]/gm, "[$1.114]");
+
+    expect(entries(twelve).map((entry) => entry.level)).toEqual(["INF", "WRN", "ERR", "ERR", "WRN"]);
+    expect(verdict(twelve, []).unexpected).toHaveLength(2);
+});
