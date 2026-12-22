@@ -2,9 +2,11 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Jellyfin.Plugin.Streamyfin.Db;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
 using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Xunit;
 
 namespace Jellyfin.Plugin.Streamyfin.Tests;
@@ -438,6 +440,41 @@ public class DatabaseTests : IDisposable
         var reopened = new PluginDatabase(_directory);
 
         Assert.NotNull(reopened.GetDeviceTokenForDeviceId(deviceId));
+    }
+
+    /// <summary>
+    /// A server killed while the database was being migrated leaves EF Core's lock in it, and
+    /// EF Core waits for that lock with no limit: the server never finished starting (#329).
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task AStartKilledWhileMigratingDoesNotBlockTheNextOne()
+    {
+        var deviceId = Guid.NewGuid();
+        _db.AddDeviceToken(new DeviceToken { DeviceId = deviceId, Token = "a", UserId = Guid.NewGuid() });
+        using (var context = _db.CreateContext())
+        {
+            context.Database.ExecuteSqlRaw("""INSERT INTO "__EFMigrationsLock" ("Id", "Timestamp") VALUES (1, '2026-12-13 19:15:31+01:00')""");
+        }
+
+        var reopened = await Task.Run(() => new PluginDatabase(_directory)).WaitAsync(TimeSpan.FromSeconds(20));
+
+        Assert.NotNull(reopened.GetDeviceTokenForDeviceId(deviceId));
+    }
+
+    /// <summary>
+    /// Looking for that lock leaves a new database to EF Core, which turns the write-ahead log
+    /// on only for a file it creates itself.
+    /// </summary>
+    [Fact]
+    public void ANewDatabaseKeepsAWriteAheadLog()
+    {
+        using var connection = new SqliteConnection($"Data Source={_db.DbFilePath}");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA journal_mode";
+
+        Assert.Equal("wal", command.ExecuteScalar());
     }
 
     /// <summary>
