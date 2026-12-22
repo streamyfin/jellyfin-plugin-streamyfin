@@ -8,6 +8,54 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-22, new episodes wait for their own ratings
+
+#369, for #362. An episode can be rated above its show, Stargate SG-1 is TV-PG and most of its episodes TV-14, and
+Jellyfin judges it by its show's rating until its own came. A scan adds every episode at once and describes them one
+after the other, so an import of more than a minute told an account limited to PG-13 about all ten seasons, six of
+which it may not open. The message for the accounts with parental control now waits for each episode it counts, as
+long as for a new title, then leaves out the ones still without metadata. With that wait set to 0 it waits for none
+and counts them all. Seen on 12.4.0 and 10.11.11, with a large import and with the metadata providers cut off.
+
+## 2026-12-22, a file that is not a backup is refused
+
+#367, found by the server trial of #249. Any JSON file without groups or users, `{}` included, was restored as an empty
+backup, which removed every group and every user's settings: both lists were empty by default, so the check for a
+missing one never fired. Both are required now. Every backup since #162 has them.
+
+## 2026-12-22, an awaited title waits for its rating
+
+#368, for #361. "Now on the server" went out as soon as Jellyfin had the title's id, which a folder name gives before
+the rating, so an account with parental control heard of a title it may not open, and one that blocks unrated items
+could miss one it may. These accounts are now told once the metadata came, and their request stays open until then,
+without an end: they asked for the title by name. The scheduled task looks at every copy of the title, so a copy in a
+library closed to them does not hide the one they may open. Seen on 12.4.0 and 10.11.11, with the metadata providers
+cut off and a restart in between.
+
+## 2026-12-22, a number field shows its default whole
+
+#365. On the Notifications tab, "600 by default" was cut in an empty number field, most of it on a phone: the browser
+keeps room for the up and down arrows, and on a narrow page the field gave way to the setting's name. An empty field
+has no arrows until a value is typed, and a number field keeps its width. Seen on 12.4.0 and 10.11.11, at 1440 and
+360 px.
+
+## 2026-12-22, a new title is announced with its metadata, and only to who may open it
+
+#364, for #296, in place of #299. A new item message went a minute after its title arrived, with
+what Jellyfin had: when Jellyfin was late, many titles at once or a provider out of reach, it
+carried the folder's name, no poster, and reached an account limited by rating before the rating
+was known. The message of a title added in the last two hours now waits for its metadata, a
+minute more at most unless set otherwise ("Wait for the title's metadata"), and goes as soon as
+they come. An account with parental control is told once they came, within "Wait for the title's
+id or rating", and not at all when they do not. With that one set to 0, it is told with everybody
+else. A title counts as described when its refresh is stamped or it has a
+rating, read from the database: the reason Jellyfin gives for an update is also set when no
+provider answered. `IdentifiedTitles` and the copies it kept are gone.
+
+Left as it is: in an import longer than that wait, an account with parental control is not told
+about the last titles, and a title without a rating that a provider failed on is a minute late
+for everyone and never reaches those accounts.
+
 ## 2026-12-22, GitHub signs the zips
 
 #356, for #291. A job of its own has GitHub attest both zips of a release and of an unstable build, and the
