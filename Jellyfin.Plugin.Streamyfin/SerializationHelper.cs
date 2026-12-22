@@ -1,5 +1,6 @@
 #pragma warning disable CA1869
 
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -87,6 +88,12 @@ public class SerializationHelper
                 }
             });
 
+        // Stored, a section says it is an upcoming one by the query it carries, which is how
+        // Sections.KindOf reads it: the builds before that kind throw on its name, and one
+        // rolled back to would serve an empty configuration. They skip a query they do not know.
+        options.TypeInfoResolver = options.TypeInfoResolver.WithAddedModifier(type =>
+            WriteKind(type, static kind => kind is not null and not SectionKind.upcoming));
+
         // Prioritize these first since other converters & defaults change expected behavior.
         // SubtitlePlaybackMode stays a number here, in storage only: every build from before
         // it went out by name reads nothing else, and one rolled back to would serve an
@@ -124,10 +131,14 @@ public class SerializationHelper
         options.Converters.Remove(options.Converters.OfType<JsonNumberEnumConverter<Bitrate>>().Single());
         options.Converters.Insert(0, new AppBitrateConverter());
 
+        // Every kind reaches the app by its name.
+        options.TypeInfoResolver = options.TypeInfoResolver!.WithAddedModifier(type =>
+            WriteKind(type, static kind => kind is not null));
+
         // Seerr reaches the app as its block only (P6.1). The flat keys stay in storage and in
         // the YAML, where an administrator may still write them, and Project builds the block
         // from them on the way out.
-        options.TypeInfoResolver = options.TypeInfoResolver!.WithAddedModifier(type =>
+        options.TypeInfoResolver = options.TypeInfoResolver.WithAddedModifier(type =>
         {
             if (type.Type != typeof(Configuration.Settings.Settings))
             {
@@ -144,6 +155,15 @@ public class SerializationHelper
         });
 
         return options;
+    }
+
+    private static void WriteKind(JsonTypeInfo type, Func<SectionKind?, bool> when)
+    {
+        if (type.Type == typeof(Section))
+        {
+            type.Properties.Single(property => property.Name == nameof(Section.kind)).ShouldSerialize =
+                (_, kind) => when((SectionKind?)kind);
+        }
     }
 
     /// <summary>
