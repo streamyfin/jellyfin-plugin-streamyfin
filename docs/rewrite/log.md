@@ -8,6 +8,92 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-22, a file that replaces another is announced as updated
+
+#321, by @swiizyy, finished here. Jellyfin reports a replacement file as an added item, so an upgrade
+told people a second time that a title was new. It removes the old file's item and adds the new
+one in the same pass, so the plugin keeps the removals of the last ten minutes and matches them to
+what arrives: a movie by its own folder, which a DVD is, and an episode by its season and number, read
+from the file's name while Jellyfin has not numbered it. A movie's message waits a minute like a
+batch's, as Jellyfin 12 can remove the old item after adding the new one.
+
+The first version kept an inventory of the whole library, read while the server started. It could not
+tell a replacement from a second file that arrives with the first, so a new movie with two versions, a
+second DVD folder or a movie replaced before its message went were announced as updated: seen on
+Jellyfin 12.4.0 and 10.11.11. The inventory is gone. A file replaced before its message went leaves the
+next one new, and a removal counts only once the file is gone, since 10.11 removes the first version's
+item when a second one becomes the main version. Two things cannot be told: which movie of a folder
+that holds several was replaced, and, on 10.11, the episodes of a season removed whole, as it reports
+the folder only.
+
+## 2026-12-22, a bare number is no longer another Chromecast quality
+
+#337, found while reviewing #321. The Yaml reader takes a number for an enum, and the qualities #320
+declared were numbered by their place in the list, so `cast: 4` was saved as 2 Mb/s and `cast: 1` as
+Max. They are numbered by their bitrate now, like the playback quality: 4 is refused with the list of
+what the setting takes, and 4000000 is 4 Mb/s. No release carried the setting yet. Seen on Jellyfin
+12.4.0.
+
+## 2026-12-22, a schema that does not come no longer stops every tab
+
+#334, found while looking into #322. `shared.js` asked for the schema while it was being imported,
+so a schema that failed made the import fail and every tab stop, those that never read the schema
+included. The failure goes to the browser's console now and the configuration is read either way. The
+Application and Targeting tabs also say which request failed and with what, where they used to point
+to the server's log for a refused request or a script that never came, which that log says nothing
+about. The function that says it is written in both tabs on purpose: a module they would share may be
+what did not load. Each failure was played in the browser on Jellyfin 12.4.0 and 10.11.11. This does
+not claim to fix #322, whose cause is not known.
+
+## 2026-12-22, a start killed while migrating no longer blocks the next ones
+
+#333, for #329. EF Core holds a row in `__EFMigrationsLock` while it migrates, on every start, even
+with nothing to migrate, and waits without a limit for a row that is already there. SQLite does not
+drop it with the process, so one kill at the wrong moment left Jellyfin waiting in the plugin's
+constructor for good. `PluginDatabase` deletes the row before it migrates. The row does not say who
+wrote it, so two servers started together on one data folder could each take the other's away: that
+case is accepted, since waiting instead would bring the hang back. Seen with the row put in by hand:
+the released plugin never finished starting on 10.11.11, 12.4.0 and 13.0.0, and this one did on all
+three. The reporter has not confirmed it yet.
+
+## 2026-12-22, the title check and the conflict label run again
+
+#335. GitHub blocks `pull_request_target` on public repositories by default, so both workflows had
+ended in `startup_failure` since 2 December with no red check to say so. The title check runs on
+`pull_request`, with a token that only reads, and no longer comments: what is wrong is in the check.
+The conflict label follows it through `workflow_run`, from `develop`, and a daily run labels the pull
+requests GitHub starts no check for because they already conflict. A test refuses
+`pull_request_target` from now on.
+
+#336 changes a test only: the stand-in for `gh` started one `cat` per release it holds, and a test
+that gives it a hundred ran past its 5 seconds on a busy machine.
+
+## 2026-12-22, the player gestures master switch
+
+#306, by @SaiBarathR. `enablePlayerGestures` is the switch over every player gesture that
+streamyfin#2440 adds to the app. It is declared ahead of the app, like the next episodes keys:
+`DeclaredAheadOfTheApp` names the pull request, the description says that no released app reads it
+yet, and it ships no default. The six gestures do not depend on it in the form, since greying them
+out under a switch no released app reads would mislead an administrator. Once #2440 lands on the
+app's develop, the parity tests ask for that entry to go.
+
+## 2026-12-10, the Chromecast quality can be locked
+
+#320. `remotePlaybackQuality` holds the quality a cast plays at by kind of receiver, by receiver, and
+the receivers a device knows. Only `byKind.cast` is declared, as the other two belong to one device
+and a lock would freeze its own list. The app applies it only when it is locked (streamyfin#2580),
+and its description says so. The dashboard has no control for the object, so its row points to the
+Yaml tab. On Jellyfin 10.11.11, a standard account was served the locked `4 Mb/s`, where the save was
+refused before.
+
+## 2026-12-10, the audiobook settings
+
+#325, for #324. The five settings of the app's audiobook player (streamyfin#2532) are declared
+without a default, in an Audiobooks section after Music, with the ends of the app's own lists as
+bounds. On Jellyfin 12.4.0 a standard account was served the five locked values, where saving one was
+refused before. A locked speed does not close the player's own speed menu: a speed picked there plays
+and is not kept, which is the app's side.
+
 ## 2026-11-26, 0.70.1.0 released
 
 develop's head, 643692f, went to main as a fast-forward, with no merge commit, so main's tree was
