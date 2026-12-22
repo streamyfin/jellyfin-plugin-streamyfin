@@ -18,8 +18,9 @@ public class SessionStartEvent(
     ILoggerFactory loggerFactory,
     LocalizationHelper localization,
     IServerApplicationHost applicationHost,
-    NotificationHelper notificationHelper
-) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper), IEventConsumer<SessionStartedEventArgs>
+    NotificationHelper notificationHelper,
+    TimeProvider? time = null
+) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper, time), IEventConsumer<SessionStartedEventArgs>
 {
     /// <inheritdoc />
     public async Task OnEvent(SessionStartedEventArgs? eventArgs)

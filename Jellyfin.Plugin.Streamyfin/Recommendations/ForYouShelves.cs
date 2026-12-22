@@ -40,24 +40,15 @@ public sealed class ForYouShelves
 
     private readonly ConcurrentDictionary<(Guid User, string Asking), Lazy<Shelf>> _shelves = new();
     private readonly ConcurrentDictionary<Guid, List<Guid>> _started = new();
-    private readonly Func<DateTime> _now;
+    private readonly TimeProvider _time;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ForYouShelves"/> class.
     /// </summary>
-    public ForYouShelves()
-        : this(() => DateTime.UtcNow)
+    /// <param name="time">The clock a shelf goes stale on. The system's unless a test says otherwise.</param>
+    public ForYouShelves(TimeProvider? time = null)
     {
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ForYouShelves"/> class with its own
-    /// idea of the time, which is what makes going stale testable.
-    /// </summary>
-    /// <param name="now">What time it is.</param>
-    public ForYouShelves(Func<DateTime> now)
-    {
-        _now = now;
+        _time = time ?? TimeProvider.System;
     }
 
     /// <summary>
@@ -93,7 +84,7 @@ public sealed class ForYouShelves
             // Lazy rather than the value itself, so that several requests arriving together
             // wait on one build instead of each starting their own. The app asks for the
             // row and its first page at once, which is exactly that case.
-            var wanted = new Lazy<Shelf>(() => new Shelf(_now(), build()));
+            var wanted = new Lazy<Shelf>(() => new Shelf(_time.GetUtcNow().UtcDateTime, build()));
             var standing = _shelves.GetOrAdd(key, wanted);
 
             Shelf shelf;
@@ -111,7 +102,7 @@ public sealed class ForYouShelves
                 throw;
             }
 
-            if (_now() - shelf.Built <= KeptFor)
+            if (_time.GetUtcNow().UtcDateTime - shelf.Built <= KeptFor)
             {
                 return shelf.Items;
             }
@@ -196,7 +187,7 @@ public sealed class ForYouShelves
 
     private void Sweep()
     {
-        var now = _now();
+        var now = _time.GetUtcNow().UtcDateTime;
 
         foreach (var (key, shelf) in _shelves)
         {

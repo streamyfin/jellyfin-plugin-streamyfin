@@ -29,12 +29,6 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
     private readonly long _origin = time.GetTimestamp();
     private TimeSpan _nextSweep;
 
-    /// <summary>Initializes a new instance of the <see cref="ToldMovies"/> class, on the server's clock and files.</summary>
-    internal ToldMovies()
-        : this(TimeProvider.System, Path.Exists)
-    {
-    }
-
     /// <summary>Notes who a message about a movie goes to.</summary>
     /// <param name="movie">The movie.</param>
     /// <param name="people">Who it goes to, by their Jellyfin user id.</param>

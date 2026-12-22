@@ -76,8 +76,8 @@ public class AwaitedTitlesServiceTests
         var movie = new Movie { Id = Guid.NewGuid() };
         var announcer = await Started(() => [movie.Id]);
 
-        Assert.Same(movie, announcer.SettledBy(movie, DateTime.UtcNow));
-        Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }, DateTime.UtcNow));
+        Assert.Same(movie, announcer.SettledBy(movie));
+        Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }));
     }
 
     /// <summary>
@@ -91,8 +91,8 @@ public class AwaitedTitlesServiceTests
         var empty = Identified();
         var announcer = await Started(() => [], () => [show.Id, empty.Id], show.Id);
 
-        Assert.Same(show, announcer.SettledBy(show, DateTime.UtcNow));
-        Assert.Null(announcer.SettledBy(empty, DateTime.UtcNow));
+        Assert.Same(show, announcer.SettledBy(show));
+        Assert.Null(announcer.SettledBy(empty));
     }
 
     /// <summary>
@@ -111,11 +111,11 @@ public class AwaitedTitlesServiceTests
 
         // An episode's own update says that its show has one.
         var episode = new Episode { Id = Guid.NewGuid(), SeriesId = show.Id };
-        Assert.Same(show, MediaNotificationTests.WithLibrary([show], () => announcer.SettledBy(episode, DateTime.UtcNow)));
+        Assert.Same(show, MediaNotificationTests.WithLibrary([show], () => announcer.SettledBy(episode)));
         Assert.Equal(2, asked);
 
         // Nor is it asked while the id has not come: a refresh updates every show.
-        Assert.Null(announcer.SettledBy(show, DateTime.UtcNow));
+        Assert.Null(announcer.SettledBy(show));
         Assert.Equal(2, asked);
     }
 
@@ -138,7 +138,7 @@ public class AwaitedTitlesServiceTests
         });
         reading = true;
 
-        Assert.Same(show, announcer.SettledBy(show, DateTime.UtcNow));
+        Assert.Same(show, announcer.SettledBy(show));
     }
 
     /// <summary>
@@ -151,7 +151,7 @@ public class AwaitedTitlesServiceTests
         var movie = new Movie { Id = Guid.NewGuid() };
         var announcer = await Started(() => [movie.Id], () => throw new InvalidOperationException("no shows"));
 
-        Assert.Same(movie, announcer.SettledBy(movie, DateTime.UtcNow));
+        Assert.Same(movie, announcer.SettledBy(movie));
     }
 
     /// <summary>
@@ -163,7 +163,7 @@ public class AwaitedTitlesServiceTests
     {
         var announcer = await Started(() => throw new InvalidOperationException("no library"));
 
-        Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }, DateTime.UtcNow));
+        Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }));
     }
 
     // A show whose id has just come.

@@ -31,6 +31,7 @@ public class PluginDatabase
     private const string FileName = "streamyfin.db";
 
     private readonly ILogger<PluginDatabase>? _logger;
+    private readonly TimeProvider _time;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PluginDatabase"/> class, applying
@@ -38,11 +39,13 @@ public class PluginDatabase
     /// </summary>
     /// <param name="path">Directory the database lives in.</param>
     /// <param name="logger">Optional logger.</param>
-    public PluginDatabase(string path, ILogger<PluginDatabase>? logger = null)
+    /// <param name="time">The clock rows are stamped with. The system's unless a test says otherwise.</param>
+    public PluginDatabase(string path, ILogger<PluginDatabase>? logger = null, TimeProvider? time = null)
     {
         ArgumentNullException.ThrowIfNull(path);
 
         _logger = logger;
+        _time = time ?? TimeProvider.System;
         Directory.CreateDirectory(path);
         DbFilePath = Path.Combine(path, FileName);
         LegacyDbFilePath = Path.Combine(path, LegacyFileName);
@@ -197,7 +200,7 @@ public class PluginDatabase
         // Stamped once the write lock is held rather than before waiting for it. A
         // registration that waited stamped itself with the moment it started, and the
         // pruning of a push sent in between then took it for the device that push went to.
-        var timestamp = DateTime.UtcNow.ToFileTime();
+        var timestamp = _time.GetUtcNow().ToFileTime();
 
         // A row carrying no token is nobody's installation, so it neither takes the others
         // with it nor is taken by them. The route refuses such a registration; this is for
@@ -556,7 +559,7 @@ public class PluginDatabase
         context.ImportMarkers.Add(new ImportMarker
         {
             Name = ImportMarker.LegacyGlobalConfig,
-            ImportedAt = DateTimeOffset.UtcNow,
+            ImportedAt = _time.GetUtcNow(),
             RowsImported = 1
         });
 
@@ -590,7 +593,7 @@ public class PluginDatabase
         context.ImportMarkers.Add(new ImportMarker
         {
             Name = name,
-            ImportedAt = DateTimeOffset.UtcNow,
+            ImportedAt = _time.GetUtcNow(),
             RowsImported = 0
         });
         context.SaveChanges();
@@ -1040,7 +1043,7 @@ public class PluginDatabase
     /// <param name="existing">Their row as read under the lock, or <c>null</c>.</param>
     /// <param name="userId">The Jellyfin user id.</param>
     /// <param name="preferences">Their choices.</param>
-    private static void Store(
+    private void Store(
         StreamyfinDbContext context,
         NotificationPreferencesRow? existing,
         Guid userId,
@@ -1053,13 +1056,13 @@ public class PluginDatabase
             {
                 UserId = userId,
                 PreferencesJson = json,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = _time.GetUtcNow().UtcDateTime
             });
         }
         else
         {
             existing.PreferencesJson = json;
-            existing.UpdatedAt = DateTime.UtcNow;
+            existing.UpdatedAt = _time.GetUtcNow().UtcDateTime;
         }
 
         context.SaveChanges();
@@ -1083,7 +1086,7 @@ public class PluginDatabase
             {
                 UserId = userId,
                 PreferencesJson = NotificationPreferences.Write(mine),
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = _time.GetUtcNow().UtcDateTime
             });
         }
 
@@ -1387,7 +1390,7 @@ public class PluginDatabase
         using var transaction = context.Database.BeginTransaction();
 
         var announce = new List<AwaitedTitle>();
-        var now = DateTime.UtcNow;
+        var now = _time.GetUtcNow().UtcDateTime;
 
         foreach (var row in which(context.AwaitedTitles).ToList())
         {
@@ -1465,7 +1468,7 @@ public class PluginDatabase
             context.ImportMarkers.Add(new ImportMarker
             {
                 Name = ImportMarker.LegacyDeviceTokens,
-                ImportedAt = DateTimeOffset.UtcNow,
+                ImportedAt = _time.GetUtcNow(),
                 RowsImported = fresh.Count
             });
             context.SaveChanges();
@@ -1648,12 +1651,12 @@ public class PluginDatabase
         }
     }
 
-    private static void MarkImported(StreamyfinDbContext context, int rows)
+    private void MarkImported(StreamyfinDbContext context, int rows)
     {
         context.ImportMarkers.Add(new ImportMarker
         {
             Name = ImportMarker.LegacyDeviceTokens,
-            ImportedAt = DateTimeOffset.UtcNow,
+            ImportedAt = _time.GetUtcNow(),
             RowsImported = rows
         });
         context.SaveChanges();

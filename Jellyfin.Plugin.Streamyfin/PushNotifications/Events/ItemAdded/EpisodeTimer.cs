@@ -10,7 +10,7 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// notification names them all.
 /// </summary>
 /// <remarks>
-/// The callback runs on a <see cref="Timer"/>, where an exception nobody catches ends the whole
+/// The callback runs on a <see cref="ITimer"/>, where an exception nobody catches ends the whole
 /// server's process, so it is caught here and handed to <c>failed</c>. The episodes are read by
 /// the callback while the library scan may still be adding to them, so both go through a lock,
 /// and once the callback has them the batch takes no other.
@@ -29,12 +29,15 @@ public class EpisodeTimer
     /// <param name="episodes">The episodes to start from.</param>
     /// <param name="callback">What to do once no episode arrived for a minute.</param>
     /// <param name="failed">What to do with an exception the callback throws.</param>
-    public EpisodeTimer(List<Episode> episodes, TimerCallback callback, Action<Exception> failed)
+    /// <param name="time">The clock the minute is counted on.</param>
+    public EpisodeTimer(List<Episode> episodes, TimerCallback callback, Action<Exception> failed, TimeProvider? time = null)
     {
         _episodes = episodes;
         _callback = callback;
         _failed = failed;
-        Timer = new Timer(Fire, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        time ??= TimeProvider.System;
+        Began = time.GetUtcNow().UtcDateTime;
+        Timer = time.CreateTimer(Fire, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
     }
 
     /// <summary>
@@ -44,13 +47,13 @@ public class EpisodeTimer
     internal static readonly TimeSpan Gathers = TimeSpan.FromSeconds(60);
 
     // Held the way it always was: it fires once, and goes with the countdown.
-    private Timer Timer { get; }
+    private ITimer Timer { get; }
 
     /// <summary>
     /// Gets when the run of episodes this batch came in began, which says which awaited title
     /// messages were about this arrival (#289).
     /// </summary>
-    public DateTime Began { get; init; } = DateTime.UtcNow;
+    public DateTime Began { get; init; }
 
     /// <summary>
     /// Adds an episode, or replaces the one with its id, and starts the minute again.

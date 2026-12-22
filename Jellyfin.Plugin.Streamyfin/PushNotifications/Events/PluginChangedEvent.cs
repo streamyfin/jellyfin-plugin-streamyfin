@@ -23,8 +23,9 @@ public class PluginChangedEvent(
     ILoggerFactory loggerFactory,
     LocalizationHelper localization,
     IServerApplicationHost applicationHost,
-    NotificationHelper notificationHelper
-) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper),
+    NotificationHelper notificationHelper,
+    TimeProvider? time = null
+) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper, time),
     IEventConsumer<PluginInstalledEventArgs>,
     IEventConsumer<PluginUpdatedEventArgs>,
     IEventConsumer<PluginUninstalledEventArgs>

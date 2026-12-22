@@ -24,8 +24,9 @@ public class SignInFailedEvent(
     ILoggerFactory loggerFactory,
     LocalizationHelper localization,
     IServerApplicationHost applicationHost,
-    NotificationHelper notificationHelper
-) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper), IEventConsumer<AuthenticationRequestEventArgs>
+    NotificationHelper notificationHelper,
+    TimeProvider? time = null
+) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper, time), IEventConsumer<AuthenticationRequestEventArgs>
 {
     /// <inheritdoc />
     public Task OnEvent(AuthenticationRequestEventArgs? eventArgs) =>

@@ -26,8 +26,7 @@ public class ForYouShelvesTests
     [Fact]
     public void TheSameShelfIsBuiltOnce()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
         var built = 0;
 
         List<Guid> Build()
@@ -49,8 +48,7 @@ public class ForYouShelvesTests
     [Fact]
     public void EverybodyHasTheirOwn()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
 
         var hers = shelves.For(Alice, () => [Alice]);
         var his = shelves.For(Bob, () => [Bob]);
@@ -66,8 +64,8 @@ public class ForYouShelvesTests
     [Fact]
     public void ItGoesStale()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var clock = new TestClock();
+        var shelves = new ForYouShelves(clock);
         var built = 0;
 
         List<Guid> Build()
@@ -77,7 +75,7 @@ public class ForYouShelvesTests
         }
 
         shelves.For(Alice, Build);
-        now += ForYouShelves.KeptFor + TimeSpan.FromSeconds(1);
+        clock.Advance(ForYouShelves.KeptFor + TimeSpan.FromSeconds(1));
         shelves.For(Alice, Build);
 
         Assert.Equal(2, built);
@@ -90,8 +88,7 @@ public class ForYouShelvesTests
     [Fact]
     public void AShelfCanBeThrownAway()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
         var built = 0;
 
         List<Guid> Build()
@@ -114,8 +111,7 @@ public class ForYouShelvesTests
     [Fact]
     public async Task TwoRequestsAtOnceBuildOneShelf()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
         var built = 0;
 
         List<Guid> Build()
@@ -140,8 +136,7 @@ public class ForYouShelvesTests
     [Fact]
     public void AskedForDifferentlyIsADifferentShelf()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
 
         var few = shelves.For(Alice, () => [Alice], "seeds=3");
         var many = shelves.For(Alice, () => [Bob], "seeds=30");
@@ -157,8 +152,7 @@ public class ForYouShelvesTests
     [Fact]
     public void ThrowingOneAwayThrowsAwayEveryWayItWasAskedFor()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
         var built = 0;
 
         List<Guid> Build()
@@ -184,8 +178,7 @@ public class ForYouShelvesTests
     [Fact]
     public void AFailedBuildIsNotKept()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var shelves = new ForYouShelves(new TestClock());
         var tries = 0;
 
         List<Guid> Build()
@@ -212,15 +205,15 @@ public class ForYouShelvesTests
     [Fact]
     public void ShelvesNobodyAsksForAgainAreDropped()
     {
-        var now = DateTime.UtcNow;
-        var shelves = new ForYouShelves(() => now);
+        var clock = new TestClock();
+        var shelves = new ForYouShelves(clock);
 
         shelves.For(Alice, () => [Alice]);
         shelves.For(Bob, () => [Bob]);
 
         Assert.Equal(2, shelves.Standing);
 
-        now += ForYouShelves.KeptFor + TimeSpan.FromSeconds(1);
+        clock.Advance(ForYouShelves.KeptFor + TimeSpan.FromSeconds(1));
 
         shelves.For(Alice, () => [Alice]);
 
@@ -235,7 +228,7 @@ public class ForYouShelvesTests
     [Fact]
     public void WhatWasJustStartedIsRemembered()
     {
-        var shelves = new ForYouShelves(() => DateTime.UtcNow);
+        var shelves = new ForYouShelves(new TestClock());
         var film = Guid.NewGuid();
         var another = Guid.NewGuid();
 
@@ -256,7 +249,7 @@ public class ForYouShelvesTests
     [Fact]
     public void OnlyTheLastFewStartsAreKept()
     {
-        var shelves = new ForYouShelves(() => DateTime.UtcNow);
+        var shelves = new ForYouShelves(new TestClock());
         var films = Enumerable.Range(0, ForYouShelves.StartsKept + 2).Select(_ => Guid.NewGuid()).ToList();
 
         foreach (var film in films)

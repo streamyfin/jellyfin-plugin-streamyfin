@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -31,8 +32,8 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
     private readonly IdentifiedTitles _identified;
     private readonly ArrivalDelay _arrivals;
     private readonly ShowRuns _runs = new(EpisodeTimer.Gathers);
-    private readonly Replacements _replacements = new(TimeProvider.System);
-    private readonly ToldMovies _told = new();
+    private readonly Replacements _replacements;
+    private readonly ToldMovies _told;
 
     public ItemAddedService(ILibraryManager libraryManager,
         ILoggerFactory loggerFactory,
@@ -40,16 +41,19 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         IServerApplicationHost applicationHost,
         NotificationHelper notificationHelper,
         IUserDataManager userData,
-        AwaitedTitleAnnouncer announcer
-    ) : base(loggerFactory, localization, applicationHost, notificationHelper)
+        AwaitedTitleAnnouncer announcer,
+        TimeProvider? time = null
+    ) : base(loggerFactory, localization, applicationHost, notificationHelper, time)
     {
         _libraryManager = libraryManager;
         _watching = new LibraryShowWatching(libraryManager, userData);
         _seasonItems = new ConcurrentDictionary<Guid, EpisodeTimer>();
         _announcer = announcer;
-        _arrivals = new ArrivalDelay(TimeProvider.System, e => _logger.LogError(e, "Could not send a movie message"));
+        _replacements = new Replacements(_time);
+        _told = new ToldMovies(_time, Path.Exists);
+        _arrivals = new ArrivalDelay(_time, e => _logger.LogError(e, "Could not send a movie message"));
         _identified = new IdentifiedTitles(
-            TimeProvider.System,
+            _time,
             failed: e => _logger.LogError(e, "Could not send a new item message"),
             // Both the movie delay and a show's batch may read a copy from before identification.
             remember: title => title is Movie or Series);
@@ -125,7 +129,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         try
         {
             return _notificationHelper.Wants(NotificationEvents.AwaitedTitle, Config?.notifications?.AwaitedTitle)
-                && StreamyfinPlugin.Instance?.Database.MayLeaveSomebodyOut(mediaType, DateTime.UtcNow - CopiesWithin()) == true
+                && StreamyfinPlugin.Instance?.Database.MayLeaveSomebodyOut(mediaType, _time.GetUtcNow().UtcDateTime - CopiesWithin()) == true
                     ? wait
                     : TimeSpan.Zero;
         }
@@ -307,7 +311,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                     return;
                 }
 
-                var added = DateTime.UtcNow;
+                var added = _time.GetUtcNow().UtcDateTime;
                 _arrivals.Add(() => Announce(movie.Id, added, library));
                 break;
             case Episode episode:
@@ -322,7 +326,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
                 // Counted before the batch: a season the scan reaches minutes into a show's
                 // arrival still belongs to it (#289).
-                var began = _runs.Add(episode.FindSeriesId(), DateTime.UtcNow);
+                var began = _runs.Add(episode.FindSeriesId(), _time.GetUtcNow().UtcDateTime);
 
                 EpisodeTimer countdown;
                 do
@@ -331,7 +335,8 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                         episodes: [],
                         callback: _ => Gathered(seasonId, stopping: false),
                         // On the timer's thread, where an exception nobody catches stops the server.
-                        failed: e => _logger.LogError(e, "Could not announce the episodes added to season {Season}", seasonId))
+                        failed: e => _logger.LogError(e, "Could not announce the episodes added to season {Season}", seasonId),
+                        time: _time)
                     {
                         Began = began
                     });
@@ -411,7 +416,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         var within = CopiesWithin();
         var awaited = _announcer.Settle(movie, ToldSince(added), within);
         var canOpen = NotificationHelper.CanOpenEvery([there]);
-        var sinceAdded = DateTime.UtcNow - added;
+        var sinceAdded = _time.GetUtcNow().UtcDateTime - added;
         // The same movie added again says nothing new to who was told of it; a new file does
         // (#308).
         bool Knows(Guid person) => _told.Knows(about, person, within, sinceAdded > TimeSpan.Zero ? sinceAdded : TimeSpan.Zero);
@@ -529,7 +534,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             return Task.CompletedTask;
         }
 
-        _runs.Forget(DateTime.UtcNow);
+        _runs.Forget(_time.GetUtcNow().UtcDateTime);
 
         // Closed, since the scan may still be adding to the countdown.
         var episodes = countdown.Close();
