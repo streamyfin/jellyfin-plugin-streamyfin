@@ -43,10 +43,36 @@ app, so it shows there once the app carries one.
 ## A new title's name
 
 Until its metadata names it, Jellyfin names a new movie or show after its folder, with the year
-and the ids Radarr or Sonarr write there: "Nosferatu (1922) [tmdbid-653]". A new item message
-usually goes before that, so it leaves out the ids Jellyfin reads in a folder name, and gives a
-year the name carries in brackets once, in the year's place: "Nosferatu (1922)". The rest of the
-name stays as the folder has it.
+and the ids Radarr or Sonarr write there: "Nosferatu (1922) [tmdbid-653]". The metadata usually
+comes within seconds, and a new item message goes a minute after its movie, or the last episode of
+a batch, arrived, so it carries the name and the poster the library shows. When Jellyfin is late, with many titles added at once
+or a metadata provider out of reach, the message of a title added in the last two hours waits for
+the metadata, a minute more at most: "Wait for the title's metadata" on the Item added card sets
+another wait, up to ten minutes, and 0 does not wait. A title that was already in the library
+never waits: a new batch of episodes of a show Jellyfin already has goes after its minute.
+
+A message that goes before the metadata keeps the folder's name. It leaves out the ids Jellyfin
+reads in a folder name, and gives a year the name carries in brackets once, in the year's place:
+"Nosferatu (1922)". The rest of the name stays as the folder has it.
+
+## Accounts with parental control
+
+An account with parental control, a maximum rating, blocked or allowed tags, or unrated items
+blocked, only gets the new item message of a title it may open, and Jellyfin cannot tell before
+the title's metadata brings its rating and its tags. So when a new title's message goes before the metadata,
+it goes to everyone else, and those accounts are told once the metadata came, if they may open
+the title. They wait ten minutes at most: "Wait for the title's id or rating" on the Item added
+card sets another wait, up to an hour, and "Wait for the title's metadata" counts instead when it
+is the longer of the two. If the metadata does not come in that time, they are not
+told about that title, and a line in the server's log says so. With 0 their message is not held
+back: it goes with everyone's, decided on what Jellyfin knows then.
+
+In an import larger than Jellyfin can describe within that wait, such an account is told about
+the first titles only. A title a metadata provider failed on and no other provider rated counts
+as never described.
+
+The awaited title message does not wait for the rating: it goes once Jellyfin knows the title's
+id, which a folder name can give before the metadata does.
 
 ## A file that replaces another
 
@@ -247,15 +273,19 @@ still gets its updated message. The plugin keeps who was told in memory, until t
 While the message may leave somebody out, a person waiting for a title of its kind, one a pause
 holds back, or one told about such a title within that window, a new movie's message waits until
 Jellyfin knows the movie's TMDB or TVDB id, which is what tells who waited for it, and a batch of
-episodes of a new show waits for the show's id the same way. It goes as soon as the id comes, or
-as soon as Jellyfin's metadata came without one, ten minutes at most: "Wait for the title's id" on
-the Item added card sets another wait, up to an hour, and 0 does not wait for it. Jellyfin brings a
-new title's metadata in a walk over its whole library, so on a large one that can take minutes, and a
-refresh a metadata provider failed waits the whole wait. Everywhere else the message does not wait
-for an id. A message still waiting, and a batch of episodes still gathering, go out as the
-server stops. A batch counts the episodes still in the library when it goes. A message that goes
-without the id cannot tell who waited for the title, so it reaches them too, and their own still
-comes with the id, also after a restart.
+episodes of a new show waits for the show's id the same way. It goes as soon as Jellyfin's
+metadata came, with or without an id, ten minutes at most: "Wait for the title's id or rating" on
+the Item added card sets another wait, up to an hour, and 0 does not wait for it. Once the title
+has its id, the message waits no longer than "Wait for the title's metadata" says. Jellyfin
+brings the metadata of new titles a few at a time, one at a time on a small server, so the last
+titles of a large import can wait minutes for theirs, and a title a metadata provider failed on,
+left without a rating, waits the whole wait. Everywhere else the message does not wait for an
+id. A message still waiting, and a batch of episodes still gathering, go out as the server stops.
+When the metadata has not come, the accounts with parental control are left out, unless the wait
+for the id or rating is 0. A batch counts
+the episodes still in the library when it goes. A message that goes without the id cannot tell
+who waited for the title, so it reaches them too, and their own still comes with the id, also
+after a restart.
 
 If Expo turns an awaited title message away as too many, or the server cannot reach Expo, the
 scheduled task "Streamyfin awaited titles" sends it again at its next run, every 15 minutes. One

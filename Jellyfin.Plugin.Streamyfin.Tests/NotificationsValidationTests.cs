@@ -84,6 +84,35 @@ public class NotificationsValidationTests
     }
 
     /// <summary>
+    /// The wait for a title's metadata is held to its bounds, nothing to ten minutes, and named
+    /// by its key when it is refused.
+    /// </summary>
+    /// <param name="seconds">The wait.</param>
+    /// <param name="refused">Whether it is refused.</param>
+    [Theory]
+    [InlineData(0d, false)]
+    [InlineData(600d, false)]
+    [InlineData(-1d, true)]
+    [InlineData(601d, true)]
+    [InlineData(double.NaN, true)]
+    public void TheWaitForATitlesMetadataIsHeldToItsBounds(double seconds, bool refused)
+    {
+        var notifications = new Notifications
+        {
+            ItemAdded = new ItemAddedNotificationConfiguration { WaitForTitleMetadata = seconds }
+        };
+
+        var problem = NotificationsValidation.Check(notifications);
+
+        Assert.Equal(refused, problem is not null);
+        if (refused)
+        {
+            Assert.Contains("itemAdded.waitForTitleMetadata", problem!, System.StringComparison.Ordinal);
+            Assert.Contains("from 0 to 600", problem!, System.StringComparison.Ordinal);
+        }
+    }
+
+    /// <summary>
     /// How long a copy of a title leaves out the people told about it is held to its bounds the
     /// same way, read from the property the page reads them from.
     /// </summary>

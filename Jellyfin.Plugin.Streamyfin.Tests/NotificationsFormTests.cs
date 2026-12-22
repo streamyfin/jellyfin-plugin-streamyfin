@@ -164,11 +164,32 @@ public class NotificationsFormTests
     {
         var wait = Field("itemAdded.waitForTitleId");
 
+        Assert.Equal("Wait for the title's id or rating", wait.Title);
+        Assert.Contains("parental control", wait.Description, System.StringComparison.Ordinal);
         Assert.Equal("Item added", wait.Category);
         Assert.Equal(SettingsControl.Number, wait.Control);
         Assert.Equal(0, wait.Minimum);
         Assert.Equal(3600, wait.Maximum);
         Assert.Equal(600, wait.ServerDefault);
+        Assert.Null(wait.DependsOn);
+    }
+
+    /// <summary>
+    /// The wait for a title's metadata is a number of seconds on the item added card, from nothing
+    /// to ten minutes, a minute when left empty, and offered with the server's switch off too
+    /// (#299).
+    /// </summary>
+    [Fact]
+    public void TheWaitForATitlesMetadataIsOfferedOnTheItemAddedCard()
+    {
+        var wait = Field("itemAdded.waitForTitleMetadata");
+
+        Assert.Equal("Wait for the title's metadata", wait.Title);
+        Assert.Equal("Item added", wait.Category);
+        Assert.Equal(SettingsControl.Number, wait.Control);
+        Assert.Equal(0, wait.Minimum);
+        Assert.Equal(600, wait.Maximum);
+        Assert.Equal(60, wait.ServerDefault);
         Assert.Null(wait.DependsOn);
     }
 
@@ -236,7 +257,7 @@ public class NotificationsFormTests
             .ToArray();
 
         Assert.Equal(
-            new[] { "itemAdded.enabled", "itemAdded.enabledLibraries", "itemAdded.waitForTitleId", "itemAdded.copiesWithin" },
+            new[] { "itemAdded.enabled", "itemAdded.enabledLibraries", "itemAdded.waitForTitleMetadata", "itemAdded.waitForTitleId", "itemAdded.copiesWithin" },
             itemAdded);
     }
 

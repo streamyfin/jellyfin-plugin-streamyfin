@@ -265,7 +265,7 @@ public class AwaitedTitleAnnouncer
     /// item message about it leaves out (#289).
     /// </summary>
     /// <param name="title">
-    /// The movie or the show the message is about, as the update that brought its ids left it.
+    /// The movie or the show the message is about, as Jellyfin's database has it.
     /// </param>
     /// <param name="since">When the message's arrival began, a little before.</param>
     /// <param name="copiesWithin">How long a copy of the title leaves out the people told about it.</param>
