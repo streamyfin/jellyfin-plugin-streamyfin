@@ -112,6 +112,51 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # Whether each zip still finds, on every Jellyfin it is offered to, all it calls there. A
+  # server that moves from 10.11 to 12 keeps the jf11 build until the next release, and twice
+  # that build called something 12 had changed, which no test saw (#241, #288).
+  abi:
+    name: runs on Jellyfin ${{ matrix.jellyfin }}
+    needs: build
+    runs-on: ubuntu-latest
+    # The next line moves under our feet: what it breaks is worth seeing, not worth a red
+    # pull request.
+    continue-on-error: ${{ matrix.jellyfin == 'unstable' }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { jellyfin: 10.11.9, dotnet: 9.0.x, target: jf11, builds: jf11 }
+          - { jellyfin: "10.11", dotnet: 9.0.x, target: jf11, builds: jf11 }
+          - { jellyfin: "12.0", dotnet: 10.0.x, target: jf12, builds: jf11 jf12 }
+          - { jellyfin: "12", dotnet: 10.0.x, target: jf12, builds: jf11 jf12 }
+          - { jellyfin: unstable, dotnet: 10.0.x, target: jf12, builds: jf11 jf12 }
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: builds
+
+      - name: Take Jellyfin out of its image
+        run: docker cp "$(docker create jellyfin/jellyfin:${{ matrix.jellyfin }}):/jellyfin" jellyfin
+
+      - name: Compile every method against it
+        run: |
+          failed=0
+          for build in ${{ matrix.builds }}; do
+            echo "== $build"
+            dotnet run --project scripts/abi-check -c Release -p:JellyfinTarget=${{ matrix.target }} -- \
+              "builds/Jellyfin.Plugin.Streamyfin-$build" jellyfin || failed=1
+          done
+          exit $failed
+
   # A reviewer who wants to try a pull request should not have to build it, and should not
   # have to open the run to learn whether there is anything to download yet. The comment
   # carries a row per Jellyfin line: where its build is, and the file once it exists.
