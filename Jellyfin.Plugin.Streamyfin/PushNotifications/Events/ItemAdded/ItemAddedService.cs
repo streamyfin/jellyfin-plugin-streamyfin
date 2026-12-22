@@ -396,6 +396,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                 bool? updated = null;
                 return _held.Add(
                     movieId,
+                    episodes: [],
                     WaitForTitleMetadata(settings?.WaitForTitleMetadata),
                     WaitForTitleId(settings?.WaitForTitleId),
                     mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Movie, title),
@@ -468,11 +469,11 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         }
     }
 
-    // An update can bring the metadata a held message waits for: the queue looks again. Only a
-    // movie's or a show's: a scan updates every item it touches, and messages wait on those.
+    // An update can bring the metadata a held message waits for: the queue looks again. Only for
+    // what messages wait on: a scan updates every item it touches.
     private void ItemUpdatedHandler(object? sender, ItemChangeEventArgs itemChangeEventArgs)
     {
-        if (itemChangeEventArgs.Item is Movie or Series)
+        if (itemChangeEventArgs.Item is Movie or Series or Episode)
         {
             _held.Updated(itemChangeEventArgs.Item.Id);
         }
@@ -587,6 +588,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
         return _held.Add(
             series.Id,
+            episodes: ids,
             WaitForTitleMetadata(settings?.WaitForTitleMetadata),
             WaitForTitleId(settings?.WaitForTitleId),
             mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Tv, title),
@@ -618,8 +620,9 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             return Task.CompletedTask;
         }
 
-        // The episodes the message counts are the ones still there.
-        if (StillThere(season, gathered, id => _libraryManager.GetItemById(id)) is not { } still)
+        // The episodes the message counts are the ones still there, from the database like the show:
+        // the library's cache can hand back a copy from before its rating (#362).
+        if (StillThere(season, gathered, _libraryManager.RetrieveItem) is not { } still)
         {
             _logger.LogInformation("None of the {Count} episode(s) added to {Series} is in the library any more, so nothing was sent", gathered.Count, name);
             return Task.CompletedTask;
@@ -632,13 +635,24 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             _logger.LogInformation("{Gone} of the {Count} episode(s) added to {Series} are no longer in the library, so the message counts the others", gathered.Count - episodes.Count, gathered.Count, name);
         }
 
+        var counted = Counted(named.Skip(1).OfType<Episode>(), to);
+
+        if (counted.Count < episodes.Count)
+        {
+            _logger.LogInformation(
+                "The metadata of {Late} of the {Count} new episode(s) of {Series} did not come in time, so the message to the accounts with parental control leaves them out",
+                episodes.Count - counted.Count,
+                episodes.Count,
+                name);
+        }
+
         // The library for those who turned it off, the show for those who follow or muted it.
         var library = LibraryIdOf(_libraryManager.GetVirtualFolders(), first.Path);
         var subject = new NotificationSubject("itemAdded", library, series.Id);
         var awaited = _announcer.Settle(series, since, CopiesWithin());
 
         return Task.WhenAll(
-            EpisodeGroups(named.Skip(1).OfType<Episode>(), updated)
+            EpisodeGroups(counted, updated)
                 .Select(group =>
                 {
                     var items = group.ToList();
@@ -653,6 +667,17 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                         watching: _watching);
                 }));
     }
+
+    /// <summary>
+    /// The episodes a message counts: for the accounts with parental control, only the ones whose
+    /// metadata came. The others are judged by their show's rating, which can be below their own
+    /// (#362).
+    /// </summary>
+    /// <param name="episodes">The episodes still in the library.</param>
+    /// <param name="to">Who the message goes to.</param>
+    /// <returns>The episodes it may count.</returns>
+    internal static List<Episode> Counted(IEnumerable<Episode> episodes, Recipients to) =>
+        [.. to == Recipients.WithParentalControl ? episodes.Where(TitleMetadata.Came) : episodes];
 
     /// <summary>Groups the surviving episodes by whether they replaced a file.</summary>
     /// <param name="episodes">The episodes still in the library.</param>
