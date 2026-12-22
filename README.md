@@ -94,7 +94,10 @@ One URL for every supported server. The plugin is built twice, once for Jellyfin
 
 Give it the `meta.json` in step 4 even though the plugin loads without one. Jellyfin does not refuse a folder that has none: it reads the name and version out of the folder name instead. What it cannot invent is the plugin's identity, so it uses the MD5 of the folder name as the id, the server never matches that to the catalogue entry, and **the plugin never receives an update again**. The file is what keeps it updatable.
 
-1. Download the `.zip` for your Jellyfin version from [Releases](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases): `-jf11` for 10.11, `-jf12` for 12.
+1. Download the `.zip` for your Jellyfin version from [Releases](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases): `-jf11` for 10.11, `-jf12` for 12. To check that it was built here and not changed since, with the [GitHub CLI](https://cli.github.com), for any version after 0.71.0.0:
+   ```
+   gh attestation verify <the file>.zip --repo streamyfin/jellyfin-plugin-streamyfin
+   ```
 2. Create a folder named `Streamyfin_<version>` in your plugins directory:
    - **Linux**: `/var/lib/jellyfin/plugins/Streamyfin_0.70.0.0/`
    - **Windows**: `%AppData%\Jellyfin\Server\plugins\Streamyfin_0.70.0.0\`

@@ -4,12 +4,23 @@
 // there fails after a public tag, a commit on main and a release already exist.
 
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 
 const workflows = ["release.yml", "prerelease.yml"];
 
 const jobsOf = (name) => Bun.YAML.parse(readFileSync(resolve(".github/workflows", name), "utf8")).jobs;
+
+// The jobs that may sign, or store a signature. One that states no permissions has the
+// workflow's, and "write-all" is every one of them.
+const jobsThatSign = ({ permissions, jobs }) =>
+    Object.entries(jobs)
+        .filter(([, job]) => {
+            const held = job.permissions ?? permissions ?? {};
+            return held === "write-all" || held["id-token"] === "write" || held.attestations === "write";
+        })
+        .map(([id]) => id);
 
 // The Makefile reads VERSION from the environment and computes one from the commits
 // since the last tag when there is none. Once somebody types a version into the
@@ -91,6 +102,70 @@ describe.each(workflows)("%s", (name) => {
     test("a version the script refuses fails the step that computes it", () => {
         expect(steps.flatMap((step) => versionComputedInPassing(step.run ?? ""))).toEqual([]);
     });
+
+    // Whoever can sign can say anything was built here, so the job that can does nothing else:
+    // no checkout, no command, and no other job may.
+    test("only the attest job can sign, and it runs nothing of the repository", () => {
+        expect(jobsThatSign(Bun.YAML.parse(readFileSync(resolve(".github/workflows", name), "utf8")))).toEqual(["attest"]);
+        expect(jobs.attest.permissions).toEqual({ "id-token": "write", attestations: "write" });
+        expect(jobs.attest.steps.map((step) => step.uses?.split("@")[0])).toEqual(["actions/download-artifact", "actions/attest"]);
+        expect(jobs.attest.steps[1].with["subject-path"]).toBe("dist/*.zip");
+    });
+
+    test("the zips are checked against their attestation before anything is public", () => {
+        const publishing = Object.values(jobs).find((job) => job.steps.some((step) => step.name === "Tag and release"));
+        const names = publishing.steps.map((step) => step.name ?? step.uses.split("@")[0]);
+        const check = names.indexOf("Check what the zips are signed for");
+
+        expect(publishing.needs).toContain("attest");
+        expect(check).toBeGreaterThan(names.indexOf("actions/download-artifact"));
+        expect(check).toBeLessThan(names.indexOf("Tag and release"));
+    });
+});
+
+// Run for real with a stand-in for gh: one zip that does not check out stops the job, and so
+// does finding none, whichever comes first.
+describe.each(workflows)("%s, the check of the attestations", (name) => {
+    const { run } = Object.values(jobsOf(name)).flatMap((job) => job.steps).find((step) => step.name === "Check what the zips are signed for") ?? {};
+
+    const check = (zips, refused = "") => {
+        const root = mkdtempSync(join(tmpdir(), "attest-"));
+        try {
+            mkdirSync(join(root, "bin"));
+            mkdirSync(join(root, "dist"));
+            for (const zip of zips) writeFileSync(join(root, "dist", zip), zip);
+            writeFileSync(
+                join(root, "bin/gh"),
+                `#!/bin/bash\necho "$*" >> "${root}/asked"\n[ -f "$3" ] && [ "$3" != "dist/${refused}" ]\n`,
+                { mode: 0o755 },
+            );
+            const { exitCode } = Bun.spawnSync(["bash", "-e", "-c", run], {
+                cwd: root,
+                env: {
+                    PATH: `${join(root, "bin")}:/usr/bin:/bin`,
+                    GITHUB_REPOSITORY: "o/r",
+                    GITHUB_SHA: "abc",
+                    GITHUB_WORKFLOW_REF: `o/r/.github/workflows/${name}@refs/heads/main`,
+                },
+            });
+            return { exitCode, asked: readFileSync(join(root, "asked"), "utf8").trim().split("\n") };
+        } finally {
+            rmSync(root, { recursive: true, force: true });
+        }
+    };
+
+    test("asks for each zip whether this workflow built it from this commit", () => {
+        const wanted = (zip) =>
+            `attestation verify dist/${zip} --repo o/r --signer-workflow o/r/.github/workflows/${name} --source-digest abc`;
+
+        expect(check(["a.zip", "b.zip"])).toEqual({ exitCode: 0, asked: [wanted("a.zip"), wanted("b.zip")] });
+    });
+
+    test("stops on the first zip that does not check out, and on none at all", () => {
+        expect(check(["a.zip", "b.zip"], "a.zip").exitCode).not.toBe(0);
+        expect(check(["a.zip", "b.zip"], "b.zip").exitCode).not.toBe(0);
+        expect(check([]).exitCode).not.toBe(0);
+    });
 });
 
 // Both push to main, so they wait for each other in one group; a group cancels the run
@@ -106,6 +181,14 @@ test("the two workflows wait for each other, and a waiting run is never cancelle
 
 describe("the checks themselves", () => {
     const build = (step, job = {}) => ({ version: { steps: [] }, build: { needs: "version", ...job, steps: [step] } });
+
+    test("a job that may sign through the workflow's own permissions is caught", () => {
+        const own = { permissions: { contents: "read" } };
+
+        expect(jobsThatSign({ permissions: { "id-token": "write" }, jobs: { build: {}, publish: own } })).toEqual(["build"]);
+        expect(jobsThatSign({ permissions: "write-all", jobs: { build: {}, publish: own } })).toEqual(["build"]);
+        expect(jobsThatSign({ jobs: { build: { permissions: { attestations: "write" } }, publish: {} } })).toEqual(["build"]);
+    });
 
     test("a job that leaves the version to make is caught", () => {
         expect(makeStepsWithoutTheVersion(build({ name: "Build", run: "make build" }))).toEqual(["build: Build"]);

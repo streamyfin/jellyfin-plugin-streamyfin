@@ -135,9 +135,29 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
 
+  # Has GitHub sign that this workflow built these zips, so anyone can check one with
+  # `gh attestation verify` (README). It is a job of its own because whoever may sign can say
+  # so of any file: it has that right and no other, and runs nothing of the repository.
+  attest:
+    name: Attest the zips
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*.zip
+
   publish:
     name: Publish
-    needs: [version, build]
+    needs: [version, build, attest]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -170,6 +190,17 @@ jobs:
         run: |
           ls -l dist
           make print JELLYFIN_TARGET=jf12
+
+      # The way somebody who downloads one will, and before anything is public: a zip that is
+      # not the one signed stops here. The workflow and its commit are asked for too, since the
+      # repository alone would let through a zip another of its runs signed. That commit is the
+      # one this workflow runs from, on main as a rule: the one it builds is in the release's
+      # notes, and GitHub does not sign for it.
+      - name: Check what the zips are signed for
+        run: |
+          for zip in dist/*.zip; do
+            gh attestation verify "$zip" --repo "$GITHUB_REPOSITORY" --signer-workflow "${GITHUB_WORKFLOW_REF%@*}" --source-digest "$GITHUB_SHA"
+          done
 
       # Tagged `unstable-<version>` rather than `<version>`. next-version.js finds the
       # last release with `git describe --match '[0-9]*.[0-9]*'`, so a tag that looks
