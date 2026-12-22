@@ -162,6 +162,11 @@ settings:
     value: false  # Disable haptic/vibration feedback
 
   # ==================== Swipe Gesture Controls ====================
+  # For the app's coming master switch, streamyfin/streamyfin#2440: no released app reads it yet.
+  enablePlayerGestures:
+    locked: false
+    value: true  # false stops every swipe, hold, pinch and double tap in the player, whatever the switches below say
+
   enableHorizontalSwipeSkip:
     locked: false
     value: true  # Enable swipe left/right to skip
@@ -611,8 +616,8 @@ notifications:
   itemAdded:
     enabled: true
     enabledLibraries: []    # Notify when new content is added
-    waitForTitleId: 600     # While somebody waits for a title: seconds a new item waits for its TMDB or TVDB id, 0 = at once
-    copiesWithin: 3600      # A copy of a title in another library leaves out who was told about it within these seconds, 0 = never
+    waitForTitleId: 600     # While somebody waits for a title: seconds a new item waits for its TMDB or TVDB id, 0 = does not wait for it
+    copiesWithin: 3600      # A copy of a title, or a movie added twice, leaves out who was told about it within these seconds, 0 = never
     # Episodes are automatically grouped by season to reduce spam
 
   awaitedTitle:

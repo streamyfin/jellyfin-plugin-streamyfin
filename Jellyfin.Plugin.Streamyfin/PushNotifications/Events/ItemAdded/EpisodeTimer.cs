@@ -12,8 +12,8 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// <remarks>
 /// The callback runs on a <see cref="Timer"/>, where an exception nobody catches ends the whole
 /// server's process, so it is caught here and handed to <c>failed</c>. The episodes are read by
-/// the callback while the library scan may still be adding to them, so both go through a lock
-/// and the callback reads a copy.
+/// the callback while the library scan may still be adding to them, so both go through a lock,
+/// and once the callback has them the batch takes no other.
 /// </remarks>
 public class EpisodeTimer
 {
@@ -21,6 +21,7 @@ public class EpisodeTimer
     private readonly TimerCallback _callback;
     private readonly Action<Exception> _failed;
     private readonly object _gate = new();
+    private bool _closed;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EpisodeTimer"/> class.
@@ -55,12 +56,18 @@ public class EpisodeTimer
     /// Adds an episode, or replaces the one with its id, and starts the minute again.
     /// </summary>
     /// <param name="episode">The episode added.</param>
-    public void Add(Episode episode)
+    /// <returns><c>false</c> when the batch is closed: the episode belongs to the next one.</returns>
+    public bool Add(Episode episode)
     {
         ArgumentNullException.ThrowIfNull(episode);
 
         lock (_gate)
         {
+            if (_closed)
+            {
+                return false;
+            }
+
             ResetTimer();
             var index = _episodes.FindIndex(e => e.Id == episode.Id);
 
@@ -72,17 +79,26 @@ public class EpisodeTimer
             {
                 _episodes[index] = episode;
             }
+
+            return true;
         }
     }
 
     /// <summary>
-    /// The episodes gathered so far, as a copy, so reading them never races an addition.
+    /// Closes the batch: it takes no other episode and its countdown never ends again.
     /// </summary>
-    /// <returns>The episodes, in the order they arrived.</returns>
-    public IReadOnlyList<Episode> Snapshot()
+    /// <returns>The episodes, in the order they arrived; none when it was closed before.</returns>
+    public IReadOnlyList<Episode> Close()
     {
         lock (_gate)
         {
+            if (_closed)
+            {
+                return [];
+            }
+
+            _closed = true;
+            Timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
             return [.. _episodes];
         }
     }

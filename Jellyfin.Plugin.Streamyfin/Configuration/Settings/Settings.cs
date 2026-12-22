@@ -545,6 +545,16 @@ public class Settings
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<OrientationLock>? defaultVideoOrientation { get; set; }
     
+    // The app's master switch over every player gesture, streamyfin/streamyfin#2440.
+    // First in the Gestures group: the form draws a group in declaration order.
+    // Off, it stops every gesture whatever its own switch says, and the
+    // app keeps their values for when it is turned back on. No default until the app
+    // reads it: an unlocked one would be written into every refreshing app's settings.
+    [NotNull]
+    [Display(Name = "Player gestures", Description = "Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. No released app reads it yet")]
+    [SettingScope("Playback controls", Group = "Gestures")]
+    public Lockable<bool>? enablePlayerGestures { get; set; } // = true;
+
     [NotNull]
     [Display(Name = "Safe area in video controls", Description = "Enable or disable the safe area for video controls")]
     [SettingScope("Playback controls", Group = "Gestures")]
@@ -604,8 +614,9 @@ public class Settings
     // The app applies it only when locked (streamyfin#2580): unlocked, it would be written over
     // the receivers this device met and their own qualities, so the app ignores it. No default.
     [NotNull]
-    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Set on the Yaml tab, under byKind.cast. Read by the app 0.56 and later")]
+    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Read by the app 0.56 and later")]
     [SettingScope("Playback controls", Group = "Quality")]
+    [LockedOnly]
     public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]

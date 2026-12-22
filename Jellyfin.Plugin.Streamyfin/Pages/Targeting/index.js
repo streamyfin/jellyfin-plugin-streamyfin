@@ -10,10 +10,6 @@
 
 const url = (path) => window.ApiClient.getUrl(`streamyfin/v1/${path}`);
 
-const readJson = (path) =>
-    window.ApiClient.ajax({ type: "GET", url: url(path), contentType: "application/json" })
-        .then((response) => response.json());
-
 // What one event row says for its level: its state, and a wait the level stored before,
 // kept as it was since the tab offers none. An empty row says nothing.
 export const eventSaid = (row) => {
@@ -52,6 +48,21 @@ const send = (type, path, body) =>
         data: body === undefined ? undefined : JSON.stringify(body),
         contentType: "application/json"
     });
+
+// Why the tab did not load, in words an administrator can act on: it used to send them to the
+// server's log, which has nothing about a request that was refused or never left (#322). In
+// this file, and the same in the Application tab's, since shared.js may be what did not load.
+export const whyNotLoaded = (error) => {
+    // ApiClient rejects with the response itself.
+    if (typeof error?.status === "number") {
+        const path = error.url ? new URL(error.url).pathname : "The server";
+        return `${path} answered ${error.status}.${error.status >= 500 ? " The server log has the reason." : ""}`;
+    }
+    if (error instanceof SyntaxError) {
+        return `the browser could not read a script or an answer (${error.message}). An outdated browser does that, and so does a proxy that answers with a page of its own.`;
+    }
+    return `${error?.message ?? error}. The browser's console has more.`;
+};
 
 // Deleting a group takes everyone's membership of it with it, so it asks first. Older
 // dashboards reject a cancelled confirmation rather than resolving false, and a rejection
@@ -409,7 +420,7 @@ export default function (view) {
     };
 
     const openUser = async (userId) => {
-        const stored = await readJson(`users/${userId}/settings`);
+        const stored = await shared.readJson(`streamyfin/v1/users/${userId}/settings`);
         const user = users.find((candidate) => candidate.Id === userId);
 
         level = { kind: "user", userId, cultures: level?.cultures };
@@ -474,7 +485,7 @@ export default function (view) {
             if (await action() === false) return;
 
             const was = level.kind === "user" ? level.userId : el("sf-group-name").value.trim();
-            groups = await readJson("groups");
+            groups = await shared.readJson("streamyfin/v1/groups");
             renderScope();
 
             if (level.kind === "user") {
@@ -498,7 +509,7 @@ export default function (view) {
 
         const [form_, allGroups, allEvents, cultures] = await Promise.all([
             shared.readKept("streamyfin/v1/settings/form"),
-            readJson("groups"),
+            shared.readJson("streamyfin/v1/groups"),
             shared.readKept("streamyfin/v1/notifications/events"),
             window.ApiClient.getCultures().catch(() => []),
         ]);
@@ -571,7 +582,7 @@ export default function (view) {
 
         const failed = (error) => {
             console.error(error);
-            setStatus("The targeting screen could not be loaded. The server log has the reason.", true);
+            setStatus(`The targeting screen could not be loaded: ${whyNotLoaded(error)}`, true);
         };
 
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (loaded) => {

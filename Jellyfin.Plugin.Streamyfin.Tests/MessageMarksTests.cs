@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.models;
@@ -22,7 +23,7 @@ public class MessageMarksTests
     {
         var message = new ExpoNotificationRequest();
 
-        MessageMarks.Apply(AnEpisode, message, new Audience(null, null, Channels: true, Categories: true));
+        MessageMarks.Apply(AnEpisode, message, new Audience(null, null, Channels: true, Categories: true), "server");
 
         Assert.Equal("new-content", message.ChannelId);
         Assert.Equal("episode", message.CategoryId);
@@ -38,11 +39,29 @@ public class MessageMarksTests
     {
         var message = new ExpoNotificationRequest();
 
-        MessageMarks.Apply(AnEpisode, message, new Audience(null, null));
+        MessageMarks.Apply(AnEpisode, message, new Audience(null, null), "server");
 
         Assert.Null(message.ChannelId);
         Assert.Null(message.CategoryId);
+        Assert.Null(message.Data);
         Assert.Equal("series-a656b907eb3a73532e40e44b968d0225", message.ThreadId);
+    }
+
+    /// <summary>
+    /// A message with buttons says which server and account they are for, beside what it opens,
+    /// so the app does not carry them out on another one (#273).
+    /// </summary>
+    [Fact]
+    public void AMessageWithButtonsSaysWhoseItIs()
+    {
+        var person = Guid.Parse("0f8fad5bd9cb469fa16570867728950e");
+        var message = new ExpoNotificationRequest { Data = new Dictionary<string, object?> { ["type"] = "Episode" } };
+
+        MessageMarks.Apply(AnEpisode, message, new Audience(null, null, Categories: true, UserId: person), "server");
+
+        Assert.Equal(
+            new Dictionary<string, object?> { ["type"] = "Episode", ["serverId"] = "server", ["userId"] = "0f8fad5bd9cb469fa16570867728950e" },
+            message.Data);
     }
 
     /// <summary>

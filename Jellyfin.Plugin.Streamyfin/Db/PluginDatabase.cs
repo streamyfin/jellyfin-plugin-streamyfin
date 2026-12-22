@@ -49,6 +49,7 @@ public class PluginDatabase
 
         using (var context = CreateContext())
         {
+            RemoveAbandonedMigrationLock(context);
             context.Database.Migrate();
         }
 
@@ -67,6 +68,38 @@ public class PluginDatabase
     /// Gets the full path of the database this one replaced.
     /// </summary>
     internal string LegacyDbFilePath { get; }
+
+    /// <summary>
+    /// Removes the migration lock a start that was killed left in the database.
+    /// </summary>
+    /// <remarks>
+    /// EF Core holds a row in this table while it migrates, which it does on every start, and
+    /// waits with no limit for a row already there. SQLite keeps it when the process dies, so a
+    /// server killed at that moment never finished starting again (#329). Only the plugin's
+    /// constructor migrates this file, once per server, so a row found here has no owner left.
+    /// A failure is not caught: Jellyfin starts without the plugin then, rather than not at all.
+    /// </remarks>
+    /// <param name="context">An open context on the new database.</param>
+    private void RemoveAbandonedMigrationLock(StreamyfinDbContext context)
+    {
+        // Opening a file that is not there creates it, and EF Core turns the write-ahead log on
+        // only for a file it creates itself.
+        if (!File.Exists(DbFilePath))
+        {
+            return;
+        }
+
+        var tables = context.Database
+            .SqlQueryRaw<int>("""SELECT count(*) AS "Value" FROM sqlite_master WHERE type = 'table' AND name = '__EFMigrationsLock'""")
+            .Single();
+
+        if (tables > 0 && context.Database.ExecuteSqlRaw("""DELETE FROM "__EFMigrationsLock" """) > 0)
+        {
+            _logger?.LogWarning(
+                "Removed the migration lock a start that was cut short left in {Path}, which would have kept the server from starting",
+                DbFilePath);
+        }
+    }
 
     /// <summary>
     /// Runs one start-up step on a context of its own, and logs a failure rather than stopping
