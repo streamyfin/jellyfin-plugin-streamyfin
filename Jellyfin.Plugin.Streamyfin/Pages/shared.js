@@ -24,10 +24,17 @@ export const remembered = (key, load, maxAge = KEPT_FOR) => {
     return answer.then(structuredClone);
 };
 
-// A GET of the server's, by path, kept as above.
-export const readKept = (path, maxAge) => remembered(path, () =>
+// A GET of the server's, by path. ApiClient hands a text answer back as a string, which is
+// what the page of a proxy is.
+export const readJson = (path) =>
     window.ApiClient.ajax({ type: "GET", url: window.ApiClient.getUrl(path), contentType: "application/json" })
-        .then((response) => response.json()), maxAge);
+        .then((response) => {
+            if (typeof response === "string") throw new SyntaxError(`/${path} is not JSON`);
+            return response.json();
+        });
+
+// The same, kept as above.
+export const readKept = (path, maxAge) => remembered(path, () => readJson(path), maxAge);
 
 export const forgetKept = () => kept.clear();
 
@@ -709,19 +716,23 @@ if (!window.Streamyfin?.shared) {
 
         // fetch schema
         // We want to define any pages first before setting any values
+        // Its failure stops nothing: the Home tab asks for it again and the Yaml editor reads
+        // its own. It stopped every tab, the ones that never read it included (#322).
         await fetch(SCHEMA_URL)
-            .then(async (response) => setSchema(await response.json()))
-            .then(async () => {
+            .then(async (response) => {
+                if (!response.ok) throw new Error(`${SCHEMA_URL} answered ${response.status}`);
+                setSchema(await response.json());
+            })
+            .catch((error) => console.error(error));
 
-                // fetch configuration
-                await window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
-                    .then(async function (response) {
-                        console.log("Getting actual config")
-                        const {Value} = await response.json();
-                        setYamlConfig(Value)
-                    })
-                    .catch((error) => console.error(error))
-            });
+        // fetch configuration
+        await window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
+            .then(async function (response) {
+                console.log("Getting actual config")
+                const {Value} = await response.json();
+                setYamlConfig(Value)
+            })
+            .catch((error) => console.error(error));
     })
     
     // For developers when reviewing in console
