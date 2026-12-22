@@ -19,6 +19,8 @@ const saveBtn = () => page.querySelector('#save-btn');
 let shownText;
 let drawnText;
 let sending;
+// The editor on screen, which another showing of the tab may have opened since the save.
+let editor;
 // Raised when the configuration changed under a text being edited here, see shared.js.
 let under = null;
 
@@ -31,6 +33,13 @@ const refreshDock = (text = shownText) => {
     page.querySelector('#sf-dot').hidden = !edited;
     page.querySelector('#sf-dock-summary').textContent = edited ? 'Edited, not saved' : 'Nothing to save';
     saveBtn().disabled = !edited || sending !== undefined;
+};
+
+// Read only until the server answers: a stored document comes back as what the server holds, and
+// would replace anything typed meanwhile, or be undone by it in an editor opened since.
+const send = (text) => {
+    sending = text;
+    editor?.updateOptions({ readOnly: sending !== undefined });
 };
 
 export default function (view, params) {
@@ -188,15 +197,10 @@ export default function (view, params) {
                 },
                 saveConfig: function (e) {
                     e.preventDefault();
-                    // Read only until the server answers: a stored document comes back as
-                    // what the server holds, and would replace anything typed meanwhile.
-                    Page.editor.updateOptions({ readOnly: true });
-                    sending = Page.editor.getModel().getValue();
+                    send(Page.editor.getModel().getValue());
                     refreshDock(sending);
                     shared.saveYamlConfig(sending, under).finally(() => {
-                        sending = undefined;
-                        // The tab left meanwhile has no editor, or another one.
-                        Page.editor?.updateOptions({ readOnly: false });
+                        send(undefined);
                         refreshDock();
                     })
                 },
@@ -207,12 +211,14 @@ export default function (view, params) {
                     Page.editor = monaco.editor.create(yamlEditor(), {
                         automaticLayout: true,
                         language: 'yaml',
+                        readOnly: sending !== undefined,
                         suggest: {
                             showWords: false
                         },
                         model: monaco.editor.createModel(shared.tools.jsYaml.dump(config), 'yaml', yamlModelUri),
                     });
 
+                    editor = Page.editor;
                     drawnText = Page.editor.getModel().getValue();
                     refreshDock(drawnText);
 
@@ -282,8 +288,11 @@ export default function (view, params) {
                         drawnText = shared.tools.jsYaml.dump(config);
 
                         // A text edited here stays, whatever the configuration became: only the
-                        // one that was just stored gives way to what the server made of it.
-                        if (text !== before && !(own && text === sending)) {
+                        // one that was just stored gives way to what the server made of it, also
+                        // when its answer was lost and it is found there by reading again.
+                        const stored = sending !== undefined && text === sending
+                            && (own || (cause === shared.REREAD && shared.same(shared.tools.jsYaml.load(text), config)));
+                        if (text !== before && !stored) {
                             if (!own && drawnText !== before && drawnText !== text) under.raise();
                         } else if (text !== drawnText) {
                             model.setValue(drawnText);
@@ -306,6 +315,7 @@ export default function (view, params) {
                 Page?.yaml?.dispose()
                 Page?.parentIdProvider?.dispose?.()
                 Page.editor = undefined;
+                editor = undefined;
                 Page.yaml = undefined;
                 Page.parentIdProvider = undefined;
                 monaco?.editor?.getModels?.()?.forEach(model => model.dispose())

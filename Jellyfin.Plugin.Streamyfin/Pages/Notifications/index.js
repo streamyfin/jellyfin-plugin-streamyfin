@@ -348,6 +348,9 @@ export default function (view, params) {
                 return;
             }
 
+            // Read again: one that came during the wait had no listener here yet.
+            base = shared.getConfig()?.notifications;
+
             const grid = el("div", "sf-grid");
             let card = null;
             let category = null;

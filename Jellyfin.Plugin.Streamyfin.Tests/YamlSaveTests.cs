@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Jellyfin.Plugin.Streamyfin.Api;
 using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
@@ -101,6 +102,51 @@ public class YamlSaveTests : IDisposable
 
         Assert.False(StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 20\n", _store, first.Version).Error);
         Assert.Equal(20, _store.Current.settings?.forwardSkipTime?.value);
+    }
+
+    /// <summary>
+    /// An older document is said to be older before it is checked: a number stored before it had
+    /// bounds is let through while it is the stored one, so once somebody put it right, the page
+    /// that still sends it was told of the number and never read the configuration again.
+    /// </summary>
+    [Fact]
+    public void AnOlderDocumentIsSaidToBeOlderBeforeItIsChecked()
+    {
+        const string Unbounded = "settings:\n  forwardSkipTime:\n    value: 600\n";
+        _store.Save(new Config { settings = new Settings { forwardSkipTime = new Lockable<int> { value = 600 } } });
+        var read = _store.Version;
+        Assert.False(StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 30\n", _store, read).Error);
+
+        Assert.Equal(StreamyfinController.OlderYaml, StreamyfinController.SaveYaml(_serialization, Unbounded, _store, read).Message);
+        Assert.Contains("600", StreamyfinController.SaveYaml(_serialization, Unbounded, _store, _store.Version).Message, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// A text js-yaml would read as a number, a date or nothing is written with quotes: the page
+    /// takes the answer to a save as its configuration, and its next save stored 007 as 7.
+    /// </summary>
+    /// <param name="text">A title, a name or a key an administrator typed.</param>
+    [Theory]
+    [InlineData("007")]
+    [InlineData("1.10")]
+    [InlineData("1_000")]
+    [InlineData("0x1F")]
+    [InlineData("0b101")]
+    [InlineData("1e3")]
+    [InlineData("5.")]
+    [InlineData("+5")]
+    [InlineData(".inf")]
+    [InlineData("12345678901234567890")]
+    [InlineData("true")]
+    [InlineData("null")]
+    [InlineData("~")]
+    [InlineData("2026-12-22")]
+    [InlineData("2026-12-22 10:00:00")]
+    public void ATextThatLooksLikeSomethingElseIsQuoted(string text)
+    {
+        var yaml = _serialization.SerializeToYaml(new Dictionary<string, string> { ["title"] = text }).TrimEnd();
+
+        Assert.Contains(yaml, new[] { $"title: \"{text}\"", $"title: '{text}'" });
     }
 
     /// <summary>

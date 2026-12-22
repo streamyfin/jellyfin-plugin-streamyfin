@@ -20,7 +20,7 @@ const { default: yamlTab } = await import(`${PAGES}YamlEditor/index.js`);
 
 const fakeMonaco = () => {
     let models = [];
-    return {
+    const fake = {
         editor: {
             setTheme() {},
             getModels: () => models,
@@ -41,18 +41,23 @@ const fakeMonaco = () => {
                 models = [...models, model];
                 return model;
             },
-            create: (host, { model }) => ({
-                getModel: () => model,
-                onDidChangeModelContent: (listener) => model.listeners.push(listener),
-                updateOptions() {},
-                trigger() {},
-                dispose() {},
-            }),
+            create: (host, { model, ...options }) => {
+                // The options of the editor on screen.
+                fake.options = options;
+                return {
+                    getModel: () => model,
+                    onDidChangeModelContent: (listener) => model.listeners.push(listener),
+                    updateOptions: (next) => Object.assign(options, next),
+                    trigger() {},
+                    dispose() {},
+                };
+            },
         },
         languages: { registerCompletionItemProvider: () => ({ dispose() {} }), CompletionItemKind: {} },
         Uri: { parse: (uri) => uri },
         Range: class {},
     };
+    return fake;
 };
 
 const HELD = { settings: { forwardSkipTime: { locked: false, value: 30 } }, notifications: { itemAdded: { enabled: true } } };
@@ -234,7 +239,8 @@ describe("the Yaml tab", () => {
         expect(server.posts).toHaveLength(1);
     });
 
-    test("shown again and edited while a save is on its way, it can save once that one is answered", async () => {
+    // It opens on the configuration from before that save: a text typed over it undid the save.
+    test("shown again while a save is on its way, it is read only until that one is answered", async () => {
         const view = await open();
         const release = server.hold();
 
@@ -242,14 +248,54 @@ describe("the Yaml tab", () => {
         view.querySelector("#save-btn").click();
         view.dispatchEvent(new Event("viewhide"));
         await show(view);
-        model().setValue("other:\n  homePage: Home\n");
-        const whileOnItsWay = view.querySelector("#save-btn").disabled;
+        const whileOnItsWay = { readOnly: monaco.options.readOnly, held: view.querySelector("#save-btn").disabled };
         release();
         await settle();
 
-        expect(whileOnItsWay).toBe(true);
-        expect(model().getValue()).toBe("other:\n  homePage: Home\n");
+        expect(whileOnItsWay).toEqual({ readOnly: true, held: true });
+        expect(monaco.options.readOnly).toBe(false);
+        expect(jsYaml.load(model().getValue())).toEqual(jsYaml.load(TEXT));
+        expect(summary(view)).toBe("Nothing to save");
+
+        model().setValue("other:\n  homePage: Home\n");
         expect(view.querySelector("#save-btn").disabled).toBe(false);
+    });
+
+    test("shown again while a save is on its way that is then refused, it can be typed in", async () => {
+        const view = await open();
+        const release = server.hold();
+        server.refuses = "Skip time accepts 0 to 60, and this is 600.";
+
+        model().setValue(TEXT);
+        view.querySelector("#save-btn").click();
+        view.dispatchEvent(new Event("viewhide"));
+        await show(view);
+        release();
+        await settle();
+
+        expect(alerts).toEqual([server.refuses]);
+        expect(monaco.options.readOnly).toBe(false);
+    });
+
+    // The server gives the document back without the comment, so the two texts differ.
+    test("a text stored whose answer was lost is no longer to save", async () => {
+        const logged = spyOn(console, "error").mockImplementation(() => {});
+        const view = await open();
+        server.keep = (yaml) => jsYaml.dump(jsYaml.load(yaml));
+        server.lost = true;
+
+        model().setValue(`# Ours\n${TEXT}`);
+        await save(view);
+        logged.mockRestore();
+        server.lost = false;
+
+        expect(alerts).toHaveLength(1);
+        expect(summary(view)).toBe("Nothing to save");
+
+        model().setValue("other:\n  homePage: Home\n");
+        await save(view);
+        expect(alerts).toHaveLength(1);
+        expect(server.stored()).toEqual({ other: { homePage: "Home" } });
     });
 
     test("shown again after a text was left unsaved, it opens on what the server holds", async () => {

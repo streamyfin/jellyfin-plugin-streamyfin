@@ -55,12 +55,14 @@ describe("saving the Notifications tab", () => {
     let server;
     let alerts;
     let before;
+    let whileAsking;
 
     beforeEach(() => {
         before = { ajax: window.ApiClient.ajax, Dashboard: window.Dashboard, jsYaml: shared.tools.jsYaml };
         shared.tools.jsYaml = jsYaml;
         window.Dashboard = dashboard();
         alerts = window.Dashboard.alerts;
+        whileAsking = () => {};
         shared.forgetKept();
     });
 
@@ -78,7 +80,10 @@ describe("saving the Notifications tab", () => {
         window.ApiClient.ajax = async (request) => {
             const url = String(request.url);
             if (url.endsWith("config/yaml")) return server.ajax(request);
-            if (url.endsWith("notifications/form")) return { json: async () => FIELDS };
+            if (url.endsWith("notifications/form")) {
+                whileAsking();
+                return { json: async () => FIELDS };
+            }
             if (url.endsWith("notifications/sentences")) return { json: async () => SENTENCES };
             return { json: async () => ({}) };
         };
@@ -248,6 +253,17 @@ describe("saving the Notifications tab", () => {
         expect(server.posts).toEqual([]);
         expect(alerts).toEqual(["Nothing was saved: the configuration could not be read from the server. Reload the page to try again."]);
         expect(summary(view)).toBe("1 change to save");
+    });
+
+    test("a configuration that arrives while the form is asked for is the one shown", async () => {
+        whileAsking = () => {
+            server.elsewhere((config) => { config.notifications.itemAdded.recentEventThreshold = 42; });
+            learn();
+        };
+        const view = await open();
+
+        expect(node(view, "itemAdded.recentEventThreshold").value).toBe("42");
+        expect(summary(view)).toBe("Nothing to save");
     });
 
     test("one stored whose answer was lost is no longer to save", async () => {
