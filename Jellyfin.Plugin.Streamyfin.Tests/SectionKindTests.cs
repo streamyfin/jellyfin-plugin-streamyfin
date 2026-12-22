@@ -217,6 +217,34 @@ public class SectionKindTests
         Assert.Contains("\"latest\"", json, System.StringComparison.Ordinal);
     }
 
+    /// <summary>
+    /// A kind the builds before it do not know is told to the app, and left out of the
+    /// storage, where the query beside it says it as well.
+    /// </summary>
+    /// <remarks>
+    /// Those builds throw on a name they do not know and then serve an empty configuration,
+    /// so a rollback would drop every setting and lock over one row. They skip a query they
+    /// do not know.
+    /// </remarks>
+    [Fact]
+    public void AKindEarlierBuildsDoNotKnowIsNotStored()
+    {
+        var serialization = new SerializationHelper();
+        var home = new Home { sections = [WithKind(SectionKind.nextUp), WithKind(SectionKind.upcoming)] };
+
+        using var stored = System.Text.Json.JsonDocument.Parse(serialization.SerializeToJson(home));
+        var kinds = stored.RootElement.GetProperty("sections").EnumerateArray()
+            .Select(section => section.TryGetProperty("kind", out var kind) ? kind.GetString() : null);
+        Assert.Equal(["nextUp", null], kinds);
+
+        var read = serialization.DeserializeJson<Home>(stored.RootElement.GetRawText())!;
+        Assert.Equal([SectionKind.nextUp, SectionKind.upcoming], read.sections!.Select(section => Sections.KindOf(section)!.Value));
+
+        Assert.Contains("\"kind\":\"upcoming\"", Compact(serialization.SerializeForApp(home)), System.StringComparison.Ordinal);
+    }
+
+    private static string Compact(string json) => System.Text.Json.Nodes.JsonNode.Parse(json)!.ToJsonString();
+
     private static Section WithKind(SectionKind kind)
     {
         var section = Carrying(kind);
