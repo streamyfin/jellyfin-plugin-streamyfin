@@ -241,3 +241,9 @@ test("each repeat says which it is, and keeps a log of its own when it fails", a
     expect(tools.said.filter((said) => said.startsWith("== "))).toEqual(["== jf11 on jellyfin/jellyfin:12 (1 of 3)", "== jf11 on jellyfin/jellyfin:12 (2 of 3)"]);
     expect(readdirSync(logs)).toEqual(["jf11-on-jellyfin-jellyfin-12-2.log"]);
 });
+
+test("a version before that held no device proves nothing about devices, and is said", async () => {
+    const tools = bench(keeping({ held: [] }));
+
+    expect((await update(tools, given())).problems).toEqual(["the version before did not store what was written: the device"]);
+});

@@ -69,8 +69,8 @@ async function readLog(tools, held, name, problems) {
     problems.push(...unexpected.map((entry) => `log: ${entry.text.split('\n')[0]}`));
 }
 
-// Runs a trial on the server it puts in `held`. What it throws is a problem like any other, and whatever
-// happens the log is kept first, then the server goes.
+// Runs a trial on the server it puts in `held`. What it throws is a problem like any other, and
+// whatever happens the log is kept first, then the server goes.
 async function onServer(tools, { name, logs }, trial) {
     const problems = [];
     // since: when what is on trial went in, for a server that ran something else before.
@@ -208,15 +208,18 @@ async function replaceWith(tools, held, { plugin, version, target }, admin, prob
     return checkState(tools, held.server, admin, version, problems);
 }
 
-async function writeAndRead(tools, made, people, what) {
+// Writes, reads it back, and stops the server, which is when its devices can be read.
+async function store(tools, made, people, what) {
     await data.write(tools, made, people);
     const seen = await data.read(tools, made, people);
-    const lost = data.notStored(seen);
+    await server.stop(tools, made);
+    const devices = await data.devices(tools, made);
+    const lost = data.notStored(seen) ?? (devices.length === 0 ? 'the device' : null);
     if (lost) {
         throw new Error(`${what} did not store what was written: ${lost}`);
     }
 
-    return seen;
+    return { seen, devices };
 }
 
 function sayKept(tools, differing, held, gone, problems) {
@@ -236,14 +239,12 @@ async function update(tools, { image, target, plugin, version, logs }) {
         tools.say(`== update from ${entry.version} on ${image} with ${target}`);
 
         const people = await startFrom(tools, held, image, entry);
-        const before = await writeAndRead(tools, held.server, people, 'the version before');
-        await server.stop(tools, held.server);
-        const devices = await data.devices(tools, held.server);
+        const { seen, devices } = await store(tools, held.server, people, 'the version before');
 
         if (!await replaceWith(tools, held, { plugin, version, target }, people.admin, problems)) {
             return;
         }
-        const differing = data.differences(before, await data.read(tools, held.server, people), KNOWN_DIFFERENCES);
+        const differing = data.differences(seen, await data.read(tools, held.server, people), KNOWN_DIFFERENCES);
         await server.stop(tools, held.server);
         sayKept(tools, differing, devices, data.missing(devices, await data.devices(tools, held.server)), problems);
     });
@@ -313,9 +314,7 @@ async function moves(tools, { image11, image12, plugin, version, logs }) {
         if (!await checkState(tools, held.server, people.admin, version, problems)) {
             return;
         }
-        const before = await writeAndRead(tools, held.server, people, `the build on ${image11}`);
-        await server.stop(tools, held.server);
-        const devices = await data.devices(tools, held.server);
+        const { seen, devices } = await store(tools, held.server, people, `the build on ${image11}`);
 
         // Jellyfin 12 rewrites its own database the first time it starts on 10.11's.
         const limit = 300000;
@@ -329,7 +328,7 @@ async function moves(tools, { image11, image12, plugin, version, logs }) {
         }
 
         // Compared before the table is played: the table changes what it is compared to.
-        const differing = data.differences(before, await data.read(tools, held.server, people), KNOWN_DIFFERENCES);
+        const differing = data.differences(seen, await data.read(tools, held.server, people), KNOWN_DIFFERENCES);
         await playTable(tools, held.server, people, title, problems);
         await server.stop(tools, held.server);
         sayKept(tools, differing, devices, data.missing(devices, await data.devices(tools, held.server)), problems);
