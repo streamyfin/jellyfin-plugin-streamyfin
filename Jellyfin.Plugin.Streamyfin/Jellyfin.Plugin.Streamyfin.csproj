@@ -51,6 +51,16 @@
 
   </ItemGroup>
 
+    <!-- The libraries the zip ships beside the plugin, the ones Jellyfin does not have. They are
+         taken from the restored packages, so what the tests ran against is what ships. -->
+    <PropertyGroup>
+        <ShippedPackages>;Namotion.Reflection;NJsonSchema;NJsonSchema.Annotations;YamlDotNet;</ShippedPackages>
+    </PropertyGroup>
+    <Target Name="CopyShippedLibraries" AfterTargets="CopyFilesToOutputDirectory">
+        <Copy SourceFiles="%(RuntimeCopyLocalItems.FullPath)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"
+              Condition="$(ShippedPackages.Contains(';%(RuntimeCopyLocalItems.NuGetPackageId);'))" />
+    </Target>
+
     <!-- The English resources twice: compiled, the way every string is read, and raw under
          another name, so the admin page can list the sentences with the comment beside each
          one saying what its placeholders are. The ResourceManager carries values and not
