@@ -173,6 +173,14 @@ const typeDefault = (field) => {
     }
 };
 
+// A shape with every part its value leaves out: from the default, or else what the part shows with
+// nothing to show. Drawn and set through this, so what is stored is what was on screen.
+const whole = (field, value, fallback) => (field.parts ?? []).reduce(
+    (all, { key }) => (partOf(all, key) === undefined
+        ? withPart(all, key, partOf(fallback, key) ?? partOf(typeDefault(field), key))
+        : all),
+    { ...fallback, ...value });
+
 const formatBound = (n) => String(n);
 
 // A refusal the route itself wrote says which of several things to do. Anything else,
@@ -468,7 +476,7 @@ const writeControl = (row) => {
         case "Fields":
             // A part the value leaves out shows the default, which is what the server
             // fills it with, rather than the first choice and an unticked box.
-            writeParts(control, { ...(row.fallback ?? {}), ...(value ?? {}) });
+            writeParts(control, whole(field, value, row.fallback));
             break;
         case "Language":
             // The config spells the two fields camelCase, the way YamlDotNet reads them; a
@@ -659,7 +667,9 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         // there would be no value to write.
         const noValueToSet = row.field.control === "Composite" && row.value === undefined;
         for (const button of row.buttons) {
-            button.disabled = noValueToSet && button.dataset.state !== "free";
+            // Suggested, on a setting read only when locked, says how it is stored: not a choice.
+            button.disabled = (noValueToSet && button.dataset.state !== "free")
+                || (button.dataset.state === "suggested" && firstState(row.field) !== "suggested");
         }
     };
 
@@ -781,6 +791,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         } else if (row.value === undefined && row.field.control !== "Composite") {
             row.value = firstValue(row.field);
         }
+        if (state !== "free" && row.field.control === "Fields") row.value = whole(row.field, row.value, row.fallback);
         row.state = state;
         refreshRow(row);
         if (overridesOnly) applyVisibility();

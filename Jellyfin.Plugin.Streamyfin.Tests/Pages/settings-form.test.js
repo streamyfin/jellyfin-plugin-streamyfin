@@ -1043,6 +1043,17 @@ describe("a choice inside a shape inside a setting", () => {
         expect(form.toSettings().remotePlaybackQuality.locked).toBe(true);
     });
 
+    // It says how the value is stored and cannot be chosen: clicked, it locked the value.
+    test("the suggested state of one stored unlocked is not a choice", () => {
+        const { mount, form } = mountForm({ remotePlaybackQuality: { value: { byKind: { cast: "Max" } }, locked: false } }, { fields: [QUALITY] });
+
+        expect(stateButton(mount, "remotePlaybackQuality", "suggested").disabled).toBe(true);
+        stateButton(mount, "remotePlaybackQuality", "suggested").click();
+
+        expect(form.toSettings().remotePlaybackQuality.locked).toBe(false);
+        expect(form.dirtyCount()).toBe(0);
+    });
+
     test("a level can add it, and stores the choice it shows", () => {
         const { mount, form } = mountForm({}, { fields: [QUALITY], defaults: {}, mode: "overrides" });
 
@@ -1051,6 +1062,28 @@ describe("a choice inside a shape inside a setting", () => {
 
         expect(part(mount).value).toBe("Auto");
         expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: "Auto" } }, locked: true });
+    });
+
+    // A server's value written by hand can leave the Chromecast out: the lock was stored without it.
+    test("a level that adds it stores the choice it shows when the server's leaves it out", () => {
+        const { mount, form } = mountForm({}, { fields: [QUALITY], defaults: { remotePlaybackQuality: { value: { byKind: {}, other: 1 }, locked: false } }, mode: "overrides" });
+
+        form.set("remotePlaybackQuality", "locked");
+
+        expect(part(mount).value).toBe("Auto");
+        expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: "Auto" }, other: 1 }, locked: true });
+    });
+
+    test("locking one that leaves the Chromecast out stores the choice on screen", () => {
+        const { mount, form } = mountForm(
+            { remotePlaybackQuality: { value: { byKind: {} }, locked: false } },
+            { fields: [QUALITY], defaults: { remotePlaybackQuality: { value: { byKind: { cast: "Max" } }, locked: true } }, mode: "overrides" });
+        const shown = part(mount).value;
+
+        stateButton(mount, "remotePlaybackQuality", "locked").click();
+
+        expect(part(mount).value).toBe(shown);
+        expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: shown } }, locked: true });
     });
 });
 
