@@ -60,6 +60,14 @@ goes a minute after the movie arrives, as a batch of episodes already did.
 - On Jellyfin 10.11, a season or a show removed whole and added again is announced as added: Jellyfin
   reports the folder it removed, not the episodes that were in it.
 
+## Buttons
+
+The app acts on a button with the server and the account it is signed in to when the button is
+pressed, which may not be the ones the notification came from. A notification that offers buttons
+names both in its data, as Jellyfin gives them to the app: `serverId` and `userId`. The app checks
+them before it carries a button out. This goes for what the plugin relays from Seerr too; a
+notification an administrator posts has no buttons, and its data stays empty.
+
 ## Languages
 
 A notification is written in the language of the device it goes to. The app says which one

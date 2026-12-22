@@ -958,14 +958,14 @@ public class StreamyfinController : ControllerBase
         var subject = notification.EventKey is { } key ? new NotificationSubject(key) : null;
 
         return kept
-          .GroupBy(device => (Channels: device.Capabilities?.HasChannels == true, Categories: device.Capabilities?.HasCategories == true))
+          .GroupBy(NotificationHelper.ShownBy)
           .Select(group =>
           {
             var message = notification.ToExpoNotification();
             message.To = [.. group.Select(device => device.Token).Distinct()];
             if (subject is not null)
             {
-              MessageMarks.Apply(subject, message, new Audience(null, null, group.Key.Channels, group.Key.Categories));
+              MessageMarks.Apply(subject, message, new Audience(null, null, group.Key.Channels, group.Key.Categories, group.Key.User), _notificationHelper.ServerId);
             }
 
             return message;

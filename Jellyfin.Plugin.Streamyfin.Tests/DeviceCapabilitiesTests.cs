@@ -92,4 +92,24 @@ public class DeviceCapabilitiesTests : IDisposable
         Assert.Contains(audiences, group => group.Audience.Channels && group.Tokens.SequenceEqual(["a"]));
         Assert.Contains(audiences, group => !group.Audience.Channels && group.Tokens.SequenceEqual(["b"]));
     }
+
+    /// <summary>
+    /// The devices that show buttons are written for one person at a time, since the message says
+    /// whose account they act on. The others are still written for together.
+    /// </summary>
+    [Fact]
+    public void DevicesWithButtonsAreWrittenForOnePersonAtATime()
+    {
+        var (alice, bob) = (Guid.NewGuid(), Guid.NewGuid());
+        DeviceToken Device(string token, Guid person, int categories) =>
+            new() { Token = token, UserId = person, Capabilities = new DeviceCapabilities { Categories = categories } };
+
+        var audiences = NotificationHelper.ByAudience(
+            [Device("a", alice, 1), Device("a2", alice, 1), Device("b", bob, 1), Device("c", alice, 0), Device("d", bob, 0)]);
+
+        Assert.Equal(3, audiences.Count);
+        Assert.Equal(["a", "a2"], audiences.Single(group => group.Audience.UserId == alice).Tokens);
+        Assert.Equal(["b"], audiences.Single(group => group.Audience.UserId == bob).Tokens);
+        Assert.Equal(["c", "d"], audiences.Single(group => group.Audience.UserId == Guid.Empty).Tokens);
+    }
 }
