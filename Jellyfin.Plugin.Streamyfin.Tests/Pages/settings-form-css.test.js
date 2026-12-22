@@ -28,8 +28,10 @@ describe("a number field left empty", () => {
     // It says its default, "3600 by default", and the end of it was cut: the arrows kept their
     // place beside it, and on a phone the field gave way to the setting's name.
     test("shows its default whole", () => {
-        expect(rule(".sf-page .sf-number:placeholder-shown::-webkit-inner-spin-button")?.style.getPropertyValue("display")).toBe("none");
+        expect(rule('.sf-page .sf-number:placeholder-shown:not([placeholder=""])::-webkit-inner-spin-button')?.style.getPropertyValue("display")).toBe("none");
         expect(rule(".sf-page .sf-number")?.style.getPropertyValue("flex-shrink")).toBe("0");
+        // Never wider than its row, on a page narrower than any phone.
+        expect(rule(".sf-page .sf-number")?.style.getPropertyValue("max-width")).toBe("100%");
     });
 });
 
