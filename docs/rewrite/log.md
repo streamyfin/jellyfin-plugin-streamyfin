@@ -14,8 +14,8 @@ lives only in a comment thread is a decision nobody will find.
 Jellyfin judges it by its show's rating until its own came. A scan adds every episode at once and describes them one
 after the other, so an import of more than a minute told an account limited to PG-13 about all ten seasons, six of
 which it may not open. The message for the accounts with parental control now waits for each episode it counts, as
-long as for a new title, then leaves out the ones still without metadata. Seen on 12.4.0 and 10.11.11, with a large
-import and with the metadata providers cut off.
+long as for a new title, then leaves out the ones still without metadata. With that wait set to 0 it waits for none
+and counts them all. Seen on 12.4.0 and 10.11.11, with a large import and with the metadata providers cut off.
 
 ## 2026-12-22, a file that is not a backup is refused
 
@@ -45,9 +45,10 @@ has no arrows until a value is typed, and a number field keeps its width. Seen o
 what Jellyfin had: when Jellyfin was late, many titles at once or a provider out of reach, it
 carried the folder's name, no poster, and reached an account limited by rating before the rating
 was known. The message of a title added in the last two hours now waits for its metadata, a
-minute more at most ("Wait for the title's metadata"), and goes as soon as they come. An account
-with parental control is told once they came, within "Wait for the title's id or rating", and
-not at all when they do not. A title counts as described when its refresh is stamped or it has a
+minute more at most unless set otherwise ("Wait for the title's metadata"), and goes as soon as
+they come. An account with parental control is told once they came, within "Wait for the title's
+id or rating", and not at all when they do not. With that one set to 0, it is told with everybody
+else. A title counts as described when its refresh is stamped or it has a
 rating, read from the database: the reason Jellyfin gives for an update is also set when no
 provider answered. `IdentifiedTitles` and the copies it kept are gone.
 
