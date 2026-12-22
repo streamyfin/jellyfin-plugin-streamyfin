@@ -115,7 +115,7 @@ public class SettingsParityTests
     /// <c>seerr.serverUrl</c>. The script finds them by running the app's own
     /// <c>readIntegrationBlocks</c>. <c>Options</c> are the values the app offers for a
     /// setting it picks from a list of its own, such as <c>APP_LANGUAGES</c> for the app
-    /// language.
+    /// language. <c>Values</c> are the ones it offers for a setting it types as an enum.
     /// </remarks>
     private sealed record ManifestEntry(
         string Key,
@@ -126,7 +126,8 @@ public class SettingsParityTests
         JsonElement WireDefault,
         string? WireNote,
         IReadOnlyList<string>? WireNames = null,
-        IReadOnlyList<ManifestChoice>? Options = null);
+        IReadOnlyList<ManifestChoice>? Options = null,
+        IReadOnlyList<JsonElement>? Values = null);
 
     /// <summary>
     /// One value the app offers for a setting it picks from a list, under the label its
@@ -897,6 +898,78 @@ public class SettingsParityTests
             invented.Length == 0,
             "Offered from a list the manifest does not record from the app:\n  " + string.Join("\n  ", invented));
     }
+
+    /// <summary>
+    /// An enum the plugin declares has every value the app offers and no other, each written
+    /// as the app writes it.
+    /// </summary>
+    /// <remarks>
+    /// A value the app added could not be picked from the dashboard, and nothing said so (#265).
+    /// </remarks>
+    [Fact]
+    public void AnEnumOffersTheValuesTheAppOffers()
+    {
+        var drift = Manifest()
+            .Where(entry => entry.Values is not null && !NotDeclared.ContainsKey(entry.Key))
+            .SelectMany(entry => WrittenValues(entry) is { } written
+                ? ListDrift(
+                    entry.Key,
+                    entry.Values!.Select(Json).Select(value => new ManifestChoice(value, value)),
+                    written.Select(value => new SettingsChoice(value, value)))
+                : [$"{entry.Key}: the app offers {entry.Values!.Count} values, and the plugin takes any"])
+            .ToArray();
+
+        Assert.True(
+            drift.Length == 0,
+            "Offered differently from the app:\n  " + string.Join("\n  ", drift));
+    }
+
+    /// <summary>
+    /// The manifest has the app's values for every enum the plugin declares, so none goes
+    /// uncompared.
+    /// </summary>
+    /// <remarks>
+    /// Not for the qualities: the app stores each as an object, whose list the manifest
+    /// leaves out.
+    /// </remarks>
+    [Fact]
+    public void EveryEnumThePluginDeclaresIsCompared()
+    {
+        var compared = Manifest()
+            .Where(entry => entry.Values is not null)
+            .SelectMany(NamesOf)
+            .Concat(DeclaredAheadOfTheApp.Keys)
+            .Concat(KeptForAppsInTheField.Keys)
+            .ToHashSet(StringComparer.Ordinal);
+
+        var missed = typeof(Settings)
+            .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Where(property => EnumOf(property) is { } type && type != typeof(Bitrate))
+            .Select(property => property.Name)
+            .Where(name => !compared.Contains(name))
+            .ToArray();
+
+        Assert.True(
+            missed.Length == 0,
+            "Enums the manifest has no values of the app for:\n  " + string.Join("\n  ", missed));
+    }
+
+    // The enum a setting holds, or null when it holds something else.
+    private static Type? EnumOf(PropertyInfo property)
+    {
+        var held = property.PropertyType.GetGenericArguments().FirstOrDefault() ?? property.PropertyType;
+        held = Nullable.GetUnderlyingType(held) ?? held;
+        return held.IsEnum ? held : null;
+    }
+
+    // Every value of the enum a setting is declared as, as the app receives it.
+    private static IEnumerable<string>? WrittenValues(ManifestEntry entry) =>
+        NamesOf(entry)
+            .Select(name => typeof(Settings).GetProperty(name, BindingFlags.Public | BindingFlags.Instance))
+            .Select(property => property is null ? null : EnumOf(property))
+            .FirstOrDefault(type => type is not null) is { } type
+            ? Enum.GetValues(type).Cast<object>().Select(value => JsonSerializer.Serialize(value, type, WireOptions.Value))
+            : null;
 
     /// <summary>
     /// A list that drifted says which value moved and which way, whatever the order.

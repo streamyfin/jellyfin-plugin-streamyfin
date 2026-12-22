@@ -1,6 +1,7 @@
 // Writes Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json from a checkout of
 // the app: every setting it reads, its type, its default, the other names it reads that
-// setting under, and the values it offers for a setting it picks from a list of its own.
+// setting under, the values it offers for a setting it picks from a list of its own, and
+// those it offers for a setting it types as an enum.
 // SettingsParityTests holds the plugin to that file, and docs/rewrite/settings-parity.md
 // says why it exists.
 //
@@ -964,6 +965,8 @@ function readAppManifest(appRoot) {
             }
             if (setting.options !== undefined && setting.options !== null) {
                 entry.options = choiceList(setting.options, `${APP_MANIFEST}: ${key}.options`);
+            } else if (setting.value?.kind === 'enum') {
+                entry.values = offeredValues(setting, `${APP_MANIFEST}: ${key}`);
             }
             return entry;
         })
@@ -980,6 +983,24 @@ const FIELD_KINDS = {
     wireDefault: () => true,
     wireNote: (value) => value === null || typeof value === 'string',
 };
+
+/**
+ * What the app offers for a setting it types as an enum, sorted: its values, without the ones
+ * its own screen never offers. Only the app's manifest has them, so the two readings are not
+ * compared on it.
+ */
+function offeredValues({ value: { members }, control }, where) {
+    const oneType = Array.isArray(members)
+        && ['string', 'number'].some((type) => members.every((member) => typeof member === type));
+    if (!oneType || members.length === 0 || new Set(members).size !== members.length) {
+        throw new Unreadable(`${where}.value.members is ${JSON.stringify(members)}, not strings or numbers, each once`);
+    }
+    const never = control?.unoffered?.values ?? [];
+    if (!Array.isArray(never) || never.some((member) => !members.includes(member))) {
+        throw new Unreadable(`${where}.control.unoffered is not a list of its values`);
+    }
+    return members.filter((member) => !never.includes(member)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+}
 
 /** A setting's other names: strings, each once, sorted. */
 function wireNameList(names, where) {

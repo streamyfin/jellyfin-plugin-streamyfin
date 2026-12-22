@@ -359,6 +359,12 @@ carousel no longer writes the setting. The plugin's copies are `HomeHeroSections
 `HomeHeroMediaTypes`, and the schema the Yaml tab reads names their values, which the
 form shows as boxes under the labels.
 
+**A setting the app types as an enum.** The manifest records its `values`, taken from the
+app's own manifest without the ones its screen never offers, such as the orientations only
+the system reports. The plugin's enum has the same ones, written the way the app compares
+them, so a value the app adds or drops fails the test. The two qualities are left out: the
+app stores each as an object, and its manifest does not list what it offers.
+
 Three rules read it. The rest of the tests in the file refuse an excuse that has
 outlived either the setting it names or the reason it was written for, from
 whichever side moved: the app dropping a key, the app catching up, or the plugin

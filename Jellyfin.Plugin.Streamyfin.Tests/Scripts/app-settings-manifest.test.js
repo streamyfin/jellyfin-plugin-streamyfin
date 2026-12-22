@@ -526,9 +526,9 @@ describe("the app's manifest", () => {
         schema,
         sections: [{ id: "video-audio", title: "Video and audio", pages: ["playback"] }],
         pages: [{ id: "playback", section: "video-audio", title: "Playback", groups: [] }],
-        settings: entries.map((entry) => ({
+        settings: entries.map(({ values, ...entry }) => ({
             ...entry,
-            value: { kind: "text", name: null, members: null },
+            value: values ? { kind: "enum", name: null, members: values } : { kind: "text", name: null, members: null },
             declared: true,
             notDeclaredReason: null,
             secret: false,
@@ -713,6 +713,23 @@ describe("the app's manifest", () => {
         expect(written.wireNames).toEqual(["autoLoginJellyseerr", "seerr.autoLogin"]);
         expect(JSON.stringify(written.options)).toBe('[{"value":"a","label":"A"},{"value":"b","label":"B"}]');
         expect("wireNames" in buildManifest(manifestOnly(appManifest([{ ...first, wireNames: null }])))[0]).toBe(false);
+    });
+
+    test("writes what the app offers for an enum, sorted, without the values its screen never offers", () => {
+        const [first] = readFrom(typescript());
+        const written = (more) =>
+            buildManifest(manifestOnly(JSON.stringify({ schema: 1, settings: [{ ...first, ...more }] })))[0].values;
+        const value = { kind: "enum", name: null, members: [3, 0, 10, 1] };
+
+        expect(written({ value })).toEqual([0, 1, 3, 10]);
+        expect(written({ value, control: { kind: "select", unoffered: { values: [1], reason: "never a choice" } } })).toEqual([0, 3, 10]);
+        // Its list says the same, with the labels.
+        expect(written({ value: { ...value, members: ["a"] }, options: [{ value: "a", label: "A" }] })).toBeUndefined();
+        expect(written({ value: { ...value, kind: "integer" } })).toBeUndefined();
+        for (const members of [null, [], ["a", "a"], ["a", 1], [true]]) {
+            expect(() => written({ value: { ...value, members } })).toThrow(/autoLoginSeerr\.value\.members/);
+        }
+        expect(() => written({ value, control: { unoffered: { values: [2] } } })).toThrow(/autoLoginSeerr\.control\.unoffered/);
     });
 
     test("neither it nor settings.ts in the checkout stops the run, naming both", () => {
