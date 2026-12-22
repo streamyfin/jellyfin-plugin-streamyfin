@@ -6,9 +6,13 @@ name: Housekeeping
 on:
   push:
     branches: [develop]
-  pull_request_target:
-    branches: [develop, main]
-    types: [synchronize, opened, reopened]
+  # After the title check, which every push to a pull request starts. GitHub blocks
+  # pull_request_target on public repositories, and a fork's own run could not write a
+  # label; this one runs from develop, reads nothing from the run it follows, and looks at
+  # every open pull request.
+  workflow_run:
+    workflows: ["Lint PR"]
+    types: [completed]
   schedule:
     - cron: "20 7 * * *"
   workflow_dispatch:
@@ -19,7 +23,7 @@ permissions:
 jobs:
   conflicts:
     name: Label a pull request that stopped merging
-    if: github.event_name == 'push' || github.event_name == 'pull_request_target'
+    if: github.event_name == 'push' || github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     permissions:
       contents: read
