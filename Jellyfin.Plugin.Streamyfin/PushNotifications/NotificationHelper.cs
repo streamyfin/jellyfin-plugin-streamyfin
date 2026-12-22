@@ -17,6 +17,7 @@ using Jellyfin.Plugin.Streamyfin.Db;
 using Jellyfin.Plugin.Streamyfin.Extensions;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.models;
 using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller;
 using MediaBrowser.Controller.Library;
 using Microsoft.Extensions.Logging;
 
@@ -58,13 +59,16 @@ public class NotificationHelper
     /// <see cref="ExpoRetry.Default"/>; a test passes <see cref="ExpoRetry.Immediate"/>
     /// rather than sleeping through its own retries.
     /// </param>
+    /// <param name="applicationHost">The server, for the id its messages carry.</param>
     public NotificationHelper(
         ILoggerFactory? loggerFactory,
         IUserManager? userManager,
         SerializationHelper serializationHelper,
         IHttpClientFactory httpClientFactory,
-        ExpoRetry? retry = null)
+        ExpoRetry? retry = null,
+        IServerApplicationHost? applicationHost = null)
     {
+        ServerId = applicationHost?.SystemId;
         _logger = loggerFactory?.CreateLogger<NotificationHelper>();
         _userManager = userManager;
         _serializationHelper = serializationHelper;
@@ -72,6 +76,11 @@ public class NotificationHelper
         _retry = retry ?? ExpoRetry.Default;
         _retryReads = _retry.ForSomethingThatOnlyReads();
     }
+
+    /// <summary>
+    /// Gets this server's id, as Jellyfin gives it to the app.
+    /// </summary>
+    internal string? ServerId { get; }
 
     /// <summary>
     /// The devices of the users who may be told about something, each once.
@@ -148,51 +157,73 @@ public class NotificationHelper
     /// One message is written per audience rather than per device: a server with fifty
     /// phones in two languages and one address writes two messages, not fifty. A device
     /// that named no language is written to in the server's, and one that named no address
-    /// gets a notification without its poster.
+    /// gets a notification without its poster. The devices that show the buttons are written
+    /// for one person at a time, since the message says whose account they act on.
     /// </remarks>
     internal static List<(Audience Audience, List<string> Tokens)> ByAudience(IEnumerable<DeviceToken> devices)
     {
         ArgumentNullException.ThrowIfNull(devices);
 
         return devices
-            .GroupBy(
-                device => (
-                    Language: DeviceLanguage.Stored(device.Language),
-                    Server: DeviceServer.Stored(device.ServerUrl),
-                    Channels: device.Capabilities?.HasChannels == true,
-                    Categories: device.Capabilities?.HasCategories == true),
-                new AudienceComparer())
+            .GroupBy(device => (
+                Language: DeviceLanguage.Stored(device.Language),
+                Server: DeviceServer.Stored(device.ServerUrl),
+                Shows: ShownBy(device)))
             .Select(together => (
                 new Audience(
                     DeviceLanguage.CultureOf(together.Key.Language),
                     together.Key.Server,
-                    together.Key.Channels,
-                    together.Key.Categories),
+                    together.Key.Shows.Channels,
+                    together.Key.Shows.Categories,
+                    together.Key.Shows.User),
                 together.Select(device => device.Token).Distinct(StringComparer.Ordinal).ToList()))
             .ToList();
     }
 
-    // Two devices are written for together when they asked for the same language, reach the
-    // server at the same address, both compared as they are stored, and show the same things:
-    // a channel only goes to a device that created it.
-    private sealed class AudienceComparer : IEqualityComparer<(string? Language, string? Server, bool Channels, bool Categories)>
+    /// <summary>
+    /// What a device shows of a message's marks, and whose it is when it shows the buttons.
+    /// </summary>
+    /// <param name="device">The device.</param>
+    /// <returns>Whether it has the channels and the buttons, and its person with the buttons.</returns>
+    internal static (bool Channels, bool Categories, Guid User) ShownBy(DeviceToken device)
     {
-        /// <inheritdoc />
-        public bool Equals(
-            (string? Language, string? Server, bool Channels, bool Categories) left,
-            (string? Language, string? Server, bool Channels, bool Categories) right) =>
-            string.Equals(left.Language, right.Language, StringComparison.Ordinal)
-            && string.Equals(left.Server, right.Server, StringComparison.Ordinal)
-            && left.Channels == right.Channels
-            && left.Categories == right.Categories;
+        ArgumentNullException.ThrowIfNull(device);
 
-        /// <inheritdoc />
-        public int GetHashCode((string? Language, string? Server, bool Channels, bool Categories) key) =>
-            HashCode.Combine(
-                key.Language is null ? 0 : StringComparer.Ordinal.GetHashCode(key.Language),
-                key.Server is null ? 0 : StringComparer.Ordinal.GetHashCode(key.Server),
-                key.Channels,
-                key.Categories);
+        var categories = device.Capabilities?.HasCategories == true;
+        return (device.Capabilities?.HasChannels == true, categories, categories ? device.UserId : default);
+    }
+
+    /// <summary>
+    /// The messages a posted notification makes: one for every device, or, relayed for an event,
+    /// one per kind of device, so a channel only goes to a device that created it, and per person
+    /// where it has buttons.
+    /// </summary>
+    /// <param name="devices">The devices to send to.</param>
+    /// <param name="notification">What was posted.</param>
+    /// <param name="serverId">This server's id, as Jellyfin gives it to the app.</param>
+    /// <returns>Each message, with the devices it goes to.</returns>
+    internal static List<ExpoNotificationRequest> PostedTo(IEnumerable<DeviceToken> devices, Notification notification, string? serverId)
+    {
+        ArgumentNullException.ThrowIfNull(devices);
+        ArgumentNullException.ThrowIfNull(notification);
+
+        var subject = notification.EventKey is { } key ? new NotificationSubject(key) : null;
+
+        return devices
+            // Without an event there is nothing to mark, so every device gets the same message.
+            .GroupBy(device => subject is null ? default : ShownBy(device))
+            .Select(together =>
+            {
+                var message = notification.ToExpoNotification();
+                message.To = [.. together.Select(device => device.Token).Distinct()];
+                if (subject is not null)
+                {
+                    MessageMarks.Apply(subject, message, new Audience(null, null, together.Key.Channels, together.Key.Categories, together.Key.User), serverId);
+                }
+
+                return message;
+            })
+            .ToList();
     }
 
     /// <summary>
@@ -232,7 +263,8 @@ public class NotificationHelper
     /// buttons of its messages; the event alone when nothing more is known.
     /// </param>
     /// <param name="watching">How to ask whether somebody follows a show, for new episodes.</param>
-    /// <returns>Expo's response, or null when nobody is to be told.</returns>
+    /// <param name="telling">Hears who it goes to, by Jellyfin user id, just before it goes.</param>
+    /// <returns>Expo's response, or null when nobody is to be told or Expo did not answer.</returns>
     public async Task<ExpoNotificationResponse?> SendForEvent(
         string eventKey,
         NotificationConfiguration? server,
@@ -240,7 +272,8 @@ public class NotificationHelper
         Func<User, bool>? andAlso,
         Func<Audience, ExpoNotificationRequest[]> write,
         NotificationSubject? subject = null,
-        IShowWatching? watching = null)
+        IShowWatching? watching = null,
+        Action<IReadOnlyCollection<Guid>>? telling = null)
     {
         ArgumentNullException.ThrowIfNull(byDefault);
         ArgumentNullException.ThrowIfNull(write);
@@ -280,6 +313,8 @@ public class NotificationHelper
             _logger?.LogInformation("Nobody is to be told about {Event}, so nothing was sent", eventKey);
             return null;
         }
+
+        telling?.Invoke([.. recipients.Select(device => device.UserId).Distinct()]);
 
         return await SendToDevices(recipients, write, about).ConfigureAwait(false);
     }
@@ -377,7 +412,7 @@ public class NotificationHelper
                 message.To = tokens;
                 if (subject is not null)
                 {
-                    MessageMarks.Apply(subject, message, audience);
+                    MessageMarks.Apply(subject, message, audience, ServerId);
                 }
 
                 messages.Add(message);

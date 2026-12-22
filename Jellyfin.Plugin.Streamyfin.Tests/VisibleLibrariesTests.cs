@@ -226,6 +226,64 @@ public class VisibleLibrariesTests
     }
 
     /// <summary>
+    /// Whatever is worked out for one caller stays out of the configuration the server keeps
+    /// in memory, which every caller is served from: the whole of it is the same after two
+    /// people who see different libraries, whoever comes first, and each is served the same
+    /// either way (#245).
+    /// </summary>
+    /// <param name="aliceFirst">Who asks first.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WhatOneCallerIsServedStaysOutOfTheCachedConfiguration(bool aliceFirst)
+    {
+        var serialization = new SerializationHelper();
+        // Each rule that depends on the caller has something to do here: a section on each
+        // library, an engine without its server, the keys a block is built from.
+        var settings = HomeOf(
+            LatestIn("Private", Private.ToString("N")),
+            CustomWith("Kids", "ParentId", Kids.ToString("N")),
+            ItemsIn("Everything", null));
+        settings.searchEngine = new Lockable<SearchEngine> { value = SearchEngine.Streamystats, locked = true };
+        settings.jellyseerrServerUrl = new Lockable<string> { value = "https://seerr.example.org" };
+        settings.jellyseerrApiKey = new Lockable<string> { value = "secret" };
+        var cached = new Config { settings = settings };
+
+        // The kinds and the order are filled in by the first read of all, for everyone.
+        _resolution.ForCaller(cached, null, null, isElevated: true);
+        var before = serialization.SerializeToJson(cached);
+
+        // Alice's group gives the engine its server, so the two differ by more than the home.
+        var group = new SettingsGroup
+        {
+            Id = Guid.NewGuid(),
+            SettingsJson = serialization.SerializeToJson(new Settings { streamyStatsServerUrl = new Lockable<string> { value = "https://stats.example.org" } })
+        };
+        Config ForAlice() => _resolution.ForCaller(cached, [group], null, isElevated: false, canOpen: KidsOnly);
+        Config ForBob() => _resolution.ForCaller(cached, null, null, isElevated: false, canOpen: folder => folder == Private);
+
+        Config alice, bob;
+        if (aliceFirst)
+        {
+            alice = ForAlice();
+            Assert.Equal(before, serialization.SerializeToJson(cached));
+            bob = ForBob();
+        }
+        else
+        {
+            bob = ForBob();
+            Assert.Equal(before, serialization.SerializeToJson(cached));
+            alice = ForAlice();
+        }
+
+        Assert.Equal(before, serialization.SerializeToJson(cached));
+        Assert.Equal(new[] { "Kids", "Everything" }, Titles(alice.settings));
+        Assert.Equal(SearchEngine.Streamystats, alice.settings!.searchEngine!.value);
+        Assert.Equal(new[] { "Private", "Everything" }, Titles(bob.settings));
+        Assert.Equal(SearchEngine.Jellyfin, bob.settings!.searchEngine!.value);
+    }
+
+    /// <summary>
     /// What is served keeps the order the administrator set, with each section still
     /// carrying the position it has for everyone.
     /// </summary>

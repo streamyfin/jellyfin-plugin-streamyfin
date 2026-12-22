@@ -23,7 +23,7 @@ internal sealed class Replacements(TimeProvider time)
     private static readonly TimeSpan Window = TimeSpan.FromMinutes(10);
     private readonly object _gate = new();
     // What arrived and has no message yet, by id: when, and the removal it answers, if any.
-    private readonly Dictionary<Guid, (TimeSpan At, string? Replaces)> _arrived = [];
+    private readonly Dictionary<Guid, (TimeSpan At, (string Key, TimeSpan At)? Replaces)> _arrived = [];
     // What was removed: when, and when people were told of the file that took its place.
     private readonly Dictionary<string, (TimeSpan At, TimeSpan? Told)> _removed = new(StringComparer.Ordinal);
     // Counted from a timestamp, which a change of the server's clock does not move.
@@ -62,15 +62,16 @@ internal sealed class Replacements(TimeProvider time)
     {
         lock (_gate)
         {
-            if (!_arrived.Remove(id, out var arrival) || arrival.Replaces is not { } key)
+            if (!_arrived.Remove(id, out var arrival) || arrival.Replaces is not { } answered)
             {
                 return false;
             }
 
-            // Answered: what arrives from now on stands beside the new file.
-            if (_removed.TryGetValue(key, out var removal))
+            // Answered: what arrives from now on stands beside the new file. A later removal,
+            // another version of the movie, waits for its own.
+            if (_removed.TryGetValue(answered.Key, out var removal) && removal.At == answered.At)
             {
-                _removed[key] = removal with { Told = Now() };
+                _removed[answered.Key] = removal with { Told = Now() };
             }
 
             return true;
@@ -123,12 +124,13 @@ internal sealed class Replacements(TimeProvider time)
     private void Look(BaseItem item, int? number)
     {
         if (_arrived.TryGetValue(item.Id, out var arrival)
+            && arrival.Replaces is null
             && Key(item, number) is { } key
             && _removed.TryGetValue(key, out var removal)
             && Now() - removal.At <= Window
             && !(removal.Told < arrival.At))
         {
-            _arrived[item.Id] = arrival with { Replaces = key };
+            _arrived[item.Id] = arrival with { Replaces = (key, removal.At) };
         }
     }
 
