@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
@@ -45,6 +46,31 @@ public class ReplacementsTests
         _replacements.Arrived(Film("/movies/Example/1080p.mkv"));
 
         Assert.False(Replaces(Film("/movies/Example/2160p.mkv")));
+    }
+
+    /// <summary>
+    /// Jellyfin 10.11 removes the item of a film's main version when a second one, put beside
+    /// it, takes its place. Its file is still there, so nothing was replaced.
+    /// </summary>
+    [Fact]
+    public void AVersionThatBecomesTheMainOneReplacesNothing()
+    {
+        var folder = Directory.CreateTempSubdirectory("streamyfin-");
+        try
+        {
+            var first = Path.Combine(folder.FullName, "1080p.mkv");
+            File.WriteAllText(first, string.Empty);
+            _replacements.Removed(Film(first));
+            Assert.False(Replaces(Film(Path.Combine(folder.FullName, "2160p.mkv"))));
+
+            File.Delete(first);
+            _replacements.Removed(Film(first));
+            Assert.True(Replaces(Film(Path.Combine(folder.FullName, "720p.mkv"))));
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
     }
 
     /// <summary>

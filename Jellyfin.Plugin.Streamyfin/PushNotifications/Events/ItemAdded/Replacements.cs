@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
@@ -68,7 +69,9 @@ internal sealed class Replacements(TimeProvider time)
     /// <param name="item">What was removed.</param>
     internal void Removed(BaseItem item)
     {
-        if (item.IsVirtualItem || Key(item, null) is not { } key)
+        // A file still there was not replaced: on 10.11 a second version put beside a movie's
+        // first removes the first one's item when it becomes the main one.
+        if (item.IsVirtualItem || Key(item, null) is not { } key || Path.Exists(item.Path))
         {
             return;
         }

@@ -45,6 +45,21 @@ usually goes before that, so it leaves out the ids Jellyfin reads in a folder na
 year the name carries in brackets once, in the year's place: "Nosferatu (1922)". The rest of the
 name stays as the folder has it.
 
+## A file that replaces another
+
+A movie or an episode whose file is replaced, by a better one from Radarr or Sonarr for example, is
+announced as updated instead of added. Jellyfin removes the item of the old file and adds one for
+the new file, so the plugin looks at what was removed in the last ten minutes: a movie in the same
+folder, or an episode with the same number in the same season. To see both, a new movie's message
+goes a minute after the movie arrives, as a batch of episodes already did.
+
+- A file replaced before its message went is still announced as added, once.
+- In a batch, the episodes that replace a file and the new ones get a message each.
+- Movies that share one folder are always announced as added: nothing says which one was replaced.
+- A second version put beside the first is announced as added, since the first one stays.
+- On Jellyfin 10.11, a season or a show removed whole and added again is announced as added: Jellyfin
+  reports the folder it removed, not the episodes that were in it.
+
 ## Languages
 
 A notification is written in the language of the device it goes to. The app says which one
@@ -216,10 +231,10 @@ holds back, or one told about such a title within that window, a new movie's mes
 Jellyfin knows the movie's TMDB or TVDB id, which is what tells who waited for it, and a batch of
 episodes of a new show waits for the show's id the same way. It goes as soon as the id comes, or
 as soon as Jellyfin's metadata came without one, ten minutes at most: "Wait for the title's id" on
-the Item added card sets another wait, up to an hour, and 0 does not wait for it. Jellyfin brings a new
-title's metadata in a walk over its whole library, so on a large one that can take minutes, and a
-refresh a metadata provider failed waits the whole wait. Everywhere else the message goes at once,
-as it always did. A message still waiting, and a batch of episodes still gathering, go out as the
+the Item added card sets another wait, up to an hour, and 0 does not wait for it. Jellyfin brings a
+new title's metadata in a walk over its whole library, so on a large one that can take minutes, and a
+refresh a metadata provider failed waits the whole wait. Everywhere else the message does not wait
+for an id. A message still waiting, and a batch of episodes still gathering, go out as the
 server stops. A batch counts the episodes still in the library when it goes.
 
 If Expo turns an awaited title message away as too many, or the server cannot reach Expo, the
