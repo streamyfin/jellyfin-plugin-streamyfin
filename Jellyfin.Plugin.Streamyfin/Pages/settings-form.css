@@ -201,11 +201,13 @@
     border-radius: 0.3em; padding: 0.6em 0.85em; font-size: 0.98rem;
 }
 .sf-page .sf-number:focus, .sf-page .sf-text:focus, .sf-page .sf-select:focus, .sf-page .sf-list:focus { border-color: var(--sf-ac); outline: none; }
-.sf-page .sf-number { width: 9rem; text-align: right; font-variant-numeric: tabular-nums; }
+.sf-page .sf-number { flex: none; width: 9rem; max-width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
 /* The browser's up and down arrows sit inside the field, against the right-aligned
    digits. A gap keeps the two apart, and the colour scheme draws the arrows in the
    page's theme instead of as a white box on a dark page. */
 .sf-page .sf-number::-webkit-inner-spin-button { margin-left: 0.6em; }
+/* An empty field that says its default: the arrows would take the end of it. */
+.sf-page .sf-number:placeholder-shown:not([placeholder=""])::-webkit-inner-spin-button { display: none; }
 .sf-page[data-sf-theme="dark"] .sf-number { color-scheme: dark; }
 .sf-page[data-sf-theme="light"] .sf-number { color-scheme: light; }
 .sf-page .sf-text { flex: 1 1 12rem; min-width: 0; }
@@ -213,6 +215,7 @@
 .sf-page .sf-list { flex: 1 1 100%; min-height: 4rem; resize: vertical; font-family: var(--sf-mono); font-size: 0.86rem; }
 .sf-page .sf-list::placeholder { color: var(--sf-ink-3); font-family: inherit; }
 .sf-page .sf-number::placeholder, .sf-page .sf-text::placeholder { color: var(--sf-ink-3); font-style: italic; }
+.sf-page .sf-number::placeholder { padding-right: 0.15em; }
 .sf-page .is-invalid [data-control] { border-color: var(--sf-danger); }
 .sf-page .sf-reveal {
     cursor: pointer; background: var(--sf-raised); border: 0; color: var(--sf-ink);
