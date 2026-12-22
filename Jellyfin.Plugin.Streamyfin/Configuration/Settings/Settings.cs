@@ -32,6 +32,22 @@ public class LibraryOptions
     public bool showStats { get; set; } = true;
 };
 
+// The app's remotePlaybackQuality, as much of it as an administrator can mean: the quality per
+// kind of receiver. Its byTarget and known are keyed by the receivers one device found, so they
+// are left out, and the app reads them as empty while the lock holds.
+public class RemotePlaybackQuality
+{
+    [Display(Name = "Per kind of receiver")]
+    public RemoteQualityByKind byKind { get; set; } = new();
+}
+
+// Only Chromecast: the one kind the app's settings page offers a quality for.
+public class RemoteQualityByKind
+{
+    [Display(Name = "Chromecast")]
+    public RemoteQuality? cast { get; set; }
+}
+
 /// <summary>
 /// A language the app can be pointed at.
 /// </summary>
@@ -386,6 +402,39 @@ public class Settings
     [Bounds(100, 2048)]
     public Lockable<int>? audioMaxCacheSizeMB { get; set; } // = 500;
 
+    // Audiobooks, streamyfin/streamyfin#2532: the app's Audiobooks page, after Music, with
+    // its two groups. No default: the app keeps its own until an administrator sets one.
+    [NotNull]
+    [Display(Name = "Skip back", Description = "Seconds the skip back button goes back in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(5, 60)]
+    [Step(5)]
+    public Lockable<int>? audiobookSkipBackSeconds { get; set; } // = 15;
+
+    [NotNull]
+    [Display(Name = "Skip forward", Description = "Seconds the skip forward button goes ahead in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(5, 60)]
+    [Step(5)]
+    public Lockable<int>? audiobookSkipForwardSeconds { get; set; } // = 30;
+
+    [NotNull]
+    [Display(Name = "Playback speed", Description = "The speed books play at. The app offers 14 speeds from 0.5 to 3, and takes any other. Locked, the player's speed menu still changes the speed, without keeping it in the settings")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    [Bounds(0.5, 3)]
+    [Step(0.05)]
+    public Lockable<double>? audiobookPlaybackRate { get; set; } // = 1;
+
+    [NotNull]
+    [Display(Name = "Rewind on resume", Description = "Go back a few seconds when a book resumes, more the longer the pause was")]
+    [SettingScope("Audiobooks", Group = "Playback")]
+    public Lockable<bool>? audiobookAutoRewind { get; set; } // = true;
+
+    [NotNull]
+    [Display(Name = "Cache the next part", Description = "Fetch the next part of a book in several files ahead, into the audio cache shared with music. Only a part of at most 200 MB and half of the audio cache, and only online")]
+    [SettingScope("Audiobooks", Group = "Downloads and cache")]
+    public Lockable<bool>? audiobookCacheNextPart { get; set; } // = true;
+
     // "Keep next episodes downloaded": a user turns it on per series in the app's
     // download sheet. Each such series keeps its own count once on, and the sheet lets a
     // person pick another whatever the lock: the count here is the one it starts with.
@@ -496,6 +545,16 @@ public class Settings
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<OrientationLock>? defaultVideoOrientation { get; set; }
     
+    // The app's master switch over every player gesture, streamyfin/streamyfin#2440.
+    // First in the Gestures group: the form draws a group in declaration order.
+    // Off, it stops every gesture whatever its own switch says, and the
+    // app keeps their values for when it is turned back on. No default until the app
+    // reads it: an unlocked one would be written into every refreshing app's settings.
+    [NotNull]
+    [Display(Name = "Player gestures", Description = "Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. No released app reads it yet")]
+    [SettingScope("Playback controls", Group = "Gestures")]
+    public Lockable<bool>? enablePlayerGestures { get; set; } // = true;
+
     [NotNull]
     [Display(Name = "Safe area in video controls", Description = "Enable or disable the safe area for video controls")]
     [SettingScope("Playback controls", Group = "Gestures")]
@@ -551,6 +610,13 @@ public class Settings
     [Display(Name = "Adapt during playback", Description = "Auto only. Steps the quality down when a stream stalls, and back up once the connection allows. Read by the app 0.56 and later")]
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<bool>? autoBitrateAdapt { get; set; } // = true;
+
+    // The app applies it only when locked (streamyfin#2580): unlocked, it would be written over
+    // the receivers this device met and their own qualities, so the app ignores it. No default.
+    [NotNull]
+    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Set on the Yaml tab, under byKind.cast. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]
     [Display(Name = "Max auto play episode count", Description = "For the app before 0.56: how many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. The app 0.56 reads this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked")]

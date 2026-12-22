@@ -60,6 +60,7 @@ public class SettingsFormTests
     [InlineData("hiddenLibraries", SettingsControl.List)]
     [InlineData("defaultAudioLanguage", SettingsControl.Language)]
     [InlineData("home", SettingsControl.Composite)]
+    [InlineData("remotePlaybackQuality", SettingsControl.Composite)]
     public void TheControlFollowsTheValueType(string key, SettingsControl expected)
     {
         Assert.Equal(expected, Field(key).Control);
@@ -322,6 +323,10 @@ public class SettingsFormTests
     [InlineData("holdToSpeedRate", 0.25, 3, 0.25)]
     [InlineData("audioLookaheadCount", 1, 5, null)]
     [InlineData("audioMaxCacheSizeMB", 100, 2048, null)]
+    // The app offers 5, 10, 15, 30, 45 and 60 seconds, and 0.5 to 3 for the speed, 0.9 among them.
+    [InlineData("audiobookSkipBackSeconds", 5, 60, 5.0)]
+    [InlineData("audiobookSkipForwardSeconds", 5, 60, 5.0)]
+    [InlineData("audiobookPlaybackRate", 0.5, 3, 0.05)]
     [InlineData("nextEpisodesDownloadCount", 3, 10, null)]
     [InlineData("mpvCacheSeconds", 5, 120, 5.0)]
     [InlineData("mpvDemuxerMaxBytes", 50, 500, 25.0)]
@@ -348,6 +353,28 @@ public class SettingsFormTests
     }
 
     /// <summary>
+    /// The audiobook settings have a section of their own right after Music, as in the
+    /// app's settings, with the rows and the two groups of the app's Audiobooks page.
+    /// </summary>
+    [Fact]
+    public void TheAudiobookSettingsFollowTheAppsPage()
+    {
+        var fields = SettingsForm.Describe();
+        var categories = fields.Select(f => f.Category).Distinct().ToList();
+
+        Assert.Equal(categories.IndexOf("Music") + 1, categories.IndexOf("Audiobooks"));
+        Assert.Equal(
+            [
+                ("audiobookSkipBackSeconds", "Playback"),
+                ("audiobookSkipForwardSeconds", "Playback"),
+                ("audiobookPlaybackRate", "Playback"),
+                ("audiobookAutoRewind", "Playback"),
+                ("audiobookCacheNextPart", "Downloads and cache"),
+            ],
+            fields.Where(f => f.Category == "Audiobooks").Select(f => (f.Key, f.Group)));
+    }
+
+    /// <summary>
     /// The section, the label and the help text come from the setting itself, in the
     /// order the settings are declared.
     /// </summary>
@@ -364,6 +391,24 @@ public class SettingsFormTests
         Assert.Equal(
             SettingsSchema.Descriptors.Select(d => d.Key),
             fields.Select(f => f.Key));
+    }
+
+    /// <summary>
+    /// The master switch over the player's gestures leads its card, the way the app
+    /// puts it above the switches it governs.
+    /// </summary>
+    /// <remarks>
+    /// The form keeps declaration order within a group, and two settings declared
+    /// earlier in the file share the Gestures group, so a declaration among the
+    /// gesture switches drew it third.
+    /// </remarks>
+    [Fact]
+    public void ThePlayerGesturesSwitchLeadsItsGroup()
+    {
+        var gestures = SettingsForm.Describe()
+            .Where(f => f.Category == "Playback controls" && f.Group == "Gestures");
+
+        Assert.Equal("enablePlayerGestures", gestures.First().Key);
     }
 
     /// <summary>
