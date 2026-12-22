@@ -8,6 +8,233 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-22, a test can set the time
+
+#354, for #253. The plugin read the clock directly in 9 files, so what depends on a duration was tested at
+real speed or not at all. Every read and wait goes through the `TimeProvider` a class is given, and
+`BannedSymbols.txt` stops the build on `DateTime.UtcNow`, `Task.Delay` without a clock and the like.
+
+## 2026-12-22, one script finishes a release in both publishing workflows
+
+#353, for #317. `release.yml` and `prerelease.yml` each wrote how they list the releases of a tag and finish
+the one an earlier attempt left, and each had its own stand-in for `gh`: the fix for #250 was written four
+times. `scripts/publish-release.sh` does it for both, tested once. Making the tag and creating the release stay
+in each workflow. An unstable build can be made from a commit older than the script, so `prerelease.yml` takes
+it from the commit the workflow runs from.
+
+## 2026-12-22, a title added just before a restart is still announced
+
+#352, for #295. A title added without a TMDB or TVDB id is watched in memory until its metadata brings one,
+and a restart emptied that memory. The plugin asks the library once, when the server starts, which movies
+and shows have neither id, and watches those again for a day. A show counts as arrived with its first
+episode, which is asked when its id comes: at the start it would be a read per show, and a library identified
+by AniDB alone has none of these ids. Matching every update of a scan against the people waiting was the
+other way, at a read per item. An old title that gets its id within a day of a restart is told too.
+
+## 2026-12-22, who waited for a show is found without its id
+
+#351, for #297. Jellyfin can hand a show back from its database as it was before its ids were saved. Who was
+told is matched by those ids, so the batch of episodes went to everyone, the people just told included. The
+record names the show itself too, and a show without any id is matched by that. With an id only the id
+counts: a show identified again as another one is not the one they were told about.
+
+## 2026-12-22, an administrator is told before a save replaces another one's
+
+#344, for #284. Every tab saves the whole configuration, so the last save won and the other was gone. The
+stored configuration has a version, a digest of what is stored: the page sends it back with a save, and the
+server refuses one made from another version. The page then reads again and keeps what was changed on screen,
+and a second Save stores it. The Yaml Editor tab keeps the whole text instead, so there a second Save replaces
+what the other one changed. Merging by itself was the other way: it gave the first version eight defects. A
+caller that sends no version, a script or an older page, is stored as before.
+
+## 2026-12-22, Live TV and Playlists stay hidden after a move to Jellyfin 12
+
+#350, for #255. Jellyfin 12 gave the Live TV view and each account's Playlists view another id, and keeps no
+record of the former ones, so the hidden libraries no longer matched. The plugin works the former ids out
+again from Jellyfin's own keys and replaces them at the three levels, on every start and in a backup being
+restored. It asks the server for its version, since the `jf11` build runs on 12 too. The "Movies" and
+"Shows" views of an account that groups its libraries moved the same way and are not covered.
+
+## 2026-12-22, an administrator chooses the Cast receiver channel
+
+#326, for streamyfin/streamyfin#2646. `castReceiverChannel` proposes or locks the receiver a cast launches,
+Stable or Beta. It is a string offered from a list and not an enum: an enum would refuse the whole
+configuration the day the app adds a channel. It has no default, which would have been written into every app
+that refreshes. It went in two hours ahead of the app: "The manifest matches the app's develop" failed here
+for that key until streamyfin/streamyfin#2646 was merged.
+
+## 2026-12-22, a home section of the episodes about to air
+
+#349, for #328. A layout served by the plugin replaces the app's home, Upcoming row included, and no kind
+of section drew it. `upcoming` is the fifth kind, for every TV library or one of them; the app draws it
+with streamyfin/streamyfin#2726, and an older one leaves the row out. Adding the row by itself when the
+app's setting is on was the other way, and would have changed layouts already written.
+
+The builds before this one throw on a kind they do not know and then serve an empty configuration. The
+section is stored without its `kind`, which the query beside it says, so one rolled back to still reads
+everything else. It refuses to save that level, or to restore a backup of it, until the row is removed: the
+release notes have to say so. The next kind added has to do the same.
+
+## 2026-12-22, a group has its own Chromecast quality
+
+#347, for #327. The form drew only settings made of switches and choices, and this one holds its choice one
+level down, so it was "edited on the Yaml Editor tab" and a group could not have one. The form follows the
+path to it now. The app reads this setting only when it is locked, so the row offers "Locked" alone:
+suggested on a group, it lifted the server's lock there and put nothing in its place.
+
+## 2026-12-22, a button says which server and account it is for
+
+#346, for #273. "Pause for 8 hours" acts on the server the app is signed in to when it is pressed, not the
+one that sent the notification. The data of a message with buttons carries `serverId` and `userId`, so
+each person gets a message of their own; the devices without buttons still share one. The app checks them
+once streamyfin/streamyfin#2277 is done.
+
+## 2026-12-22, the zips ship the libraries NuGet restores
+
+#345, for #244. `packages/` held copies made by hand, two of them built for .NET Framework, and nothing tied
+them to the project: #338 had to replace one by hand. The project lists the packages to ship, and a test
+holds that list to what the plugin uses.
+
+## 2026-12-22, each zip is compiled against every Jellyfin it is offered to
+
+#348, for #247. A server that moves from 10.11 to 12 keeps the `jf11` build until the next release, and twice
+that build called something 12 had changed (#241, #288). `scripts/abi-check` loads the zip as Jellyfin does
+and has .NET compile each of its methods, on 10.11.9, 10.11, 12.0, 12 and the nightly, which is reported
+without failing. A generic method whose type it cannot guess is skipped, and counted. A method kept for one
+line and never called on another is named in the job.
+
+## 2026-12-22, a movie Jellyfin adds twice is announced once
+
+#342, for #308. Jellyfin can add one file twice within minutes, when its monitor sees the folder and
+when it walks the library. The plugin keeps in memory who was told about a movie, by the file's path
+and by its TMDB or TVDB id, and leaves them out of another message for the time "Copies of a title
+within" sets. A copy counts only while the file people were told about is still there: a file that
+takes its place is news, also among several movies in one folder and on 10.11, where Jellyfin does not
+say that a file was replaced. A message that did not go is taken back, and an id that a file got since its
+message finds a later copy too. A season's batch that is being
+sent takes no other episode, which closes the last part of #297.
+
+Two things are left as they are. When Expo takes the first hundred devices of a message and refuses
+the rest, the rest count as told. And a copy dropped because of a message that then fails is not sent
+in its place.
+
+## 2026-12-22, a sign in refused for an unknown name is told
+
+#340, for #315. Jellyfin publishes a refused sign in for a wrong password only: for a name no account
+has it throws first, on 10.11 and on 12. A filter on that one route calls the plugin's own event, not
+Jellyfin's, which every other listener would hear too. Anybody can type that name, and it lands on the
+administrators' phones, so the message carries it only when it is a short word or two joined together,
+and the address alone otherwise. A made-up name and a wrong password wait apart: with one wait for
+both, a made-up name tried first hid the attempts on a real account.
+
+## 2026-12-22, the cached configuration is held by a test
+
+#341, for #245. The read paths work on the cached configuration, not on a copy, which is safe as long
+as what depends on the caller replaces instead of editing. A test serves two people who see different
+libraries, in both orders, and compares the whole configuration before and after. A copy per request
+was the other way, at the cost of a deserialization each time.
+
+## 2026-12-22, the locks around YamlDotNet are gone
+
+#339. They were there because YamlDotNet 16.0.0 corrupted a cache when the first calls arrived together,
+which the dashboard does after a restart. That cache takes concurrent writes since 16.1.0, and #338 moved
+the plugin to 18.1.2. `YamlConcurrencyTests` starts eight first calls at once, 150 times: it fails with
+16.0.0 and passes without the locks.
+
+## 2026-12-22, YamlDotNet 18.1.2
+
+#338. GHSA-r5w3-c3gf-w53h covers every version before 18.1.2, and the build turns the audit's warning
+into an error, so every pull request and develop itself went red the day it was published. The plugin
+does not call `YamlStream.Load`, which the advisory is about. The dll in `packages/`, which the zips
+ship, moves with the reference: a test refuses one without the other. On Jellyfin 12.4.0 and
+10.11.11 the configuration reads, saves and refuses as it did with 16.0.0, line for line.
+
+## 2026-12-22, a file that replaces another is announced as updated
+
+#321, by @swiizyy, finished here. Jellyfin reports a replacement file as an added item, so an upgrade
+told people a second time that a title was new. It removes the old file's item and adds the new
+one in the same pass, so the plugin keeps the removals of the last ten minutes and matches them to
+what arrives: a movie by its own folder, which a DVD is, and an episode by its season and number, read
+from the file's name while Jellyfin has not numbered it. A movie's message waits a minute like a
+batch's, as Jellyfin 12 can remove the old item after adding the new one.
+
+The first version kept an inventory of the whole library, read while the server started. It could not tell a
+replacement from a second file that arrives with the first, so a new movie with two versions, a second DVD
+folder or a movie replaced before its message went were announced as updated: seen on Jellyfin 12.4.0 and
+10.11.11. The inventory is gone. A file replaced before its message went leaves the next one new, unless it
+had itself replaced another one, and a removal counts only once the file is gone, since 10.11 removes the
+first version's item when a second one becomes the main version. Two things cannot be told: which movie of a
+folder that holds several was replaced, and, on 10.11, the episodes of a season removed whole, as it reports
+the folder only.
+
+## 2026-12-22, a bare number is no longer another Chromecast quality
+
+#337, found while reviewing #321. The Yaml reader takes a number for an enum, and the qualities #320
+declared were numbered by their place in the list, so `cast: 4` was saved as 2 Mb/s and `cast: 1` as
+Max. They are numbered by their bitrate now, like the playback quality: 4 is refused with the list of
+what the setting takes, and 4000000 is 4 Mb/s. No release carried the setting yet. Seen on Jellyfin
+12.4.0.
+
+## 2026-12-22, a schema that does not come no longer stops every tab
+
+#334, found while looking into #322. `shared.js` asked for the schema while it was being imported,
+so a schema that failed made the import fail and every tab stop, those that never read the schema
+included. The failure goes to the browser's console now and the configuration is read either way. The
+Application and Targeting tabs also say which request failed and with what, where they used to point
+to the server's log for a refused request or a script that never came, which that log says nothing
+about. The function that says it is written in both tabs on purpose: a module they would share may be
+what did not load. Each failure was played in the browser on Jellyfin 12.4.0 and 10.11.11. This does
+not claim to fix #322, whose cause is not known.
+
+## 2026-12-22, a start killed while migrating no longer blocks the next ones
+
+#333, for #329. EF Core holds a row in `__EFMigrationsLock` while it migrates, on every start, even
+with nothing to migrate, and waits without a limit for a row that is already there. SQLite does not
+drop it with the process, so one kill at the wrong moment left Jellyfin waiting in the plugin's
+constructor for good. `PluginDatabase` deletes the row before it migrates. The row does not say who
+wrote it, so two servers started together on one data folder could each take the other's away: that
+case is accepted, since waiting instead would bring the hang back. Seen with the row put in by hand:
+the released plugin never finished starting on 10.11.11, 12.4.0 and 13.0.0, and this one did on all
+three. The reporter has not confirmed it yet.
+
+## 2026-12-22, the title check and the conflict label run again
+
+#335. GitHub blocks `pull_request_target` on public repositories by default, so both workflows had
+ended in `startup_failure` since 2 December with no red check to say so. The title check runs on
+`pull_request`, with a token that only reads, and no longer comments: what is wrong is in the check.
+The conflict label follows it through `workflow_run`, from `develop`, and a daily run labels the pull
+requests GitHub starts no check for because they already conflict. A test refuses
+`pull_request_target` from now on.
+
+#336 changes a test only: the stand-in for `gh` started one `cat` per release it holds, and a test
+that gives it a hundred ran past its 5 seconds on a busy machine.
+
+## 2026-12-22, the player gestures master switch
+
+#306, by @SaiBarathR. `enablePlayerGestures` is the switch over every player gesture that
+streamyfin#2440 adds to the app. It is declared ahead of the app, like the next episodes keys:
+`DeclaredAheadOfTheApp` names the pull request, the description says that no released app reads it
+yet, and it ships no default. The six gestures do not depend on it in the form, since greying them
+out under a switch no released app reads would mislead an administrator. Once #2440 lands on the
+app's develop, the parity tests ask for that entry to go.
+
+## 2026-12-10, the Chromecast quality can be locked
+
+#320. `remotePlaybackQuality` holds the quality a cast plays at by kind of receiver, by receiver, and
+the receivers a device knows. Only `byKind.cast` is declared, as the other two belong to one device
+and a lock would freeze its own list. The app applies it only when it is locked (streamyfin#2580),
+and its description says so. The dashboard has no control for the object, so its row points to the
+Yaml tab. On Jellyfin 10.11.11, a standard account was served the locked `4 Mb/s`, where the save was
+refused before.
+
+## 2026-12-10, the audiobook settings
+
+#325, for #324. The five settings of the app's audiobook player (streamyfin#2532) are declared
+without a default, in an Audiobooks section after Music, with the ends of the app's own lists as
+bounds. On Jellyfin 12.4.0 a standard account was served the five locked values, where saving one was
+refused before. A locked speed does not close the player's own speed menu: a speed picked there plays
+and is not kept, which is the app's side.
+
 ## 2026-11-26, 0.70.1.0 released
 
 develop's head, 643692f, went to main as a fast-forward, with no merge commit, so main's tree was
