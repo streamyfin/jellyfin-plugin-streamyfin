@@ -32,7 +32,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
     private readonly ArrivalDelay _arrivals;
     private readonly ShowRuns _runs = new(EpisodeTimer.Gathers);
     private readonly Replacements _replacements = new(TimeProvider.System);
-    private readonly ToldMovies _told = new(TimeProvider.System);
+    private readonly ToldMovies _told = new();
 
     public ItemAddedService(ILibraryManager libraryManager,
         ILoggerFactory loggerFactory,
@@ -410,30 +410,46 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         // (#289): their one message about it, whether or not Jellyfin adds it again.
         var within = CopiesWithin();
         var awaited = _announcer.Settle(movie, ToldSince(added), within);
-        _told.Add(about, awaited.Where(person => !_told.Knows(about, person, within)).ToList(), within);
-
+        var canOpen = NotificationHelper.CanOpenEvery([there]);
+        var sinceAdded = DateTime.UtcNow - added;
         // The same movie added again says nothing new to who was told of it; a new file does
         // (#308).
-        var canOpen = NotificationHelper.CanOpenEvery([there]);
-        IReadOnlyCollection<Guid> told = [];
+        bool Knows(Guid person) => _told.Knows(about, person, within, sinceAdded > TimeSpan.Zero ? sinceAdded : TimeSpan.Zero);
 
-        var answer = await _notificationHelper.SendForEvent(
-            "itemAdded",
-            Config?.notifications?.ItemAdded,
-            byDefault: _ => true,
-            // Not negotiable, whatever a level says: a title only goes to
-            // somebody who may open it (#69). Asked of the library's own copy: the one handed
-            // in may have been removed and added again since, and one removed has no library
-            // left to keep anybody out of.
-            andAlso: LeaveOut(awaited, user => canOpen(user) && (updated || !_told.Knows(about, user.Id, within))),
-            write: audience => MovieMessage(movie, audience, updated),
-            subject: new NotificationSubject("itemAdded", library),
-            // Noted before it goes: a copy added in the same scan is announced a moment later.
-            telling: people => _told.Add(about, told = people, within)).ConfigureAwait(false);
+        Action? undo = null;
+        Task<ExpoNotificationResponse?> sending;
 
-        if (answer is null)
+        // Who was told is asked and noted in one go, before the send first waits: two copies
+        // can be announced at the same moment.
+        lock (_told)
         {
-            _told.TakeBack(about, told);
+            _told.Add(about, awaited.Where(person => !Knows(person)).ToList(), within);
+
+            sending = _notificationHelper.SendForEvent(
+                "itemAdded",
+                Config?.notifications?.ItemAdded,
+                byDefault: _ => true,
+                // Not negotiable, whatever a level says: a title only goes to
+                // somebody who may open it (#69). Asked of the library's own copy: the one handed
+                // in may have been removed and added again since, and one removed has no library
+                // left to keep anybody out of.
+                andAlso: LeaveOut(awaited, user => canOpen(user) && (updated || !Knows(user.Id))),
+                write: audience => MovieMessage(movie, audience, updated),
+                subject: new NotificationSubject("itemAdded", library),
+                telling: people => undo = _told.Add(about, people, within));
+        }
+
+        var taken = false;
+        try
+        {
+            taken = await sending.ConfigureAwait(false) is not null;
+        }
+        finally
+        {
+            if (!taken)
+            {
+                undo?.Invoke();
+            }
         }
     }
 

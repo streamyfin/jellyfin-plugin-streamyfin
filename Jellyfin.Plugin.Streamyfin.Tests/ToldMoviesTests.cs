@@ -15,7 +15,9 @@ public class ToldMoviesTests
     private readonly Guid _alex = Guid.NewGuid();
     private readonly Guid _dana = Guid.NewGuid();
 
-    public ToldMoviesTests() => _told = new ToldMovies(_clock);
+    private readonly HashSet<string> _gone = [];
+
+    public ToldMoviesTests() => _told = new ToldMovies(_clock, file => !_gone.Contains(file));
 
     /// <summary>The same file, added again, with or without the id its metadata brought since.</summary>
     [Fact]
@@ -52,16 +54,49 @@ public class ToldMoviesTests
         Assert.False(_told.Knows(film, _alex, _hour));
     }
 
-    /// <summary>A message that reached nobody leaves them to be told by the next one.</summary>
+    /// <summary>The window is counted to when the copy came, not to when its message goes.</summary>
+    [Fact]
+    public void ACopyHeldForItsIdKeepsItsWindow()
+    {
+        var film = Film("/movies/Example/film.mkv", tmdb: 19);
+        _told.Add(film, [_alex], _hour);
+        _clock.Advance(TimeSpan.FromMinutes(62));
+        _told.Add(Film("/movies/Other/film.mkv"), [_alex], _hour);
+
+        Assert.True(_told.Knows(film, _alex, _hour, held: TimeSpan.FromMinutes(10)));
+        Assert.False(_told.Knows(film, _alex, _hour, held: TimeSpan.FromMinutes(1)));
+    }
+
+    /// <summary>
+    /// A message that did not go leaves them to be told by the next one, unless an earlier one
+    /// had told them.
+    /// </summary>
     [Fact]
     public void AMessageThatDidNotGoToldNobody()
     {
         var film = Film("/movies/Example/film.mkv", tmdb: 19);
-        _told.Add(film, [_alex, _dana], _hour);
-        _told.TakeBack(film, [_alex]);
+        _told.Add(film, [_dana], _hour);
+        _clock.Advance(TimeSpan.FromMinutes(50));
+        _told.Add(film, [_alex, _dana], _hour)();
 
         Assert.False(_told.Knows(film, _alex, _hour));
         Assert.True(_told.Knows(film, _dana, _hour));
+        _clock.Advance(TimeSpan.FromMinutes(11));
+        Assert.False(_told.Knows(film, _dana, _hour));
+    }
+
+    /// <summary>
+    /// Another file of a movie whose first is gone is no copy: it is told, also where Jellyfin
+    /// says nothing of a replacement, as with several movies in one folder.
+    /// </summary>
+    [Fact]
+    public void AFileThatTakesThePlaceOfOneGoneIsNews()
+    {
+        _told.Add(Film("/movies/film.mkv", tmdb: 19), [_alex], _hour);
+        Assert.True(_told.Knows(Film("/movies/film-4k.mkv", tmdb: 19), _alex, _hour));
+
+        _gone.Add("/movies/film.mkv");
+        Assert.False(_told.Knows(Film("/movies/film-4k.mkv", tmdb: 19), _alex, _hour));
     }
 
     private static Movie Film(string path, int? tmdb = null) => new()
