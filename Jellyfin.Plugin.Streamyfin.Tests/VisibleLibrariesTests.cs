@@ -47,6 +47,9 @@ public class VisibleLibrariesTests
     private static Section NextUpIn(string title, string? parentId) =>
         new() { title = title, nextUp = new NextUp { parentId = parentId } };
 
+    private static Section UpcomingIn(string title, string? parentId) =>
+        new() { title = title, upcoming = new Upcoming { parentId = parentId } };
+
     private static Section CustomWith(string title, string key, string value)
     {
         var query = new SerializableDictionary<string, string>();
@@ -118,6 +121,7 @@ public class VisibleLibrariesTests
             ItemsIn("items", hidden),
             NextUpIn("next up", hidden),
             LatestIn("latest", hidden),
+            UpcomingIn("upcoming", hidden),
             CustomWith("custom", "ParentId", hidden),
             ItemsIn("everything", null));
 

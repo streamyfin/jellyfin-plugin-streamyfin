@@ -505,6 +505,14 @@ settings:
             enableResumable: true
             enableRewatching: false
 
+        # Upcoming Section (TV Shows): the episodes about to air
+        # Read by the app 0.56 and later; an older one leaves the row out.
+        - title: Upcoming
+          orientation: horizontal
+          upcoming:
+            limit: 25
+            # parentId: "a-tv-library-id"  # Only the shows of that library
+
         # Recently Added Section
         - title: Recently Added
           orientation: vertical

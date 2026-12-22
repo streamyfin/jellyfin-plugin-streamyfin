@@ -133,7 +133,7 @@ public static class Sections
     /// A section built on a library a user may not open used to be served all the same.
     /// Jellyfin answered its query with nothing, so the row was empty, but its title named
     /// the library, which is what #69 reported. The id is read wherever a section can name
-    /// one: the items, next up and latest payloads, and a <c>ParentId</c> among the query
+    /// one: the items, next up, latest and upcoming payloads, and a <c>ParentId</c> among the query
     /// parameters of a custom endpoint, which Jellyfin binds whatever its case. A value that
     /// is not an id names nothing that can be checked and is left to the request that uses
     /// it.
@@ -194,7 +194,7 @@ public static class Sections
 
     private static IEnumerable<Guid> LibrariesNamedBy(Section section)
     {
-        string?[] payloads = [section.items?.parentId, section.nextUp?.parentId, section.latest?.parentId];
+        string?[] payloads = [section.items?.parentId, section.nextUp?.parentId, section.latest?.parentId, section.upcoming?.parentId];
 
         var query = section.custom?.query?
             .Where(parameter => IsParentId(parameter.Key))
@@ -343,6 +343,11 @@ public static class Sections
         if (section.latest is not null)
         {
             yield return SectionKind.latest;
+        }
+
+        if (section.upcoming is not null)
+        {
+            yield return SectionKind.upcoming;
         }
 
         if (section.custom is not null)

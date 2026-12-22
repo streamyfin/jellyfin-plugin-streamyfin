@@ -20,6 +20,7 @@ public class SectionKindTests
     [InlineData(SectionKind.items, SectionKind.items)]
     [InlineData(SectionKind.nextUp, SectionKind.nextUp)]
     [InlineData(SectionKind.latest, SectionKind.latest)]
+    [InlineData(SectionKind.upcoming, SectionKind.upcoming)]
     [InlineData(SectionKind.custom, SectionKind.custom)]
     public void ASectionWithoutAKindIsReadByWhatItCarries(SectionKind carried, SectionKind expected)
     {
@@ -69,6 +70,7 @@ public class SectionKindTests
                 Carrying(SectionKind.items),
                 Carrying(SectionKind.nextUp),
                 Carrying(SectionKind.latest),
+                Carrying(SectionKind.upcoming),
                 Carrying(SectionKind.custom)
             ]
         };
@@ -76,7 +78,7 @@ public class SectionKindTests
         Sections.Declare(home);
 
         Assert.Equal(
-            [SectionKind.items, SectionKind.nextUp, SectionKind.latest, SectionKind.custom],
+            [SectionKind.items, SectionKind.nextUp, SectionKind.latest, SectionKind.upcoming, SectionKind.custom],
             home.sections!.Select(section => section.kind));
     }
 
@@ -227,6 +229,7 @@ public class SectionKindTests
         SectionKind.items => new Section { title = "A section", items = new Items() },
         SectionKind.nextUp => new Section { title = "A section", nextUp = new NextUp() },
         SectionKind.latest => new Section { title = "A section", latest = new Latest() },
+        SectionKind.upcoming => new Section { title = "A section", upcoming = new Upcoming() },
         _ => new Section { title = "A section", custom = new CustomEndpoint { endpoint = "/x" } }
     };
 }
