@@ -5,8 +5,8 @@ using System.Threading;
 namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
 
 /// <summary>
-/// The titles added before they had an id to match, kept until their metadata brings one
-/// (#225).
+/// The titles added before they had an id to match (#225), or before what says who may open
+/// them (#361), kept until their metadata brings it, for a day at most.
 /// </summary>
 /// <remarks>
 /// An item only has its ids when it is added if the name of its folder carries them. The
