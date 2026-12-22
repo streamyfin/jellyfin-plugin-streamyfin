@@ -6,6 +6,7 @@ using Jellyfin.Plugin.Streamyfin.Api;
 using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 using Jellyfin.Plugin.Streamyfin.Db;
+using Microsoft.Data.Sqlite;
 using Xunit;
 using Settings = Jellyfin.Plugin.Streamyfin.Configuration.Settings.Settings;
 
@@ -147,6 +148,33 @@ public class MovedViewsTests : IDisposable
         Assert.Equal(new[] { after }, Read(_db.GetSettingsGroup(group.Id)!.SettingsJson));
         Assert.Equal(new[] { after }, Read(_db.GetUserSettingsOverride(Ann)!.SettingsJson));
         Assert.Equal("{\"kept\":true}", _db.GetUserSettingsOverride(Ann)!.NotificationsJson);
+    }
+
+    /// <summary>
+    /// The server's settings that cannot be saved do not keep the groups and the people from following.
+    /// </summary>
+    [Fact]
+    public void ALevelThatCannotBeSavedDoesNotStopTheNext()
+    {
+        var before = IdOf(LiveTv + "_namedview_Live TV").ToString("N");
+        var after = IdOf(LiveTv + "_namedview_livetv").ToString("N");
+        var stored = _serialization.SerializeToJson(Hiding(true, before));
+        _store.Save(new Config { settings = Hiding(true, before) });
+        var group = _db.SaveSettingsGroup(new SettingsGroup { Name = "TVs", Priority = 0, SettingsJson = stored });
+        _db.SaveUserSettingsOverride(Ann, stored, "{}");
+        using (var connection = new SqliteConnection($"Data Source={_db.DbFilePath}"))
+        {
+            connection.Open();
+            using var refuse = connection.CreateCommand();
+            refuse.CommandText = "CREATE TRIGGER refuse_server BEFORE UPDATE ON GlobalConfigurations BEGIN SELECT RAISE(ABORT, 'refused by the test'); END";
+            refuse.ExecuteNonQuery();
+        }
+
+        _store.FollowMovedViews(Moved());
+
+        Assert.Equal(new[] { before }, new GlobalConfigurationStore(_db, _serialization).Current.settings!.hiddenLibraries!.value);
+        Assert.Equal(new[] { after }, Read(_db.GetSettingsGroup(group.Id)!.SettingsJson));
+        Assert.Equal(new[] { after }, Read(_db.GetUserSettingsOverride(Ann)!.SettingsJson));
     }
 
     /// <summary>

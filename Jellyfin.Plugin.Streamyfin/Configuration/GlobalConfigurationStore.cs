@@ -223,14 +223,22 @@ public sealed class GlobalConfigurationStore
     {
         ArgumentNullException.ThrowIfNull(moved);
 
-        lock (_gate)
+        // A level that cannot be read or saved does not stop the ones after it.
+        try
         {
-            var config = _cached ??= Read();
-            if (MovedViews.Follow(config.settings, moved))
+            lock (_gate)
             {
-                Save(config);
-                _logger?.LogInformation("The hidden libraries of the server name the views Jellyfin 12 gave another id by their new one");
+                var config = _cached ??= Read();
+                if (MovedViews.Follow(config.settings, moved))
+                {
+                    Save(config);
+                    _logger?.LogInformation("The hidden libraries of the server name the views Jellyfin 12 gave another id by their new one");
+                }
             }
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogWarning(ex, "Could not replace the former ids of hidden views in the settings of the server. This is tried again on the next start");
         }
 
         foreach (var group in _database.GetSettingsGroups())
@@ -247,7 +255,6 @@ public sealed class GlobalConfigurationStore
             Row($"user {person.UserId}", person.SettingsJson, json => _database.SaveUserSettingsOverride(person.UserId, json, person.NotificationsJson));
         }
 
-        // A row that cannot be read or saved does not stop the ones after it.
         void Row(string what, string stored, Action<string> save)
         {
             try
