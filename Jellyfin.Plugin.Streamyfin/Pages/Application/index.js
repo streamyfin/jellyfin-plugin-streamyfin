@@ -61,12 +61,29 @@ const readCultures = () => window.ApiClient.getCultures();
 export const keptCultures = (shared) => shared.remembered("cultures", readCultures).catch(() => []);
 export const keptVersion = (shared) => shared.remembered("version", readVersion).catch(() => null);
 
+// Why the tab did not load, in words an administrator can act on: it used to send them to the
+// server's log, which has nothing about a request that was refused or never left (#322). In
+// this file, and the same in the Targeting tab's, since shared.js may be what did not load.
+export const whyNotLoaded = (error) => {
+    // ApiClient rejects with the response itself.
+    if (typeof error?.status === "number") {
+        const path = error.url ? new URL(error.url).pathname : "The server";
+        return `${path} answered ${error.status}.${error.status >= 500 ? " The server log has the reason." : ""}`;
+    }
+    if (error instanceof SyntaxError) {
+        return `the browser could not read a script or an answer (${error.message}). An outdated browser does that, and so does a proxy that answers with a page of its own.`;
+    }
+    return `${error?.message ?? error}. The browser's console has more.`;
+};
+
 export default function (view) {
     let form = null;
     let renderer = null;
-    // Whether this tab's save is on its way: Save is held until the answer, since a second click
-    // sent the same edit again and the answers then had to be reconciled with each other.
-    let onItsWay = false;
+    // This tab's save while it is on its way: the form it was sent from, and its rows as they were
+    // sent. Save is held until the answer, since a second click sent the same edit again.
+    let sending = null;
+    // Raised when a setting being edited here was changed elsewhere, see shared.js.
+    let under = null;
     // The dashboard keeps the page's DOM between tab switches and fires viewshow again,
     // so every listener added here is tied to one showing and dropped on viewhide.
     // Without that a second showing would save twice.
@@ -99,7 +116,9 @@ export default function (view) {
         // Nothing to say while nothing changed: the dock appears with the first edit.
         dock.hidden = dirty === 0 && invalid === 0;
         el("sf-discard").disabled = dirty === 0;
-        el("sf-save").disabled = dirty === 0 || invalid > 0 || onItsWay;
+        el("sf-save").disabled = dirty === 0 || invalid > 0 || sending !== null;
+        // With nothing edited there is nothing somebody else could have changed under it.
+        if (dirty === 0) under.taken();
         refreshPillCounts();
     };
 
@@ -237,33 +256,27 @@ export default function (view) {
         });
     };
 
-    const wireDock = (shared, fields) => {
-        // The settings this tab draws. The form sends the others as they were when it was drawn,
-        // and one another tab changed since, its save then refused and put back, went out again:
-        // they are sent as the tabs hold them when Save is clicked.
-        const drawn = new Set(fields.map((field) => field.key));
+    const wireDock = (shared) => {
         const only = (settings, keep) => Object.fromEntries(Object.entries(settings).filter(([key]) => keep(key)));
 
         listen("sf-discard", "click", () => form.reset());
         listen("sf-save", "click", async () => {
             if (form.invalid().length) return;
 
-            // The form as it is sent: the tab may be shown again, or changed, before the answer
-            // comes, and only what was sent is saved.
-            const shown = form;
-            const sent = shown.saving();
-            const settings = only(shown.toSettings(), (key) => drawn.has(key));
+            // Only what was changed here goes over what the server holds: every other setting is
+            // sent as it holds it.
+            const edited = new Set(form.edited());
+            const settings = only(form.toSettings(), (key) => edited.has(key));
 
-            onItsWay = true;
+            sending = { form, rows: form.saving() };
             el("sf-save").disabled = true;
             try {
-                const stored = await shared.saveConfigWith((current) => ({
+                await shared.saveConfigWith((current) => ({
                     ...current,
-                    settings: { ...only(current.settings ?? {}, (key) => !drawn.has(key)), ...settings },
-                }));
-                if (stored) shown.markSaved(sent);
+                    settings: { ...only(current.settings ?? {}, (key) => !edited.has(key)), ...settings },
+                }), under);
             } finally {
-                onItsWay = false;
+                sending = null;
                 // The tab left meanwhile has no form to draw the dock from.
                 if (form) updateDock();
             }
@@ -286,6 +299,7 @@ export default function (view) {
         const defaults = shared.getDefaultConfig();
         if (!config || !defaults) throw new Error("The configuration or the defaults did not load");
 
+        under ??= shared.flag();
         const app = el("sf-app");
         app.dataset.sfTheme = renderer.themeFromBackground(
             window.getComputedStyle(document.documentElement).backgroundColor);
@@ -310,13 +324,20 @@ export default function (view) {
             form?.setTerse(!descriptions);
             form?.setKeys(keys);
         });
-        wireDock(shared, fields);
+        wireDock(shared);
         shared.wireFindProblem(el("sf-find-problem"), () => form, showing.signal, (found) => {
             goTo?.(found.category);
             form.reveal(found.key);
         });
         form.onChange(updateDock);
         updateDock();
+        // What the server holds changed, by this tab's save or another's, here or elsewhere.
+        shared.setOnConfigUpdatedListener("application", (config, raw, cause) => {
+            if (!form) return;
+            const own = cause === under;
+            const both = form.rebase(config?.settings, own && sending?.form === form ? sending.rows : undefined);
+            if (!own && both.length) under.raise();
+        });
         setStatus(null);
         shared.warmKept();
     };
@@ -327,7 +348,7 @@ export default function (view) {
 
         const failed = (error) => {
             console.error(error);
-            setStatus("The settings could not be loaded. The server log has the reason.", true);
+            setStatus(`The settings could not be loaded: ${whyNotLoaded(error)}`, true);
         };
 
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (shared) => {

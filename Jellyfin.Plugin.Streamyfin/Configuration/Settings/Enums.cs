@@ -100,49 +100,51 @@ public enum Bitrate
 };
 
 // The quality a cast plays at, stored by the app as the key of its PLAYBACK_BITRATES: Auto,
-// which measures the link to the server, then the caps, Max being none. Keys, not bitrates.
+// which measures the link to the server, then the caps, Max being none. Keys, not bitrates: the
+// numbers are only there so that one typed in the Yaml is its bitrate, or refused, and never a
+// place in this list, where 4 was 2 Mb/s.
 [JsonConverter(typeof(StringEnumConverter))]
 public enum RemoteQuality
 {
     [EnumMember(Value = "Auto")]
     [JsonStringEnumMemberName("Auto")]
     [Display(Name = "Auto")]
-    Auto,
+    Auto = int.MinValue,
 
     [EnumMember(Value = "Max")]
     [JsonStringEnumMemberName("Max")]
     [Display(Name = "Max")]
-    Max,
+    Max = int.MaxValue,
 
     [EnumMember(Value = "8 Mb/s")]
     [JsonStringEnumMemberName("8 Mb/s")]
     [Display(Name = "8 Mb/s")]
-    _8MB,
+    _8MB = 8000000,
 
     [EnumMember(Value = "4 Mb/s")]
     [JsonStringEnumMemberName("4 Mb/s")]
     [Display(Name = "4 Mb/s")]
-    _4MB,
+    _4MB = 4000000,
 
     [EnumMember(Value = "2 Mb/s")]
     [JsonStringEnumMemberName("2 Mb/s")]
     [Display(Name = "2 Mb/s")]
-    _2MB,
+    _2MB = 2000000,
 
     [EnumMember(Value = "1 Mb/s")]
     [JsonStringEnumMemberName("1 Mb/s")]
     [Display(Name = "1 Mb/s")]
-    _1MB,
+    _1MB = 1000000,
 
     [EnumMember(Value = "500 Kb/s")]
     [JsonStringEnumMemberName("500 Kb/s")]
     [Display(Name = "500 Kb/s")]
-    _500KB,
+    _500KB = 500000,
 
     [EnumMember(Value = "250 Kb/s")]
     [JsonStringEnumMemberName("250 Kb/s")]
     [Display(Name = "250 Kb/s")]
-    _250KB,
+    _250KB = 250000,
 };
 
 // These enums were removed from Jellyfin.Data.Enums in Jellyfin 10.11

@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup>
     <RootNamespace>Jellyfin.Plugin.Streamyfin</RootNamespace>
-    <AssemblyVersion>0.70.1.0</AssemblyVersion>
-    <FileVersion>0.70.1.0</FileVersion>
+    <AssemblyVersion>0.71.0.0</AssemblyVersion>
+    <FileVersion>0.71.0.0</FileVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Nullable>enable</Nullable>
@@ -16,7 +16,7 @@
     <PackageReference Include="Namotion.Reflection" Version="3.1.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="NJsonSchema" Version="11.0.2" />
-    <PackageReference Include="YamlDotNet" Version="16.0.0" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(EfCoreVersion)" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="$(EfCoreVersion)" PrivateAssets="All" />
     <!--
@@ -50,6 +50,16 @@
       <EmbeddedResource Include="AppSettingsManifest.json" />
 
   </ItemGroup>
+
+    <!-- The libraries the zip ships beside the plugin, the ones Jellyfin does not have. They are
+         taken from the restored packages, so what the tests ran against is what ships. -->
+    <PropertyGroup>
+        <ShippedPackages>;Namotion.Reflection;NJsonSchema;NJsonSchema.Annotations;YamlDotNet;</ShippedPackages>
+    </PropertyGroup>
+    <Target Name="CopyShippedLibraries" AfterTargets="CopyFilesToOutputDirectory">
+        <Copy SourceFiles="%(RuntimeCopyLocalItems.FullPath)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"
+              Condition="$(ShippedPackages.Contains(';%(RuntimeCopyLocalItems.NuGetPackageId);'))" />
+    </Target>
 
     <!-- The English resources twice: compiled, the way every string is read, and raw under
          another name, so the admin page can list the sentences with the comment beside each

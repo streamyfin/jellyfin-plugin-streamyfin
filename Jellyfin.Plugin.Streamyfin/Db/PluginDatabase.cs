@@ -31,6 +31,7 @@ public class PluginDatabase
     private const string FileName = "streamyfin.db";
 
     private readonly ILogger<PluginDatabase>? _logger;
+    private readonly TimeProvider _time;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PluginDatabase"/> class, applying
@@ -38,17 +39,20 @@ public class PluginDatabase
     /// </summary>
     /// <param name="path">Directory the database lives in.</param>
     /// <param name="logger">Optional logger.</param>
-    public PluginDatabase(string path, ILogger<PluginDatabase>? logger = null)
+    /// <param name="time">The clock rows are stamped with. The system's unless a test says otherwise.</param>
+    public PluginDatabase(string path, ILogger<PluginDatabase>? logger = null, TimeProvider? time = null)
     {
         ArgumentNullException.ThrowIfNull(path);
 
         _logger = logger;
+        _time = time ?? TimeProvider.System;
         Directory.CreateDirectory(path);
         DbFilePath = Path.Combine(path, FileName);
         LegacyDbFilePath = Path.Combine(path, LegacyFileName);
 
         using (var context = CreateContext())
         {
+            RemoveAbandonedMigrationLock(context);
             context.Database.Migrate();
         }
 
@@ -67,6 +71,38 @@ public class PluginDatabase
     /// Gets the full path of the database this one replaced.
     /// </summary>
     internal string LegacyDbFilePath { get; }
+
+    /// <summary>
+    /// Removes the migration lock a start that was killed left in the database.
+    /// </summary>
+    /// <remarks>
+    /// EF Core holds a row in this table while it migrates, which it does on every start, and
+    /// waits with no limit for a row already there. SQLite keeps it when the process dies, so a
+    /// server killed at that moment never finished starting again (#329). Only the plugin's
+    /// constructor migrates this file, once per server, so a row found here has no owner left.
+    /// A failure is not caught: Jellyfin starts without the plugin then, rather than not at all.
+    /// </remarks>
+    /// <param name="context">An open context on the new database.</param>
+    private void RemoveAbandonedMigrationLock(StreamyfinDbContext context)
+    {
+        // Opening a file that is not there creates it, and EF Core turns the write-ahead log on
+        // only for a file it creates itself.
+        if (!File.Exists(DbFilePath))
+        {
+            return;
+        }
+
+        var tables = context.Database
+            .SqlQueryRaw<int>("""SELECT count(*) AS "Value" FROM sqlite_master WHERE type = 'table' AND name = '__EFMigrationsLock'""")
+            .Single();
+
+        if (tables > 0 && context.Database.ExecuteSqlRaw("""DELETE FROM "__EFMigrationsLock" """) > 0)
+        {
+            _logger?.LogWarning(
+                "Removed the migration lock a start that was cut short left in {Path}, which would have kept the server from starting",
+                DbFilePath);
+        }
+    }
 
     /// <summary>
     /// Runs one start-up step on a context of its own, and logs a failure rather than stopping
@@ -164,7 +200,7 @@ public class PluginDatabase
         // Stamped once the write lock is held rather than before waiting for it. A
         // registration that waited stamped itself with the moment it started, and the
         // pruning of a push sent in between then took it for the device that push went to.
-        var timestamp = DateTime.UtcNow.ToFileTime();
+        var timestamp = _time.GetUtcNow().ToFileTime();
 
         // A row carrying no token is nobody's installation, so it neither takes the others
         // with it nor is taken by them. The route refuses such a registration; this is for
@@ -523,7 +559,7 @@ public class PluginDatabase
         context.ImportMarkers.Add(new ImportMarker
         {
             Name = ImportMarker.LegacyGlobalConfig,
-            ImportedAt = DateTimeOffset.UtcNow,
+            ImportedAt = _time.GetUtcNow(),
             RowsImported = 1
         });
 
@@ -557,7 +593,7 @@ public class PluginDatabase
         context.ImportMarkers.Add(new ImportMarker
         {
             Name = name,
-            ImportedAt = DateTimeOffset.UtcNow,
+            ImportedAt = _time.GetUtcNow(),
             RowsImported = 0
         });
         context.SaveChanges();
@@ -1007,7 +1043,7 @@ public class PluginDatabase
     /// <param name="existing">Their row as read under the lock, or <c>null</c>.</param>
     /// <param name="userId">The Jellyfin user id.</param>
     /// <param name="preferences">Their choices.</param>
-    private static void Store(
+    private void Store(
         StreamyfinDbContext context,
         NotificationPreferencesRow? existing,
         Guid userId,
@@ -1020,13 +1056,13 @@ public class PluginDatabase
             {
                 UserId = userId,
                 PreferencesJson = json,
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = _time.GetUtcNow().UtcDateTime
             });
         }
         else
         {
             existing.PreferencesJson = json;
-            existing.UpdatedAt = DateTime.UtcNow;
+            existing.UpdatedAt = _time.GetUtcNow().UtcDateTime;
         }
 
         context.SaveChanges();
@@ -1050,7 +1086,7 @@ public class PluginDatabase
             {
                 UserId = userId,
                 PreferencesJson = NotificationPreferences.Write(mine),
-                UpdatedAt = DateTime.UtcNow
+                UpdatedAt = _time.GetUtcNow().UtcDateTime
             });
         }
 
@@ -1194,18 +1230,20 @@ public class PluginDatabase
     /// <remarks>
     /// Told about this item since the message's arrival began; told about another copy of the
     /// title, a 4K library beside the main one, since the second moment; or held by a pause,
-    /// which the task tells once it ends. Matched by the title's ids rather than by the item,
-    /// since each copy is an item of its own.
+    /// which the task tells once it ends. Matched by the title's ids, since each copy is an item
+    /// of its own, or by the item when Jellyfin hands it back without its ids (#297).
     /// </remarks>
     public HashSet<Guid> WhoWaitedFor(string mediaType, int? tmdbId, int? tvdbId, Guid itemId, DateTime since, DateTime copiesSince)
     {
-        if (tmdbId is null && tvdbId is null)
-        {
-            return [];
-        }
-
         using var context = CreateContext();
-        return [.. OfTitle(context.AwaitedTitles.AsNoTracking(), mediaType, tmdbId, tvdbId)
+        var rows = context.AwaitedTitles.AsNoTracking();
+
+        // With an id, that says which title it is: the item may have been identified again since.
+        var about = tmdbId is null && tvdbId is null
+            ? rows.Where(a => a.MediaType == mediaType && a.ArrivedItemId == itemId)
+            : OfTitle(rows, mediaType, tmdbId, tvdbId);
+
+        return [.. about
             .Where(a => a.ArrivedItemId != null
                 && (a.AnnouncedAt == null
                     || (a.ArrivedItemId == itemId && a.AnnouncedAt >= since)
@@ -1352,7 +1390,7 @@ public class PluginDatabase
         using var transaction = context.Database.BeginTransaction();
 
         var announce = new List<AwaitedTitle>();
-        var now = DateTime.UtcNow;
+        var now = _time.GetUtcNow().UtcDateTime;
 
         foreach (var row in which(context.AwaitedTitles).ToList())
         {
@@ -1430,7 +1468,7 @@ public class PluginDatabase
             context.ImportMarkers.Add(new ImportMarker
             {
                 Name = ImportMarker.LegacyDeviceTokens,
-                ImportedAt = DateTimeOffset.UtcNow,
+                ImportedAt = _time.GetUtcNow(),
                 RowsImported = fresh.Count
             });
             context.SaveChanges();
@@ -1613,12 +1651,12 @@ public class PluginDatabase
         }
     }
 
-    private static void MarkImported(StreamyfinDbContext context, int rows)
+    private void MarkImported(StreamyfinDbContext context, int rows)
     {
         context.ImportMarkers.Add(new ImportMarker
         {
             Name = ImportMarker.LegacyDeviceTokens,
-            ImportedAt = DateTimeOffset.UtcNow,
+            ImportedAt = _time.GetUtcNow(),
             RowsImported = rows
         });
         context.SaveChanges();

@@ -88,27 +88,23 @@ internal sealed class IdentifiedTitles : IDisposable
         var about = title;
         lock (_gate)
         {
-            if (wait > TimeSpan.Zero && !_stopped && !Identified(title))
+            if (!Identified(title) && _known.TryGetValue(title.Id, out var known) && Now() - known.At <= KnownFor)
             {
-                // An update identified it already, on a copy fresher than this one.
-                if (_known.TryGetValue(title.Id, out var known) && Now() - known.At <= KnownFor)
+                about = known.Title;
+            }
+            else if (wait > TimeSpan.Zero && !_stopped && !Identified(title))
+            {
+                var held = new Held(title, send, Now() + wait);
+                if (!_byTitle.TryGetValue(title.Id, out var waiting))
                 {
-                    about = known.Title;
+                    waiting = [];
+                    _byTitle[title.Id] = waiting;
                 }
-                else
-                {
-                    var held = new Held(title, send, Now() + wait);
-                    if (!_byTitle.TryGetValue(title.Id, out var waiting))
-                    {
-                        waiting = [];
-                        _byTitle[title.Id] = waiting;
-                    }
 
-                    waiting.Add(held);
-                    _byEnd.Enqueue(held, held.Ends);
-                    Arm();
-                    return Task.CompletedTask;
-                }
+                waiting.Add(held);
+                _byEnd.Enqueue(held, held.Ends);
+                Arm();
+                return Task.CompletedTask;
             }
         }
 
@@ -151,6 +147,20 @@ internal sealed class IdentifiedTitles : IDisposable
         foreach (var held in released)
         {
             Run(held.Send, item);
+        }
+    }
+
+    /// <summary>
+    /// Forgets the copy of a title kept for a later message, once the title is removed. Added
+    /// again under the same id, its message would come from the copy Jellyfin removed, which
+    /// belongs to no library any more.
+    /// </summary>
+    /// <param name="id">The title removed.</param>
+    public void Removed(Guid id)
+    {
+        lock (_gate)
+        {
+            _known.Remove(id);
         }
     }
 
