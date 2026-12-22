@@ -59,7 +59,8 @@ if [ "$1" = api ]; then
     r="$STATE/releases/$name"
     [ -d "$r" ] || continue
     draft=false; [ -f "$r/draft" ] && draft=true
-    page="$page\${page:+,}{\\"tag_name\\":\\"$(cat "$r/tag")\\",\\"draft\\":$draft}"; n=$((n + 1))
+    read -r tagged < "$r/tag"
+    page="$page\${page:+,}{\\"tag_name\\":\\"$tagged\\",\\"draft\\":$draft}"; n=$((n + 1))
     if [ $n -eq "$per" ]; then pages+=("[$page]"); page=""; n=0; fi
   done
   [ -z "$page" ] && [ \${#pages[@]} -gt 0 ] || pages+=("[$page]")
@@ -70,9 +71,9 @@ fi
 verb="$2"
 tag="$3"; shift 3
 named() {
-  local r first=""
+  local r tagged first=""
   for r in "$STATE"/releases/*; do
-    [ -d "$r" ] && [ "$(cat "$r/tag")" = "$tag" ] || continue
+    [ -d "$r" ] && read -r tagged < "$r/tag" && [ "$tagged" = "$tag" ] || continue
     if [ ! -f "$r/draft" ]; then echo "$r"; return; fi
     [ -n "$first" ] || first=$r
   done
