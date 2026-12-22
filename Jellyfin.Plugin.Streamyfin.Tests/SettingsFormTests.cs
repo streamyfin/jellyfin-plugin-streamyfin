@@ -113,6 +113,9 @@ public class SettingsFormTests
 
         Assert.Equal("byKind.cast:Chromecast", $"{part.Key}:{part.Title}");
         Assert.Equal(["Auto", "Max", "8 Mb/s", "4 Mb/s", "2 Mb/s", "1 Mb/s", "500 Kb/s", "250 Kb/s"], part.Options.Select(o => o.Value));
+        // The app's default names no quality, and holds members the server refuses: Reset would store it.
+        Assert.Null(Field("remotePlaybackQuality").AppDefault);
+        Assert.True(Field("remotePlaybackQuality").LockedOnly);
     }
 
     /// <summary>

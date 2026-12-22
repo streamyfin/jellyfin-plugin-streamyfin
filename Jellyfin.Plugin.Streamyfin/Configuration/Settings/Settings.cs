@@ -616,6 +616,7 @@ public class Settings
     [NotNull]
     [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Read by the app 0.56 and later")]
     [SettingScope("Playback controls", Group = "Quality")]
+    [LockedOnly]
     public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]

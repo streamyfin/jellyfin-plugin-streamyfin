@@ -1002,6 +1002,7 @@ describe("a setting made of switches and choices", () => {
 describe("a choice inside a shape inside a setting", () => {
     const QUALITY = field("remotePlaybackQuality", "Fields", {
         title: "Chromecast quality",
+        lockedOnly: true,
         parts: [field("byKind.cast", "Select", { title: "Chromecast", options: ["Auto", "Max", "8 Mb/s"].map((one) => ({ value: one, label: one })) })],
     });
     const part = (mount) => row(mount, "remotePlaybackQuality").querySelector("select[data-part]");
@@ -1013,6 +1014,33 @@ describe("a choice inside a shape inside a setting", () => {
         change(part(mount), (select) => { select.value = "Max"; });
 
         expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: "Max" } }, locked: true });
+    });
+
+    // The app ignores it unlocked: suggested on a group, it would lift the server's lock there and
+    // put nothing in its place.
+    test("a setting the app reads only when locked is never suggested", () => {
+        const { mount, form } = mountForm({}, { fields: [QUALITY], defaults: {}, mode: "overrides" });
+
+        form.set("remotePlaybackQuality", "suggested");
+
+        expect([...row(mount, "remotePlaybackQuality").querySelectorAll(".sf-state button")].map((b) => b.dataset.state)).toEqual(["locked"]);
+        expect(form.toSettings().remotePlaybackQuality.locked).toBe(true);
+    });
+
+    test("choosing a value on a row left to the app locks it", () => {
+        const { mount, form } = mountForm({}, { fields: [QUALITY] });
+
+        change(part(mount), (select) => { select.value = "8 Mb/s"; });
+
+        expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: "8 Mb/s" } }, locked: true });
+    });
+
+    test("one stored unlocked is shown as it is, and can be locked", () => {
+        const { mount, form } = mountForm({ remotePlaybackQuality: { value: { byKind: { cast: "Max" } }, locked: false } }, { fields: [QUALITY] });
+
+        expect(pressed(mount, "remotePlaybackQuality")).toBe("suggested");
+        stateButton(mount, "remotePlaybackQuality", "locked").click();
+        expect(form.toSettings().remotePlaybackQuality.locked).toBe(true);
     });
 
     test("a level can add it, and stores the choice it shows", () => {

@@ -18,6 +18,10 @@ const STATES = ["free", "suggested", "locked"];
 
 const STATE_LABELS = { free: "Free", suggested: "Suggested", locked: "Locked" };
 
+// The state a setting takes when it is given a value: one the app reads only when locked is locked,
+// since suggested it does nothing, or lifts the lock of the level above.
+const firstState = (field) => (field.lockedOnly ? "locked" : "suggested");
+
 export const stateOf = (entry) => {
     if (entry === null || entry === undefined || typeof entry !== "object" || Array.isArray(entry)) {
         return "free";
@@ -767,7 +771,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
 
     const overridden = () => [...rows.values()].filter((row) => row.state !== "free").map((row) => row.field.key);
 
-    const setState = (row, state) => {
+    const setState = (row, wanted) => {
+        const state = wanted === "suggested" ? firstState(row.field) : wanted;
         if (row.state === state) return;
         if (row.field.control === "Composite" && state !== "free" && row.value === undefined) return;
 
@@ -819,7 +824,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         // A level has no "free": a setting is overridden here or it is not listed. The
         // way out is the drop button, which is what "free" means on that tab.
         const offered = (field.lockable === false ? ["free", "suggested"] : STATES)
-            .filter((state) => !overridesOnly || state !== "free");
+            .filter((state) => !overridesOnly || state !== "free")
+            .filter((state) => state !== "suggested" || firstState(field) === state || row.state === state);
         for (const state of offered) {
             const button = el("button", null, field.lockable === false && state === "suggested" ? "Set" : STATE_LABELS[state]);
             button.type = "button";
@@ -1015,7 +1021,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         if (!control) return;
         const row = rows.get(control.closest(".sf-row").dataset.key);
         row.value = readControl(row, cultures);
-        if (row.state === "free") row.state = "suggested";
+        if (row.state === "free") row.state = firstState(row.field);
         refreshRow(row);
         notify();
     });
@@ -1030,7 +1036,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         const row = rows.get(control.closest(".sf-row").dataset.key);
         if (!row) return;
         row.value = readControl(row, cultures);
-        if (row.state === "free") row.state = "suggested";
+        if (row.state === "free") row.state = firstState(row.field);
         setPressed(row);
         refreshProblem(row);
         refreshReset(row);

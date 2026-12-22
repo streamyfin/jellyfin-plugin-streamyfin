@@ -90,6 +90,7 @@ public sealed record SettingsChoice(
 /// What the server does with the field left empty, said in the empty field. Left out when
 /// an empty field has nothing to say.
 /// </param>
+/// <param name="LockedOnly">Whether the app reads the setting only when it is locked.</param>
 public sealed record SettingsFormField(
     [property: JsonPropertyName("key")] string Key,
     [property: JsonPropertyName("category")] string? Category,
@@ -108,7 +109,8 @@ public sealed record SettingsFormField(
     [property: JsonPropertyName("address")] bool Address,
     [property: JsonPropertyName("parts")] IReadOnlyList<SettingsFormField>? Parts = null,
     [property: JsonPropertyName("appDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] JsonElement? AppDefault = null,
-    [property: JsonPropertyName("serverDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? ServerDefault = null);
+    [property: JsonPropertyName("serverDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? ServerDefault = null,
+    [property: JsonPropertyName("lockedOnly")] bool LockedOnly = false);
 
 /// <summary>
 /// The admin form, described in C# rather than inferred from a schema in the browser.
@@ -144,6 +146,8 @@ public static class SettingsForm
             : type.IsArray ? SettingsControl.List : SettingsControl.Select;
         var bounds = descriptor.Bounds;
         var step = descriptor.Property.GetCustomAttribute<StepAttribute>();
+        var parts = control == SettingsControl.Fields ? PartsOf(Nullable.GetUnderlyingType(type) ?? type) : null;
+        var appDefault = AppDefaults.For(descriptor.Key);
 
         return new SettingsFormField(
             Key: descriptor.Key,
@@ -161,8 +165,25 @@ public static class SettingsForm
             Integer: control == SettingsControl.Number && IsWhole(type),
             Probe: descriptor.Probe?.Kind.ToString(),
             Address: descriptor.IsWebAddress,
-            Parts: control == SettingsControl.Fields ? PartsOf(Nullable.GetUnderlyingType(type) ?? type) : null,
-            AppDefault: FormValue(AppDefaults.For(descriptor.Key), enumType));
+            Parts: parts,
+            // One that leaves a part empty, the remote quality's, is no choice to put back.
+            AppDefault: parts?.TrueForAll(part => Holds(appDefault, part.Key)) == false ? null : FormValue(appDefault, enumType),
+            LockedOnly: descriptor.Property.GetCustomAttribute<LockedOnlyAttribute>() is not null);
+    }
+
+    private static bool Holds(JsonElement? shape, string path)
+    {
+        foreach (var name in path.Split('.'))
+        {
+            if (shape is not { ValueKind: JsonValueKind.Object } at || !at.TryGetProperty(name, out var inside))
+            {
+                return false;
+            }
+
+            shape = inside;
+        }
+
+        return true;
     }
 
     // The app keeps a few choices as the numbers of its own enums, where the form names
