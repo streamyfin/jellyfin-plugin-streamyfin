@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using Jellyfin.Data.Enums;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
 using MediaBrowser.Controller.Entities;
@@ -79,6 +80,21 @@ public class AwaitedTitlesServiceTests
     }
 
     /// <summary>
+    /// A show arrives with its first episode, so an empty one is not watched after a restart.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task AShowWithoutAnEpisodeIsNotWatchedAfterARestart()
+    {
+        var show = new Series { Id = Guid.NewGuid() };
+        var empty = new Series { Id = Guid.NewGuid() };
+        var announcer = await Started(() => [], () => [show.Id, empty.Id], show.Id);
+
+        Assert.Same(show, announcer.SettledBy(show, DateTime.UtcNow));
+        Assert.Null(announcer.SettledBy(empty, DateTime.UtcNow));
+    }
+
+    /// <summary>
     /// A library that cannot be read does not keep the server from starting.
     /// </summary>
     /// <returns>A task.</returns>
@@ -91,27 +107,39 @@ public class AwaitedTitlesServiceTests
     }
 
     // The announcer of a service just started on a library, which answers which titles have no id.
-    private static async Task<AwaitedTitleAnnouncer> Started(Func<Guid[]> unidentified)
+    private static async Task<AwaitedTitleAnnouncer> Started(Func<Guid[]> movies, Func<Guid[]>? shows = null, Guid withEpisode = default)
     {
         var library = DispatchProxy.Create<ILibraryManager, UnidentifiedStub>();
-        ((UnidentifiedStub)(object)library).Unidentified = unidentified;
+        var stub = (UnidentifiedStub)(object)library;
+        (stub.Movies, stub.Shows, stub.WithEpisode) = (movies, shows ?? (() => []), withEpisode);
         var announcer = new AwaitedTitleAnnouncer(library, null!, null!, new LocalizationHelper(null, null), NullLogger<AwaitedTitleAnnouncer>.Instance);
         await new AwaitedTitlesService(library, announcer).StartAsync(CancellationToken.None);
         return announcer;
     }
 
     /// <summary>
-    /// An <see cref="ILibraryManager"/> that answers only which movies and shows have neither id.
+    /// An <see cref="ILibraryManager"/> that answers only which movies and shows have neither id,
+    /// and which show has an episode.
     /// </summary>
     public class UnidentifiedStub : DispatchProxy
     {
-        /// <summary>Gets or sets what it answers.</summary>
-        public Func<Guid[]> Unidentified { get; set; } = () => [];
+        /// <summary>Gets or sets the movies without an id.</summary>
+        public Func<Guid[]> Movies { get; set; } = () => [];
+
+        /// <summary>Gets or sets the shows without an id.</summary>
+        public Func<Guid[]> Shows { get; set; } = () => [];
+
+        /// <summary>Gets or sets the show that has an episode.</summary>
+        public Guid WithEpisode { get; set; }
 
         /// <inheritdoc />
         protected override object? Invoke(MethodInfo? targetMethod, object?[]? args) =>
-            targetMethod?.Name == nameof(ILibraryManager.GetItemIds)
-                ? args is [InternalItemsQuery { HasTmdbId: false, HasTvdbId: false }] ? Unidentified() : Array.Empty<Guid>()
-                : null;
+            targetMethod?.Name != nameof(ILibraryManager.GetItemIds) ? null : args switch
+            {
+                [InternalItemsQuery { HasTmdbId: false, HasTvdbId: false, IncludeItemTypes: [BaseItemKind.Movie] }] => Movies(),
+                [InternalItemsQuery { HasTmdbId: false, HasTvdbId: false, IncludeItemTypes: [BaseItemKind.Series] }] => Shows(),
+                [InternalItemsQuery { IsVirtualItem: false, AncestorIds: [var show], IncludeItemTypes: [BaseItemKind.Episode] }] when show == WithEpisode => [Guid.NewGuid()],
+                _ => Array.Empty<Guid>()
+            };
     }
 }

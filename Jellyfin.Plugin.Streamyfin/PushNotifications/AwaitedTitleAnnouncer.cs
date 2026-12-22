@@ -166,14 +166,8 @@ public class AwaitedTitleAnnouncer
         try
         {
             var now = DateTime.UtcNow;
-            foreach (var id in _libraryManager.GetItemIds(new InternalItemsQuery
-            {
-                IncludeItemTypes = [BaseItemKind.Movie, BaseItemKind.Series],
-                HasTmdbId = false,
-                HasTvdbId = false,
-                IsVirtualItem = false,
-                Recursive = true
-            }))
+            // A show counts as arrived with its first episode, as when it is added.
+            foreach (var id in Unidentified(BaseItemKind.Movie).Concat(Unidentified(BaseItemKind.Series).Where(HasEpisode)))
             {
                 _pending.Add(id, now);
             }
@@ -182,6 +176,24 @@ public class AwaitedTitleAnnouncer
         {
             _logger.LogError(e, "Could not read which titles have no id yet, so one added before the restart is not announced to who waits for it");
         }
+
+        IReadOnlyList<Guid> Unidentified(BaseItemKind kind) => _libraryManager.GetItemIds(new InternalItemsQuery
+        {
+            IncludeItemTypes = [kind],
+            HasTmdbId = false,
+            HasTvdbId = false,
+            IsVirtualItem = false,
+            Recursive = true
+        });
+
+        bool HasEpisode(Guid show) => _libraryManager.GetItemIds(new InternalItemsQuery
+        {
+            IncludeItemTypes = [BaseItemKind.Episode],
+            AncestorIds = [show],
+            IsVirtualItem = false,
+            Recursive = true,
+            Limit = 1
+        }).Count > 0;
     }
 
     /// <summary>
