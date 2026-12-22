@@ -58,8 +58,8 @@ reads in a folder name, and gives a year the name carries in brackets once, in t
 ## Accounts with parental control
 
 An account with parental control, a maximum rating, blocked or allowed tags, or unrated items
-blocked, is only told about a title it may open, and Jellyfin cannot tell before the title's
-metadata brings its rating and its tags. So when a new title's message goes before the metadata,
+blocked, only gets the new item message of a title it may open, and Jellyfin cannot tell before
+the title's metadata brings its rating and its tags. So when a new title's message goes before the metadata,
 it goes to everyone else, and those accounts are told once the metadata came, if they may open
 the title. They wait ten minutes at most: "Wait for the title's id or rating" on the Item added
 card sets another wait, up to an hour. If the metadata does not come in that time, they are not
@@ -69,6 +69,9 @@ back: it goes with everyone's, decided on what Jellyfin knows then.
 In an import larger than Jellyfin can describe within that wait, such an account is told about
 the first titles only. A title a metadata provider failed on and no other provider rated counts
 as never described.
+
+The awaited title message does not wait for the rating: it goes once Jellyfin knows the title's
+id, which a folder name can give before the metadata does.
 
 ## A file that replaces another
 
