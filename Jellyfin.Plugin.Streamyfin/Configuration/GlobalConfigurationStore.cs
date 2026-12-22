@@ -214,6 +214,58 @@ public sealed class GlobalConfigurationStore
         }
     }
 
+    /// <summary>
+    /// Names the hidden views Jellyfin 12 gave another id by the one they have now, at every level
+    /// (#255).
+    /// </summary>
+    /// <param name="moved">The ids of now, by the former ones.</param>
+    public void FollowMovedViews(IReadOnlyDictionary<Guid, Guid> moved)
+    {
+        ArgumentNullException.ThrowIfNull(moved);
+
+        lock (_gate)
+        {
+            var config = _cached ??= Read();
+            if (MovedViews.Follow(config.settings, moved))
+            {
+                Save(config);
+                _logger?.LogInformation("The hidden libraries of the server name the views Jellyfin 12 gave another id by their new one");
+            }
+        }
+
+        foreach (var group in _database.GetSettingsGroups())
+        {
+            Row($"group {group.Id}", group.SettingsJson, json =>
+            {
+                group.SettingsJson = json;
+                _database.SaveSettingsGroup(group);
+            });
+        }
+
+        foreach (var person in _database.GetAllUserSettingsOverrides())
+        {
+            Row($"user {person.UserId}", person.SettingsJson, json => _database.SaveUserSettingsOverride(person.UserId, json, person.NotificationsJson));
+        }
+
+        // A row that cannot be read or saved does not stop the ones after it.
+        void Row(string what, string stored, Action<string> save)
+        {
+            try
+            {
+                var settings = _serialization.DeserializeJson<Settings.Settings>(stored);
+                if (MovedViews.Follow(settings, moved))
+                {
+                    save(_serialization.SerializeToJson(settings!));
+                    _logger?.LogInformation("The hidden libraries of {Row} name the views Jellyfin 12 gave another id by their new one", what);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger?.LogWarning(ex, "Could not look for hidden views Jellyfin 12 gave another id in the settings of {Row}", what);
+            }
+        }
+    }
+
     private void SaveRow(string what, Action save)
     {
         try

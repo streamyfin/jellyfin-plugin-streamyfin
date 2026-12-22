@@ -2,6 +2,7 @@ using System;
 using System.Net;
 using System.Net.Http;
 using Jellyfin.Data.Events.Users;
+using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Integrations;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
@@ -82,6 +83,7 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddScoped<IEventConsumer<PlaybackStartEventArgs>, ForYouShelfInvalidator>();
 
         // Service
+        serviceCollection.AddHostedService<MovedViewsService>();
         serviceCollection.AddHostedService<ItemAddedService>();
         serviceCollection.AddHostedService<AwaitedTitlesService>();
 
