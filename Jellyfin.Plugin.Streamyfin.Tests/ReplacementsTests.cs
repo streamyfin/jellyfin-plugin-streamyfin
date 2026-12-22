@@ -74,6 +74,43 @@ public class ReplacementsTests
     }
 
     /// <summary>
+    /// Once people were told of the new file, a version put beside it is a new one. What came
+    /// before they were told, the other new version of the same upgrade, is still part of it.
+    /// </summary>
+    [Fact]
+    public void ARemovalPeopleWereToldAboutIsNotUsedAgain()
+    {
+        var other = Film("/movies/Example/720p.mkv");
+        _replacements.Removed(Film("/movies/Example/old.mkv"));
+        _replacements.Arrived(other);
+        _clock.Advance(TimeSpan.FromMinutes(1));
+        Assert.True(Replaces(Film("/movies/Example/1080p.mkv")));
+
+        _clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.False(Replaces(Film("/movies/Example/2160p.mkv")));
+        _replacements.LookAgain(other);
+        Assert.True(_replacements.Announced(other.Id));
+    }
+
+    /// <summary>
+    /// A new file that goes before its message leaves nobody told, so the one after it still
+    /// replaces the first.
+    /// </summary>
+    [Fact]
+    public void ANewFileGoneBeforeItsMessageToldNobody()
+    {
+        var gone = Film("/movies/Example/1080p.mkv");
+        _replacements.Removed(Film("/movies/Example/old.mkv"));
+        _replacements.Arrived(gone);
+        _replacements.Removed(gone);
+        _clock.Advance(TimeSpan.FromMinutes(1));
+        _replacements.Announced(gone.Id);
+
+        _clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.True(Replaces(Film("/movies/Example/2160p.mkv")));
+    }
+
+    /// <summary>
     /// A film whose file is replaced before anybody heard of it is still new to them, however
     /// many times that happens.
     /// </summary>

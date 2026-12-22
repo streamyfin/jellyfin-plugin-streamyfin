@@ -22,9 +22,10 @@ internal sealed class Replacements(TimeProvider time)
 {
     private static readonly TimeSpan Window = TimeSpan.FromMinutes(10);
     private readonly object _gate = new();
-    // What arrived and has no message yet, by id, and whether it replaces a file.
-    private readonly Dictionary<Guid, bool> _arrived = [];
-    private readonly Dictionary<string, TimeSpan> _removed = new(StringComparer.Ordinal);
+    // What arrived and has no message yet, by id: when, and the removal it answers, if any.
+    private readonly Dictionary<Guid, (TimeSpan At, string? Replaces)> _arrived = [];
+    // What was removed: when, and when people were told of the file that took its place.
+    private readonly Dictionary<string, (TimeSpan At, TimeSpan? Told)> _removed = new(StringComparer.Ordinal);
     // Counted from a timestamp, which a change of the server's clock does not move.
     private readonly long _origin = time.GetTimestamp();
     private TimeSpan _nextSweep;
@@ -37,7 +38,7 @@ internal sealed class Replacements(TimeProvider time)
     {
         lock (_gate)
         {
-            var first = _arrived.TryAdd(item.Id, false);
+            var first = _arrived.TryAdd(item.Id, (Now(), null));
             Look(item, number);
             return first;
         }
@@ -61,7 +62,18 @@ internal sealed class Replacements(TimeProvider time)
     {
         lock (_gate)
         {
-            return _arrived.Remove(id, out var replaces) && replaces;
+            if (!_arrived.Remove(id, out var arrival) || arrival.Replaces is not { } key)
+            {
+                return false;
+            }
+
+            // Answered: what arrives from now on stands beside the new file.
+            if (_removed.TryGetValue(key, out var removal))
+            {
+                _removed[key] = removal with { Told = Now() };
+            }
+
+            return true;
         }
     }
 
@@ -80,16 +92,22 @@ internal sealed class Replacements(TimeProvider time)
         {
             // Replaced before its message went, it leaves its place to a file that is still new
             // to everybody, unless it had replaced one itself.
-            if (_arrived.TryGetValue(item.Id, out var replaces) && !replaces)
+            if (_arrived.TryGetValue(item.Id, out var arrival))
             {
-                return;
+                if (arrival.Replaces is null)
+                {
+                    return;
+                }
+
+                // Nobody will be told of this one: the removal below waits for the next.
+                _arrived[item.Id] = arrival with { Replaces = null };
             }
 
             // At most once a minute: a whole library can go at once.
-            var now = time.GetElapsedTime(_origin);
+            var now = Now();
             if (now >= _nextSweep)
             {
-                foreach (var old in _removed.Where(pair => now - pair.Value > Window).Select(pair => pair.Key).ToArray())
+                foreach (var old in _removed.Where(pair => now - pair.Value.At > Window).Select(pair => pair.Key).ToArray())
                 {
                     _removed.Remove(old);
                 }
@@ -97,21 +115,24 @@ internal sealed class Replacements(TimeProvider time)
                 _nextSweep = now + TimeSpan.FromMinutes(1);
             }
 
-            _removed[key] = now;
+            _removed[key] = (now, null);
         }
     }
 
     // Under the lock.
     private void Look(BaseItem item, int? number)
     {
-        if (_arrived.ContainsKey(item.Id)
+        if (_arrived.TryGetValue(item.Id, out var arrival)
             && Key(item, number) is { } key
-            && _removed.TryGetValue(key, out var at)
-            && time.GetElapsedTime(_origin) - at <= Window)
+            && _removed.TryGetValue(key, out var removal)
+            && Now() - removal.At <= Window
+            && !(removal.Told < arrival.At))
         {
-            _arrived[item.Id] = true;
+            _arrived[item.Id] = arrival with { Replaces = key };
         }
     }
+
+    private TimeSpan Now() => time.GetElapsedTime(_origin);
 
     // A movie by its own folder, which a DVD or a Blu-ray is, and an episode by its number in
     // its season. A folder that holds several movies says nothing about which one arrived.
