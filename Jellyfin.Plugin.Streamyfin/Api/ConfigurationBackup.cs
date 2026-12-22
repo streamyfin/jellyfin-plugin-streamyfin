@@ -64,6 +64,25 @@ public class ConfigurationBackup
     }
 
     /// <summary>
+    /// Names the hidden views Jellyfin 12 gave another id by the one they have now, at every
+    /// level, in a file made before the server moved (#255).
+    /// </summary>
+    /// <param name="moved">The ids of now, by the former ones.</param>
+    public void FollowMovedViews(IReadOnlyDictionary<Guid, Guid> moved)
+    {
+        Configuration.Settings.MovedViews.Follow(Config?.settings, moved);
+        foreach (var group in Groups)
+        {
+            Configuration.Settings.MovedViews.Follow(group.Settings, moved);
+        }
+
+        foreach (var user in Users)
+        {
+            Configuration.Settings.MovedViews.Follow(user.Settings, moved);
+        }
+    }
+
+    /// <summary>
     /// Gets or sets when it was taken.
     /// </summary>
     [JsonPropertyName("takenAt")]

@@ -87,7 +87,8 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddScoped<IEventConsumer<PlaybackStartEventArgs>, ForYouShelfInvalidator>();
 
         // Service
-        serviceCollection.AddHostedService<MovedViewsService>();
+        serviceCollection.AddSingleton<MovedViewsService>();
+        serviceCollection.AddHostedService(services => services.GetRequiredService<MovedViewsService>());
         serviceCollection.AddHostedService<ItemAddedService>();
         serviceCollection.AddHostedService<AwaitedTitlesService>();
 

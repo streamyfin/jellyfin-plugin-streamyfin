@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using Jellyfin.Plugin.Streamyfin.Api;
 using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 using Jellyfin.Plugin.Streamyfin.Db;
@@ -146,6 +147,29 @@ public class MovedViewsTests : IDisposable
         Assert.Equal(new[] { after }, Read(_db.GetSettingsGroup(group.Id)!.SettingsJson));
         Assert.Equal(new[] { after }, Read(_db.GetUserSettingsOverride(Ann)!.SettingsJson));
         Assert.Equal("{\"kept\":true}", _db.GetUserSettingsOverride(Ann)!.NotificationsJson);
+    }
+
+    /// <summary>
+    /// A backup made before the move hides the same views once restored after it, without waiting
+    /// for the next start, at every level.
+    /// </summary>
+    [Fact]
+    public void ABackupMadeBeforeTheMoveFollows()
+    {
+        var before = IdOf(LiveTv + "_namedview_Live TV").ToString("N");
+        var after = IdOf(LiveTv + "_namedview_livetv").ToString("N");
+        var backup = new ConfigurationBackup
+        {
+            Config = new Config { settings = Hiding(true, before) },
+            Groups = [new SettingsGroupDto { Name = "TVs", Settings = Hiding(true, before) }, new SettingsGroupDto { Name = "Empty" }],
+            Users = [new UserBackup { UserId = Ann, Settings = Hiding(false, before) }]
+        };
+
+        backup.FollowMovedViews(Moved());
+
+        Assert.Equal(new[] { after }, backup.Config.settings!.hiddenLibraries!.value);
+        Assert.Equal(new[] { after }, backup.Groups[0].Settings!.hiddenLibraries!.value);
+        Assert.Equal(new[] { after }, backup.Users[0].Settings!.hiddenLibraries!.value);
     }
 
     private string[]? Read(string json) => _serialization.DeserializeJson<Settings>(json)?.hiddenLibraries?.value;
