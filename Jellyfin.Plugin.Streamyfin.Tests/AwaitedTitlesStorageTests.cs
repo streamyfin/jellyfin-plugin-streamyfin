@@ -345,6 +345,9 @@ public class AwaitedTitlesStorageTests : IDisposable
         Assert.Equal(
             _bob,
             Assert.Single(_db.WhoWaitedFor(AwaitedTitles.Tv, null, null, show, DateTime.UtcNow.AddMinutes(1), DateTime.MaxValue)));
+
+        // Identified as another show since, it is no longer the one they were told about.
+        Assert.Empty(_db.WhoWaitedFor(AwaitedTitles.Tv, 1400, null, show, DateTime.UtcNow.AddMinutes(-1), DateTime.MaxValue));
     }
 
     /// <summary>

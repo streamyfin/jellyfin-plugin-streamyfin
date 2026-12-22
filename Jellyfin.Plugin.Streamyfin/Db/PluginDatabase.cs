@@ -1228,12 +1228,15 @@ public class PluginDatabase
     /// Told about this item since the message's arrival began; told about another copy of the
     /// title, a 4K library beside the main one, since the second moment; or held by a pause,
     /// which the task tells once it ends. Matched by the title's ids, since each copy is an item
-    /// of its own, and by the item, which Jellyfin's cache can hand back without its ids (#297).
+    /// of its own, or by the item when Jellyfin hands it back without its ids (#297).
     /// </remarks>
     public HashSet<Guid> WhoWaitedFor(string mediaType, int? tmdbId, int? tvdbId, Guid itemId, DateTime since, DateTime copiesSince)
     {
+        // With an id, that says which title it is: the item may have been identified again since.
+        var arrived = tmdbId is null && tvdbId is null ? itemId : Guid.Empty;
+
         using var context = CreateContext();
-        return [.. OfTitle(context.AwaitedTitles.AsNoTracking(), mediaType, tmdbId, tvdbId, itemId)
+        return [.. OfTitle(context.AwaitedTitles.AsNoTracking(), mediaType, tmdbId, tvdbId, arrived)
             .Where(a => a.ArrivedItemId != null
                 && (a.AnnouncedAt == null
                     || (a.ArrivedItemId == itemId && a.AnnouncedAt >= since)
