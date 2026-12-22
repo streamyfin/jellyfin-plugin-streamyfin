@@ -3,6 +3,7 @@
 // about the page, not where a browser ends up drawing it.
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { dashboard, versionedServer } from "./versioned-server.js";
 
 const read = (path) => Bun.file(new URL(`../../Jellyfin.Plugin.Streamyfin/Pages/${path}`, import.meta.url)).text();
 
@@ -57,9 +58,8 @@ const FOLDERS = [
 ];
 let folders = async () => FOLDERS;
 let examples = async () => [];
-// What a save of the layout is answered with, and the documents it sent.
-let answerSave = async () => ({ Error: false });
-let saved = [];
+// What holds the configuration, made anew by each test that opens the tab.
+let server;
 
 window.Streamyfin = { shared: true };
 globalThis.LibraryMenu = { setTabs() {} };
@@ -68,12 +68,9 @@ window.ApiClient = {
         const page = /configurationpage\?name=(.+)$/.exec(path);
         return page ? `${PAGES}${page[1]}` : `http://server/${path}`;
     },
-    ajax: async ({ type = "GET", url, data }) => {
-        if (type === "POST" && String(url).includes("config/yaml")) {
-            saved.push(JSON.parse(data).Value);
-            const answer = await answerSave();
-            return { json: async () => answer };
-        }
+    ajax: async (request) => {
+        const { url } = request;
+        if (String(url).endsWith("config/yaml")) return server.ajax(request);
         if (String(url).includes("Library/VirtualFolders")) return { json: folders };
         if (String(url).includes("home-examples.json")) return { json: examples };
         return { json: async () => SCHEMA };
@@ -83,21 +80,29 @@ window.ApiClient = {
 const shared = await import(`${PAGES}shared.js`);
 const { default: homeTab } = await import(`${PAGES}Home/index.js`);
 const jsYaml = await import(`${PAGES}Libraries/js-yaml.min.js`);
+let yamlBefore;
+
+beforeEach(() => {
+    yamlBefore = shared.tools.jsYaml;
+    shared.tools.jsYaml = jsYaml;
+});
 
 afterEach(() => {
     folders = async () => FOLDERS;
     examples = async () => [];
-    answerSave = async () => ({ Error: false });
-    saved = [];
     shared.forgetKept();
+    shared.setYamlConfig(undefined);
+    shared.tools.jsYaml = yamlBefore;
 });
 
 const serveExamples = (answer) => {
     examples = async () => (await answer()).json();
 };
 
-const open = async (sections, config = { settings: { home: { locked: false, value: { sections } } } }) => {
-    shared.setConfig(config);
+// `config` is what the server holds, or null when it could not be read.
+const open = async (sections, config = layout(sections)) => {
+    server = versionedServer(jsYaml, config ?? {});
+    if (config) shared.setYamlConfig(server.holds, server.version);
     const host = await mount();
     const view = host.querySelector(".sf-page") ?? host;
     homeTab(view);
@@ -108,6 +113,7 @@ const open = async (sections, config = { settings: { home: { locked: false, valu
     return view;
 };
 
+const layout = (sections) => ({ settings: { home: { locked: false, value: { sections } } } });
 const titles = (view) => [...view.querySelectorAll(".sf-card header input.sf-text")].map((input) => input.value);
 const cards = (view) => [...view.querySelectorAll(".sf-card")];
 
@@ -313,113 +319,81 @@ describe("the examples", () => {
     });
 });
 
-// The tab put its layout into the configuration every tab shares, and on a refusal put back a
-// copy of the whole configuration from before: a change another tab made while the save was
-// on its way went with it (#262).
 describe("saving the layout", () => {
     let alerts;
-    let before;
 
     beforeEach(() => {
-        before = shared.tools.jsYaml;
-        shared.tools.jsYaml = jsYaml;
-        alerts = [];
-        window.Dashboard = {
-            showLoadingMsg() {},
-            hideLoadingMsg() {},
-            processPluginConfigurationUpdateResult() {},
-            alert: (message) => alerts.push(message),
-        };
+        window.Dashboard = dashboard();
+        alerts = window.Dashboard.alerts;
         serveExamples(async () => new Response("[]"));
     });
 
-    afterEach(() => {
-        shared.tools.jsYaml = before;
-        shared.setConfig(undefined);
-    });
-
-    // An answer held back until the test lets it go.
-    const held = (answer) => {
-        let release;
-        const gate = new Promise((resolve) => { release = resolve; });
-        answerSave = async () => {
-            await gate;
-            return answer;
-        };
-        return release;
-    };
     const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
-
-    // As the dashboard does, from what the server sent.
-    const read = (config) => shared.setYamlConfig(jsYaml.dump(config));
-    const layout = (sections) => ({ settings: { home: { locked: false, value: { sections } } } });
-
-    test("a refused layout comes out of what the tabs share, and another tab's change made meanwhile stays", async () => {
-        const config = { ...layout(structuredClone(three)), other: { homePage: "Application" } };
-        read(config);
-        const view = await open(structuredClone(three), structuredClone(config));
-        const release = held({ Error: true, Message: "No." });
-
-        view.querySelector("#sf-add").click();
-        view.querySelector("#sf-save").click();
-        shared.setConfig({ ...shared.getConfig(), other: { homePage: "Home" } });
-        release();
+    const click = (view, id) => view.querySelector(`#${id}`).click();
+    const save = async (view) => {
+        click(view, "sf-save");
         await settle();
+    };
+    const toSave = (view) => !view.querySelector("#sf-save").disabled;
+    const storedTitles = () => server.stored().settings.home.value.sections.map(({ title }) => title);
+    // Another tab of this page read the configuration again, or saved.
+    const learn = () => shared.setYamlConfig(server.holds, server.version);
 
-        expect(saved).toHaveLength(1);
-        expect(shared.getConfig().settings.home.value.sections).toEqual(three);
-        expect(shared.getConfig().other).toEqual({ homePage: "Home" });
-        // What the administrator wrote stays on screen, still to save.
+    // It went into the configuration every tab shares as it was sent, and on a refusal it took
+    // what another tab changed meanwhile out with it (#262).
+    test("a refused layout is nowhere but on screen, still to save", async () => {
+        const view = await open(structuredClone(three));
+        server.refuses = "No.";
+
+        click(view, "sf-add");
+        await save(view);
+
+        expect(server.posts).toHaveLength(1);
+        expect(shared.getConfig()).toEqual(layout(three));
         expect(cards(view)).toHaveLength(4);
-        expect(view.querySelector("#sf-save").disabled).toBe(false);
+        expect(toSave(view)).toBe(true);
         expect(alerts).toEqual(["No."]);
     });
 
     // Save stayed enabled while the layout was on its way, and a second click sent it again.
-    test("Save is held while the layout is on its way, and given back after it", async () => {
-        read(layout(structuredClone(three)));
+    test("Save is held while the layout is on its way, and a change made meanwhile is still to save", async () => {
         const view = await open(structuredClone(three));
-        const release = held({ Error: false });
+        const release = server.hold();
 
-        view.querySelector("#sf-add").click();
-        view.querySelector("#sf-save").click();
-        view.querySelector("#sf-add").click();
-        const whileOnItsWay = view.querySelector("#sf-save").disabled;
+        click(view, "sf-add");
+        click(view, "sf-save");
+        click(view, "sf-add");
+        const whileOnItsWay = toSave(view);
         release();
         await settle();
 
-        expect(whileOnItsWay).toBe(true);
-        expect(saved).toHaveLength(1);
-        expect(view.querySelector("#sf-save").disabled).toBe(false);
+        expect(whileOnItsWay).toBe(false);
+        expect(server.posts).toHaveLength(1);
+        expect(storedTitles()).toHaveLength(4);
+        expect(cards(view)).toHaveLength(5);
+        expect(toSave(view)).toBe(true);
     });
 
-    test("a layout stored while it was changed again keeps the later change to save", async () => {
-        read(layout(structuredClone(three)));
+    test("a layout stored is no longer to save, and is shown as the server keeps it", async () => {
         const view = await open(structuredClone(three));
-        const release = held({ Error: false });
+        server.keep = (yaml) => jsYaml.dump(layout([...jsYaml.load(yaml).settings.home.value.sections].map((section) => ({ ...section, title: `${section.title}!` }))));
 
-        view.querySelector("#sf-add").click();
-        view.querySelector("#sf-save").click();
-        view.querySelector("#sf-add").click();
-        release();
-        await settle();
+        click(view, "sf-add");
+        await save(view);
 
-        expect(jsYaml.load(saved[0]).settings.home.value.sections).toHaveLength(4);
-        expect(cards(view)).toHaveLength(5);
-        expect(view.querySelector("#sf-save").disabled).toBe(false);
+        expect(titles(view).slice(0, 3)).toEqual(["A!", "B!", "C!"]);
+        expect(toSave(view)).toBe(false);
     });
 
     // A field emptied and filled again while the save was on its way puts its key last: the same
     // layout, which the tab compared as text and called not saved.
     test("a layout changed and changed back while it is on its way reads as saved", async () => {
-        const sections = [{ title: "A", kind: "latest", orientation: "horizontal", latest: { limit: 5, parentId: "f137a2dd21bbc1b99aa5c0f6bf02a805" } }];
-        read(layout(structuredClone(sections)));
-        const view = await open(structuredClone(sections));
-        const release = held({ Error: false });
+        const view = await open([{ title: "A", kind: "latest", orientation: "horizontal", latest: { limit: 5, parentId: "f137a2dd21bbc1b99aa5c0f6bf02a805" } }]);
+        const release = server.hold();
         const limit = cards(view)[0].querySelector("input.sf-number");
 
-        view.querySelector("#sf-add").click();
-        view.querySelector("#sf-save").click();
+        click(view, "sf-add");
+        click(view, "sf-save");
         for (const value of ["", "5"]) {
             limit.value = value;
             limit.dispatchEvent(new Event("change"));
@@ -427,7 +401,114 @@ describe("saving the layout", () => {
         release();
         await settle();
 
-        expect(view.querySelector("#sf-save").disabled).toBe(true);
+        expect(toSave(view)).toBe(false);
+    });
+
+    test("a layout put back as it was while it is on its way is still to save", async () => {
+        const view = await open(structuredClone(three));
+        const release = server.hold();
+
+        click(view, "sf-add");
+        click(view, "sf-save");
+        click(view, "sf-discard");
+        release();
+        await settle();
+
+        expect(cards(view)).toHaveLength(3);
+        expect(toSave(view)).toBe(true);
+        await save(view);
+        expect(storedTitles()).toEqual(["A", "B", "C"]);
+    });
+
+    // The tab is drawn once and kept: a layout stored from the Yaml tab never showed here, and
+    // the next save put the old one back.
+    test("a layout changed elsewhere is drawn, unless this one is being edited", async () => {
+        const view = await open(structuredClone(three));
+
+        server.elsewhere((config) => { config.settings.home.value.sections.splice(1); });
+        learn();
+        expect(titles(view)).toEqual(["A"]);
+        expect(toSave(view)).toBe(false);
+
+        click(view, "sf-add");
+        server.elsewhere((config) => { config.settings.home.value.sections = structuredClone(three); });
+        learn();
+        expect(cards(view)).toHaveLength(2);
+        expect(toSave(view)).toBe(true);
+    });
+
+    // Kept on screen, and then stored over the other one without a word: the page had learned of
+    // it from another tab's save, so the server saw nothing old in this one (#284).
+    test("a layout changed elsewhere under this one is said before anything is sent, then replaced", async () => {
+        const view = await open(structuredClone(three));
+        click(view, "sf-add");
+        server.elsewhere((config) => { config.settings.home.value.sections.splice(1); });
+        learn();
+
+        await save(view);
+        expect(server.posts).toEqual([]);
+        expect(storedTitles()).toEqual(["A"]);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("also changed and saved elsewhere");
+
+        await save(view);
+        expect(storedTitles()).toHaveLength(4);
+        expect(toSave(view)).toBe(false);
+        expect(alerts).toHaveLength(1);
+    });
+
+    test("Discard shows the layout changed elsewhere, and the next change is saved without a word", async () => {
+        const view = await open(structuredClone(three));
+        click(view, "sf-add");
+        server.elsewhere((config) => { config.settings.home.value.sections.splice(1); });
+        learn();
+
+        click(view, "sf-discard");
+        expect(titles(view)).toEqual(["A"]);
+
+        click(view, "sf-add");
+        await save(view);
+        expect(storedTitles()).toHaveLength(2);
+        expect(alerts).toEqual([]);
+    });
+
+    test("a setting changed elsewhere, not the layout, is only said to be there", async () => {
+        const view = await open(structuredClone(three));
+        server.elsewhere((config) => { config.settings.forwardSkipTime = { locked: false, value: 60 }; });
+
+        click(view, "sf-add");
+        await save(view);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("since this page read it");
+
+        await save(view);
+        expect(storedTitles()).toHaveLength(4);
+        expect(server.stored().settings.forwardSkipTime.value).toBe(60);
+    });
+
+    test("a layout stored whose answer was lost is no longer to save, unless it was discarded since", async () => {
+        const quiet = console.error;
+        console.error = () => {};
+        const view = await open(structuredClone(three));
+        server.lost = true;
+
+        click(view, "sf-add");
+        await save(view);
+        expect(cards(view)).toHaveLength(4);
+        expect(toSave(view)).toBe(false);
+
+        const release = server.hold();
+        click(view, "sf-add");
+        click(view, "sf-save");
+        click(view, "sf-discard");
+        release();
+        await settle();
+        console.error = quiet;
+
+        expect(storedTitles()).toHaveLength(5);
+        expect(cards(view)).toHaveLength(4);
+        expect(toSave(view)).toBe(true);
+        expect(alerts).toEqual([]);
     });
 
     // Drawn without the configuration, the tab starts from an empty layout, and its save posted
@@ -435,11 +516,10 @@ describe("saving the layout", () => {
     test("with no configuration read from the server, Save sends nothing and says why", async () => {
         const view = await open([], null);
 
-        view.querySelector("#sf-add").click();
-        view.querySelector("#sf-save").click();
-        await settle();
+        click(view, "sf-add");
+        await save(view);
 
-        expect(saved).toEqual([]);
+        expect(server.posts).toEqual([]);
         expect(alerts).toEqual(["Nothing was saved: the configuration could not be read from the server. Reload the page to try again."]);
     });
 });

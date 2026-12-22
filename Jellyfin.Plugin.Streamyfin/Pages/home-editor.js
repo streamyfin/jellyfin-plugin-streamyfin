@@ -9,14 +9,15 @@
 // rather than a second list written here that would drift the first time a payload
 // gained a field.
 
-/// The four kinds, in the order the editor offers them.
-export const KINDS = ["items", "nextUp", "latest", "custom"];
+/// The kinds, in the order the editor offers them.
+export const KINDS = ["items", "nextUp", "latest", "upcoming", "custom"];
 
 /// What each kind fills its row with, said for an administrator rather than a developer.
 export const KIND_LABELS = {
     items: "Items you choose",
     nextUp: "Next up",
     latest: "Recently added",
+    upcoming: "Upcoming episodes",
     custom: "An endpoint",
 };
 
@@ -24,6 +25,7 @@ export const KIND_HELP = {
     items: "Movies, shows or episodes picked by type, filters and an order, from every library or one.",
     nextUp: "The next episode of each show somebody is watching.",
     latest: "What arrived most recently, newest first.",
+    upcoming: "The episodes about to air, soonest first. Read by the app 0.56 and later.",
     custom: "Whatever an address of the server answers, such as the plugin's My media and For you rows.",
 };
 
@@ -45,17 +47,20 @@ const NOT_OFFERED = {
 // Next up and Recently added are asked without a library as well, but the plugin still
 // reads one named on them: it leaves the section out for anyone who cannot open that
 // library. The field is offered with what it really does, since hiding it hid a rule the
-// server applies. The schema has nothing to say about any of the three.
+// server applies. The schema has nothing to say about any of them.
 const VISIBILITY_ONLY = "People who cannot open this library do not see the row. The app does not narrow the row to it.";
+const FILLED_FROM = "The library the row is filled from. People who cannot open it do not see the row.";
 const DESCRIBED = {
-    items: { parentId: "The library the row is filled from. People who cannot open it do not see the row." },
+    items: { parentId: FILLED_FROM },
+    upcoming: { parentId: FILLED_FROM },
     nextUp: { parentId: VISIBILITY_ONLY },
     latest: { parentId: VISIBILITY_ONLY },
 };
 
-// What leaving the library out means, which is not the same for the three.
+// What leaving the library out means, which is not the same for all of them.
 const NO_LIBRARY = {
     items: "Every library",
+    upcoming: "Every library",
     nextUp: "None, everyone sees the row",
     latest: "None, everyone sees the row",
 };
@@ -70,6 +75,7 @@ const PAYLOAD_TYPES = {
     items: "Items",
     nextUp: "NextUp",
     latest: "Latest",
+    upcoming: "Upcoming",
     custom: "CustomEndpoint",
 };
 

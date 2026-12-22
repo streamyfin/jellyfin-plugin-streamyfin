@@ -31,17 +31,20 @@ public abstract class BaseEvent
     protected readonly LocalizationHelper _localization;
     protected readonly IServerApplicationHost _applicationHost;
     protected readonly NotificationHelper _notificationHelper;
+    protected readonly TimeProvider _time;
 
     protected BaseEvent(
         ILoggerFactory loggerFactory,
         LocalizationHelper localization,
         IServerApplicationHost applicationHost,
-        NotificationHelper notificationHelper)
+        NotificationHelper notificationHelper,
+        TimeProvider? time = null)
     {
         _logger = loggerFactory.CreateLogger(GetType());
         _localization = localization;
         _applicationHost = applicationHost;
         _notificationHelper = notificationHelper;
+        _time = time ?? TimeProvider.System;
     }
 
     /// <summary>
@@ -79,7 +82,7 @@ public abstract class BaseEvent
         // told it is recent.
         while (true)
         {
-            var now = DateTime.UtcNow;
+            var now = _time.GetUtcNow().UtcDateTime;
 
             if (!RecentEvents.TryGetValue(sessionKey, out var last))
             {
@@ -155,7 +158,7 @@ public abstract class BaseEvent
     /// </remarks>
     protected void CleanupOldEntries()
     {
-        var now = DateTime.UtcNow;
+        var now = _time.GetUtcNow().UtcDateTime;
         var longest = LongestWaitInForce();
 
         RecentEvents

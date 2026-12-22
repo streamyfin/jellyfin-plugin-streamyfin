@@ -23,8 +23,9 @@ public class PlaybackStartEvent(
     ILoggerFactory loggerFactory,
     LocalizationHelper localization,
     IServerApplicationHost applicationHost,
-    NotificationHelper notificationHelper
-) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper), IEventConsumer<PlaybackStartEventArgs>
+    NotificationHelper notificationHelper,
+    TimeProvider? time = null
+) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper, time), IEventConsumer<PlaybackStartEventArgs>
 {
 
     /// <inheritdoc />

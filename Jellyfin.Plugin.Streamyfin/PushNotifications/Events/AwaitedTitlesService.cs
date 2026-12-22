@@ -1,4 +1,3 @@
-using System;
 using System.Threading;
 using System.Threading.Tasks;
 using MediaBrowser.Controller.Library;
@@ -34,6 +33,7 @@ public class AwaitedTitlesService : IHostedService
     {
         _libraryManager.ItemAdded += OnItemAdded;
         _libraryManager.ItemUpdated += OnItemUpdated;
+        _announcer.WatchUnidentified();
         return Task.CompletedTask;
     }
 
@@ -57,7 +57,7 @@ public class AwaitedTitlesService : IHostedService
     // A title whose ids came with its metadata, after it was added.
     private void OnItemUpdated(object? sender, ItemChangeEventArgs args)
     {
-        if (_announcer.SettledBy(args.Item, DateTime.UtcNow) is { } title)
+        if (_announcer.SettledBy(args.Item) is { } title)
         {
             _announcer.Consider(title);
         }

@@ -33,13 +33,15 @@ public class TaskFailedService : BaseEvent, IHostedService
     /// <param name="localization">The strings.</param>
     /// <param name="applicationHost">The server, for what the base class needs.</param>
     /// <param name="notificationHelper">What sends to the administrators.</param>
+    /// <param name="time">The clock two of the same failure wait on.</param>
     public TaskFailedService(
         ITaskManager taskManager,
         ILoggerFactory loggerFactory,
         LocalizationHelper localization,
         IServerApplicationHost applicationHost,
-        NotificationHelper notificationHelper
-    ) : base(loggerFactory, localization, applicationHost, notificationHelper)
+        NotificationHelper notificationHelper,
+        TimeProvider? time = null
+    ) : base(loggerFactory, localization, applicationHost, notificationHelper, time)
     {
         _taskManager = taskManager;
     }

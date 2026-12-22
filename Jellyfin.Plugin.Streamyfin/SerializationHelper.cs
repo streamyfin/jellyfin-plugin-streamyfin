@@ -1,5 +1,6 @@
 #pragma warning disable CA1869
 
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -34,20 +35,10 @@ public class SerializationHelper
     private readonly ISerializer _yamlSerializer;
     private readonly NewtonsoftJsonSerializer _jsonSerializer;
 
-    // YamlDotNet 16.0.0 fills a cache that is not safe for concurrent writes the first time
-    // its serializer, or its deserializer, meets a type; each of the two keeps its own. The
-    // controller's helper is shared by every request, so calls that arrived together after
-    // a restart, the dashboard asking for config/default and config/yaml from its tabs,
-    // corrupted it: those reads answered 500, sometimes until the next restart, and a save
-    // came back with an error. One gate per object, since a cache belongs to one instance.
-    // YamlDotNet 16.1.0 made the cache concurrent (aaubry/YamlDotNet#920); the gates can go
-    // once the plugin is past 16.0.0.
-    private readonly object _yamlSerializerGate = new();
-    private readonly object _yamlDeserializerGate = new();
-
     public SerializationHelper()
     {
         _yamlSerializer = new SerializerBuilder()
+            .WithEventEmitter(next => new QuotedTexts(next))
             .WithNamingConvention(CamelCaseNamingConvention.Instance)
             // We cannot use OmitDefaults since SubtitlePlaybackMode.Default gets removed. Create comb. of flags
             .ConfigureDefaultValuesHandling(DefaultValuesHandling.OmitNull | DefaultValuesHandling.OmitEmptyCollections)
@@ -97,6 +88,12 @@ public class SerializationHelper
                 }
             });
 
+        // Stored, a section says it is an upcoming one by the query it carries, which is how
+        // Sections.KindOf reads it: the builds before that kind throw on its name, and one
+        // rolled back to would serve an empty configuration. They skip a query they do not know.
+        options.TypeInfoResolver = options.TypeInfoResolver.WithAddedModifier(type =>
+            WriteKind(type, static kind => kind is not null and not SectionKind.upcoming));
+
         // Prioritize these first since other converters & defaults change expected behavior.
         // SubtitlePlaybackMode stays a number here, in storage only: every build from before
         // it went out by name reads nothing else, and one rolled back to would serve an
@@ -134,10 +131,14 @@ public class SerializationHelper
         options.Converters.Remove(options.Converters.OfType<JsonNumberEnumConverter<Bitrate>>().Single());
         options.Converters.Insert(0, new AppBitrateConverter());
 
+        // Every kind reaches the app by its name.
+        options.TypeInfoResolver = options.TypeInfoResolver!.WithAddedModifier(type =>
+            WriteKind(type, static kind => kind is not null));
+
         // Seerr reaches the app as its block only (P6.1). The flat keys stay in storage and in
         // the YAML, where an administrator may still write them, and Project builds the block
         // from them on the way out.
-        options.TypeInfoResolver = options.TypeInfoResolver!.WithAddedModifier(type =>
+        options.TypeInfoResolver = options.TypeInfoResolver.WithAddedModifier(type =>
         {
             if (type.Type != typeof(Configuration.Settings.Settings))
             {
@@ -154,6 +155,15 @@ public class SerializationHelper
         });
 
         return options;
+    }
+
+    private static void WriteKind(JsonTypeInfo type, Func<SectionKind?, bool> when)
+    {
+        if (type.Type == typeof(Section))
+        {
+            type.Properties.Single(property => property.Name == nameof(Section.kind)).ShouldSerialize =
+                (_, kind) => when((SectionKind?)kind);
+        }
     }
 
     /// <summary>
@@ -306,10 +316,7 @@ public class SerializationHelper
     /// </summary>
     public string SerializeToYaml<T>(T item)
     {
-        lock (_yamlSerializerGate)
-        {
-            return _yamlSerializer.Serialize(item);
-        }
+        return _yamlSerializer.Serialize(item);
     }
     
     /// <summary>
@@ -341,10 +348,7 @@ public class SerializationHelper
     /// </summary>
     public T Deserialize<T>(string value)
     {
-        lock (_yamlDeserializerGate)
-        {
-            return _deserializer.Deserialize<T>(value);
-        }
+        return _deserializer.Deserialize<T>(value);
     }
 
     /// <summary>

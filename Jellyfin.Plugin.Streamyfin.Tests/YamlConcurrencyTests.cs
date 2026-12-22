@@ -8,11 +8,11 @@ using Xunit;
 namespace Jellyfin.Plugin.Streamyfin.Tests;
 
 /// <summary>
-/// The controller's <see cref="SerializationHelper"/> is shared by every request, and YamlDotNet
-/// 16.0.0 fills a cache that is not safe for concurrent writes the first time its serializer and
-/// its deserializer meet a type. After a restart the dashboard asks for <c>config/default</c> and
-/// <c>config/yaml</c> as each tab opens, from every browser that has one open, so first calls do
-/// arrive together.
+/// The controller's <see cref="SerializationHelper"/> is shared by every request, and nothing in it
+/// makes them wait for each other: YamlDotNet's caches take concurrent writes since 16.1.0. In
+/// 16.0.0 the first calls to meet a type could corrupt them for good. After a restart the dashboard
+/// asks for <c>config/default</c> and <c>config/yaml</c> as each tab opens, from every browser that
+/// has one open, so first calls do arrive together.
 /// </summary>
 public class YamlConcurrencyTests
 {
