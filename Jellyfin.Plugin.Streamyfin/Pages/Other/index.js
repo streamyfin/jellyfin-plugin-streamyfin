@@ -9,21 +9,27 @@ const restoreBtn = () => page.querySelector('#restore-btn');
 const restoreFile = () => page.querySelector('#restore-file');
 const said = () => page.querySelector('#backup-said');
 
-// Whether the save is on its way: Save is held until the answer, since a second click sent the
-// same configuration again.
-let onItsWay = false;
+// The start page the server holds, the one chosen here and not saved yet, and the one being saved
+// while it is on its way: Save is held until the answer, since a second click sent the same one
+// again. Kept here rather than in what the tabs share, where any other tab's save sent it too.
+let base;
+let chosen;
+let sending;
+// Raised when it was changed elsewhere under the one chosen here, see shared.js.
+let under = null;
 
-// The dock only has one thing to save here, so it says so rather than counting.
-const edited = () => {
-    page.querySelector('#sf-dot').hidden = false;
-    page.querySelector('#sf-dock-summary').textContent = 'Start page changed';
-    saveBtn().disabled = onItsWay;
-};
+const draw = () => {
+    // Chosen again as the server holds it, it is no change; until the answer, what the server
+    // will hold is not known.
+    if (sending === undefined && chosen === base) chosen = undefined;
+    const dirty = chosen !== undefined;
+    if (!dirty) under.taken();
 
-const saved = () => {
-    page.querySelector('#sf-dot').hidden = true;
-    page.querySelector('#sf-dock-summary').textContent = 'Nothing to save';
-    saveBtn().disabled = true;
+    homePage().value = chosen ?? base ?? '';
+    page.querySelector('#sf-dot').hidden = !dirty;
+    // The dock only has one thing to save here, so it says so rather than counting.
+    page.querySelector('#sf-dock-summary').textContent = dirty ? 'Start page changed' : 'Nothing to save';
+    saveBtn().disabled = !dirty || sending !== undefined;
 };
 
 // Says it and colours it in one call, so a caller cannot set one without the other.
@@ -101,39 +107,35 @@ export default function (view, params) {
 
             homePage().replaceChildren(...shared.StreamyfinTabs().map((tab) => new Option(tab.name, tab.resource)));
 
-            homePage().value = shared.getConfig()?.other?.homePage;
+            under ??= shared.flag();
+            // A configuration the Yaml tab stored can have no section for this tab.
+            base = shared.getConfig()?.other?.homePage;
+            draw();
 
-            // A configuration the Yaml tab stored can have no section for this tab. Reading
-            // into it threw, and the tabs listening after this one never heard of it.
-            shared.setOnConfigUpdatedListener('other', (config) => {
-                console.log("updating dom for other")
-                homePage().value = config?.other?.homePage;
+            shared.setOnConfigUpdatedListener('other', (config, raw, cause) => {
+                const before = base;
+                base = config?.other?.homePage;
+                if (cause === under) {
+                    if (chosen === sending) chosen = undefined;
+                } else if (chosen !== undefined && base !== before && base !== chosen) {
+                    under.raise();
+                }
+                draw();
             })
 
-            // The value has to reach the configuration, not just the dock: saving writes
-            // what the page holds, so a select nobody wrote back saved nothing at all.
             shared.keyedEventListener(homePage(), 'change', function () {
-                const config = shared.getConfig() ?? {};
-                shared.setConfig({
-                    ...config,
-                    other: {
-                        ...(config.other ?? {}),
-                        homePage: homePage().value,
-                    },
-                });
-                edited();
+                chosen = homePage().value;
+                draw();
             })
 
             shared.keyedEventListener(saveBtn(), 'click', function (e) {
                 e.preventDefault();
-                // What is sent: a start page chosen while it is on its way is still to save.
-                const sent = homePage().value;
-                onItsWay = true;
-                saveBtn().disabled = true;
-                shared.saveConfig().then((stored) => {
-                    onItsWay = false;
-                    if (stored && homePage().value === sent) saved();
-                    else edited();
+                const homePage = chosen;
+                sending = homePage;
+                draw();
+                shared.saveConfigWith((config) => ({ ...config, other: { ...(config.other ?? {}), homePage } }), under).finally(() => {
+                    sending = undefined;
+                    draw();
                 })
             })
 

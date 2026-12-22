@@ -1134,7 +1134,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             return true;
         },
         dirtyCount: () => [...rows.values()].filter((row) => snapshot(row) !== row.baseline).length,
-        // The keys of the rows changed since the form was drawn or last saved.
+        // The keys of the rows that differ from what the server holds.
         edited: () => [...rows].filter(([, row]) => snapshot(row) !== row.baseline).map(([key]) => key),
         reset: () => {
             for (const row of rows.values()) {
@@ -1152,10 +1152,6 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         // The rows as they are, taken when a save is sent: its answer comes later, and the
         // rows changed meanwhile were not sent.
         saving: () => new Map([...rows].map(([key, row]) => [key, snapshot(row)])),
-        markSaved: (sent) => {
-            for (const [key, row] of rows) row.baseline = sent?.get(key) ?? snapshot(row);
-            notify();
-        },
         rebase,
         search: (text) => {
             query = text ?? "";

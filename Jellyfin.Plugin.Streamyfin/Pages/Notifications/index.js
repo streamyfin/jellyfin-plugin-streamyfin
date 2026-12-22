@@ -16,18 +16,22 @@ const el = (tag, className, text) => {
     return node;
 };
 
-// A key is "<event>.<field>", which is how the payload is shaped.
+// A key is "<event>.<field>", which is how the payload is shaped, or the wording, which is a list
+// of its own.
+const WORDING = "wording";
 const split = (key) => {
     const cut = key.indexOf(".");
     return { event: key.slice(0, cut), field: key.slice(cut + 1) };
 };
 
 const valueOf = (notifications, key) => {
+    if (key === WORDING) return notifications?.wording;
     const { event, field } = split(key);
     return notifications?.[event]?.[field];
 };
 
 const write = (notifications, key, value) => {
+    if (key === WORDING) return { ...(notifications ?? {}), wording: value };
     const { event, field } = split(key);
     return {
         ...(notifications ?? {}),
@@ -76,8 +80,9 @@ export const control = (field) => {
 const valid = (node) => typeof node.checkValidity !== "function" || node.checkValidity();
 
 
-// The Wording card. `edited()` marks the dock dirty, the same as every other control here.
-const wordingCard = async (sentences, edited) => {
+// The Wording card. `read` gives the wording as the tab holds it, `store` hands over what the card
+// makes of it, and `refresh` draws it again when it is no longer what the card shows.
+const wordingCard = async (sentences, { read, store }) => {
     const editor = await import(window.ApiClient.getUrl("web/configurationpage?name=wording-editor.js"));
     const shared = await import(window.ApiClient.getUrl("web/configurationpage?name=shared.js"));
 
@@ -106,15 +111,9 @@ const wordingCard = async (sentences, edited) => {
     }
     adder.append(picker, addButton);
 
-    let list = editor.rowsOf(shared.getConfig()?.notifications?.wording);
+    let list = editor.rowsOf(read());
 
-    const store = () => {
-        const config = shared.getConfig() ?? {};
-        shared.setConfig({
-            ...config,
-            notifications: { ...(config.notifications ?? {}), wording: editor.toConfig(list) },
-        });
-    };
+    const edited = () => store(editor.toConfig(list));
 
     const draw = () => {
         const found = editor.problems(list, sentences);
@@ -140,7 +139,6 @@ const wordingCard = async (sentences, edited) => {
             locale.setAttribute("aria-label", `Language for ${one.key}`);
             locale.addEventListener("input", () => {
                 list = editor.change(list, at, { locale: locale.value });
-                store();
                 edited();
                 count.textContent = editor.summarise(list);
             });
@@ -150,7 +148,6 @@ const wordingCard = async (sentences, edited) => {
             text.setAttribute("aria-label", `Wording for ${one.key}`);
             text.addEventListener("input", () => {
                 list = editor.change(list, at, { text: text.value });
-                store();
                 edited();
                 draw();
             });
@@ -158,7 +155,6 @@ const wordingCard = async (sentences, edited) => {
             drop.type = "button";
             drop.addEventListener("click", () => {
                 list = editor.remove(list, at);
-                store();
                 edited();
                 draw();
             });
@@ -186,25 +182,21 @@ const wordingCard = async (sentences, edited) => {
 
     addButton.addEventListener("click", () => {
         list = editor.add(list, sentences, picker.value);
-        store();
         edited();
         draw();
     });
 
-    // The rows are held here while they are being edited, so anything that changes the
-    // configuration elsewhere, the YAML tab or a reload, would otherwise be written back
-    // over by the next keystroke. Ignored when what arrives is what this card just wrote.
-    shared.setOnConfigUpdatedListener("notifications-wording", (config) => {
-        const incoming = config?.notifications?.wording ?? [];
-
-        if (JSON.stringify(incoming) === JSON.stringify(editor.toConfig(list))) return;
-
-        list = editor.rowsOf(incoming);
-        draw();
-    });
-
     draw();
-    return card;
+    return {
+        card,
+        // Compared by what would be stored: a row emptied to be written again is still a row here.
+        refresh: () => {
+            const wording = read();
+            if (shared.same(wording ?? [], editor.toConfig(list))) return;
+            list = editor.rowsOf(wording);
+            draw();
+        },
+    };
 };
 
 const readControl = (field, node) => {
@@ -253,11 +245,18 @@ const writeControl = (field, node, value) => {
     }
 };
 
+// A value as its control shows it, for comparing two: one the configuration leaves out is the box
+// unticked, or the list with nothing in it.
+const asShown = (kind, value) => {
+    if (kind === "Toggle") return value === true;
+    return value ?? (kind === "List" ? [] : null);
+};
+
 export default function (view, params) {
     // The dashboard keeps this page between tab switches and fires viewshow again on
     // each one. Drawn once: a second run would find the status line it had already
     // removed and throw on the way past.
-    let drawn = null;
+    let drawn = false;
     // Wired once: the first draw runs again when it failed, and a second set of
     // listeners would flip each switch twice per click.
     let switchesWired = false;
@@ -274,7 +273,6 @@ export default function (view, params) {
             shared.setPage("Notifications");
 
             if (drawn) {
-                drawn(shared.getConfig()?.notifications);
                 shared.paintDisplaySwitches(view, applyDisplay);
                 return;
             }
@@ -298,21 +296,38 @@ export default function (view, params) {
             else shared.wireDisplaySwitches(view, undefined, applyDisplay);
             switchesWired = true;
 
-            let edits = 0;
-            // Whether the save is on its way: Save is held until the answer, since a second
-            // click sent the same configuration again.
-            let onItsWay = false;
-            const edited = () => {
-                edits += 1;
-                dot.hidden = false;
-                summary.textContent = edits === 1 ? "1 change to save" : `${edits} changes to save`;
-                saveBtn.disabled = onItsWay;
+            // What the server holds of this tab, what was changed here and not saved yet, by key,
+            // and what is being saved while it is on its way: Save is held until the answer, since
+            // a second click sent the same again. Kept here rather than in what the tabs share,
+            // where any other tab's save sent it too.
+            let base = shared.getConfig()?.notifications;
+            const edits = new Map();
+            let sending = null;
+            // Raised when a field being edited here was changed elsewhere, see shared.js.
+            const under = shared.flag();
+
+            const rows = new Map();
+            const held = (key) => (edits.has(key) ? edits.get(key) : valueOf(base, key));
+            const alike = (key, a, b) => {
+                const kind = key === WORDING ? "List" : rows.get(key)?.field.control;
+                return shared.same(asShown(kind, a), asShown(kind, b));
             };
-            const saved = () => {
-                edits = 0;
-                dot.hidden = true;
-                summary.textContent = "Nothing to save";
-                saveBtn.disabled = true;
+
+            const refreshDock = () => {
+                // Put back as the server holds it, a field is no change; until the answer, what
+                // the server will hold is not known.
+                if (!sending) {
+                    for (const [key, value] of edits) if (alike(key, value, valueOf(base, key))) edits.delete(key);
+                }
+                if (edits.size === 0) under.taken();
+
+                dot.hidden = edits.size === 0;
+                summary.textContent = ["Nothing to save", "1 change to save"][edits.size] ?? `${edits.size} changes to save`;
+                saveBtn.disabled = edits.size === 0 || sending !== null;
+            };
+            const change = (key, value) => {
+                edits.set(key, value);
+                refreshDock();
             };
 
             // Asked now, read once the form is drawn: the two do not wait on each other.
@@ -333,7 +348,6 @@ export default function (view, params) {
                 return;
             }
 
-            const rows = new Map();
             const grid = el("div", "sf-grid");
             let card = null;
             let category = null;
@@ -381,16 +395,35 @@ export default function (view, params) {
                 }
             };
 
-            const draw = (notifications) => {
-                for (const row of rows.values()) {
-                    writeControl(row.field, row.node, valueOf(notifications, row.field.key));
+            let wording = null;
+            for (const row of rows.values()) writeControl(row.field, row.node, held(row.field.key));
+            applyDependencies();
+            drawn = true;
+
+            shared.setOnConfigUpdatedListener("notifications", (config, raw, cause) => {
+                const before = base;
+                const shown = new Map([...rows.keys()].map((key) => [key, held(key)]));
+                base = config?.notifications;
+
+                for (const [key, value] of edits) {
+                    const now = valueOf(base, key);
+                    if (cause === under) {
+                        if (sending?.has(key) && alike(key, value, sending.get(key))) edits.delete(key);
+                    } else if (!alike(key, now, valueOf(before, key)) && !alike(key, now, value)) {
+                        under.raise();
+                    }
+                }
+                refreshDock();
+
+                // Only what shows something else now: a field being typed in has told nobody yet.
+                for (const [key, row] of rows) {
+                    if (alike(key, held(key), shown.get(key))) continue;
+                    writeControl(row.field, row.node, held(key));
+                    row.el.classList.remove("is-invalid");
                 }
                 applyDependencies();
-            };
-
-            draw(shared.getConfig()?.notifications);
-            drawn = draw;
-            shared.setOnConfigUpdatedListener("notifications", (config) => draw(config?.notifications));
+                wording?.refresh();
+            });
 
             grid.addEventListener("change", (event) => {
                 const row = [...rows.values()].find(
@@ -403,13 +436,8 @@ export default function (view, params) {
                     return;
                 }
 
-                const config = shared.getConfig() ?? {};
-                shared.setConfig({
-                    ...config,
-                    notifications: write(config.notifications, row.field.key, readControl(row.field, row.node)),
-                });
+                change(row.field.key, readControl(row.field, row.node));
                 applyDependencies();
-                edited();
             });
 
             // The Wording card: every sentence the plugin writes, and what to say instead.
@@ -418,7 +446,11 @@ export default function (view, params) {
             try {
                 const sentences = await sentencesRequest;
 
-                grid.appendChild(await wordingCard(sentences, edited));
+                wording = await wordingCard(sentences, {
+                    read: () => held(WORDING),
+                    store: (list) => change(WORDING, list),
+                });
+                grid.appendChild(wording.card);
             } catch (error) {
                 // A server too old to list them keeps the rest of the page.
                 console.error(error);
@@ -431,14 +463,14 @@ export default function (view, params) {
 
             shared.keyedEventListener(saveBtn, "click", (event) => {
                 event.preventDefault();
-                // What is sent: a change made while it is on its way is still to save.
-                const sent = structuredClone(shared.getConfig()?.notifications ?? null);
-                onItsWay = true;
-                saveBtn.disabled = true;
-                shared.saveConfig().then((stored) => {
-                    onItsWay = false;
-                    if (stored && shared.same(shared.getConfig()?.notifications, sent)) saved();
-                    else saveBtn.disabled = edits === 0;
+                sending = new Map(edits);
+                refreshDock();
+                shared.saveConfigWith((config) => ({
+                    ...config,
+                    notifications: [...sending].reduce((all, [key, value]) => write(all, key, value), config.notifications),
+                }), under).finally(() => {
+                    sending = null;
+                    refreshDock();
                 });
             });
         });

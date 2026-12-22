@@ -98,15 +98,15 @@ export default function (view, params) {
             // the same order rather than from the order the file happens to be written in.
             const asDrawn = () => home.renumber(home.inOrder(structuredClone(stored())));
 
-            // The list a discard goes back to. Not stored(), which is whatever was last
-            // written into the shared configuration: a save that the server refused left
-            // its own edits there, so discarding restored them.
+            // The layout the server holds, which a discard goes back to.
             let baseline = asDrawn();
             let sections = structuredClone(baseline);
             let dirty = false;
-            // Whether the layout's save is on its way: Save is held until the answer, since a
-            // second click sent the same layout again.
-            let onItsWay = false;
+            // The layout being saved, while it is on its way: Save is held until the answer, since
+            // a second click sent the same layout again.
+            let sending = null;
+            // Raised when the layout being edited here was changed elsewhere, see shared.js.
+            const under = shared.flag();
 
             const said = () => {
                 const count = sections.length;
@@ -141,7 +141,7 @@ export default function (view, params) {
                 dirty = true;
                 dot.hidden = false;
                 summary.textContent = `${said()}, not saved`;
-                saveBtn.disabled = onItsWay;
+                saveBtn.disabled = sending !== null;
                 discardBtn.disabled = false;
             };
 
@@ -156,6 +156,7 @@ export default function (view, params) {
                 summary.textContent = said();
                 saveBtn.disabled = true;
                 discardBtn.disabled = true;
+                under.taken();
             };
 
             const payloadOf = (section) => {
@@ -477,8 +478,8 @@ export default function (view, params) {
                 // What is sent, since a change made while it is on its way was not. On a
                 // refusal, what is on screen is still what the administrator wrote, so it
                 // stays for them to correct.
-                const saving = structuredClone(sections);
-                onItsWay = true;
+                const layout = structuredClone(sections);
+                sending = layout;
                 saveBtn.disabled = true;
 
                 shared.saveConfigWith((config) => {
@@ -487,17 +488,13 @@ export default function (view, params) {
                         ...config,
                         settings: {
                             ...settings,
-                            home: { ...(settings.home ?? { locked: false }), value: { sections: saving } },
+                            home: { ...(settings.home ?? { locked: false }), value: { sections: layout } },
                         },
                     };
-                }).then((saved) => {
-                    onItsWay = false;
-                    if (saved) baseline = saving;
-
-                    // A change made while the save was on its way is still to save. Compared by
-                    // what it holds: a field emptied and filled again puts its key last.
-                    if (saved && shared.same(sections, saving)) settled();
-                    else touched();
+                }, under).finally(() => {
+                    sending = null;
+                    // Stored, the listener below settled it.
+                    if (dirty) touched();
                 });
             });
 
@@ -507,16 +504,26 @@ export default function (view, params) {
             redraw();
             drawn = true;
 
-            // Drawn once and kept, so a layout changed on another tab or in another browser comes
-            // here as the configuration is read again, unless this one is being edited.
-            shared.setOnConfigUpdatedListener("home", () => {
-                if (dirty) return;
-                const now = asDrawn();
-                if (shared.same(now, baseline)) return;
-                baseline = now;
-                sections = structuredClone(now);
+            // Drawn once and kept, so what the server holds comes here each time the page learns
+            // it: from this tab's own save, from another tab's, or read again.
+            shared.setOnConfigUpdatedListener("home", (config, raw, cause) => {
+                const before = baseline;
+                baseline = asDrawn();
+
+                // Compared by what it holds: a field emptied and filled again puts its key last.
+                const own = cause === under;
+                const stays = own ? !shared.same(sections, sending) : dirty;
+                if (stays && !shared.same(sections, baseline)) {
+                    // A layout put back while it was on its way is a change to what is stored now.
+                    if (own) touched();
+                    else if (!shared.same(baseline, before)) under.raise();
+                    return;
+                }
+
+                const shown = shared.same(sections, baseline);
+                if (!shown) sections = structuredClone(baseline);
                 settled();
-                redraw();
+                if (!shown) redraw();
             });
             shared.warmKept();
             loading = false;
