@@ -1,9 +1,9 @@
-<!-- The text of the 0.71.0.0 release as it was published on 2026-12-22. -->
+<!-- The text of the 0.71.0.0 release as it was published on 2026-12-22, with the corrections it got the same evening. -->
 
 > [!CAUTION]
 > **Back up everything before you update.** Stop your Jellyfin server and take a full backup of its data and configuration folders first, as Jellyfin asks before every upgrade.
 > From 0.70 on, the plugin's **Other** tab also saves its settings, its groups and each person's notification choices in one file. That file contains your Seerr API key, so keep it safe.
-> Coming from 0.68 or older? Read the [0.70.0.0 notes](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/0.70.0.0) too, since that version moved the configuration.
+> Coming from 0.68 or older? Read the [0.70.0.0 notes](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/0.70.0.0) too, since that version moved the configuration. Coming from 0.70.0.0 or older, read the [0.70.1.0 notes](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/0.70.1.0) if you set the playback quality: left empty, it now means Auto, no longer Max.
 
 Welcome to **0.71.0.0** of the Streamyfin plugin!
 
@@ -65,11 +65,12 @@ When somebody else saved since you opened the page, your save is no longer store
 
 | | Versions |
 | --- | --- |
-| Jellyfin | 10.11.9 and later on the 10.11 line, and 12 (tried on 12.4). Each zip is now checked against every Jellyfin it is offered to before it ships (#348). |
-| Streamyfin app | 0.55.0 and later. What needs 0.56 is said above. |
+| Jellyfin | 10.11.9 and later on the 10.11 line, and 12 (tried on 12.4). Every change is now checked against the oldest and the newest supported release of both lines (#348). |
+| Streamyfin app | 0.55.0 and later, best 0.55.2: with 0.55.0 or 0.55.1, after an account switch on a TV, the new account keeps the previous one's settings, and its Seerr account, until the next refresh. The Upcoming episodes row, the Chromecast quality, the Cast receiver channel and the audiobook settings need 0.56, which is not out yet. |
 
 ## Before you update
 
+- **Before you move a server to Jellyfin 12**, install the app 0.56 on your devices and open it once, as the [0.70.0.0 notes](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/0.70.0.0) say. Until 0.56 is out, wait before moving a server that the apps reach through `/emby` or `/mediabrowser`.
 - **Going back to a version before 0.71 with an Upcoming row in the home layout**: everything else is read, but that version refuses to save the layout, or to restore a backup of it, until the row is removed. Remove the row before going back.
 - **A script that posts the configuration** without its version is stored as before.
 
