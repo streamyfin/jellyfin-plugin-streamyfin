@@ -53,9 +53,6 @@ const send = (type, path, body) =>
         contentType: "application/json"
     });
 
-// Deleting a group takes everyone's membership of it with it, so it asks first. Older
-// dashboards reject a cancelled confirmation rather than resolving false, and a rejection
-// here would be reported as a failed delete, so both shapes answer false.
 // Why the tab did not load, in words an administrator can act on: it used to send them to the
 // server's log, which has nothing about a request that was refused or never left (#322). In
 // this file, and the same in the Application tab's, since shared.js may be what did not load.
@@ -71,6 +68,9 @@ export const whyNotLoaded = (error) => {
     return `${error?.message ?? error}. The browser's console has more.`;
 };
 
+// Deleting a group takes everyone's membership of it with it, so it asks first. Older
+// dashboards reject a cancelled confirmation rather than resolving false, and a rejection
+// here would be reported as a failed delete, so both shapes answer false.
 export default function (view) {
     let renderer = null;
     let shared = null;
