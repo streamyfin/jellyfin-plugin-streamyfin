@@ -113,6 +113,7 @@ public class StreamyfinController : ControllerBase
   private readonly SeerrNotificationMapper _seerr;
   private readonly ForYouShelves _shelves;
   private readonly IUserViewManager _userViews;
+  private readonly MovedViewsService _movedViews;
 
   // What a "for you" row is built from, and how far it is allowed to reach. Every one of
   // them is a query parameter as well, since what suits a library of two hundred films is
@@ -138,7 +139,8 @@ public class StreamyfinController : ControllerBase
     IntegrationProbe integrations,
     SeerrNotificationMapper seerr,
     ForYouShelves shelves,
-    IUserViewManager userViews
+    IUserViewManager userViews,
+    MovedViewsService movedViews
   )
   {
     _loggerFactory = loggerFactory;
@@ -153,6 +155,7 @@ public class StreamyfinController : ControllerBase
     _seerr = seerr;
     _shelves = shelves;
     _userViews = userViews;
+    _movedViews = movedViews;
 
     _logger.LogInformation("StreamyfinController Loaded");
   }
@@ -573,6 +576,9 @@ public class StreamyfinController : ControllerBase
 
     // A file older than the explicit Max meant Max by a quality it locked empty.
     backup.CarryLockedMaxOver();
+
+    // And one made before the server moved to Jellyfin 12 names some views by a former id.
+    backup.FollowMovedViews(_movedViews.Moved());
 
     // Everything it carries is checked before anything is written, so a file with one
     // bad level does not leave the server half restored.
