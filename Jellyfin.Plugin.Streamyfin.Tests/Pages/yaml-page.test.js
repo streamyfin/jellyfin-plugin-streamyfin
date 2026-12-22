@@ -212,6 +212,28 @@ describe("the Yaml tab", () => {
         expect(view.querySelector("#save-btn").disabled).toBe(false);
     });
 
+    // Each showing added its own listeners to the two buttons, and those of the editors already
+    // taken down threw on every click.
+    test("shown a second time, its buttons act on the editor on screen only", async () => {
+        const view = await open();
+        view.dispatchEvent(new Event("viewhide"));
+        await show(view);
+        const errors = [];
+        const failed = (event) => { errors.push(event.message); event.preventDefault(); };
+        window.addEventListener("error", failed);
+
+        try {
+            view.querySelector("#example-btn").click();
+            model().setValue(TEXT);
+            await save(view);
+        } finally {
+            window.removeEventListener("error", failed);
+        }
+
+        expect(errors).toEqual([]);
+        expect(server.posts).toHaveLength(1);
+    });
+
     test("shown again and edited while a save is on its way, it can save once that one is answered", async () => {
         const view = await open();
         const release = server.hold();

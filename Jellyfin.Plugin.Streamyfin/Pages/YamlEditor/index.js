@@ -256,8 +256,9 @@ export default function (view, params) {
                         ],
                     });
 
-                    saveBtn().addEventListener("click", Page.saveConfig);
-                    exampleBtn().addEventListener("click", Page.resetConfig);
+                    // In place of the ones of an earlier showing, whose editor is gone.
+                    saveBtn().onclick = Page.saveConfig;
+                    exampleBtn().onclick = Page.resetConfig;
 
                     // Register dynamic intellisense for parentId values
                     Page.registerParentIdProvider();
