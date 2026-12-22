@@ -123,15 +123,16 @@ jobs:
     # pull request.
     continue-on-error: ${{ matrix.jellyfin == 'unstable' }}
 
+    # kept: what a build keeps for another line on purpose and never calls on this one.
     strategy:
       fail-fast: false
       matrix:
         include:
           - { jellyfin: 10.11.9, dotnet: 9.0.x, target: jf11, builds: jf11 }
           - { jellyfin: "10.11", dotnet: 9.0.x, target: jf11, builds: jf11 }
-          - { jellyfin: "12.0", dotnet: 10.0.x, target: jf12, builds: jf11 jf12 }
-          - { jellyfin: "12", dotnet: 10.0.x, target: jf12, builds: jf11 jf12 }
-          - { jellyfin: unstable, dotnet: 10.0.x, target: jf12, builds: jf11 jf12 }
+          - { jellyfin: "12.0", dotnet: 10.0.x, target: jf12, builds: jf11 jf12, kept: Compat.Dtos.TenEleven }
+          - { jellyfin: "12", dotnet: 10.0.x, target: jf12, builds: jf11 jf12, kept: Compat.Dtos.TenEleven }
+          - { jellyfin: unstable, dotnet: 10.0.x, target: jf12, builds: jf11 jf12, kept: Compat.Dtos.TenEleven }
 
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -153,7 +154,7 @@ jobs:
           for build in ${{ matrix.builds }}; do
             echo "== $build"
             dotnet run --project scripts/abi-check -c Release -p:JellyfinTarget=${{ matrix.target }} -- \
-              "builds/Jellyfin.Plugin.Streamyfin-$build" jellyfin || failed=1
+              "builds/Jellyfin.Plugin.Streamyfin-$build" jellyfin ${{ matrix.kept }} || failed=1
           done
           exit $failed
 
