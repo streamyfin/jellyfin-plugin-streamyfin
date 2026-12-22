@@ -96,9 +96,29 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
 
+  # Has GitHub sign that this workflow built these zips, so anyone can check one with
+  # `gh attestation verify` (README). It is a job of its own because whoever may sign can say
+  # so of any file: it has that right and no other, and runs nothing of the repository.
+  attest:
+    name: Attest the zips
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*.zip
+
   release:
     name: Publish
-    needs: [version, build]
+    needs: [version, build, attest]
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -124,6 +144,17 @@ jobs:
 
       - name: Show what will be published
         run: ls -l dist
+
+      # The way somebody who downloads one will, and before anything is public: a zip that is
+      # not the one signed stops here. The workflow and its commit are asked for too, since the
+      # repository alone would let through a zip another of its runs signed.
+      - name: Check what the zips are signed for
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for zip in dist/*.zip; do
+            gh attestation verify "$zip" --repo "$GITHUB_REPOSITORY" --signer-workflow "${GITHUB_WORKFLOW_REF%%@*}" --source-digest "$GITHUB_SHA"
+          done
 
       # One tag and one release carrying both artifacts. Two releases would mean
       # two changelogs for the same commit and two things for a user to choose
