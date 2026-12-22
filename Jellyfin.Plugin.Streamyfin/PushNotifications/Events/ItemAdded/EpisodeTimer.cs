@@ -10,10 +10,10 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// notification names them all.
 /// </summary>
 /// <remarks>
-/// The callback runs on a <see cref="Timer"/>, where an exception nobody catches ends the whole
+/// The callback runs on a <see cref="ITimer"/>, where an exception nobody catches ends the whole
 /// server's process, so it is caught here and handed to <c>failed</c>. The episodes are read by
-/// the callback while the library scan may still be adding to them, so both go through a lock
-/// and the callback reads a copy.
+/// the callback while the library scan may still be adding to them, so both go through a lock,
+/// and once the callback has them the batch takes no other.
 /// </remarks>
 public class EpisodeTimer
 {
@@ -21,6 +21,7 @@ public class EpisodeTimer
     private readonly TimerCallback _callback;
     private readonly Action<Exception> _failed;
     private readonly object _gate = new();
+    private bool _closed;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EpisodeTimer"/> class.
@@ -28,12 +29,15 @@ public class EpisodeTimer
     /// <param name="episodes">The episodes to start from.</param>
     /// <param name="callback">What to do once no episode arrived for a minute.</param>
     /// <param name="failed">What to do with an exception the callback throws.</param>
-    public EpisodeTimer(List<Episode> episodes, TimerCallback callback, Action<Exception> failed)
+    /// <param name="time">The clock the minute is counted on.</param>
+    public EpisodeTimer(List<Episode> episodes, TimerCallback callback, Action<Exception> failed, TimeProvider? time = null)
     {
         _episodes = episodes;
         _callback = callback;
         _failed = failed;
-        Timer = new Timer(Fire, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        time ??= TimeProvider.System;
+        Began = time.GetUtcNow().UtcDateTime;
+        Timer = time.CreateTimer(Fire, null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
     }
 
     /// <summary>
@@ -43,24 +47,30 @@ public class EpisodeTimer
     internal static readonly TimeSpan Gathers = TimeSpan.FromSeconds(60);
 
     // Held the way it always was: it fires once, and goes with the countdown.
-    private Timer Timer { get; }
+    private ITimer Timer { get; }
 
     /// <summary>
     /// Gets when the run of episodes this batch came in began, which says which awaited title
     /// messages were about this arrival (#289).
     /// </summary>
-    public DateTime Began { get; init; } = DateTime.UtcNow;
+    public DateTime Began { get; init; }
 
     /// <summary>
     /// Adds an episode, or replaces the one with its id, and starts the minute again.
     /// </summary>
     /// <param name="episode">The episode added.</param>
-    public void Add(Episode episode)
+    /// <returns><c>false</c> when the batch is closed: the episode belongs to the next one.</returns>
+    public bool Add(Episode episode)
     {
         ArgumentNullException.ThrowIfNull(episode);
 
         lock (_gate)
         {
+            if (_closed)
+            {
+                return false;
+            }
+
             ResetTimer();
             var index = _episodes.FindIndex(e => e.Id == episode.Id);
 
@@ -72,17 +82,26 @@ public class EpisodeTimer
             {
                 _episodes[index] = episode;
             }
+
+            return true;
         }
     }
 
     /// <summary>
-    /// The episodes gathered so far, as a copy, so reading them never races an addition.
+    /// Closes the batch: it takes no other episode and its countdown never ends again.
     /// </summary>
-    /// <returns>The episodes, in the order they arrived.</returns>
-    public IReadOnlyList<Episode> Snapshot()
+    /// <returns>The episodes, in the order they arrived; none when it was closed before.</returns>
+    public IReadOnlyList<Episode> Close()
     {
         lock (_gate)
         {
+            if (_closed)
+            {
+                return [];
+            }
+
+            _closed = true;
+            Timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
             return [.. _episodes];
         }
     }

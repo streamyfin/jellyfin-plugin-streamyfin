@@ -11,14 +11,17 @@ Events:
 - Playback started (admins)
 - Scheduled task failed (admins), with the reason the task gave
 - Plugin changed (admins), when one is installed, updated or uninstalled
-- Failed sign in (admins), with the name that was tried and where it came from
+- Failed sign in (admins), for a wrong password or a name no account has, with the name that
+  was tried and where it came from. A name no account has is given only when it is one short
+  word, or two joined by a dash, an underscore or an apostrophe, since anybody can type it
 
 These can be enabled or disabled inside the plugin settings page. Five of them wait between
 two of the same event, so a server that keeps failing does not keep notifying: a session
 started, a playback started, a failed task and a changed plugin wait five seconds unless you
 set another wait, and failed sign ins wait five minutes per address, since a server anyone can
-reach is tried by machines that never stop. The wait is set for the whole server, on the
-Notifications tab, which offers it only on those five. A new item, an awaited title and a
+reach is tried by machines that never stop. Wrong passwords and names no account has wait
+apart, and an IPv6 address counts as its /64 network. The wait is set for the whole server, on
+the Notifications tab, which offers it only on those five. A new item, an awaited title and a
 locked account never wait, and a wait set on a group or a user is not read.
 
 A server that was already running when the last three events of the list arrived has them
@@ -59,6 +62,15 @@ goes a minute after the movie arrives, as a batch of episodes already did.
 - A second version put beside the first is announced as added, since the first one stays.
 - On Jellyfin 10.11, a season or a show removed whole and added again is announced as added: Jellyfin
   reports the folder it removed, not the episodes that were in it.
+
+## Buttons
+
+The app acts on a button with the server and the account it is signed in to when the button is
+pressed, which may not be the ones the notification came from. A notification that offers buttons
+names both in its data, as Jellyfin gives them to the app: `serverId` and `userId`. An app can
+compare them with its own session before it carries a button out; Streamyfin does not do it yet, see
+[streamyfin#2277](https://github.com/streamyfin/streamyfin/issues/2277). What the plugin relays from
+Seerr names them too; a notification an administrator posts has no buttons, and its data stays empty.
 
 ## Languages
 
@@ -226,6 +238,12 @@ were told: "Copies of a title within" on the Item added card sets another window
 and 0 never leaves them out of a copy's message. Everyone else gets it as before, and a later
 batch of episodes reaches them like anyone.
 
+The same window holds for a movie nobody waited for: whoever got its new item message does not get
+another one for a copy, or for the same file when Jellyfin adds it twice, as it can when its monitor
+sees a folder and its next scan reads it again. A copy is known by the movie's TMDB or TVDB id, so
+one that has none yet when its message goes is announced as before. A file that replaces another
+still gets its updated message. The plugin keeps who was told in memory, until the server restarts.
+
 While the message may leave somebody out, a person waiting for a title of its kind, one a pause
 holds back, or one told about such a title within that window, a new movie's message waits until
 Jellyfin knows the movie's TMDB or TVDB id, which is what tells who waited for it, and a batch of
@@ -235,7 +253,9 @@ the Item added card sets another wait, up to an hour, and 0 does not wait for it
 new title's metadata in a walk over its whole library, so on a large one that can take minutes, and a
 refresh a metadata provider failed waits the whole wait. Everywhere else the message does not wait
 for an id. A message still waiting, and a batch of episodes still gathering, go out as the
-server stops. A batch counts the episodes still in the library when it goes.
+server stops. A batch counts the episodes still in the library when it goes. A message that goes
+without the id cannot tell who waited for the title, so it reaches them too, and their own still
+comes with the id, also after a restart.
 
 If Expo turns an awaited title message away as too many, or the server cannot reach Expo, the
 scheduled task "Streamyfin awaited titles" sends it again at its next run, every 15 minutes. One

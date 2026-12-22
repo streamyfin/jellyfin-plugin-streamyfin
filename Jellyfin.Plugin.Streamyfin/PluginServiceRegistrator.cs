@@ -2,6 +2,7 @@ using System;
 using System.Net;
 using System.Net.Http;
 using Jellyfin.Data.Events.Users;
+using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Integrations;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
@@ -13,7 +14,9 @@ using MediaBrowser.Controller.Events.Session;
 using MediaBrowser.Controller.Events.Updates;
 using MediaBrowser.Controller.Library;
 using MediaBrowser.Controller.Plugins;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Jellyfin.Plugin.Streamyfin;
 
@@ -25,6 +28,9 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
     /// <inheritdoc />
     public void RegisterServices(IServiceCollection serviceCollection, IServerApplicationHost applicationHost)
     {
+        // The clock everything below reads (#253), unless the server registered its own.
+        serviceCollection.TryAddSingleton(TimeProvider.System);
+
         // Helpers
         serviceCollection.AddSingleton<LocalizationHelper>();
         serviceCollection.AddSingleton<SerializationHelper>();
@@ -76,12 +82,17 @@ public class PluginServiceRegistrator : IPluginServiceRegistrator
         serviceCollection.AddScoped<IEventConsumer<PluginUpdatedEventArgs>, PluginChangedEvent>();
         serviceCollection.AddScoped<IEventConsumer<PluginUninstalledEventArgs>, PluginChangedEvent>();
         serviceCollection.AddScoped<IEventConsumer<AuthenticationRequestEventArgs>, SignInFailedEvent>();
+        // The same, for a name no account has, which Jellyfin refuses without an event (#315).
+        serviceCollection.AddScoped<SignInFailedEvent>();
+        serviceCollection.Configure<MvcOptions>(options => options.Conventions.Add(new UnknownNameFilter()));
 
         // A second consumer of the same event, kept apart from the notification: the row
         // is thrown away whether or not an administrator wants to hear about playback.
         serviceCollection.AddScoped<IEventConsumer<PlaybackStartEventArgs>, ForYouShelfInvalidator>();
 
         // Service
+        serviceCollection.AddSingleton<MovedViewsService>();
+        serviceCollection.AddHostedService(services => services.GetRequiredService<MovedViewsService>());
         serviceCollection.AddHostedService<ItemAddedService>();
         serviceCollection.AddHostedService<AwaitedTitlesService>();
 

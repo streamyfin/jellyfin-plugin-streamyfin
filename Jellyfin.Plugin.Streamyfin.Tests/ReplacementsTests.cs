@@ -93,6 +93,26 @@ public class ReplacementsTests
     }
 
     /// <summary>
+    /// The message about one new file answers the removal that file came after, and not a later
+    /// one of the same movie, another of its versions, whose own new file is still to come.
+    /// </summary>
+    [Fact]
+    public void AMessageAnswersOnlyTheRemovalItsFileCameAfter()
+    {
+        var first = Film("/movies/Example/1080p new.mkv");
+        _replacements.Removed(Film("/movies/Example/1080p.mkv"));
+        _replacements.Arrived(first);
+        _clock.Advance(TimeSpan.FromSeconds(30));
+        _replacements.Removed(Film("/movies/Example/2160p.mkv"));
+        _clock.Advance(TimeSpan.FromSeconds(30));
+        _replacements.LookAgain(first);
+        Assert.True(_replacements.Announced(first.Id));
+
+        _clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.True(Replaces(Film("/movies/Example/2160p new.mkv")));
+    }
+
+    /// <summary>
     /// A new file that goes before its message leaves nobody told, so the one after it still
     /// replaces the first.
     /// </summary>

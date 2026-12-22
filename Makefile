@@ -76,10 +76,10 @@ build:
 test:
 	dotnet test Jellyfin.Plugin.Streamyfin.Tests --configuration Release -p:JellyfinTarget=$(JELLYFIN_TARGET)
 
+# The build's folder holds the plugin, the libraries it ships and the translations' folders.
 zip:
 	mkdir -p ./dist
-	zip -r -j "./dist/$(FILE)" Jellyfin.Plugin.Streamyfin/bin/Release/$(TFM)/Jellyfin.Plugin.Streamyfin.dll packages/
-	cd Jellyfin.Plugin.Streamyfin/bin/Release/$(TFM)/ && find . -type d -not -path '.' -print | zip -ur "$(CURDIR)/dist/$(FILE)" -@
+	cd Jellyfin.Plugin.Streamyfin/bin/Release/$(TFM) && zip -r "$(CURDIR)/dist/$(FILE)" . -i '*.dll'
 
 csum:
 	md5sum "./dist/$(FILE)"

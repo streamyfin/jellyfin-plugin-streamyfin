@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Jellyfin.Plugin.Streamyfin.Db;
 using MediaBrowser.Model.Tasks;
 using Microsoft.Extensions.Logging;
 
@@ -63,19 +64,22 @@ public class ExpoReceiptTask : IScheduledTask
 
     private readonly NotificationHelper _notifications;
     private readonly ILogger<ExpoReceiptTask> _logger;
+    private readonly TimeProvider _time;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ExpoReceiptTask"/> class.
     /// </summary>
     /// <param name="notifications">The helper that talks to Expo.</param>
     /// <param name="loggerFactory">Logger factory.</param>
-    public ExpoReceiptTask(NotificationHelper notifications, ILoggerFactory loggerFactory)
+    /// <param name="time">The clock a push ripens and expires on.</param>
+    public ExpoReceiptTask(NotificationHelper notifications, ILoggerFactory loggerFactory, TimeProvider? time = null)
     {
         ArgumentNullException.ThrowIfNull(notifications);
         ArgumentNullException.ThrowIfNull(loggerFactory);
 
         _notifications = notifications;
         _logger = loggerFactory.CreateLogger<ExpoReceiptTask>();
+        _time = time ?? TimeProvider.System;
     }
 
     /// <inheritdoc />
@@ -112,7 +116,19 @@ public class ExpoReceiptTask : IScheduledTask
             return;
         }
 
-        var now = DateTime.UtcNow;
+        await Collect(database, progress, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// One run, on the database it is given.
+    /// </summary>
+    /// <param name="database">Where the pushes waiting on a receipt are.</param>
+    /// <param name="progress">How far the run is, for the dashboard.</param>
+    /// <param name="cancellationToken">Stops the run.</param>
+    /// <returns>A task.</returns>
+    internal async Task Collect(PluginDatabase database, IProgress<double>? progress, CancellationToken cancellationToken)
+    {
+        var now = _time.GetUtcNow().UtcDateTime;
 
         // Anything Expo would no longer answer for goes first, so an unreachable Expo or a
         // run that keeps failing cannot let the table grow without bound.

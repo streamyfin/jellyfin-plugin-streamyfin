@@ -8,6 +8,7 @@ import {
     DEFAULT_ORIENTATION,
     EXAMPLES_PAGE,
     KINDS,
+    KIND_HELP,
     KIND_LABELS,
     ORIENTATION_LABELS,
     add,
@@ -58,6 +59,12 @@ const SCHEMA = {
                 includeItemTypes: { title: "Include item types", type: ["array", "null"], items: { $ref: "#/definitions/BaseItemKind" } },
             },
         },
+        Upcoming: {
+            properties: {
+                parentId: { title: "Parent id", type: ["string", "null"] },
+                limit: { title: "Page limit", type: ["integer", "null"] },
+            },
+        },
         CustomEndpoint: {
             properties: {
                 endpoint: { title: "Endpoint", type: "string" },
@@ -95,7 +102,7 @@ describe("fieldsFor", () => {
             expect(library(kind).description).toContain("do not see the row");
             expect(library(kind).description).toContain("does not narrow");
         }
-        expect(library("items").description).toContain("filled from");
+        for (const kind of ["items", "upcoming"]) expect(library(kind).description).toContain("filled from");
     });
 
     test("a list of enums carries what there is to choose", () => {
@@ -137,7 +144,9 @@ describe("a library", () => {
     const library = (kind, libraries) => fieldsFor(SCHEMA, kind, libraries).find((field) => field.key === "parentId");
 
     test("is picked by name once the server's libraries are known", () => {
-        expect(library("items", LIBRARIES)).toMatchObject({ control: "Library", title: "Library", options: LIBRARIES, empty: "Every library" });
+        for (const kind of ["items", "upcoming"]) {
+            expect(library(kind, LIBRARIES)).toMatchObject({ control: "Library", title: "Library", options: LIBRARIES, empty: "Every library" });
+        }
     });
 
     test("says what leaving it out means where the app does not narrow the row", () => {
@@ -243,6 +252,7 @@ describe("what a card says", () => {
     // while the row scrolls. Only Recently added stops there.
     test("a limit is a page, except on Recently added", () => {
         expect(summarise({ kind: "nextUp", nextUp: { limit: 20 } })).toBe("Next up · 20 at a time");
+        expect(summarise({ kind: "upcoming", upcoming: { limit: 20 } })).toBe("Upcoming episodes · 20 at a time");
         expect(summarise({ kind: "latest", latest: { limit: 20 } })).toBe("Recently added · 20 at most");
     });
 
@@ -267,6 +277,7 @@ describe("kindOf", () => {
 
     test("one payload implies its kind, two imply nothing, as on the server", () => {
         expect(kindOf({ nextUp: {} })).toBe("nextUp");
+        expect(kindOf({ upcoming: {} })).toBe("upcoming");
         expect(kindOf({ items: {}, latest: {} })).toBeNull();
         expect(kindOf({})).toBeNull();
         expect(kindOf(null)).toBeNull();
@@ -274,8 +285,12 @@ describe("kindOf", () => {
 });
 
 describe("the kinds", () => {
-    test("the four the server knows, in the order the editor offers them", () => {
-        expect(KINDS).toEqual(["items", "nextUp", "latest", "custom"]);
+    test("the five the server knows, in the order the editor offers them", () => {
+        expect(KINDS).toEqual(["items", "nextUp", "latest", "upcoming", "custom"]);
+        for (const kind of KINDS) {
+            expect(KIND_LABELS[kind]).toBeTruthy();
+            expect(KIND_HELP[kind]).toBeTruthy();
+        }
     });
 
     test("the orientations come from the schema, with a fallback that matches it", () => {

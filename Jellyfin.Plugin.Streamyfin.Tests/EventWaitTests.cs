@@ -15,6 +15,30 @@ namespace Jellyfin.Plugin.Streamyfin.Tests;
 /// </summary>
 public class EventWaitTests
 {
+    private readonly TestClock _clock = new();
+
+    private DateTime Now => _clock.GetUtcNow().UtcDateTime;
+
+    /// <summary>
+    /// The same event is held back until its wait is over, counted from the one that was sent:
+    /// one held back does not start the wait again.
+    /// </summary>
+    [Fact]
+    public void TheSameEventWaitsAndNoLonger()
+    {
+        var key = $"test-twice-{Guid.NewGuid()}";
+        var probe = new Probe(_clock, TimeSpan.FromMinutes(5));
+
+        Assert.False(probe.Seen(key));
+
+        _clock.Advance(TimeSpan.FromMinutes(5) - TimeSpan.FromSeconds(1));
+        Assert.True(probe.Seen(key));
+
+        _clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.False(probe.Seen(key));
+        Assert.True(probe.Seen(key));
+    }
+
     /// <summary>
     /// An event waits what the Notifications tab says when nothing sets a wait, read from the
     /// same attribute. One whose block is missing from the configuration does too, where the
@@ -104,9 +128,9 @@ public class EventWaitTests
     public void ACleanupCopesWithTheLongestWait()
     {
         var key = $"test-longest-{Guid.NewGuid()}";
-        BaseEvent.RecentEvents[key] = (DateTime.UtcNow - TimeSpan.FromDays(1), TimeSpan.MaxValue);
+        BaseEvent.RecentEvents[key] = (Now - TimeSpan.FromDays(1), TimeSpan.MaxValue);
 
-        new Probe(TimeSpan.FromSeconds(5)).Cleanup();
+        new Probe(_clock, TimeSpan.FromSeconds(5)).Cleanup();
 
         Assert.True(BaseEvent.RecentEvents.ContainsKey(key));
     }
@@ -122,11 +146,11 @@ public class EventWaitTests
     public void ACleanupKeepsWhatAnotherEventStillWaitsFor()
     {
         var key = $"test-long-{Guid.NewGuid()}";
-        BaseEvent.RecentEvents[key] = (DateTime.UtcNow - TimeSpan.FromMinutes(7), TimeSpan.FromHours(1));
+        BaseEvent.RecentEvents[key] = (Now - TimeSpan.FromMinutes(7), TimeSpan.FromHours(1));
 
-        new Probe(TimeSpan.FromSeconds(5)).Cleanup();
+        new Probe(_clock, TimeSpan.FromSeconds(5)).Cleanup();
 
-        Assert.True(new Probe(TimeSpan.FromHours(1)).Seen(key));
+        Assert.True(new Probe(_clock, TimeSpan.FromHours(1)).Seen(key));
     }
 
     /// <summary>
@@ -141,11 +165,11 @@ public class EventWaitTests
     public void ACleanupKeepsWhatARaisedWaitStillCovers()
     {
         var key = $"test-raised-{Guid.NewGuid()}";
-        BaseEvent.RecentEvents[key] = (DateTime.UtcNow - TimeSpan.FromMinutes(7), TimeSpan.FromSeconds(5));
+        BaseEvent.RecentEvents[key] = (Now - TimeSpan.FromMinutes(7), TimeSpan.FromSeconds(5));
 
-        new Probe(TimeSpan.FromHours(1), longest: TimeSpan.FromHours(1)).Cleanup();
+        new Probe(_clock, TimeSpan.FromHours(1), longest: TimeSpan.FromHours(1)).Cleanup();
 
-        Assert.True(new Probe(TimeSpan.FromHours(1)).Seen(key));
+        Assert.True(new Probe(_clock, TimeSpan.FromHours(1)).Seen(key));
     }
 
     /// <summary>
@@ -175,9 +199,9 @@ public class EventWaitTests
     public void ACleanupForgetsWhatNobodyWaitsForAnyMore()
     {
         var key = $"test-old-{Guid.NewGuid()}";
-        BaseEvent.RecentEvents[key] = (DateTime.UtcNow - TimeSpan.FromMinutes(11), TimeSpan.FromMinutes(5));
+        BaseEvent.RecentEvents[key] = (Now - TimeSpan.FromMinutes(11), TimeSpan.FromMinutes(5));
 
-        new Probe(TimeSpan.FromSeconds(5)).Cleanup();
+        new Probe(_clock, TimeSpan.FromSeconds(5)).Cleanup();
 
         Assert.False(BaseEvent.RecentEvents.ContainsKey(key));
     }
@@ -271,11 +295,12 @@ public class EventWaitTests
         Assert.False(BaseEvent.ClaimCleanup(ref due, start - 1));
     }
 
-    private sealed class Probe(TimeSpan wait, TimeSpan? longest = null) : BaseEvent(
+    private sealed class Probe(TimeProvider clock, TimeSpan wait, TimeSpan? longest = null) : BaseEvent(
         Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance,
         new LocalizationHelper(null, null),
         null!,
-        null!)
+        null!,
+        clock)
     {
         public bool Seen(string key) => HasRecentlyProcessed(key);
 

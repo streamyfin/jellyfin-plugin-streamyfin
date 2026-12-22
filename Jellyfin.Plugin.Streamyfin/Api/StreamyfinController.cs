@@ -54,12 +54,27 @@ public class JsonStringResult : ContentResult
 public class ConfigYamlRes
 {
   public string Value { get; set; } = default!;
+
+  /// <summary>
+  /// Gets or sets the version of the stored configuration this document shows or was made from:
+  /// given to an administrator with it, and sent back to save over that version only.
+  /// </summary>
+  public string? Version { get; set; }
 }
 
 public class ConfigSaveResponse
 {
   public bool Error { get; set; }
   public string Message { get; set; } = default!;
+
+  /// <summary>
+  /// Gets or sets what is stored now, once the document is, as <c>GET config/yaml</c> gives it to
+  /// an administrator: not always the document as it was sent.
+  /// </summary>
+  public string? Value { get; set; }
+
+  /// <summary>Gets or sets the version of what is stored now, once the document is.</summary>
+  public string? Version { get; set; }
 }
 
 //public class ConfigYamlReq {
@@ -113,6 +128,8 @@ public class StreamyfinController : ControllerBase
   private readonly SeerrNotificationMapper _seerr;
   private readonly ForYouShelves _shelves;
   private readonly IUserViewManager _userViews;
+  private readonly MovedViewsService _movedViews;
+  private readonly TimeProvider _time;
 
   // What a "for you" row is built from, and how far it is allowed to reach. Every one of
   // them is a query parameter as well, since what suits a library of two hundred films is
@@ -138,7 +155,9 @@ public class StreamyfinController : ControllerBase
     IntegrationProbe integrations,
     SeerrNotificationMapper seerr,
     ForYouShelves shelves,
-    IUserViewManager userViews
+    IUserViewManager userViews,
+    MovedViewsService movedViews,
+    TimeProvider? time = null
   )
   {
     _loggerFactory = loggerFactory;
@@ -153,6 +172,8 @@ public class StreamyfinController : ControllerBase
     _seerr = seerr;
     _shelves = shelves;
     _userViews = userViews;
+    _movedViews = movedViews;
+    _time = time ?? TimeProvider.System;
 
     _logger.LogInformation("StreamyfinController Loaded");
   }
@@ -162,9 +183,14 @@ public class StreamyfinController : ControllerBase
   [HttpPost("config/yaml")]
   [Authorize(Policy = Policies.RequiresElevation)]
   [ProducesResponseType(StatusCodes.Status200OK)]
+  [ProducesResponseType(StatusCodes.Status409Conflict)]
   public ActionResult<ConfigSaveResponse> saveConfig(
     [FromBody, Required] ConfigYamlRes config
-  ) => SaveYaml(_serializationHelperService, config.Value, StreamyfinPlugin.Instance!.Settings);
+  )
+  {
+    var answer = SaveYaml(_serializationHelperService, config.Value, StreamyfinPlugin.Instance!.Settings, config.Version);
+    return answer.Message == OlderYaml ? Conflict(answer) : answer;
+  }
 
   /// <summary>
   /// What <see cref="saveConfig"/> does with a document: stores it, or answers why not and
@@ -173,19 +199,43 @@ public class StreamyfinController : ControllerBase
   /// <param name="serialization">The plugin's serializers.</param>
   /// <param name="yaml">The document the editor sent.</param>
   /// <param name="store">Where the configuration is kept.</param>
+  /// <param name="version">The version the document was made from, when the caller says.</param>
   /// <returns>The answer the editor shows.</returns>
-  internal static ConfigSaveResponse SaveYaml(SerializationHelper serialization, string yaml, GlobalConfigurationStore store)
+  internal static ConfigSaveResponse SaveYaml(SerializationHelper serialization, string yaml, GlobalConfigurationStore store, string? version = null)
   {
     var (p, problem) = ToSave(serialization, yaml, store.Current.settings);
+
+    // Before what the check found, which lets a number out of its bounds through while it is the
+    // stored one: from an older configuration it would be refused for that, and the page would not
+    // read again. SaveOver looks once more, as somebody may save in between.
+    if (version is not null && version != store.Version)
+    {
+      return new ConfigSaveResponse { Error = true, Message = OlderYaml };
+    }
+
     if (p is null)
     {
       return new ConfigSaveResponse { Error = true, Message = problem! };
     }
 
-    store.Save(p);
+    if (store.SaveOver(p, version) is not { } stored)
+    {
+      return new ConfigSaveResponse { Error = true, Message = OlderYaml };
+    }
 
-    return new ConfigSaveResponse { Error = false };
+    return new ConfigSaveResponse
+    {
+      Error = false,
+      Value = serialization.SerializeToYaml(new SettingsResolutionService(serialization).ForCaller(p, null, null, isElevated: true)),
+      Version = stored
+    };
   }
+
+  /// <summary>
+  /// What <see cref="saveConfig"/> answers, with a 409, for a document made from a configuration
+  /// that is no longer the stored one: storing it would undo what was saved since (#284).
+  /// </summary>
+  internal const string OlderYaml = "Nothing was saved: the configuration was changed since this page read it.";
 
   /// <summary>
   /// What <see cref="saveConfig"/> answers for a document with nothing in it.
@@ -507,7 +557,7 @@ public class StreamyfinController : ControllerBase
       Plugin = StreamyfinPlugin.Instance!.Version.ToString(),
       // Not before the start-up carry-over is done: until then a stored empty quality may mean Max.
       EmptyBitrateIsAuto = database.HasMarker(ImportMarker.LockedMaxBitrate),
-      TakenAt = DateTimeOffset.UtcNow,
+      TakenAt = _time.GetUtcNow(),
       Config = StreamyfinPlugin.Instance!.Settings.Current,
       Groups = [.. GroupsWithMembers()],
       Users = [.. database.GetAllUserSettingsOverrides()
@@ -573,6 +623,9 @@ public class StreamyfinController : ControllerBase
 
     // A file older than the explicit Max meant Max by a quality it locked empty.
     backup.CarryLockedMaxOver();
+
+    // And one made before the server moved to Jellyfin 12 names some views by a former id.
+    backup.FollowMovedViews(_movedViews.Moved());
 
     // Everything it carries is checked before anything is written, so a file with one
     // bad level does not leave the server half restored.
@@ -772,9 +825,14 @@ public class StreamyfinController : ControllerBase
   [ProducesResponseType(StatusCodes.Status200OK)]
   public ActionResult<ConfigYamlRes> getConfigYaml()
   {
+    // Read before the document: a save in between makes the version the older of the two, and
+    // the next save is refused for nothing rather than stored over that one.
+    var version = CallerIsApiKey || _userManager.IsAdministrator(CallerId) ? StreamyfinPlugin.Instance!.Settings.Version : null;
+
     return new ConfigYamlRes
     {
-      Value = _serializationHelperService.SerializeToYaml(ConfigForCaller())
+      Value = _serializationHelperService.SerializeToYaml(ConfigForCaller()),
+      Version = version
     };
   }
   
@@ -902,7 +960,7 @@ public class StreamyfinController : ControllerBase
     List<DeviceToken>? allTokens = null;
     // Read once for every notification below: what each person kept of what is relayed.
     var preferences = db?.AllNotificationPreferences() ?? [];
-    var now = DateTime.UtcNow;
+    var now = _time.GetUtcNow().UtcDateTime;
 
     // Declared nullable so that nothing reads an item before the nulls are left out.
     var validNotifications = notifications
@@ -951,25 +1009,11 @@ public class StreamyfinController : ControllerBase
         }
 
         // A disabled or deleted account is told nothing, as on every other path. A
-        // notification relayed for an event, Seerr's, skips who turned that event off. One
-        // message per kind of device, so a channel only goes to a device that created it.
+        // notification relayed for an event, Seerr's, skips who turned that event off.
         var reachable = NotificationHelper.Reachable(tokens, id => _userManager.GetUserById(id));
         var kept = NotificationHelper.KeptBy(reachable, notification.EventKey, preferences, now);
-        var subject = notification.EventKey is { } key ? new NotificationSubject(key) : null;
 
-        return kept
-          .GroupBy(device => (Channels: device.Capabilities?.HasChannels == true, Categories: device.Capabilities?.HasCategories == true))
-          .Select(group =>
-          {
-            var message = notification.ToExpoNotification();
-            message.To = [.. group.Select(device => device.Token).Distinct()];
-            if (subject is not null)
-            {
-              MessageMarks.Apply(subject, message, new Audience(null, null, group.Key.Channels, group.Key.Categories));
-            }
-
-            return message;
-          });
+        return NotificationHelper.PostedTo(kept, notification, _notificationHelper.ServerId);
       })
       .Where(n => n.To.Count > 0)
       .ToArray();
@@ -1203,7 +1247,7 @@ public class StreamyfinController : ControllerBase
       return Forbid();
     }
 
-    if (MyNotifications.PauseFor(request.Hours, DateTime.UtcNow) is not { } pause)
+    if (MyNotifications.PauseFor(request.Hours, _time.GetUtcNow().UtcDateTime) is not { } pause)
     {
       return BadRequest($"A pause lasts from 1 to {MyNotifications.LongestPauseHours} hours, or until it is lifted.");
     }
@@ -1333,7 +1377,7 @@ public class StreamyfinController : ControllerBase
       return Conflict("That title is already on this server.");
     }
 
-    if (StreamyfinPlugin.Instance!.Database.AddAwaitedTitle(request.ToRow(user.Id, DateTime.UtcNow)) == AwaitResult.Full)
+    if (StreamyfinPlugin.Instance!.Database.AddAwaitedTitle(request.ToRow(user.Id, _time.GetUtcNow().UtcDateTime)) == AwaitResult.Full)
     {
       return BadRequest($"At most {AwaitedTitles.MostAwaited} titles can be awaited.");
     }

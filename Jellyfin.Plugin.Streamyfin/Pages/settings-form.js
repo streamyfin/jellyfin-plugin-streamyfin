@@ -18,6 +18,10 @@ const STATES = ["free", "suggested", "locked"];
 
 const STATE_LABELS = { free: "Free", suggested: "Suggested", locked: "Locked" };
 
+// The state a setting takes when it is given a value: one the app reads only when locked is locked,
+// since suggested it does nothing, or lifts the lock of the level above.
+const firstState = (field) => (field.lockedOnly ? "locked" : "suggested");
+
 export const stateOf = (entry) => {
     if (entry === null || entry === undefined || typeof entry !== "object" || Array.isArray(entry)) {
         return "free";
@@ -150,15 +154,32 @@ const describe = (text) => {
     return p;
 };
 
+// A part's key is its path in the value: byKind.cast is the cast of its byKind.
+const partOf = (value, key) => key.split(".").reduce((at, name) => at?.[name], value);
+const withPart = (value, key, part) => {
+    const [name, ...rest] = key.split(".");
+    return { ...value, [name]: rest.length ? withPart(value?.[name], rest.join("."), part) : part };
+};
+
 const typeDefault = (field) => {
     switch (field.control) {
         case "Toggle": return false;
         case "Text": case "Secret": return "";
         case "List": return [];
-        case "Fields": return {};
+        // What the parts show before anybody touches them.
+        case "Fields": return (field.parts ?? []).reduce((value, part) =>
+            withPart(value, part.key, part.control === "Toggle" ? false : part.options?.[0]?.value ?? null), {});
         default: return null;
     }
 };
+
+// A shape with every part its value leaves out: from the default, or else what the part shows with
+// nothing to show. Drawn and set through this, so what is stored is what was on screen.
+const whole = (field, value, fallback) => (field.parts ?? []).reduce(
+    (all, { key }) => (partOf(all, key) === undefined
+        ? withPart(all, key, partOf(fallback, key) ?? partOf(typeDefault(field), key))
+        : all),
+    { ...fallback, ...value });
 
 const formatBound = (n) => String(n);
 
@@ -374,7 +395,7 @@ const ensureOption = (select, wanted) => {
 
 const writeParts = (control, value) => {
     for (const input of control.querySelectorAll("[data-part]")) {
-        const part = value?.[input.dataset.part];
+        const part = partOf(value, input.dataset.part);
         if (input.type === "checkbox") {
             input.checked = part === true;
             continue;
@@ -455,7 +476,7 @@ const writeControl = (row) => {
         case "Fields":
             // A part the value leaves out shows the default, which is what the server
             // fills it with, rather than the first choice and an unticked box.
-            writeParts(control, { ...(row.fallback ?? {}), ...(value ?? {}) });
+            writeParts(control, whole(field, value, row.fallback));
             break;
         case "Language":
             // The config spells the two fields camelCase, the way YamlDotNet reads them; a
@@ -499,11 +520,9 @@ const readControl = (row, cultures) => {
             // From the default, then what is stored, so a part the value left out is
             // written as the server would read it, and a member the form does not offer,
             // the library's card style, keeps its value.
-            const value = { ...(row.fallback ?? {}), ...(row.value ?? {}) };
-            for (const input of control.querySelectorAll("[data-part]")) {
-                value[input.dataset.part] = input.type === "checkbox" ? input.checked : input.value;
-            }
-            return value;
+            return [...control.querySelectorAll("[data-part]")].reduce(
+                (value, input) => withPart(value, input.dataset.part, input.type === "checkbox" ? input.checked : input.value),
+                { ...(row.fallback ?? {}), ...(row.value ?? {}) });
         }
         case "Language": {
             const culture = (cultures ?? []).find((c) => c.ThreeLetterISOLanguageName === control.value);
@@ -601,8 +620,9 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     root.appendChild(grid);
 
     const drawn = new Set(fields.map((f) => f.key));
-    const passthrough = Object.fromEntries(
-        Object.entries(values ?? {}).filter(([key]) => !drawn.has(key)));
+    const undrawn = (settings) => Object.fromEntries(
+        Object.entries(settings ?? {}).filter(([key]) => !drawn.has(key)));
+    let passthrough = undrawn(values);
 
     const notify = () => {
         for (const listener of listeners) listener();
@@ -648,7 +668,9 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         // there would be no value to write.
         const noValueToSet = row.field.control === "Composite" && row.value === undefined;
         for (const button of row.buttons) {
-            button.disabled = noValueToSet && button.dataset.state !== "free";
+            // Suggested, on a setting read only when locked, says how it is stored: not a choice.
+            button.disabled = (noValueToSet && button.dataset.state !== "free")
+                || (button.dataset.state === "suggested" && firstState(row.field) !== "suggested");
         }
     };
 
@@ -706,7 +728,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     const firstValue = (field) => {
         if (field.control === "Toggle") return false;
         // A shape starts from its default, so setting it writes a whole one.
-        if (field.control === "Fields") return structuredClone(defaultValue(field) ?? {});
+        if (field.control === "Fields") return structuredClone(defaultValue(field) ?? typeDefault(field));
         return typeDefault(field) === undefined ? null : typeDefault(field);
     };
 
@@ -729,7 +751,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
                 ? value.map((one) => (field.options ?? []).find((o) => o.value === one)?.label ?? one).join(", ")
                 : "nothing";
             case "Fields": return (field.parts ?? []).map((part) => {
-                const one = value?.[part.key];
+                const one = partOf(value, part.key);
                 return part.control === "Toggle"
                     ? `${part.title} ${one ? "on" : "off"}`
                     : `${part.title} ${(part.options ?? []).find((o) => o.value === one)?.label ?? one}`;
@@ -760,7 +782,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
 
     const overridden = () => [...rows.values()].filter((row) => row.state !== "free").map((row) => row.field.key);
 
-    const setState = (row, state) => {
+    const setState = (row, wanted) => {
+        const state = wanted === "suggested" ? firstState(row.field) : wanted;
         if (row.state === state) return;
         if (row.field.control === "Composite" && state !== "free" && row.value === undefined) return;
 
@@ -769,28 +792,77 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         } else if (row.value === undefined && row.field.control !== "Composite") {
             row.value = firstValue(row.field);
         }
+        if (state !== "free" && row.field.control === "Fields") row.value = whole(row.field, row.value, row.fallback);
         row.state = state;
         refreshRow(row);
         if (overridesOnly) applyVisibility();
         notify();
     };
 
-    const buildRow = (field) => {
-        const stored = values?.[field.key];
+    // What a stored entry puts in a row.
+    const fromStored = (field, stored) => {
         const state = stateOf(stored);
-        const row = {
-            field,
+        return {
             state,
             value: state === "free"
                 ? (field.control === "Composite" ? undefined : defaultValue(field))
                 : (field.control === "List" ? (stored.value ?? []) : (stored.value ?? null)),
+            // The order a list of known values was stored in, which ticking keeps.
+            listOrder: field.control === "List" && Array.isArray(stored?.value) ? [...stored.value] : [],
+        };
+    };
+
+    // The server now holds `settings`. A row nobody changed takes what it holds; a changed one
+    // stays as it is, and Discard brings what it holds. `sent` is what `saving` gave when these
+    // settings are the answer to this form's own save: a row still as it was sent is saved, and
+    // one put back since is a change, though it reads as drawn. Answers the keys changed here
+    // that the server also has otherwise than before, and not as here.
+    const rebase = (settings, sent) => {
+        const both = [];
+        const taken = [];
+        passthrough = undrawn(settings);
+
+        for (const [key, row] of rows) {
+            const before = row.baseline;
+            const mine = snapshot(row);
+            const next = fromStored(row.field, settings?.[key]);
+            const theirs = snapshot(next);
+            const untouched = sent && sent.get(key) !== before ? mine === sent.get(key) : mine === before;
+
+            row.baseline = theirs;
+            row.listOrder = next.listOrder;
+            if (untouched || (row.field.control === "Composite" && next.value === undefined)) {
+                if (mine === theirs) continue;
+                row.state = next.state;
+                row.value = next.value;
+                refreshRow(row);
+                taken.push(row);
+                continue;
+            }
+
+            // Its value is edited on another tab: only its state is a change made here, unless
+            // that state is free, which takes the value away.
+            const stateOnly = row.field.control === "Composite" && row.state !== "free";
+            if (stateOnly) row.value = next.value;
+            const changedThere = stateOnly ? next.state !== JSON.parse(before).state : theirs !== before;
+            if (!sent && changedThere && theirs !== snapshot(row)) both.push(key);
+        }
+
+        // Not the others: a row being changed here stays in view, whatever the filter.
+        applyVisibility(taken);
+        notify();
+        return both;
+    };
+
+    const buildRow = (field) => {
+        const row = {
+            field,
+            ...fromStored(field, values?.[field.key]),
             invalid: false,
             inert: false,
             el: el("div", "sf-row"),
             // What a shape falls back to for a part its value leaves out.
             fallback: field.control === "Fields" ? defaultValue(field) : undefined,
-            // The order a list of known values was stored in, which ticking keeps.
-            listOrder: field.control === "List" && Array.isArray(stored?.value) ? [...stored.value] : [],
             control: field.control === "Composite" ? null : buildControl(field, cultures),
             buttons: [],
             why: el("p", "sf-why"),
@@ -812,7 +884,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         // A level has no "free": a setting is overridden here or it is not listed. The
         // way out is the drop button, which is what "free" means on that tab.
         const offered = (field.lockable === false ? ["free", "suggested"] : STATES)
-            .filter((state) => !overridesOnly || state !== "free");
+            .filter((state) => !overridesOnly || state !== "free")
+            .filter((state) => state !== "suggested" || firstState(field) === state || row.state === state);
         for (const state of offered) {
             const button = el("button", null, field.lockable === false && state === "suggested" ? "Set" : STATE_LABELS[state]);
             button.type = "button";
@@ -857,10 +930,15 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             // The home layout has a tab of its own to edit it on; any other shape is written on the Yaml tab.
             const [tab, tabName] = field.key === "home" ? ["Home", "Home"] : ["Yaml", "Yaml Editor"];
             const foot = el("div", "sf-foot");
-            const note = el("span", "sf-note", `Edited on the ${tabName} tab. `);
-            const link = el("a", null, `Open the ${tabName} tab`);
-            link.href = `#/configurationpage?name=${tab}`;
-            note.appendChild(link);
+            // Those tabs edit the server's configuration: on a level the link led to changing everyone's.
+            const note = el("span", "sf-note", overridesOnly
+                ? `Set through the API. The ${tabName} tab edits the server's, not this one.`
+                : `Edited on the ${tabName} tab. `);
+            if (!overridesOnly) {
+                const link = el("a", null, `Open the ${tabName} tab`);
+                link.href = `#/configurationpage?name=${tab}`;
+                note.appendChild(link);
+            }
             foot.appendChild(note);
             row.el.appendChild(foot);
         } else if (field.control !== "Toggle") {
@@ -1003,7 +1081,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         if (!control) return;
         const row = rows.get(control.closest(".sf-row").dataset.key);
         row.value = readControl(row, cultures);
-        if (row.state === "free") row.state = "suggested";
+        if (row.state === "free") row.state = firstState(row.field);
         refreshRow(row);
         notify();
     });
@@ -1018,7 +1096,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         const row = rows.get(control.closest(".sf-row").dataset.key);
         if (!row) return;
         row.value = readControl(row, cultures);
-        if (row.state === "free") row.state = "suggested";
+        if (row.state === "free") row.state = firstState(row.field);
         setPressed(row);
         refreshProblem(row);
         refreshReset(row);
@@ -1029,10 +1107,10 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         || (stateFilter === "set" && row.state !== "free")
         || (stateFilter === "locked" && row.state === "locked");
 
-    const applyVisibility = () => {
+    const applyVisibility = (some = rows.values()) => {
         const q = query.trim().toLowerCase();
         const narrowing = Boolean(q) || stateFilter !== null;
-        for (const row of rows.values()) {
+        for (const row of some) {
             const { title, key, description } = row.field;
             const matchesQuery = !q || [title, key, description].some((text) => String(text ?? "").toLowerCase().includes(q));
             const listed = !overridesOnly || row.state !== "free";
@@ -1089,6 +1167,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             return true;
         },
         dirtyCount: () => [...rows.values()].filter((row) => snapshot(row) !== row.baseline).length,
+        // The keys of the rows that differ from what the server holds.
+        edited: () => [...rows].filter(([, row]) => snapshot(row) !== row.baseline).map(([key]) => key),
         reset: () => {
             for (const row of rows.values()) {
                 const parsed = JSON.parse(row.baseline);
@@ -1105,10 +1185,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         // The rows as they are, taken when a save is sent: its answer comes later, and the
         // rows changed meanwhile were not sent.
         saving: () => new Map([...rows].map(([key, row]) => [key, snapshot(row)])),
-        markSaved: (sent) => {
-            for (const [key, row] of rows) row.baseline = sent?.get(key) ?? snapshot(row);
-            notify();
-        },
+        rebase,
         search: (text) => {
             query = text ?? "";
             applyVisibility();
