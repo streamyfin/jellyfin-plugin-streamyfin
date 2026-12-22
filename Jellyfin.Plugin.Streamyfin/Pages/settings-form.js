@@ -601,8 +601,9 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     root.appendChild(grid);
 
     const drawn = new Set(fields.map((f) => f.key));
-    const passthrough = Object.fromEntries(
-        Object.entries(values ?? {}).filter(([key]) => !drawn.has(key)));
+    const undrawn = (settings) => Object.fromEntries(
+        Object.entries(settings ?? {}).filter(([key]) => !drawn.has(key)));
+    let passthrough = undrawn(values);
 
     const notify = () => {
         for (const listener of listeners) listener();
@@ -775,22 +776,66 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         notify();
     };
 
-    const buildRow = (field) => {
-        const stored = values?.[field.key];
+    // What a stored entry puts in a row.
+    const fromStored = (field, stored) => {
         const state = stateOf(stored);
-        const row = {
-            field,
+        return {
             state,
             value: state === "free"
                 ? (field.control === "Composite" ? undefined : defaultValue(field))
                 : (field.control === "List" ? (stored.value ?? []) : (stored.value ?? null)),
+            // The order a list of known values was stored in, which ticking keeps.
+            listOrder: field.control === "List" && Array.isArray(stored?.value) ? [...stored.value] : [],
+        };
+    };
+
+    // The server now holds `settings`. A row nobody changed takes what it holds; a changed one
+    // stays as it is, and Discard brings what it holds. `sent` is what `saving` gave when these
+    // settings are the answer to this form's own save: a row still as it was sent is saved, and
+    // one put back since is a change, though it reads as drawn. Answers the keys changed here
+    // that the server also has otherwise than before, and not as here.
+    const rebase = (settings, sent) => {
+        const both = [];
+        passthrough = undrawn(settings);
+
+        for (const [key, row] of rows) {
+            const before = row.baseline;
+            const mine = snapshot(row);
+            const next = fromStored(row.field, settings?.[key]);
+            const theirs = snapshot(next);
+            const untouched = sent && sent.get(key) !== before ? mine === sent.get(key) : mine === before;
+
+            row.baseline = theirs;
+            row.listOrder = next.listOrder;
+            if (untouched || (row.field.control === "Composite" && next.value === undefined)) {
+                if (mine === theirs) continue;
+                row.state = next.state;
+                row.value = next.value;
+                refreshRow(row);
+                continue;
+            }
+
+            // Its value is edited on another tab: only its state is a change made here, unless
+            // that state is free, which takes the value away.
+            const stateOnly = row.field.control === "Composite" && row.state !== "free";
+            if (stateOnly) row.value = next.value;
+            const changedThere = stateOnly ? next.state !== JSON.parse(before).state : theirs !== before;
+            if (!sent && changedThere && theirs !== snapshot(row)) both.push(key);
+        }
+
+        notify();
+        return both;
+    };
+
+    const buildRow = (field) => {
+        const row = {
+            field,
+            ...fromStored(field, values?.[field.key]),
             invalid: false,
             inert: false,
             el: el("div", "sf-row"),
             // What a shape falls back to for a part its value leaves out.
             fallback: field.control === "Fields" ? defaultValue(field) : undefined,
-            // The order a list of known values was stored in, which ticking keeps.
-            listOrder: field.control === "List" && Array.isArray(stored?.value) ? [...stored.value] : [],
             control: field.control === "Composite" ? null : buildControl(field, cultures),
             buttons: [],
             why: el("p", "sf-why"),
@@ -1111,6 +1156,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             for (const [key, row] of rows) row.baseline = sent?.get(key) ?? snapshot(row);
             notify();
         },
+        rebase,
         search: (text) => {
             query = text ?? "";
             applyVisibility();
