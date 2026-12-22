@@ -819,6 +819,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     // that the server also has otherwise than before, and not as here.
     const rebase = (settings, sent) => {
         const both = [];
+        const taken = [];
         passthrough = undrawn(settings);
 
         for (const [key, row] of rows) {
@@ -835,6 +836,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
                 row.state = next.state;
                 row.value = next.value;
                 refreshRow(row);
+                taken.push(row);
                 continue;
             }
 
@@ -846,7 +848,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             if (!sent && changedThere && theirs !== snapshot(row)) both.push(key);
         }
 
-        applyVisibility();
+        // Not the others: a row being changed here stays in view, whatever the filter.
+        applyVisibility(taken);
         notify();
         return both;
     };
@@ -1104,10 +1107,10 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         || (stateFilter === "set" && row.state !== "free")
         || (stateFilter === "locked" && row.state === "locked");
 
-    const applyVisibility = () => {
+    const applyVisibility = (some = rows.values()) => {
         const q = query.trim().toLowerCase();
         const narrowing = Boolean(q) || stateFilter !== null;
-        for (const row of rows.values()) {
+        for (const row of some) {
             const { title, key, description } = row.field;
             const matchesQuery = !q || [title, key, description].some((text) => String(text ?? "").toLowerCase().includes(q));
             const listed = !overridesOnly || row.state !== "free";
