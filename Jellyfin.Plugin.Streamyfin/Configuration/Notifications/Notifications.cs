@@ -24,13 +24,27 @@ public class NotificationConfiguration
 public class ItemAddedNotificationConfiguration: NotificationConfiguration
 {
     /// <summary>
-    /// How long, in seconds, a new item message waits for its title's id when nothing says
-    /// otherwise (#289).
+    /// How long, in seconds, a new title's message waits for Jellyfin's metadata when nothing
+    /// says otherwise: it usually came long before, and is late when many titles are added at
+    /// once (#299).
+    /// </summary>
+    public const double UsualWaitForTitleMetadata = 60;
+
+    /// <summary>
+    /// The longest wait for a title's metadata, in seconds: everyone's message waits for it.
+    /// </summary>
+    public const double LongestWaitForTitleMetadata = 600;
+
+    /// <summary>
+    /// How long, in seconds, a new title's message waits for its id while somebody waits for a
+    /// title (#289), and an account with parental control for its rating (#296), when nothing
+    /// says otherwise.
     /// </summary>
     public const double UsualWaitForTitleId = 600;
 
     /// <summary>
-    /// The longest wait for a title's id, in seconds: a message held longer is not news any more.
+    /// The longest wait for a title's id or rating, in seconds: a message held longer is not
+    /// news any more.
     /// </summary>
     public const double LongestWaitForTitleId = 3600;
 
@@ -50,7 +64,12 @@ public class ItemAddedNotificationConfiguration: NotificationConfiguration
     [JsonPropertyName(name: "enabledLibraries")]
     public string[]? EnabledLibraries { get; set; }
 
-    [Display(Name = "Wait for the title's id", Description = "While somebody waits for a title, how long, in seconds, a new movie or a new show's batch of episodes waits for Jellyfin's metadata to find its TMDB or TVDB id, so the people who waited for that title get only the awaited title message. It goes as soon as the id comes, or the metadata came without one. 0 does not wait for it. Ten minutes when left empty, an hour at most.")]
+    [Display(Name = "Wait for the title's metadata", Description = "How long, in seconds, a new movie's message, or a new show's batch of episodes, waits after its minute for Jellyfin's metadata to bring the title's name, poster and rating. It goes as soon as they are there. 0 does not wait for them. A minute when left empty, ten minutes at most.")]
+    [Bounds(0, LongestWaitForTitleMetadata)]
+    [JsonPropertyName(name: "waitForTitleMetadata")]
+    public double? WaitForTitleMetadata { get; set; }
+
+    [Display(Name = "Wait for the title's id or rating", Description = "How long, in seconds, a new title's message waits for two things. While somebody waits for a title, it waits for Jellyfin's metadata to find its TMDB or TVDB id, so the people who waited for that title get only the awaited title message. And an account with parental control is told about a new title only once its metadata came, which says whether it may open it: if the metadata does not come in time, it is not told. 0 waits for neither. Ten minutes when left empty, an hour at most.")]
     [Bounds(0, LongestWaitForTitleId)]
     [JsonPropertyName(name: "waitForTitleId")]
     public double? WaitForTitleId { get; set; }

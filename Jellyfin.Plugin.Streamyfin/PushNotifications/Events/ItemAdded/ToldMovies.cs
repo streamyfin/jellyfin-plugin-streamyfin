@@ -20,8 +20,8 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// <param name="there">Whether a file is still there.</param>
 internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
 {
-    // The longest a message can be held after its movie came, its minute and the wait for its id,
-    // with room to spare: a record is kept that much past the window.
+    // The longest a message can be held after its movie came, its minute and the wait for its id
+    // or rating, with room to spare: a record is kept that much past the window.
     private static readonly TimeSpan _held = TimeSpan.FromHours(2);
     private readonly object _gate = new();
     private readonly Dictionary<(string Movie, Guid Person), Told> _told = [];

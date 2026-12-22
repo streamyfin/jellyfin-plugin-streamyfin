@@ -439,6 +439,23 @@ public class VisibleLibrariesTests
     }
 
     /// <summary>
+    /// A batch goes only to who can open its show too, read back from the database when the
+    /// message goes: the show's rating is the one that comes last (#296).
+    /// </summary>
+    [Fact]
+    public void ABatchGoesOnlyToWhoCanOpenItsShowToo()
+    {
+        var show = new Seen(Alice);
+        var season = new Seen(Alice, Bob);
+        var episode = new Seen(Alice, Bob);
+
+        var canOpen = ItemAddedService.CanOpenBatch(show, season, [episode]);
+
+        Assert.True(canOpen(Account(Alice)));
+        Assert.False(canOpen(Account(Bob)));
+    }
+
+    /// <summary>
     /// A message counting a season's episodes counts the ones it can read back, and nothing
     /// else: an episode gone since it came, deleted or replaced by a new file, is neither counted
     /// nor checked against anybody, and the rest are still announced.

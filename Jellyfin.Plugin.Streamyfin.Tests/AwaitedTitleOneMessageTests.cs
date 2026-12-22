@@ -110,6 +110,26 @@ public class AwaitedTitleOneMessageTests
     }
 
     /// <summary>
+    /// The wait for a title's metadata is what the administrator set, a minute when they set
+    /// nothing or something the server could not count, and ten minutes at most.
+    /// </summary>
+    /// <param name="seconds">What the configuration says.</param>
+    /// <param name="expected">The wait, in seconds.</param>
+    [Theory]
+    [InlineData(null, 60)]
+    [InlineData(0d, 0)]
+    [InlineData(90d, 90)]
+    [InlineData(600d, 600)]
+    [InlineData(-5d, 60)]
+    [InlineData(double.NaN, 60)]
+    [InlineData(double.PositiveInfinity, 60)]
+    [InlineData(1e12, 600)]
+    public void TheWaitForATitlesMetadataIsWhatTheAdministratorSet(double? seconds, double expected)
+    {
+        Assert.Equal(TimeSpan.FromSeconds(expected), ItemAddedService.WaitForTitleMetadata(seconds));
+    }
+
+    /// <summary>
     /// How long a copy of a title leaves out the people told about it is what the administrator
     /// set, an hour when they set nothing, and never past the day the record of who was told is
     /// kept.
