@@ -63,6 +63,8 @@ describe("a tab that cannot load", () => {
 
             expect(whyNotLoaded(refused("streamyfin/v1/settings/form", 403)))
                 .toBe("/streamyfin/v1/settings/form answered 403.");
+            // ApiClient gives up on a request with nothing to say why.
+            expect(whyNotLoaded(undefined)).toBe("the server did not answer in time.");
             // The one case the server's log has something about.
             expect(whyNotLoaded(refused("streamyfin/v1/settings/form", 500)))
                 .toBe("/streamyfin/v1/settings/form answered 500. The server log has the reason.");
@@ -72,6 +74,18 @@ describe("a tab that cannot load", () => {
                 .toBe("the browser could not read a script or an answer (Unexpected reserved word). An outdated browser does that, and so does a proxy that answers with a page of its own.");
         });
     }
+
+    // ApiClient hands a text answer back as a string, where every other is a Response.
+    test("says a page came where JSON was asked for", async () => {
+        const { readJson, readKept } = await import(`${PAGES}shared.js?proxy-page`);
+        answerForm = async () => "<html>Sign in</html>";
+
+        for (const read of [readJson, readKept]) {
+            const error = await read("streamyfin/v1/settings/form").catch((e) => e);
+            expect(error).toBeInstanceOf(SyntaxError);
+            expect(error.message).toBe("/streamyfin/v1/settings/form is not JSON");
+        }
+    });
 
     test("shows it in place of the settings", async () => {
         const logged = spyOn(console, "error").mockImplementation(() => {});

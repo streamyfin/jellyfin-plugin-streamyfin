@@ -24,10 +24,17 @@ export const remembered = (key, load, maxAge = KEPT_FOR) => {
     return answer.then(structuredClone);
 };
 
-// A GET of the server's, by path, kept as above.
-export const readKept = (path, maxAge) => remembered(path, () =>
+// A GET of the server's, by path. ApiClient hands a text answer back as a string, which is
+// what the page of a proxy is.
+export const readJson = (path) =>
     window.ApiClient.ajax({ type: "GET", url: window.ApiClient.getUrl(path), contentType: "application/json" })
-        .then((response) => response.json()), maxAge);
+        .then((response) => {
+            if (typeof response === "string") throw new SyntaxError(`/${path} is not JSON`);
+            return response.json();
+        });
+
+// The same, kept as above.
+export const readKept = (path, maxAge) => remembered(path, () => readJson(path), maxAge);
 
 export const forgetKept = () => kept.clear();
 

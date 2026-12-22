@@ -10,10 +10,6 @@
 
 const url = (path) => window.ApiClient.getUrl(`streamyfin/v1/${path}`);
 
-const readJson = (path) =>
-    window.ApiClient.ajax({ type: "GET", url: url(path), contentType: "application/json" })
-        .then((response) => response.json());
-
 // What one event row says for its level: its state, and a wait the level stored before,
 // kept as it was since the tab offers none. An empty row says nothing.
 export const eventSaid = (row) => {
@@ -57,6 +53,8 @@ const send = (type, path, body) =>
 // server's log, which has nothing about a request that was refused or never left (#322). In
 // this file, and the same in the Application tab's, since shared.js may be what did not load.
 export const whyNotLoaded = (error) => {
+    // ApiClient gives up on a request after a while, with no reason.
+    if (error === undefined) return "the server did not answer in time.";
     // ApiClient rejects with the response itself.
     if (typeof error?.status === "number") {
         const path = error.url ? new URL(error.url).pathname : "The server";
@@ -424,7 +422,7 @@ export default function (view) {
     };
 
     const openUser = async (userId) => {
-        const stored = await readJson(`users/${userId}/settings`);
+        const stored = await shared.readJson(`streamyfin/v1/users/${userId}/settings`);
         const user = users.find((candidate) => candidate.Id === userId);
 
         level = { kind: "user", userId, cultures: level?.cultures };
@@ -489,7 +487,7 @@ export default function (view) {
             if (await action() === false) return;
 
             const was = level.kind === "user" ? level.userId : el("sf-group-name").value.trim();
-            groups = await readJson("groups");
+            groups = await shared.readJson("streamyfin/v1/groups");
             renderScope();
 
             if (level.kind === "user") {
@@ -513,7 +511,7 @@ export default function (view) {
 
         const [form_, allGroups, allEvents, cultures] = await Promise.all([
             shared.readKept("streamyfin/v1/settings/form"),
-            readJson("groups"),
+            shared.readJson("streamyfin/v1/groups"),
             shared.readKept("streamyfin/v1/notifications/events"),
             window.ApiClient.getCultures().catch(() => []),
         ]);
