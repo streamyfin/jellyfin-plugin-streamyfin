@@ -97,12 +97,19 @@ public class ConfigurationBackup
     /// <summary>
     /// Gets or sets the settings groups, with their members.
     /// </summary>
+    /// <remarks>
+    /// Every backup has it, an empty list included. A file without it is another JSON file, and
+    /// restoring that removed every group and every user's settings.
+    /// </remarks>
+    [JsonRequired]
     [JsonPropertyName("groups")]
     public List<SettingsGroupDto> Groups { get; set; } = [];
 
     /// <summary>
     /// Gets or sets the settings targeted at one user each.
     /// </summary>
+    /// <remarks>Every backup has it too.</remarks>
+    [JsonRequired]
     [JsonPropertyName("users")]
     public List<UserBackup> Users { get; set; } = [];
 

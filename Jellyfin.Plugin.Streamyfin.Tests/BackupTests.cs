@@ -610,4 +610,29 @@ public class BackupTests
 
         Assert.Null(read!.AwaitedProblem(Known));
     }
+
+    /// <summary>
+    /// A file that is not a backup is refused: any other JSON file read as a backup without a
+    /// group or a user, and restoring it removed every one the server had.
+    /// </summary>
+    /// <param name="file">What was picked instead of a backup.</param>
+    [Theory]
+    [InlineData("{}")]
+    [InlineData("""{"name":"streamyfin","version":"1.0.0"}""")]
+    [InlineData("""{"plugin":"0.71.0.0","groups":[]}""")]
+    [InlineData("""{"plugin":"0.71.0.0","users":[]}""")]
+    public void AFileThatIsNotABackupIsRefused(string file) =>
+        Assert.Throws<System.Text.Json.JsonException>(() => _serialization.DeserializeJson<ConfigurationBackup>(file));
+
+    /// <summary>
+    /// A backup of a server without a group or a user setting still says so, and is read.
+    /// </summary>
+    [Fact]
+    public void ABackupWithoutGroupsOrUsersIsRead()
+    {
+        var read = _serialization.DeserializeJson<ConfigurationBackup>(_serialization.SerializeToJson(new ConfigurationBackup()));
+
+        Assert.Empty(read!.Groups);
+        Assert.Empty(read.Users);
+    }
 }
