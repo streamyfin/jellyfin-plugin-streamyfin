@@ -320,11 +320,11 @@ export const probeIntegration = (kind, address) =>
 
 // region private variables
 let schema = undefined;
-let config = undefined;
 let defaultConfig = undefined;
-// The settings the server is known to hold: read with the configuration, then what each answer
-// shows it stored. None until the configuration is read.
-let onServer = undefined;
+// What the server holds, as it last said it: a read, or the answer to a save. Its configuration,
+// and the version of it, which goes back with a save made from it. Nothing a tab has not saved is
+// ever in it, and there is none until the configuration is read.
+let held = undefined;
 // endregion private variables
 
 // region listeners
@@ -341,19 +341,33 @@ export const setOnConfigUpdatedListener = (key, listener) => {
 
 // One tab that throws on what it is handed stops neither the others nor the save that told
 // them: a configuration the server stored has to reach every tab.
-const triggerConfigListeners = (value, raw, cause) => {
+const triggerConfigListeners = (raw, cause) => {
     Object.values(onConfigLoadedListeners).forEach((listener) => {
         try {
-            listener?.(config, raw, cause);
+            listener?.(held?.config, raw, cause);
         } catch (error) {
             console.error(error);
         }
     });
 }
 
-// What a listener is told when the configuration was read back from the server after a
-// save whose answer never came: an editor keeps what the administrator wrote.
+// What a listener is told as the cause when the configuration was read again after a save that
+// was not stored, as far as the page can tell. After one that was, it is the flag of its tab.
 export const REREAD = "reread";
+
+// A tab raises its own when it is told of a configuration that changed something it is changing
+// too. Its next save says so instead of sending anything, once: the one after it is the answer.
+export const flag = () => {
+    let up = false;
+    return {
+        raise: () => { up = true; },
+        taken: () => {
+            const was = up;
+            up = false;
+            return was;
+        },
+    };
+};
 // endregion listeners
 
 // region getters/setters
@@ -364,18 +378,16 @@ const setSchema = (value) => {
 }
 
 export const getDefaultConfig = () => defaultConfig;
-export const getConfig = () => config;
-export const setConfig = (value) => {
-    config = value
-    // Set to nothing, nothing is known of what the server holds either.
-    if (value == null) onServer = undefined;
-    triggerConfigListeners(config)
-}
+export const getConfig = () => held?.config;
 
-export const setYamlConfig = (value) => {
-    config = tools.jsYaml.load(value)
-    onServer = structuredClone(config?.settings ?? {});
-    triggerConfigListeners(config, value)
+const took = ({ Value, Version }, cause) => {
+    held = { config: tools.jsYaml.load(Value) ?? {}, version: Version };
+    triggerConfigListeners(Value, cause);
+};
+
+export const setYamlConfig = (value, at) => {
+    if (value === undefined) held = undefined;
+    else took({ Value: value, Version: at });
 }
 // endregion getters/setters
 
@@ -395,14 +407,9 @@ export const setPage = (resource) => {
     LibraryMenu.setTabs(tabs[index].resource, index, StreamyfinTabs)
 }
 
-const STORED = "stored";
-const REFUSED = "refused";
-const FAILED = "failed";
-
 // Nothing is saved until the configuration was read from the server: a tab drawn without it
-// starts from nothing, the Notifications and Other tabs make one from their first change, and a
-// save from either would post a document holding only that tab's part, which the server stores
-// over everything else.
+// starts from nothing, and its save would post a document holding only that tab's part, which the
+// server stores over everything else.
 const notRead = () => {
     Dashboard.alert("Nothing was saved: the configuration could not be read from the server. Reload the page to try again.");
     return false;
@@ -439,132 +446,86 @@ export const same = (a, b) => {
     return text(a) === text(b);
 };
 
-// The keys whose value differs between two `settings`, a key on one side only included.
-const changedKeys = (before, after) => [...new Set([...Object.keys(before), ...Object.keys(after)])]
-    .filter((key) => !same(before[key], after[key]));
+const CHANGED_ELSEWHERE = "Nothing was saved: the configuration was changed and saved elsewhere since this page read it. "
+    + "The page now shows it, with your changes still in place. Save again to store them.";
+const CHANGED_BOTH = "Nothing was saved: what you changed here was also changed and saved elsewhere in the meantime. "
+    + "Your change is still on this page. Save again to put it in place of the other.";
+const YAML_CHANGED = "Nothing was saved: the configuration was changed and saved elsewhere since this text was read. "
+    + "Your text is still here. Save again to put it in place of what is stored now.";
+const UNANSWERED = "The server did not answer, so this page cannot tell whether that was saved. "
+    + "It has read the configuration again: what is still marked as changed was not stored.";
+const UNREACHABLE = "Nothing was saved, as far as this page can tell: the server cannot be reached. Your changes are still here.";
 
-// `settings` with each of `keys` as `from` has it, and without the ones `from` has none of.
-const withKeys = (settings, keys, from) => {
-    const out = { ...settings };
-    for (const key of keys) {
-        if (from[key] === undefined) delete out[key];
-        else out[key] = structuredClone(from[key]);
+// Sends a document made from the configuration the page holds, and resolves to whether the server
+// stored it. `under` is the flag of the tab that saves, `both` what to say when it is up, and
+// `elsewhere` when the server refuses a document made from an older configuration.
+//
+// Nothing is merged and nothing is sent twice: the page takes what the server holds, each tab
+// keeps what was changed on it, and the administrator's next Save is made from that.
+const save = async (document, under, both, elsewhere) => {
+    if (under.taken()) {
+        Dashboard.alert(both);
+        return false;
     }
-    return out;
+
+    const answer = await send(document, held.version);
+    if (answer.stored) {
+        stored(answer.stored, under);
+        return true;
+    }
+    if (answer.refused !== undefined) {
+        Dashboard.alert(answer.refused);
+        return false;
+    }
+
+    // Made from an older configuration, or never answered: the page no longer knows what the
+    // server holds.
+    const found = await readAgain(answer.older ? undefined : document, under);
+    if (found === undefined) Dashboard.alert(UNREACHABLE);
+    else if (answer.older) Dashboard.alert(under.taken() ? both : elsewhere);
+    else if (!found) Dashboard.alert(UNANSWERED);
+    return found === true;
 };
 
-// The server now holds `next`. A setting the tabs still hold as the server had it becomes what
-// it holds now; one changed in a tab and not answered yet stays, for its own answer to settle.
-const rebase = (next) => {
-    const now = config?.settings ?? {};
-    const keys = [...new Set([...Object.keys(now), ...Object.keys(onServer ?? {}), ...Object.keys(next)])];
-    config = { ...config, settings: withKeys(now, keys.filter((key) => same(now[key], onServer?.[key])), next) };
-    onServer = structuredClone(next);
+// The server stored what the tab of this flag sent.
+const stored = (answer, under) => {
+    Dashboard.processPluginConfigurationUpdateResult();
+    forgetKept();
+    took(answer, under);
 };
 
-// A save answered without storing, or whose answer was lost: each setting it changed becomes what
-// the server holds of it, `held`, unless an edit made since changed it again.
-const settle = (posted, changed, held) => {
-    const now = config?.settings ?? {};
-    config = { ...config, settings: withKeys(now, changed.filter((key) => same(now[key], posted[key])), held) };
-};
+// The save of every tab but Yaml: `edit` is given what the server holds and gives it back with
+// what was changed on that tab, and nothing else.
+export const saveConfigWith = (edit, under = flag()) => (held
+    ? save(edit(structuredClone(held.config)), under, CHANGED_BOTH, CHANGED_ELSEWHERE)
+    : Promise.resolve(notRead()));
 
-// The Notifications and Other tabs' save, which keep their edits in the shared configuration as
-// they are made. Resolves to true once the server has stored the configuration, and to false
-// when it refused it or the request failed, so a page can keep its unsaved state on a refusal.
-export const saveConfig = () => {
-    if (!config || onServer === undefined) return Promise.resolve(notRead());
+// The Yaml tab's save. A document with nothing in it is sent all the same, so the server says why
+// it is not saved.
+export const saveYamlConfig = (text, under = flag()) => {
+    if (!held) return Promise.resolve(notRead());
 
-    const posted = structuredClone(config.settings ?? {});
-    return store(config).then((outcome) => {
-        if (outcome === STORED) rebase(posted);
-        return outcome === STORED;
-    });
-};
-
-// The Application and Home tabs' save. The edit goes into the configuration every tab shares
-// at once, as the other tabs keep theirs there until they save, so a tab shown meanwhile shows
-// it. A refusal puts back what the server holds of the settings the edit changed, and only
-// those: the whole configuration from before took along what another tab changed meanwhile
-// (#262). A request whose answer never came may have been stored, so the server is read: the
-// settings take what it holds, and the save counts as stored when that is the edit. When it
-// cannot be read either, they go back to what it was last known to hold.
-export const saveConfigWith = (edit) => {
-    if (!config || onServer === undefined) return Promise.resolve(notRead());
-
-    const before = config.settings ?? {};
-    setConfig(edit(config));
-    const posted = structuredClone(config.settings ?? {});
-    const changed = changedKeys(before, posted);
-
-    return store(config).then(async (outcome) => {
-        if (outcome === STORED) {
-            rebase(posted);
-            return true;
-        }
-
-        const held = outcome === REFUSED ? undefined : await readStored();
-        if (held === undefined) {
-            settle(posted, changed, onServer);
-            triggerConfigListeners(config);
-            return false;
-        }
-
-        // Told as any change is: the Yaml editor keeps its own text after a read back of its own
-        // document, and one it drew while hidden kept an edit the server never stored.
-        const settings = held?.settings ?? {};
-        settle(posted, changed, settings);
-        rebase(settings);
-        triggerConfigListeners(config);
-        // A save that changed nothing of its own, sent again while the same edit was on its way,
-        // cannot tell from the read back whether that edit was stored.
-        return changed.length > 0 && changed.every((key) => same(settings[key], posted[key]));
-    });
-};
-
-// The Yaml tab's save. The configuration every tab saves changes only once the server has
-// stored the document: set before, a refused document stayed there, and the next save from
-// another tab sent it again with that tab's change. A document with nothing in it is sent
-// all the same, so the server says why it is not saved.
-export const saveYamlConfig = (text) => {
-    let value;
+    let document;
     try {
-        value = tools.jsYaml.load(text);
+        document = tools.jsYaml.load(text);
     } catch (error) {
         Dashboard.alert(unreadable(error));
         return Promise.resolve(false);
     }
+    return save(document, under, YAML_CHANGED, YAML_CHANGED);
+};
 
-    return store(value).then(async (outcome) => {
-        if (outcome === REFUSED) return false;
-
-        // What the server holds is read back rather than assumed. It folds Seerr's block
-        // and the old spellings into the keys, so the document as written is not what the
-        // other tabs should save next. And a request that failed on its way back may have
-        // been stored, which the next save from another tab would otherwise undo.
-        const held = await readStored();
-        const now = outcome === STORED ? held ?? value : held;
-        if (now === undefined) return false;
-
-        // The settings an edit still on its way changed stay for its answer to settle; the
-        // rest of what the tabs share is what the server holds.
-        rebase(now?.settings ?? {});
-        const { settings } = config;
-        config = { ...(now ?? {}) };
-        if (now?.settings !== undefined || Object.keys(settings).length) config.settings = settings;
-
-        if (outcome === STORED) {
-            triggerConfigListeners(config, text);
-        } else {
-            triggerConfigListeners(config, undefined, REREAD);
-        }
-        return outcome === STORED;
-    });
-}
-
-// The configuration the server holds, or undefined when it cannot be asked.
-const readStored = () => window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
-    .then(async (response) => tools.jsYaml.load((await response.json()).Value))
+// Reads the configuration again, and resolves to whether it is `document`, the one that was sent
+// and not answered for, or to undefined when the server cannot be asked. When it is, that save was
+// stored, and the tabs hear of it as of any other.
+const readAgain = (document, under) => window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
+    .then(async (response) => {
+        const answer = await response.json();
+        const found = document !== undefined && same(tools.jsYaml.load(answer.Value), document);
+        if (found) stored(answer, under);
+        else took(answer, REREAD);
+        return found;
+    })
     .catch((error) => {
         console.error(error);
         return undefined;
@@ -580,31 +541,31 @@ const unreadable = (error) => error?.mark
 // again before it is sent. The sentence after it is what can be acted on.
 const withoutPlace = (message) => String(message ?? "").replace(/^Line \d+, column \d+: /, "");
 
-const store = (value) => {
+// Sends a document made from the configuration at `version`, and resolves to what became of it:
+// `stored`, the server's answer; `refused`, the sentence to show; `older`, when that version is no
+// longer the one it holds; or none of them, when no answer came, or one without the document, from
+// a plugin that went back to a version before this page's.
+const send = (document, version) => {
     Dashboard.showLoadingMsg();
 
     //todo: potentially just keep it as json? we only need to convert only for editor reasons
     // convert config back to yaml
     const data = JSON.stringify({
-        Value: tools.jsYaml.dump(value),
+        Value: tools.jsYaml.dump(document),
+        Version: version,
     });
 
     return window.ApiClient.ajax({type: 'POST', url: YAML_URL, data, contentType: 'application/json'})
         .then(async (response) => {
-            const {Error, Message} = await response.json();
-
-            if (Error) {
-                Dashboard.alert(withoutPlace(Message));
-                return REFUSED;
-            } 
-
-            Dashboard.processPluginConfigurationUpdateResult();
-            forgetKept();
-            return STORED;
+            const answer = await response.json();
+            if (answer.Error) return { refused: withoutPlace(answer.Message) };
+            return answer.Value === undefined ? {} : { stored: answer };
         })
         .catch((error) => {
+            // ApiClient rejects with the Response itself.
+            if (error?.status === 409) return { older: true };
             console.error(error);
-            return FAILED;
+            return {};
         })
         .finally(Dashboard.hideLoadingMsg);
 }
@@ -729,8 +690,8 @@ if (!window.Streamyfin?.shared) {
         await window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
             .then(async function (response) {
                 console.log("Getting actual config")
-                const {Value} = await response.json();
-                setYamlConfig(Value)
+                const {Value, Version} = await response.json();
+                setYamlConfig(Value, Version)
             })
             .catch((error) => console.error(error));
     })
@@ -742,14 +703,12 @@ if (!window.Streamyfin?.shared) {
             setOnConfigUpdatedListener,
             setYamlConfig,
             setPage,
-            saveConfig,
             saveConfigWith,
             saveYamlConfig,
-            REREAD,
+            flag,
             getJsonSchema,
             getDefaultConfig,
             getConfig,
-            setConfig,
             StreamyfinTabs,
             keyedEventListener,
             getElValue,

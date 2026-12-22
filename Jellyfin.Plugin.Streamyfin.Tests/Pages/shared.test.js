@@ -7,6 +7,7 @@
 // administrator clicked Annuler.
 
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { dashboard, versionedServer } from "./versioned-server.js";
 
 // shared.js asks the dashboard for its address as it loads, and loads the configuration
 // unless a page has already done it, so both are in place before the module is.
@@ -16,6 +17,7 @@ window.Streamyfin = { shared: true };
 const {
     confirmed,
     drawLegend,
+    flag,
     forgetKept,
     getConfig,
     KEPT_DESCRIPTIONS,
@@ -24,10 +26,8 @@ const {
     readKept,
     REREAD,
     same,
-    saveConfig,
     saveConfigWith,
     saveYamlConfig,
-    setConfig,
     setOnConfigUpdatedListener,
     setYamlConfig,
     tools,
@@ -341,7 +341,7 @@ describe("answers kept between tabs", () => {
         forgetKept();
         window.ApiClient.ajax = async ({ type = "GET", url }) => {
             asked.push(`${type} ${url.replace("http://server/", "")}`);
-            return { json: async () => (type === "POST" ? { Error: false } : { fields: [{ key: "forwardSkipTime" }] }) };
+            return { json: async () => (type === "POST" ? { Error: false, Value: "{}" } : { fields: [{ key: "forwardSkipTime" }] }) };
         };
     });
 
@@ -384,7 +384,7 @@ describe("answers kept between tabs", () => {
         setYamlConfig(JSON.stringify({ settings: {} }));
         await readKept("streamyfin/v1/settings/form");
 
-        expect(await saveConfig()).toBe(true);
+        expect(await saveConfigWith((config) => config)).toBe(true);
         await readKept("streamyfin/v1/settings/form");
 
         expect(asked).toEqual(["GET streamyfin/v1/settings/form", "POST streamyfin/config/yaml", "GET streamyfin/v1/settings/form"]);
@@ -396,236 +396,6 @@ describe("answers kept between tabs", () => {
         await Promise.all(KEPT_DESCRIPTIONS.map((path) => readKept(path)));
 
         expect(asked).toEqual(KEPT_DESCRIPTIONS.map((path) => `GET ${path}`));
-    });
-});
-
-// The Yaml tab set what its editor held as the configuration every tab saves, and only
-// then sent it. A refused document stayed there: the next save from another tab sent it
-// again with that tab's change, and a document refused for setting nothing, `settings: {}`,
-// was then stored with the start page the Other tab added, which emptied the rest.
-describe("saving the Yaml tab", () => {
-    const FULL = {
-        settings: { forwardSkipTime: { locked: false, value: 30 } },
-        notifications: { itemAdded: { enabled: true } },
-        other: { homePage: "Application" },
-    };
-    const EMPTY = "Nothing was saved: the Yaml is empty.";
-    let posted;
-    let alerts;
-    let answer;
-    let heard;
-    let server;
-    let before;
-
-    // A server that stores what it is sent unless it refuses it, and answers a read with
-    // what it holds. `keep` is what it makes of a document it stores, `lost` throws the
-    // answer away after storing, `down` fails every request, and `gate`, while set, holds
-    // an answer back until the test releases it, counting in `held` the answers it held.
-    const serve = () => {
-        server = { holds: jsYaml.dump(FULL), keep: (yaml) => yaml, lost: false, down: false, reads: 0, gate: null, held: 0 };
-        window.ApiClient.ajax = async ({ type = "GET", data }) => {
-            if (server.down) throw new Error("offline");
-            if (type === "GET") {
-                server.reads += 1;
-                return { json: async () => ({ Value: server.holds }) };
-            }
-            posted.push(JSON.parse(data).Value);
-            const gate = server.gate;
-            if (gate) {
-                server.held += 1;
-                await gate;
-            }
-            if (!answer.Error) server.holds = server.keep(JSON.parse(data).Value);
-            if (server.lost) throw new Error("the answer was lost");
-            return { json: async () => answer };
-        };
-    };
-
-    beforeEach(() => {
-        before = { jsYaml: tools.jsYaml, config: getConfig() };
-        posted = [];
-        alerts = [];
-        heard = [];
-        answer = { Error: false };
-        tools.jsYaml = jsYaml;
-        window.Dashboard = {
-            showLoadingMsg() {},
-            hideLoadingMsg() {},
-            processPluginConfigurationUpdateResult() {},
-            alert: (message) => alerts.push(message),
-        };
-        serve();
-        setYamlConfig(jsYaml.dump(FULL));
-        setOnConfigUpdatedListener("yaml-save-test", (config, raw, cause) => heard.push({ config, raw, cause }));
-    });
-
-    afterEach(() => {
-        setOnConfigUpdatedListener("yaml-save-test", undefined);
-        setOnConfigUpdatedListener("throws", undefined);
-        delete window.ApiClient.ajax;
-        tools.jsYaml = before.jsYaml;
-        setConfig(before.config);
-    });
-
-    test("a refused document leaves the configuration as it was, for the next tab that saves", async () => {
-        answer = { Error: true, Message: EMPTY };
-
-        expect(await saveYamlConfig("settings: {}\n")).toBe(false);
-
-        expect(alerts).toEqual([EMPTY]);
-        expect(getConfig()).toEqual(FULL);
-        expect(heard).toEqual([]);
-        expect(server.reads).toBe(0);
-
-        answer = { Error: false };
-        expect(await saveConfig()).toBe(true);
-        expect(jsYaml.load(posted[1])).toEqual(FULL);
-    });
-
-    test("a stored document becomes the configuration, and every tab hears of it", async () => {
-        const text = "settings:\n  forwardSkipTime:\n    value: 10\n";
-        const stored = { settings: { forwardSkipTime: { value: 10 } } };
-
-        expect(await saveYamlConfig(text)).toBe(true);
-
-        expect(jsYaml.load(posted[0])).toEqual(stored);
-        expect(getConfig()).toEqual(stored);
-        expect(heard).toEqual([{ config: stored, raw: text, cause: undefined }]);
-    });
-
-    // The server folds Seerr's block and the old spellings into the keys. Kept as written,
-    // the block made the Application tab show Seerr's address as Free, and a change there
-    // sent the block with the new key, which the server refused as two different values.
-    test("what the server stored is what the other tabs save next, not the document as written", async () => {
-        server.keep = () => "settings:\n  jellyseerrServerUrl:\n    value: http://seerr.example\n";
-
-        expect(await saveYamlConfig("settings:\n  seerr:\n    serverUrl:\n      value: http://seerr.example\n")).toBe(true);
-
-        expect(getConfig()).toEqual({ settings: { jellyseerrServerUrl: { value: "http://seerr.example" } } });
-        expect(heard.map((one) => one.config)).toEqual([getConfig()]);
-    });
-
-    // A proxy that times out, or a connection dropped on the way back, after the server
-    // stored the document: the pages kept the configuration from before, and the next save
-    // from another tab put it back over the document without a word.
-    test("a request that fails after the server stored the document takes what the server holds", async () => {
-        server.lost = true;
-        const logged = spyOn(console, "error").mockImplementation(() => {});
-
-        try {
-            expect(await saveYamlConfig("settings:\n  forwardSkipTime:\n    value: 10\n")).toBe(false);
-        } finally {
-            logged.mockRestore();
-        }
-
-        const held = { settings: { forwardSkipTime: { value: 10 } } };
-        expect(getConfig()).toEqual(held);
-        // Told that it was read back, so the editor keeps what the administrator wrote.
-        expect(heard).toEqual([{ config: held, raw: undefined, cause: REREAD }]);
-    });
-
-    // Kept as the tab held it, the part left the server's, and the next save of that tab posted it
-    // over what the document stored. A change made while a document is on its way is lost to it,
-    // as on develop; #284 tracks saves that would say so.
-    test("a stored document is what the tabs hold of every part but the settings changed meanwhile", async () => {
-        let release;
-        server.gate = new Promise((resolve) => { release = resolve; });
-
-        const saving = saveYamlConfig(jsYaml.dump({ ...FULL, notifications: { itemAdded: { enabled: false } } }));
-        setConfig({ ...getConfig(), notifications: { itemAdded: { enabled: true }, sessionStarted: { enabled: true } } });
-        server.gate = null;
-        release();
-
-        expect(await saving).toBe(true);
-        expect(getConfig().notifications).toEqual({ itemAdded: { enabled: false } });
-    });
-
-    test("a request that fails before the server stored anything leaves the configuration as it was", async () => {
-        server.keep = () => server.holds;
-        server.lost = true;
-        const logged = spyOn(console, "error").mockImplementation(() => {});
-
-        try {
-            expect(await saveYamlConfig("settings:\n  forwardSkipTime:\n    value: 10\n")).toBe(false);
-        } finally {
-            logged.mockRestore();
-        }
-
-        expect(getConfig()).toEqual(FULL);
-    });
-
-    test("a server that cannot be reached leaves the configuration as it was", async () => {
-        server.down = true;
-        const logged = spyOn(console, "error").mockImplementation(() => {});
-
-        try {
-            expect(await saveYamlConfig("settings:\n  forwardSkipTime:\n    value: 10\n")).toBe(false);
-        } finally {
-            logged.mockRestore();
-        }
-
-        expect(getConfig()).toEqual(FULL);
-        expect(heard).toEqual([]);
-    });
-
-    // A tab whose listener throws on what it was handed, as the wording card did on a
-    // `wording` list with an empty item, which the server stores.
-    test("a tab that throws on the new configuration stops neither the save nor the tabs after it", async () => {
-        setOnConfigUpdatedListener("yaml-save-test", undefined);
-        setOnConfigUpdatedListener("throws", () => {
-            throw new TypeError("null is not an object (evaluating 'one.key')");
-        });
-        setOnConfigUpdatedListener("yaml-save-test", (config, raw, cause) => heard.push({ config, raw, cause }));
-        const logged = spyOn(console, "error").mockImplementation(() => {});
-
-        let stored;
-        let logs;
-        try {
-            stored = await saveYamlConfig("notifications:\n  wording:\n    -\n");
-            logs = logged.mock.calls.length;
-        } finally {
-            logged.mockRestore();
-        }
-
-        expect(stored).toBe(true);
-        expect(heard).toHaveLength(1);
-        expect(logs).toBe(1);
-    });
-
-    // The server judges a document that sets nothing, `{}` as much as a blank one, and
-    // says so in the sentence it answers with.
-    test("a document with nothing in it is sent, so the server can say why it is not saved", async () => {
-        answer = { Error: true, Message: EMPTY };
-
-        for (const text of ["", "# only a comment\n", "---\n"]) {
-            expect(await saveYamlConfig(text)).toBe(false);
-        }
-
-        expect(posted.map((value) => jsYaml.load(value) ?? null)).toEqual([null, null, null]);
-        expect(alerts).toEqual([EMPTY, EMPTY, EMPTY]);
-        expect(getConfig()).toEqual(FULL);
-    });
-
-    test("a document that cannot be read is not sent, and says where it stops", async () => {
-        expect(await saveYamlConfig("settings:\n  forwardSkipTime: [1\n")).toBe(false);
-
-        expect(posted).toEqual([]);
-        expect(alerts).toEqual([
-            "Nothing was saved: the Yaml cannot be read at line 3, column 1 (unexpected end of the stream within a flow collection).",
-        ]);
-        expect(getConfig()).toEqual(FULL);
-        expect(heard).toEqual([]);
-    });
-
-    // js-yaml reads one document, and says so without a place in the file.
-    test("two documents in one file are not sent, and say why", async () => {
-        expect(await saveYamlConfig("settings: {}\n---\nother: {}\n")).toBe(false);
-
-        expect(posted).toEqual([]);
-        expect(alerts).toEqual([
-            "Nothing was saved: the Yaml cannot be read (expected a single document in the stream, but found more).",
-        ]);
-        expect(getConfig()).toEqual(FULL);
     });
 });
 
@@ -653,424 +423,322 @@ describe("comparing a setting as the server writes it back", () => {
     });
 });
 
-describe("saving a tab's edit to the settings", () => {
+// Every tab saves the whole configuration, made from what the server last said it holds plus what
+// was changed on that tab. The server refuses one made from an older configuration, and the page
+// then reads it again and says so, rather than going over what was saved elsewhere (#284).
+describe("saving", () => {
     const FULL = {
-        settings: { forwardSkipTime: { locked: false, value: 30 }, enableDoubleTapToSeek: { locked: true, value: true } },
+        settings: { forwardSkipTime: { locked: false, value: 30 }, rewindSkipTime: { locked: false, value: 15 } },
         notifications: { itemAdded: { enabled: true } },
         other: { homePage: "Application" },
     };
-    const ANOTHER_TAB = { itemAdded: { enabled: false } };
-    let posted;
+    const NOT_READ = "Nothing was saved: the configuration could not be read from the server. Reload the page to try again.";
+    const skip = (key, value) => (config) => ({ ...config, settings: { ...config.settings, [key]: { locked: false, value } } });
+    let server;
     let alerts;
     let heard;
-    let server;
-    let before;
-
-    // A server that stores what it is sent unless it refuses it, and answers a read with what
-    // it holds. `answers` are its answers in turn, `keep` what it makes of a document it stores,
-    // `lost` throws the answer away after storing, `unread` fails a read, and `gate`, while set,
-    // holds an answer back until the test releases it, counting in `held` the answers it held.
-    const serve = () => {
-        server = { holds: jsYaml.dump(FULL), keep: (yaml) => yaml, lost: false, unread: false, answers: [], gate: null, held: 0 };
-        window.ApiClient.ajax = async ({ type = "GET", data }) => {
-            if (type === "GET") {
-                if (server.unread) throw new Error("offline");
-                return { json: async () => ({ Value: server.holds }) };
-            }
-            const sent = JSON.parse(data).Value;
-            posted.push(sent);
-            const answer = server.answers.shift() ?? { Error: false };
-            const { gate, lost } = server;
-            if (gate) {
-                server.held += 1;
-                await gate;
-            }
-            if (!answer.Error) server.holds = server.keep(sent);
-            if (lost) throw new Error("the answer was lost");
-            return { json: async () => answer };
-        };
-    };
-    const hold = () => {
-        let release;
-        server.gate = new Promise((resolve) => { release = resolve; });
-        return () => { server.gate = null; release(); };
-    };
-    const forward = (value) => (current) => ({ ...current, settings: { ...current.settings, forwardSkipTime: { locked: false, value } } });
-    const quietly = async (run) => {
-        const logged = spyOn(console, "error").mockImplementation(() => {});
-        try {
-            return await run();
-        } finally {
-            logged.mockRestore();
-        }
-    };
+    let logged;
+    let yamlBefore;
 
     beforeEach(() => {
-        before = { jsYaml: tools.jsYaml, config: getConfig() };
-        posted = [];
-        alerts = [];
-        heard = [];
+        yamlBefore = tools.jsYaml;
         tools.jsYaml = jsYaml;
-        window.Dashboard = {
-            showLoadingMsg() {},
-            hideLoadingMsg() {},
-            processPluginConfigurationUpdateResult() {},
-            alert: (message) => alerts.push(message),
-        };
-        serve();
-        setYamlConfig(jsYaml.dump(FULL));
-        setOnConfigUpdatedListener("edit-save-test", (config, raw, cause) => heard.push({ config: structuredClone(config), raw, cause }));
+        heard = [];
+        server = versionedServer(jsYaml, FULL);
+        window.ApiClient.ajax = server.ajax;
+        window.Dashboard = dashboard();
+        alerts = window.Dashboard.alerts;
+        logged = spyOn(console, "error").mockImplementation(() => {});
+        setYamlConfig(server.holds, server.version);
+        setOnConfigUpdatedListener("save-test", (config, raw, cause) => heard.push({ config, raw, cause }));
     });
 
     afterEach(() => {
-        setOnConfigUpdatedListener("edit-save-test", undefined);
+        logged.mockRestore();
+        setOnConfigUpdatedListener("save-test", undefined);
+        setOnConfigUpdatedListener("throws", undefined);
         delete window.ApiClient.ajax;
-        tools.jsYaml = before.jsYaml;
-        setConfig(before.config);
+        setYamlConfig(undefined);
+        tools.jsYaml = yamlBefore;
     });
 
-    // Every tab draws from the configuration they share, so a tab shown while the save is on
-    // its way shows the edit, as one shown after it would, and saves it along with its own.
-    test("the edit is in the configuration every tab shares while it is on its way", async () => {
-        const release = hold();
+    test("what the server stored is what the page holds, and every tab hears of it once, with whose save it was", async () => {
+        const under = flag();
+        server.keep = (yaml) => jsYaml.dump({ ...jsYaml.load(yaml), added: { by: "the server" } });
 
-        const saving = saveConfigWith(forward(10));
-        expect(getConfig().settings.forwardSkipTime).toEqual({ locked: false, value: 10 });
-        expect(heard.at(-1).config.settings.forwardSkipTime.value).toBe(10);
-        expect(server.held).toBe(1);
-        release();
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(true);
 
-        expect(await saving).toBe(true);
-        expect(jsYaml.load(posted[0]).settings.forwardSkipTime.value).toBe(10);
+        expect(getConfig()).toEqual({ ...skip("forwardSkipTime", 10)(FULL), added: { by: "the server" } });
+        expect(heard).toEqual([{ config: getConfig(), raw: server.holds, cause: under }]);
+        expect(server.reads).toBe(0);
+        expect(alerts).toEqual([]);
     });
 
-    // The Application and Home tabs put back the whole configuration from before on a
-    // refusal, and a change another tab made meanwhile went with it (#262).
-    test("a refused edit puts back the settings it changed, and what another tab changed meanwhile stays", async () => {
-        server.answers = [{ Error: true, Message: "Forward skip time accepts 0 to 60, and this is 100." }];
-        const release = hold();
+    test("one save after the other is each made from the version before it", async () => {
+        const read = server.version;
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+        const first = server.version;
+        expect(await saveConfigWith(skip("rewindSkipTime", 5))).toBe(true);
 
-        const saving = saveConfigWith(forward(100));
-        setConfig({ ...getConfig(), notifications: ANOTHER_TAB });
-        release();
-
-        expect(await saving).toBe(false);
-        expect(server.held).toBe(1);
-        expect(getConfig()).toEqual({ ...FULL, notifications: ANOTHER_TAB });
-        expect(alerts).toEqual(["Forward skip time accepts 0 to 60, and this is 100."]);
-    });
-
-    // The form writes a setting as { value, locked } and the server's document reads back as
-    // { locked, value }: compared as text, every setting the form wrote counted as changed, and
-    // a refusal put back one the Yaml tab had stored meanwhile.
-    test("a refusal leaves alone a setting the edit only wrote with its keys in another order", async () => {
-        server.answers = [{ Error: true, Message: "No." }];
-        const release = hold();
-
-        const saving = saveConfigWith((current) => ({
-            ...current,
-            settings: {
-                forwardSkipTime: { locked: false, value: 100 },
-                enableDoubleTapToSeek: { value: true, locked: true },
-            },
-        }));
-        setConfig({ ...getConfig(), settings: { ...getConfig().settings, enableDoubleTapToSeek: { locked: true, value: false } } });
-        release();
-
-        expect(await saving).toBe(false);
-        expect(getConfig().settings).toEqual({
-            forwardSkipTime: { locked: false, value: 30 },
-            enableDoubleTapToSeek: { locked: true, value: false },
-        });
-    });
-
-    // The Yaml tab stored the setting while this save was on its way: putting back the value from
-    // before wrote over what the server now holds, and the next save from any tab undid it.
-    test("a refusal leaves a setting the Yaml tab stored meanwhile as it stored it", async () => {
-        server.answers = [{ Error: true, Message: "No." }, { Error: false }];
-        const release = hold();
-
-        const saving = saveConfigWith(forward(100));
-        server.gate = null;
-        const document = { ...getConfig(), settings: { ...getConfig().settings, forwardSkipTime: { locked: false, value: 45 } } };
-        expect(await saveYamlConfig(jsYaml.dump(document))).toBe(true);
-        release();
-
-        expect(await saving).toBe(false);
-        expect(getConfig().settings.forwardSkipTime).toEqual({ locked: false, value: 45 });
-    });
-
-    // Compared by value, a setting the Yaml tab stored as this save had written it looked
-    // untouched, and the refusal put the old value back over the stored one.
-    test("a refusal leaves a setting the Yaml tab stored meanwhile, even with the same value", async () => {
-        server.answers = [{ Error: true, Message: "Double tap to seek cannot be locked here." }, { Error: false }];
-        const release = hold();
-
-        const saving = saveConfigWith((current) => ({
-            ...current,
-            settings: { forwardSkipTime: { locked: false, value: 10 }, enableDoubleTapToSeek: { locked: false, value: true } },
-        }));
-        server.gate = null;
-        const document = { ...getConfig(), settings: { ...FULL.settings, forwardSkipTime: { locked: false, value: 10 } } };
-        expect(await saveYamlConfig(jsYaml.dump(document))).toBe(true);
-        release();
-
-        expect(await saving).toBe(false);
-        expect(getConfig().settings.forwardSkipTime).toEqual({ locked: false, value: 10 });
-    });
-
-    test("a refused save leaves a setting a newer save of the same tab changed", async () => {
-        server.answers = [{ Error: true, Message: "No." }, { Error: false }];
-        const release = hold();
-
-        const first = saveConfigWith(forward(10));
-        const second = saveConfigWith(forward(20));
-        release();
-
-        expect(await first).toBe(false);
-        expect(await second).toBe(true);
-        expect(getConfig().settings.forwardSkipTime.value).toBe(20);
-    });
-
-    // Read back while a newer edit of the setting was still on its way, the server's older value
-    // took its place, and the newer edit, once stored, was no longer what the tabs held.
-    test("a reread after a lost answer leaves a setting a newer save on its way changed", async () => {
-        server.lost = true;
-        const releaseFirst = hold();
-        const first = saveConfigWith(forward(10));
-        server.lost = false;
-        const releaseSecond = hold();
-        const second = saveConfigWith(forward(20));
-
-        releaseFirst();
-        expect(await quietly(() => first)).toBe(true);
-        expect(getConfig().settings.forwardSkipTime.value).toBe(20);
-        releaseSecond();
-
-        expect(await second).toBe(true);
-        expect(getConfig().settings.forwardSkipTime.value).toBe(20);
-        expect(jsYaml.load(server.holds).settings.forwardSkipTime.value).toBe(20);
-    });
-
-    test("a refusal puts back a setting the edit took out, and takes out one it added", async () => {
-        server.answers = [{ Error: true, Message: "No." }];
-
-        const saved = await saveConfigWith((current) => ({
-            ...current,
-            settings: { forwardSkipTime: current.settings.forwardSkipTime, rewindSkipTime: { locked: false, value: 5 } },
-        }));
-
-        expect(saved).toBe(false);
-        expect(getConfig()).toEqual(FULL);
-    });
-
-    // A proxy that times out, or a connection dropped on the way back, after the server stored
-    // the edit: the tabs held the configuration from before, and the next save from any tab
-    // undid the edit without a word (#262).
-    // Read back holding the edit, the save counts as stored: the tab marks it saved, where it
-    // stayed to save while the server and the other tabs held it, and Discard then showed the
-    // old values without putting them back.
-    test("a request that fails after the server stored the edit keeps it, and counts as stored", async () => {
-        server.lost = true;
-        setConfig({ ...getConfig(), notifications: ANOTHER_TAB });
-
-        expect(await quietly(() => saveConfigWith(forward(10)))).toBe(true);
-
-        expect(getConfig()).toEqual({
+        expect(server.posts.map(({ Version }) => Version)).toEqual([read, first]);
+        expect(server.stored()).toEqual({
             ...FULL,
-            settings: { ...FULL.settings, forwardSkipTime: { locked: false, value: 10 } },
-            notifications: ANOTHER_TAB,
+            settings: { forwardSkipTime: { locked: false, value: 10 }, rewindSkipTime: { locked: false, value: 5 } },
         });
-        // Told as any change is, not as a read back: the Yaml editor keeps its own text after a
-        // read back, so one it drew while hidden kept an edit the server never stored.
-        expect(heard.at(-1).cause).toBeUndefined();
     });
 
-    // A second Save of the same edit, sent before the first was answered, changed nothing the
-    // tabs held, and with no setting of its own to find in the read back it counted as stored.
-    test("a save of an edit already on its way, its answer lost and nothing stored, is not counted as stored", async () => {
-        server.keep = () => server.holds;
+    // The server says where a document it refuses goes wrong in the document the page wrote from
+    // the configuration, which nobody sees: the Yaml tab's own text is read and written again
+    // before it is sent.
+    test("a document refused for what it holds is said without the place, and nothing moves", async () => {
+        server.refuses = "Line 1, column 1: Property 'setings' not found on type 'Config'.";
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(false);
+
+        expect(alerts).toEqual(["Property 'setings' not found on type 'Config'."]);
+        expect(getConfig()).toEqual(FULL);
+        expect(heard).toEqual([]);
+        expect(server.reads).toBe(0);
+    });
+
+    test("a configuration changed elsewhere is read again and said, and the next save is made from it", async () => {
+        server.elsewhere((config) => { config.settings.rewindSkipTime.value = 5; });
+        const theirs = server.stored();
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(false);
+
+        expect(server.stored()).toEqual(theirs);
+        expect(getConfig()).toEqual(theirs);
+        expect(heard.map(({ cause }) => cause)).toEqual([REREAD]);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("was changed and saved elsewhere since this page read it");
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+        expect(server.stored()).toEqual(skip("forwardSkipTime", 10)(theirs));
+        expect(alerts).toHaveLength(1);
+    });
+
+    test("what a tab finds changed under its own edit, as it is read again, is what is said", async () => {
+        const under = flag();
+        setOnConfigUpdatedListener("save-test", () => under.raise());
+        server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(false);
+
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("what you changed here was also changed and saved elsewhere");
+        // Said once: the next save is the administrator's answer.
+        setOnConfigUpdatedListener("save-test", undefined);
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(true);
+    });
+
+    test("a tab that knows already says it before anything is sent, once", async () => {
+        const under = flag();
+        under.raise();
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(false);
+
+        expect(server.posts).toEqual([]);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("what you changed here was also changed and saved elsewhere");
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(true);
+    });
+
+    // A proxy that gives up once the server stored it: read again, it is this tab's own save.
+    test("an answer that never came is a save all the same when the server holds what was sent", async () => {
+        const under = flag();
         server.lost = true;
-        const first = saveConfigWith(forward(10));
-        const second = saveConfigWith(forward(10));
 
-        expect([await quietly(() => first), await quietly(() => second)]).toEqual([false, false]);
-        expect(jsYaml.load(server.holds).settings.forwardSkipTime.value).toBe(30);
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(true);
+
+        expect(heard).toEqual([{ config: skip("forwardSkipTime", 10)(FULL), raw: server.holds, cause: under }]);
+        expect(alerts).toEqual([]);
     });
 
-    test("a request that fails before the server stored anything puts back what the server holds", async () => {
-        server.keep = () => server.holds;
-        server.lost = true;
-        setConfig({ ...getConfig(), notifications: ANOTHER_TAB });
-
-        expect(await quietly(() => saveConfigWith(forward(10)))).toBe(false);
-
-        expect(getConfig()).toEqual({ ...FULL, notifications: ANOTHER_TAB });
-    });
-
-    // Left as written, an edit that may never have been stored rode along with the next save of
-    // another tab, after the tab had discarded it.
-    test("a server that cannot be read after a failed request puts back what it was known to hold", async () => {
-        server.keep = () => server.holds;
-        server.lost = true;
-        server.unread = true;
-
-        expect(await quietly(() => saveConfigWith(forward(10)))).toBe(false);
-
-        expect(getConfig().settings.forwardSkipTime.value).toBe(30);
-    });
-
-    // The server writes its document without a member that is null or an empty list, which is
-    // how the form writes an empty setting: read back, the save looked unstored, and the tab kept
-    // it to save while the server held it.
-    test("a lost answer counts as stored when the server writes an empty value the form sent as none", async () => {
-        const omitted = (value) => Array.isArray(value)
-            ? value.map(omitted)
-            : value && typeof value === "object"
-                ? Object.fromEntries(Object.entries(value)
-                    .filter(([, member]) => member !== null && !(Array.isArray(member) && member.length === 0))
-                    .map(([key, member]) => [key, omitted(member)]))
-                : value;
-        server.keep = (yaml) => jsYaml.dump(omitted(jsYaml.load(yaml)));
-        setYamlConfig(jsYaml.dump({ ...FULL, settings: { ...FULL.settings, defaultBitrate: { locked: false }, hiddenLibraries: { locked: false } } }));
-        server.holds = jsYaml.dump(omitted(getConfig()));
-        server.lost = true;
-
-        const saved = await quietly(() => saveConfigWith((current) => ({
-            ...current,
-            settings: {
-                ...current.settings,
-                forwardSkipTime: { locked: false, value: 10 },
-                defaultBitrate: { value: null, locked: false },
-                hiddenLibraries: { value: [], locked: false },
-            },
-        })));
-
-        expect(saved).toBe(true);
-    });
-
-    // Each refusal put back the settings as they were when it was sent, which held the other's
-    // edit, still unanswered: the refused value stayed in what every tab saves.
-    for (const [order, first, second] of [["the first", 0, 1], ["the second", 1, 0]]) {
-        test(`two refused saves of one setting put back what the server holds, ${order} answered first`, async () => {
-            server.answers = [{ Error: true, Message: "No." }, { Error: true, Message: "No." }];
-            const releases = [];
-            const saves = [];
-            for (const value of [100, 200]) {
-                releases.push(hold());
-                saves.push(saveConfigWith(forward(value)));
-            }
-
-            releases[first]();
-            expect(await saves[first]).toBe(false);
-            releases[second]();
-            expect(await saves[second]).toBe(false);
-
-            expect(getConfig().settings.forwardSkipTime.value).toBe(30);
+    test("an answer that never came is said as such when the server holds something else", async () => {
+        const under = flag();
+        setOnConfigUpdatedListener("save-test", (config, raw, cause) => {
+            heard.push(cause);
+            under.raise();
         });
-    }
+        server.keep = () => jsYaml.dump(skip("forwardSkipTime", 60)(FULL));
+        server.lost = true;
 
-    // The second save carried the first one's edit, still unanswered, and the server stored it
-    // with its own: the first one's refusal then put back a value the server no longer holds.
-    for (const [order, first, second] of [["refusal", 0, 1], ["stored save", 1, 0]]) {
-        test(`a refused edit another stored save carried stays as the server holds it, the ${order} answered first`, async () => {
-            server.answers = [{ Error: true, Message: "No." }, { Error: false }];
-            const releases = [];
-            const saves = [];
-            releases.push(hold());
-            saves.push(saveConfigWith(forward(10)));
-            releases.push(hold());
-            saves.push(saveConfigWith((current) => ({ ...current, settings: { ...current.settings, enableDoubleTapToSeek: { locked: false, value: false } } })));
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(false);
 
-            releases[first]();
-            await saves[first];
-            releases[second]();
-            await saves[second];
-
-            const held = jsYaml.load(server.holds).settings;
-            expect(held.forwardSkipTime.value).toBe(10);
-            expect(getConfig().settings).toEqual(held);
-        });
-    }
-
-    // The Yaml tab's document, sent first, was stored while an Application save sent after it was
-    // on its way, and that save was then refused: what the tabs held left the server's.
-    test("a document stored while an edit is on its way, the edit then refused, leaves what the server holds", async () => {
-        server.answers = [{ Error: false }, { Error: true, Message: "No." }];
-        const releaseDocument = hold();
-        const document = saveYamlConfig(jsYaml.dump({ ...FULL, settings: { ...FULL.settings, enableDoubleTapToSeek: { locked: false, value: false } } }));
-        const releaseEdit = hold();
-        const edit = saveConfigWith(forward(100));
-
-        releaseDocument();
-        expect(await document).toBe(true);
-        releaseEdit();
-        expect(await edit).toBe(false);
-
-        expect(getConfig().settings).toEqual(jsYaml.load(server.holds).settings);
+        expect(heard).toEqual([REREAD]);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("cannot tell whether that was saved");
+        expect(under.taken()).toBe(true);
     });
 
-    test("an edit refused while a document sent after it is on its way, then stored, leaves what the server holds", async () => {
-        server.answers = [{ Error: true, Message: "No." }, { Error: false }];
-        const releaseEdit = hold();
-        const edit = saveConfigWith(forward(100));
-        const releaseDocument = hold();
-        const document = saveYamlConfig(jsYaml.dump({ ...FULL, settings: { ...FULL.settings, enableDoubleTapToSeek: { locked: false, value: false } } }));
+    // A page left open while the plugin went back to a version before this one, which answers a
+    // save without the document.
+    test("a server that does not say what it stored is asked, and the next save still sends everything", async () => {
+        const { ajax } = server;
+        window.ApiClient.ajax = async (request) => {
+            const { Value } = await (await ajax(request)).json();
+            return { json: async () => (request.type === "POST" ? { Error: false } : { Value }) };
+        };
 
-        releaseEdit();
-        expect(await edit).toBe(false);
-        releaseDocument();
-        expect(await document).toBe(true);
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+        expect(await saveConfigWith(skip("rewindSkipTime", 5))).toBe(true);
 
-        expect(getConfig().settings).toEqual(jsYaml.load(server.holds).settings);
+        expect(server.stored()).toEqual(skip("rewindSkipTime", 5)(skip("forwardSkipTime", 10)(FULL)));
+        expect(alerts).toEqual([]);
     });
 
-    // The Notifications and Other tabs make the configuration from nothing on their first change
-    // when it could not be read, and their save posted a document holding only their part.
-    test("a configuration a tab made from nothing, none read from the server, is not sent", async () => {
-        setConfig(undefined);
-        setConfig({ other: { homePage: "Home" } });
+    test("a server that cannot be reached leaves the page as it is, and says so", async () => {
+        const { ajax } = server;
+        window.ApiClient.ajax = async (request) => {
+            // Refused as older first, then gone.
+            if (request.type === "POST") return ajax(request);
+            throw new TypeError("Failed to fetch");
+        };
+        server.elsewhere((config) => { config.settings.rewindSkipTime.value = 5; });
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(false);
 
-        expect(await saveConfig()).toBe(false);
+        window.ApiClient.ajax = ajax;
+        server.down = true;
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(false);
 
-        expect(posted).toEqual([]);
-        expect(alerts).toEqual(["Nothing was saved: the configuration could not be read from the server. Reload the page to try again."]);
+        expect(alerts).toHaveLength(2);
+        for (const said of alerts) expect(said).toContain("the server cannot be reached");
+        expect(getConfig()).toEqual(FULL);
+        expect(heard).toEqual([]);
     });
 
     // The Home tab draws without the configuration, from an empty layout, and its save posted
     // a document holding only that layout, which the server stored over every other setting.
     test("with no configuration read from the server, nothing is sent and the page says why", async () => {
-        setConfig(undefined);
+        setYamlConfig(undefined);
 
-        expect(await saveConfigWith(forward(10))).toBe(false);
-        expect(await saveConfig()).toBe(false);
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(false);
+        expect(await saveYamlConfig("settings: {}\n")).toBe(false);
 
-        expect(posted).toEqual([]);
-        expect(alerts).toEqual([
-            "Nothing was saved: the configuration could not be read from the server. Reload the page to try again.",
-            "Nothing was saved: the configuration could not be read from the server. Reload the page to try again.",
-        ]);
+        expect(server.posts).toEqual([]);
+        expect(alerts).toEqual([NOT_READ, NOT_READ]);
     });
 
-    // The Yaml editor sets its text from the configuration when told it changed, so a stored
-    // answer that told every tab again replaced what the administrator was typing there.
-    test("a stored edit tells the tabs once, as it is made, and not again when its answer comes", async () => {
-        const saving = saveConfigWith(forward(10));
-        const told = heard.length;
+    test("an edit that changes what it is handed does not change what the page holds", async () => {
+        server.refuses = "No.";
 
-        expect(await saving).toBe(true);
-        expect([told, heard.length]).toEqual([1, 1]);
+        await saveConfigWith((config) => {
+            config.settings.forwardSkipTime.value = 10;
+            return config;
+        });
+
+        expect(jsYaml.load(server.posts[0].Value).settings.forwardSkipTime.value).toBe(10);
+        expect(getConfig()).toEqual(FULL);
     });
 
-    // The server says where a document it refuses goes wrong in the document the page wrote
-    // from the configuration, which nobody sees: the Yaml tab's own text is read and written
-    // again before it is sent.
-    test("a refusal is shown without the place in the document the page wrote", async () => {
-        server.answers = [{ Error: true, Message: "Line 1, column 1: Property 'setings' not found on type 'Config'." }];
+    test("of two saves on their way at once, the second is refused and says so, and nothing is lost", async () => {
+        const release = server.hold();
+        const first = saveConfigWith(skip("forwardSkipTime", 10));
 
-        expect(await saveConfigWith(forward(10))).toBe(false);
+        expect(await saveConfigWith(skip("rewindSkipTime", 5))).toBe(false);
+        release();
+        expect(await first).toBe(true);
 
-        expect(alerts).toEqual(["Property 'setings' not found on type 'Config'."]);
+        expect(alerts).toHaveLength(1);
+        expect(await saveConfigWith(skip("rewindSkipTime", 5))).toBe(true);
+        expect(server.stored()).toEqual({
+            ...FULL,
+            settings: { forwardSkipTime: { locked: false, value: 10 }, rewindSkipTime: { locked: false, value: 5 } },
+        });
+    });
+
+    test("a tab that throws on the new configuration stops neither the save nor the tabs after it", async () => {
+        setOnConfigUpdatedListener("save-test", undefined);
+        setOnConfigUpdatedListener("throws", () => {
+            throw new TypeError("null is not an object (evaluating 'one.key')");
+        });
+        setOnConfigUpdatedListener("save-test", (config) => heard.push(config));
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+
+        expect(heard).toHaveLength(1);
+        expect(logged.mock.calls).toHaveLength(1);
+    });
+
+    describe("the Yaml tab's text", () => {
+        const TEXT = "settings:\n  rewindSkipTime:\n    value: 5\n";
+
+        // The server folds Seerr's block and the old spellings into the keys, so the document as
+        // written is not what the other tabs save next.
+        test("stored, is what the server made of it, for the next tab that saves", async () => {
+            const under = flag();
+            const folded = { settings: { rewindSkipTime: { locked: false, value: 5 } } };
+            server.keep = () => jsYaml.dump(folded);
+
+            expect(await saveYamlConfig(TEXT, under)).toBe(true);
+
+            expect(getConfig()).toEqual(folded);
+            expect(heard).toEqual([{ config: folded, raw: server.holds, cause: under }]);
+        });
+
+        // Set before it was sent, a refused document stayed there, and the next save from another
+        // tab sent it again with that tab's change.
+        test("refused, leaves the configuration as it was, for the next tab that saves", async () => {
+            server.refuses = "Nothing was saved: the Yaml is empty.";
+
+            expect(await saveYamlConfig("settings: {}\n")).toBe(false);
+
+            expect(alerts).toEqual(["Nothing was saved: the Yaml is empty."]);
+            expect(getConfig()).toEqual(FULL);
+        });
+
+        test("made from an older configuration, is not stored until Save is clicked again", async () => {
+            server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+
+            expect(await saveYamlConfig(TEXT)).toBe(false);
+
+            expect(server.stored().settings.forwardSkipTime.value).toBe(60);
+            expect(getConfig()).toEqual(server.stored());
+            expect(heard.map(({ cause }) => cause)).toEqual([REREAD]);
+            expect(alerts).toHaveLength(1);
+            expect(alerts[0]).toContain("since this text was read. Your text is still here");
+
+            expect(await saveYamlConfig(TEXT)).toBe(true);
+            expect(server.stored()).toEqual({ settings: { rewindSkipTime: { value: 5 } } });
+        });
+
+        test("under which the configuration changed already, is not sent before that is said", async () => {
+            const under = flag();
+            under.raise();
+
+            expect(await saveYamlConfig(TEXT, under)).toBe(false);
+
+            expect(server.posts).toEqual([]);
+            expect(alerts).toHaveLength(1);
+            expect(alerts[0]).toContain("since this text was read. Your text is still here");
+        });
+
+        // The server judges a document that sets nothing, `{}` as much as a blank one, and says
+        // so in the sentence it answers with.
+        test("with nothing in it, is sent, so the server can say why it is not saved", async () => {
+            server.refuses = "Nothing was saved: the Yaml is empty.";
+
+            for (const text of ["", "# only a comment\n", "---\n"]) {
+                expect(await saveYamlConfig(text)).toBe(false);
+            }
+
+            expect(server.posts.map(({ Value }) => jsYaml.load(Value) ?? null)).toEqual([null, null, null]);
+            expect(alerts).toEqual(Array(3).fill("Nothing was saved: the Yaml is empty."));
+        });
+
+        test("that cannot be read, is not sent, and says where it stops", async () => {
+            expect(await saveYamlConfig("settings:\n  forwardSkipTime: [1\n")).toBe(false);
+            // js-yaml reads one document, and says so without a place in the file.
+            expect(await saveYamlConfig("settings: {}\n---\nother: {}\n")).toBe(false);
+
+            expect(server.posts).toEqual([]);
+            expect(alerts).toEqual([
+                "Nothing was saved: the Yaml cannot be read at line 3, column 1 (unexpected end of the stream within a flow collection).",
+                "Nothing was saved: the Yaml cannot be read (expected a single document in the stream, but found more).",
+            ]);
+            expect(heard).toEqual([]);
+        });
     });
 });
 
