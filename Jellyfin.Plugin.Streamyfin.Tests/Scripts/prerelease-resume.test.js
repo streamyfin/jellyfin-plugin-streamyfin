@@ -21,26 +21,38 @@ const BUILT = { [JF11]: "jf11 build", [JF12]: "jf12 build" };
 
 afterAll(cleanUp);
 
-// An origin whose develop holds the commit the build is made from, then the one the workflow runs
-// from, and a runner's checkout of the first with the two zips the build jobs handed over. Only the
-// second has the script: a build can be made from a commit older than it.
-const sandbox = () => {
+// An origin whose develop holds the commit the build is made from, the branch the workflow was
+// dispatched from, and a runner's checkout of the first with the two zips the build jobs handed
+// over. Only the workflow's commit has the script: a build can be made from one older than it.
+// `gone` deletes that branch before the checkout, as merging its pull request does.
+const sandbox = ({ gone = false } = {}) => {
     const box = bench("prerelease-resume");
-    box.work = join(box.root, "work");
+    const seed = join(box.root, "seed");
     git(box.root, "init", "-q", "--bare", "-b", "develop", box.origin);
-    git(box.root, "init", "-q", "-b", "develop", box.work);
+    // GitHub gives any commit it still has to who asks for it by its id.
+    git(box.origin, "config", "uploadpack.allowAnySHA1InWant", "true");
+    git(box.root, "init", "-q", "-b", "develop", seed);
+    configure(seed);
+    git(seed, "remote", "add", "origin", box.origin);
+    writeFileSync(join(seed, ".gitignore"), "dist/\n");
+    git(seed, "add", "-A");
+    git(seed, "commit", "-q", "-m", "chore: what the unstable build is made from");
+    box.sha = git(seed, "rev-parse", "HEAD");
+    git(seed, "push", "-q", "origin", "develop");
+    mkdirSync(join(seed, "scripts"));
+    copyFileSync(resolve("scripts/publish-release.sh"), join(seed, "scripts/publish-release.sh"));
+    git(seed, "add", "-A");
+    git(seed, "commit", "-q", "-m", "ci: what the workflow runs from");
+    box.workflow = git(seed, "rev-parse", "HEAD");
+    git(seed, "push", "-q", "origin", "HEAD:refs/heads/ci/dispatched");
+    if (gone) git(seed, "push", "-q", "origin", ":refs/heads/ci/dispatched");
+
+    // What actions/checkout leaves with fetch-depth 0: every branch and tag, on the commit asked for.
+    box.work = join(box.root, "work");
+    git(box.root, "init", "-q", box.work);
     configure(box.work);
-    writeFileSync(join(box.work, ".gitignore"), "dist/\n");
-    git(box.work, "add", "-A");
-    git(box.work, "commit", "-q", "-m", "chore: what the unstable build is made from");
-    box.sha = git(box.work, "rev-parse", "HEAD");
-    mkdirSync(join(box.work, "scripts"));
-    copyFileSync(resolve("scripts/publish-release.sh"), join(box.work, "scripts/publish-release.sh"));
-    git(box.work, "add", "-A");
-    git(box.work, "commit", "-q", "-m", "ci: what the workflow runs from");
-    box.workflow = git(box.work, "rev-parse", "HEAD");
     git(box.work, "remote", "add", "origin", box.origin);
-    git(box.work, "push", "-q", "origin", "develop");
+    git(box.work, "fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*", "+refs/tags/*:refs/tags/*");
     git(box.work, "checkout", "-q", "--detach", box.sha);
     mkdirSync(join(box.work, "dist"));
     for (const [zip, content] of Object.entries(BUILT)) writeFileSync(join(box.work, "dist", zip), content);
@@ -90,6 +102,13 @@ describe("an unstable build's release", () => {
     test("the release an attempt could not create is created under the tag it left", () => {
         const box = sandbox();
         tagged(box);
+
+        expect(run(box).code).toBe(0);
+        expect(releasesOf(box, TAG)).toEqual([published]);
+    });
+
+    test("a build is published after the branch the workflow was dispatched from is gone", () => {
+        const box = sandbox({ gone: true });
 
         expect(run(box).code).toBe(0);
         expect(releasesOf(box, TAG)).toEqual([published]);

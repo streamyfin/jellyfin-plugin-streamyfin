@@ -216,8 +216,10 @@ jobs:
           fi
 
           # From the commit this workflow runs from: the checkout is the commit being built, and
-          # one from before the script does not have it.
+          # one from before the script does not have it. Fetched by its id, since the branch it
+          # was dispatched from may be gone by now, or by a rerun.
           publish="$RUNNER_TEMP/publish-release.sh"
+          git fetch --quiet origin "$GITHUB_SHA"
           git show "$GITHUB_SHA:scripts/publish-release.sh" > "$publish"
 
           # Drafts included, and read before anything is pushed: a failure to read stops here.
