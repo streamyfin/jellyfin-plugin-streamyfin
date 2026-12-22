@@ -9,7 +9,8 @@ on:
   # After the title check, which every push to a pull request starts. GitHub blocks
   # pull_request_target on public repositories, and a fork's own run could not write a
   # label; this one runs from develop, reads nothing from the run it follows, and looks at
-  # every open pull request.
+  # every open pull request. GitHub starts no check for a pull request that has a conflict
+  # already, so the daily run looks too.
   workflow_run:
     workflows: ["Lint PR"]
     types: [completed]
@@ -23,7 +24,7 @@ permissions:
 jobs:
   conflicts:
     name: Label a pull request that stopped merging
-    if: github.event_name == 'push' || github.event_name == 'workflow_run'
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read

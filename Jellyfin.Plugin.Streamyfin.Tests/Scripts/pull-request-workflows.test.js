@@ -26,5 +26,8 @@ describe("pull request workflows", () => {
 
         expect(title.on.pull_request.types).toEqual(expect.arrayContaining(["opened", "synchronize", "reopened"]));
         expect(Object.keys(title.on.pull_request)).toEqual(["types"]);
+        // And every day, for one that conflicts as it is pushed: GitHub starts no check for it.
+        expect(workflows["housekeeping.yml"].on.schedule).toHaveLength(1);
+        expect(workflows["housekeeping.yml"].jobs.conflicts.if).toBe("github.event_name != 'workflow_dispatch'");
     });
 });
