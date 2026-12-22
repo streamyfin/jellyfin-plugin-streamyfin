@@ -112,7 +112,7 @@ public class SettingsFormTests
         var part = Assert.Single(Field("remotePlaybackQuality").Parts!);
 
         Assert.Equal("byKind.cast:Chromecast", $"{part.Key}:{part.Title}");
-        Assert.Equal(["Auto", "Max", "8 Mb/s", "4 Mb/s", "2 Mb/s", "1 Mb/s", "500 Kb/s", "250 Kb/s"], part.Options.Select(o => o.Value));
+        Assert.Equal(["Auto", "Max", "120 Mb/s", "80 Mb/s", "40 Mb/s", "20 Mb/s", "8 Mb/s", "4 Mb/s", "2 Mb/s", "1 Mb/s", "500 Kb/s", "250 Kb/s"], part.Options.Select(o => o.Value));
         // The app's default names no quality, and holds members the server refuses: Reset would store it.
         Assert.Null(Field("remotePlaybackQuality").AppDefault);
         Assert.True(Field("remotePlaybackQuality").LockedOnly);
@@ -209,6 +209,8 @@ public class SettingsFormTests
     [InlineData("skipIntro", "auto", "Skip")]
     [InlineData("mpvCacheEnabled", "yes", "Enabled")]
     [InlineData("mpvVoDriver", "gpu-next", "gpu-next (Recommended)")]
+    [InlineData("mpvHwdecMode", "auto", "Automatic")]
+    [InlineData("defaultBitrate", "_120MB", "120 Mb/s")]
     [InlineData("inactivityTimeout", "OneMinute", "1 minute")]
     [InlineData("nextEpisodesNetwork", "any", "Any network")]
     [InlineData("nextEpisodesNetwork", "wifi", "Wi-Fi only")]
@@ -235,7 +237,7 @@ public class SettingsFormTests
     [Theory]
     [InlineData("subtitleMode", "Default,Smart,OnlyForced,Always,None")]
     [InlineData("skipIntro", "auto,ask,none")]
-    [InlineData("defaultBitrate", ",Max,_8MB,_4MB,_2MB,_1MB,_500KB,_250KB")]
+    [InlineData("defaultBitrate", ",Max,_120MB,_80MB,_40MB,_20MB,_8MB,_4MB,_2MB,_1MB,_500KB,_250KB")]
     [InlineData("nextEpisodesNetwork", "any,wifi,home")]
     public void AChoiceListFollowsTheAppsOrder(string key, string expected)
     {

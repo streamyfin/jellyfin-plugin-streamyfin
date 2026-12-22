@@ -884,6 +884,13 @@ public class Settings
     [SettingScope("Playback controls", Group = "mpv")]
     public Lockable<MpvVoDriver>? mpvVoDriver { get; set; } // = gpu-next;
 
+    // No default on purpose: the app copies until direct decoding is measured on real phones,
+    // and shipping "copy" here would hold every phone there once the app moves on.
+    [NotNull]
+    [Display(Name = "mpv frame transfer", Description = "Android phones only. Copy is the most compatible. Direct hands each frame to the screen without copying it, and processes HDR in 8 bits. Automatic goes direct above 4K only")]
+    [SettingScope("Playback controls", Group = "mpv")]
+    public Lockable<MpvHwdecMode>? mpvHwdecMode { get; set; }
+
     [NotNull]
     [Display(Name = "Crash reporting", Description = "Whether the app sends crash reports. Turning it off for everyone is a reasonable policy; turning it on takes a consent decision away from the user")]
     [SettingScope("Plugins", Group = "Diagnostics")]
