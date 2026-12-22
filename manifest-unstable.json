@@ -9,6 +9,22 @@
         "imageUrl": "https://raw.githubusercontent.com/streamyfin/jellyfin-plugin-streamyfin/main/logo.png",
         "versions": [
             {
+                "version": "0.71.0.7",
+                "changelog": "- See the full changelog at [GitHub](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/unstable-0.71.0.7)\n",
+                "targetAbi": "12.0.0.0",
+                "sourceUrl": "https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/download/unstable-0.71.0.7/streamyfin-0.71.0.7-jf12.zip",
+                "checksum": "57c4a2b7581290d0d6fe85c028ac4bbb",
+                "timestamp": "2026-12-22T20:31:13Z"
+            },
+            {
+                "version": "0.71.0.7",
+                "changelog": "- See the full changelog at [GitHub](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/unstable-0.71.0.7)\n",
+                "targetAbi": "10.11.9.0",
+                "sourceUrl": "https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/download/unstable-0.71.0.7/streamyfin-0.71.0.7-jf11.zip",
+                "checksum": "68db2e1185cfd0a20cd31b5e28a393a8",
+                "timestamp": "2026-12-22T20:31:12Z"
+            },
+            {
                 "version": "0.68.1.59",
                 "changelog": "- See the full changelog at [GitHub](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/unstable-0.68.1.59)\n",
                 "targetAbi": "12.0.0.0",
