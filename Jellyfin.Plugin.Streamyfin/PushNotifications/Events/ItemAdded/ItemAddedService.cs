@@ -593,7 +593,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         // episode in it is not.
         if (StillThere(season, gathered, id => _libraryManager.GetItemById(id)) is not { } still)
         {
-            _logger.LogInformation("None of the {Count} episode(s) added to {Season} is in the library any more, so nothing was sent", gathered.Count, name);
+            _logger.LogInformation("None of the {Count} episode(s) added to {Series} is in the library any more, so nothing was sent", gathered.Count, name);
             return Task.CompletedTask;
         }
 
@@ -601,7 +601,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
         if (episodes.Count < gathered.Count)
         {
-            _logger.LogInformation("{Gone} of the {Count} episode(s) added to {Season} are no longer in the library, so the message counts the others", gathered.Count - episodes.Count, gathered.Count, name);
+            _logger.LogInformation("{Gone} of the {Count} episode(s) added to {Series} are no longer in the library, so the message counts the others", gathered.Count - episodes.Count, gathered.Count, name);
         }
 
         // The library for those who turned it off, the show for those who follow or muted it.

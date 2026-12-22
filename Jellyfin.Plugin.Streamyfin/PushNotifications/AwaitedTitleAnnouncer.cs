@@ -197,9 +197,9 @@ public class AwaitedTitleAnnouncer
     /// <param name="copiesWithin">How long a copy of the title leaves out the people told about it.</param>
     /// <returns>
     /// The people who waited for the title: told about this item since the arrival began, about
-    /// another copy within the window before it, or held by a pause until it ends. Nobody when
-    /// the title has no id, or the record cannot be read: the message then goes to everyone, as
-    /// before.
+    /// another copy within the window before it, or held by a pause until it ends. Without its
+    /// ids, only those told or held about this very item. Nobody when the record cannot be read:
+    /// the message then goes to everyone.
     /// </returns>
     public IReadOnlySet<Guid> Settle(BaseItem title, DateTime since, TimeSpan copiesWithin)
     {
@@ -212,7 +212,7 @@ public class AwaitedTitleAnnouncer
         var (tmdb, tvdb) = IdsOf(title);
         var database = StreamyfinPlugin.Instance?.Database;
 
-        if (database is null || (tmdb is null && tvdb is null))
+        if (database is null)
         {
             return new HashSet<Guid>();
         }

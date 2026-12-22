@@ -1227,18 +1227,13 @@ public class PluginDatabase
     /// <remarks>
     /// Told about this item since the message's arrival began; told about another copy of the
     /// title, a 4K library beside the main one, since the second moment; or held by a pause,
-    /// which the task tells once it ends. Matched by the title's ids rather than by the item,
-    /// since each copy is an item of its own.
+    /// which the task tells once it ends. Matched by the title's ids, since each copy is an item
+    /// of its own, and by the item, which Jellyfin's cache can hand back without its ids (#297).
     /// </remarks>
     public HashSet<Guid> WhoWaitedFor(string mediaType, int? tmdbId, int? tvdbId, Guid itemId, DateTime since, DateTime copiesSince)
     {
-        if (tmdbId is null && tvdbId is null)
-        {
-            return [];
-        }
-
         using var context = CreateContext();
-        return [.. OfTitle(context.AwaitedTitles.AsNoTracking(), mediaType, tmdbId, tvdbId)
+        return [.. OfTitle(context.AwaitedTitles.AsNoTracking(), mediaType, tmdbId, tvdbId, itemId)
             .Where(a => a.ArrivedItemId != null
                 && (a.AnnouncedAt == null
                     || (a.ArrivedItemId == itemId && a.AnnouncedAt >= since)
@@ -1263,15 +1258,15 @@ public class PluginDatabase
             && (a.AnnouncedAt == null || a.AnnouncedAt >= toldSince));
     }
 
-    // The rows about a title, by its kind and either of its ids. One place, so the arrival a
+    // The rows about a title, by its kind and either of its ids, or the item it arrived as. One place, so the arrival a
     // person is told about and the new item message that leaves them out match the same rows.
-    private static IQueryable<AwaitedTitle> OfTitle(IQueryable<AwaitedTitle> rows, string mediaType, int? tmdbId, int? tvdbId)
+    private static IQueryable<AwaitedTitle> OfTitle(IQueryable<AwaitedTitle> rows, string mediaType, int? tmdbId, int? tvdbId, Guid arrived = default)
     {
-        // Ids are positive, so -1 matches nothing.
+        // Ids are positive, so -1 matches nothing, and neither does the empty item id.
         var tmdb = tmdbId ?? -1;
         var tvdb = tvdbId ?? -1;
 
-        return rows.Where(a => a.MediaType == mediaType && (a.TmdbId == tmdb || a.TvdbId == tvdb));
+        return rows.Where(a => a.MediaType == mediaType && (a.TmdbId == tmdb || a.TvdbId == tvdb || a.ArrivedItemId == arrived));
     }
 
     /// <summary>

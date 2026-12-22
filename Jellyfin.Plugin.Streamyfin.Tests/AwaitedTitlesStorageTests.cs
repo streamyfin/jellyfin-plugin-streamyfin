@@ -321,7 +321,30 @@ public class AwaitedTitlesStorageTests : IDisposable
 
         Assert.Equal(_alice, Assert.Single(_db.WhoWaitedFor(AwaitedTitles.Tv, null, 121361, show, since, copies)));
         Assert.Empty(_db.WhoWaitedFor(AwaitedTitles.Movie, 1399, null, show, since, copies));
-        Assert.Empty(_db.WhoWaitedFor(AwaitedTitles.Tv, null, null, show, since, copies));
+        Assert.Empty(_db.WhoWaitedFor(AwaitedTitles.Tv, null, null, Guid.NewGuid(), since, copies));
+    }
+
+    /// <summary>
+    /// Told about this very show, or held back from it by a pause, a person is left out of its
+    /// message although the copy Jellyfin hands back has no id yet (#297); nobody else is, and an
+    /// earlier telling still does not count.
+    /// </summary>
+    [Fact]
+    public void WhoWaitedIsMatchedByTheItemWithoutItsIds()
+    {
+        _db.AddAwaitedTitle(Thrones(_alice));
+        _db.AddAwaitedTitle(Thrones(_bob));
+        var show = Guid.NewGuid();
+        _db.SettleArrival(AwaitedTitles.Tv, 1399, 121361, show, row => row.UserId == _alice ? AwaitedOutcome.Announce : AwaitedOutcome.Hold);
+        var charlie = Guid.NewGuid();
+        _db.AddAwaitedTitle(Thrones(charlie));
+
+        Assert.Equal(
+            new[] { _alice, _bob }.Order(),
+            _db.WhoWaitedFor(AwaitedTitles.Tv, null, null, show, DateTime.UtcNow.AddMinutes(-1), DateTime.MaxValue).Order());
+        Assert.Equal(
+            _bob,
+            Assert.Single(_db.WhoWaitedFor(AwaitedTitles.Tv, null, null, show, DateTime.UtcNow.AddMinutes(1), DateTime.MaxValue)));
     }
 
     /// <summary>
