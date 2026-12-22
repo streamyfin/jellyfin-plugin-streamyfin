@@ -16,8 +16,8 @@ than the `cosign` and Trivy the issue planned: one action instead of two, and Tr
 March. No SBOM: the zip has four libraries, all named in the project file.
 
 The first signed build is the unstable 0.71.0.7, made from main at 80dcedb. Both zips, downloaded from its release,
-pass `gh attestation verify`, and are refused with one byte added or when asked for as a stable release. The stable
-zips up to 0.71.0.0 have no signature.
+pass `gh attestation verify`, and are refused with one byte added, or when `release.yml` is asked for as the workflow
+that signed them. The stable zips up to 0.71.0.0 have no signature.
 
 ## 2026-12-22, the app's settings can be read from its own manifest
 
