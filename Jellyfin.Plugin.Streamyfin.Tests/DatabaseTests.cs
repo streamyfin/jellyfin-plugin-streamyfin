@@ -286,9 +286,8 @@ public class DatabaseTests : IDisposable
     [Fact]
     public void RegisteringADeviceStampsIt()
     {
-        var before = DateTime.UtcNow.ToFileTime();
-
-        var token = _db.AddDeviceToken(new DeviceToken
+        var clock = new TestClock();
+        var token = new PluginDatabase(_directory, time: clock).AddDeviceToken(new DeviceToken
         {
             DeviceId = Guid.NewGuid(),
             Token = "token",
@@ -296,7 +295,7 @@ public class DatabaseTests : IDisposable
             Timestamp = 0
         });
 
-        Assert.True(token.Timestamp >= before);
+        Assert.Equal(clock.GetUtcNow().ToFileTime(), token.Timestamp);
     }
 
     /// <summary>

@@ -729,13 +729,19 @@ public class IntegrationProbeTests
     public async Task AnAnswerIsNotReusedForEver()
     {
         var handler = new Answering(HttpStatusCode.OK, """{"version":"2.1.0"}""");
-        var probe = new IntegrationProbe(new OneClient(handler), null, TimeSpan.Zero);
+        var clock = new TestClock();
+        var probe = new IntegrationProbe(new OneClient(handler), time: clock);
         var settings = Configured();
 
         await probe.HealthOf(settings);
         var reached = handler.Calls;
-        await probe.HealthOf(settings);
 
+        clock.Advance(TimeSpan.FromSeconds(29));
+        await probe.HealthOf(settings);
+        Assert.Equal(reached, handler.Calls);
+
+        clock.Advance(TimeSpan.FromSeconds(1));
+        await probe.HealthOf(settings);
         Assert.True(handler.Calls > reached);
     }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Jellyfin.Data.Events.Users;
 using Jellyfin.Plugin.Streamyfin.Extensions;
@@ -18,8 +19,9 @@ public class UserLockedOutEvent(
     ILoggerFactory loggerFactory,
     LocalizationHelper localization,
     IServerApplicationHost applicationHost,
-    NotificationHelper notificationHelper
-) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper), IEventConsumer<UserLockedOutEventArgs>
+    NotificationHelper notificationHelper,
+    TimeProvider? time = null
+) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper, time), IEventConsumer<UserLockedOutEventArgs>
 {
     /// <inheritdoc />
     public async Task OnEvent(UserLockedOutEventArgs? eventArgs)

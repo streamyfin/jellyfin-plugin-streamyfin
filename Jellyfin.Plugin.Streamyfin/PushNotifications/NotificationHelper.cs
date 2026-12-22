@@ -46,6 +46,7 @@ public class NotificationHelper
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ExpoRetry _retry;
     private readonly ExpoRetry _retryReads;
+    private readonly TimeProvider _time;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="NotificationHelper"/> class.
@@ -60,13 +61,15 @@ public class NotificationHelper
     /// rather than sleeping through its own retries.
     /// </param>
     /// <param name="applicationHost">The server, for the id its messages carry.</param>
+    /// <param name="time">The clock, which the waits between two tries run on too.</param>
     public NotificationHelper(
         ILoggerFactory? loggerFactory,
         IUserManager? userManager,
         SerializationHelper serializationHelper,
         IHttpClientFactory httpClientFactory,
         ExpoRetry? retry = null,
-        IServerApplicationHost? applicationHost = null)
+        IServerApplicationHost? applicationHost = null,
+        TimeProvider? time = null)
     {
         ServerId = applicationHost?.SystemId;
         _logger = loggerFactory?.CreateLogger<NotificationHelper>();
@@ -75,6 +78,7 @@ public class NotificationHelper
         _httpClientFactory = httpClientFactory;
         _retry = retry ?? ExpoRetry.Default;
         _retryReads = _retry.ForSomethingThatOnlyReads();
+        _time = time ?? TimeProvider.System;
     }
 
     /// <summary>
@@ -289,7 +293,7 @@ public class NotificationHelper
         var serverEnabled = server is { Enabled: true };
         var preferences = StreamyfinPlugin.Instance?.Database.AllNotificationPreferences() ?? [];
         var about = subject ?? new NotificationSubject(eventKey);
-        var now = DateTime.UtcNow;
+        var now = _time.GetUtcNow().UtcDateTime;
 
         var recipients = DevicesWho(devices, userId =>
         {
@@ -541,7 +545,7 @@ public class NotificationHelper
 
             // When this batch left, so a device that registers the same token while Expo is
             // answering is not removed by what it says about the installation before it.
-            var sentAt = DateTime.UtcNow;
+            var sentAt = _time.GetUtcNow().UtcDateTime;
 
             // No token: the event handlers that send have none to give, and the route leaves
             // its own out so that a caller that stops waiting does not stop the send between
@@ -686,7 +690,7 @@ public class NotificationHelper
 
             var body = await rawResponse.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
             var shown = body.Length > 500 ? body[..500] : body;
-            var wait = retry.Wait(rawResponse.StatusCode, rawResponse.Headers.RetryAfter, tried, DateTimeOffset.UtcNow);
+            var wait = retry.Wait(rawResponse.StatusCode, rawResponse.Headers.RetryAfter, tried, _time.GetUtcNow());
 
             if (wait is null)
             {
@@ -708,7 +712,7 @@ public class NotificationHelper
                 wait.Value,
                 shown);
 
-            await Task.Delay(wait.Value, cancellationToken).ConfigureAwait(false);
+            await Task.Delay(wait.Value, _time, cancellationToken).ConfigureAwait(false);
         }
     }
 

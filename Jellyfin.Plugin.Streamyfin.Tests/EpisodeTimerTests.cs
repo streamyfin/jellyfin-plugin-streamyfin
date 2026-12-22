@@ -33,6 +33,30 @@ public class EpisodeTimerTests
     }
 
     /// <summary>
+    /// The batch is told a minute after its last episode, once, and says when it began.
+    /// </summary>
+    [Fact]
+    public void TheMinuteStartsAgainWithEachEpisode()
+    {
+        var clock = new TestClock();
+        var began = clock.GetUtcNow().UtcDateTime;
+        var told = 0;
+        var timer = new EpisodeTimer([], _ => told++, _ => { }, clock);
+
+        timer.Add(new Episode { Id = Guid.NewGuid() });
+        clock.Advance(TimeSpan.FromSeconds(59));
+        timer.Add(new Episode { Id = Guid.NewGuid() });
+        clock.Advance(TimeSpan.FromSeconds(59));
+        Assert.Equal(0, told);
+
+        clock.Advance(TimeSpan.FromSeconds(1));
+        clock.Advance(TimeSpan.FromHours(1));
+
+        Assert.Equal(1, told);
+        Assert.Equal(began, timer.Began);
+    }
+
+    /// <summary>
     /// Every episode added while the batch closes is in it or refused, never lost.
     /// </summary>
     [Fact]

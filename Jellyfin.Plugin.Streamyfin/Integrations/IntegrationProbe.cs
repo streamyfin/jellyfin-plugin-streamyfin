@@ -32,7 +32,10 @@ public sealed class IntegrationProbe : IDisposable
     /// </summary>
     public const string ClientName = "streamyfin-integrations";
 
-    private readonly TimeSpan _keepFor;
+    // How long an answer is reused.
+    private static readonly TimeSpan _keepFor = TimeSpan.FromSeconds(30);
+
+    private readonly TimeProvider _time;
 
     // A cap on connections this opens at once, on both routes. The cache stops one
     // account in a loop; this stops the fan-out an address overridden per user makes
@@ -55,12 +58,12 @@ public sealed class IntegrationProbe : IDisposable
     /// </summary>
     /// <param name="clients">The factory holding the configured client.</param>
     /// <param name="loggerFactory">Where a probe is reported.</param>
-    /// <param name="keepFor">How long an answer is reused. Half a minute unless a test says otherwise.</param>
-    public IntegrationProbe(IHttpClientFactory clients, ILoggerFactory? loggerFactory = null, TimeSpan? keepFor = null)
+    /// <param name="time">The clock an answer goes stale on.</param>
+    public IntegrationProbe(IHttpClientFactory clients, ILoggerFactory? loggerFactory = null, TimeProvider? time = null)
     {
         _clients = clients;
         _logger = loggerFactory?.CreateLogger<IntegrationProbe>();
-        _keepFor = keepFor ?? TimeSpan.FromSeconds(30);
+        _time = time ?? TimeProvider.System;
     }
 
     /// <summary>
@@ -163,7 +166,7 @@ public sealed class IntegrationProbe : IDisposable
 
         lock (_keeping)
         {
-            if (_recentFor == asked && DateTimeOffset.UtcNow - _recentAt < _keepFor)
+            if (_recentFor == asked && _time.GetUtcNow() - _recentAt < _keepFor)
             {
                 return _recent;
             }
@@ -177,7 +180,7 @@ public sealed class IntegrationProbe : IDisposable
         {
             _recent = health;
             _recentFor = asked;
-            _recentAt = DateTimeOffset.UtcNow;
+            _recentAt = _time.GetUtcNow();
         }
 
         return health;

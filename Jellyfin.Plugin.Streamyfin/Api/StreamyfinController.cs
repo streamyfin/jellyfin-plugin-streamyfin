@@ -129,6 +129,7 @@ public class StreamyfinController : ControllerBase
   private readonly ForYouShelves _shelves;
   private readonly IUserViewManager _userViews;
   private readonly MovedViewsService _movedViews;
+  private readonly TimeProvider _time;
 
   // What a "for you" row is built from, and how far it is allowed to reach. Every one of
   // them is a query parameter as well, since what suits a library of two hundred films is
@@ -155,7 +156,8 @@ public class StreamyfinController : ControllerBase
     SeerrNotificationMapper seerr,
     ForYouShelves shelves,
     IUserViewManager userViews,
-    MovedViewsService movedViews
+    MovedViewsService movedViews,
+    TimeProvider? time = null
   )
   {
     _loggerFactory = loggerFactory;
@@ -171,6 +173,7 @@ public class StreamyfinController : ControllerBase
     _shelves = shelves;
     _userViews = userViews;
     _movedViews = movedViews;
+    _time = time ?? TimeProvider.System;
 
     _logger.LogInformation("StreamyfinController Loaded");
   }
@@ -554,7 +557,7 @@ public class StreamyfinController : ControllerBase
       Plugin = StreamyfinPlugin.Instance!.Version.ToString(),
       // Not before the start-up carry-over is done: until then a stored empty quality may mean Max.
       EmptyBitrateIsAuto = database.HasMarker(ImportMarker.LockedMaxBitrate),
-      TakenAt = DateTimeOffset.UtcNow,
+      TakenAt = _time.GetUtcNow(),
       Config = StreamyfinPlugin.Instance!.Settings.Current,
       Groups = [.. GroupsWithMembers()],
       Users = [.. database.GetAllUserSettingsOverrides()
@@ -957,7 +960,7 @@ public class StreamyfinController : ControllerBase
     List<DeviceToken>? allTokens = null;
     // Read once for every notification below: what each person kept of what is relayed.
     var preferences = db?.AllNotificationPreferences() ?? [];
-    var now = DateTime.UtcNow;
+    var now = _time.GetUtcNow().UtcDateTime;
 
     // Declared nullable so that nothing reads an item before the nulls are left out.
     var validNotifications = notifications
@@ -1244,7 +1247,7 @@ public class StreamyfinController : ControllerBase
       return Forbid();
     }
 
-    if (MyNotifications.PauseFor(request.Hours, DateTime.UtcNow) is not { } pause)
+    if (MyNotifications.PauseFor(request.Hours, _time.GetUtcNow().UtcDateTime) is not { } pause)
     {
       return BadRequest($"A pause lasts from 1 to {MyNotifications.LongestPauseHours} hours, or until it is lifted.");
     }
@@ -1374,7 +1377,7 @@ public class StreamyfinController : ControllerBase
       return Conflict("That title is already on this server.");
     }
 
-    if (StreamyfinPlugin.Instance!.Database.AddAwaitedTitle(request.ToRow(user.Id, DateTime.UtcNow)) == AwaitResult.Full)
+    if (StreamyfinPlugin.Instance!.Database.AddAwaitedTitle(request.ToRow(user.Id, _time.GetUtcNow().UtcDateTime)) == AwaitResult.Full)
     {
       return BadRequest($"At most {AwaitedTitles.MostAwaited} titles can be awaited.");
     }

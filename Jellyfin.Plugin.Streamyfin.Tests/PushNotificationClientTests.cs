@@ -93,6 +93,34 @@ public class PushNotificationClientTests
     }
 
     /// <summary>
+    /// The send made again waits first, as long as the policy says: a second, then two.
+    /// </summary>
+    [Fact]
+    public async Task ASendMadeAgainWaitsFirst()
+    {
+        var clock = new TestClock();
+        var handler = new StubHandler(HttpStatusCode.TooManyRequests, "rate limited")
+        {
+            Then = [(HttpStatusCode.TooManyRequests, "rate limited"), (HttpStatusCode.OK, """{"data":[{"status":"ok","id":"1"}]}""")]
+        };
+        var helper = new NotificationHelper(null, null, new SerializationHelper(), new StubHttpClientFactory(handler), ExpoRetry.Default, time: clock);
+
+        var sending = helper.Send(ANotification());
+
+        foreach (var (wait, calls) in new[] { (1, 1), (2, 2) })
+        {
+            // The request runs on the pool: its wait is armed a little after this asks.
+            Assert.True(SpinWait.SpinUntil(() => clock.Armed == 1, TimeSpan.FromSeconds(20)));
+            clock.Advance(TimeSpan.FromSeconds(wait) - TimeSpan.FromMilliseconds(1));
+            Assert.Equal((1, calls), (clock.Armed, handler.Calls));
+            clock.Advance(TimeSpan.FromMilliseconds(1));
+        }
+
+        Assert.Single((await sending)!.Data);
+        Assert.Equal(3, handler.Calls);
+    }
+
+    /// <summary>
     /// What Expo says about a request survives being one batch of several.
     /// </summary>
     /// <remarks>

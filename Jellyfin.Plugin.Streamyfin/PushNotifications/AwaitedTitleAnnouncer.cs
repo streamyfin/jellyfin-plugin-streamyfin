@@ -42,6 +42,7 @@ public class AwaitedTitleAnnouncer
     private readonly NotificationHelper _notificationHelper;
     private readonly LocalizationHelper _localization;
     private readonly ILogger<AwaitedTitleAnnouncer> _logger;
+    private readonly TimeProvider _time;
 
     /// <summary>
     /// Initializes a new instance of the announcer.
@@ -51,18 +52,21 @@ public class AwaitedTitleAnnouncer
     /// <param name="notificationHelper">Sends to their devices.</param>
     /// <param name="localization">Writes the message in each device's language.</param>
     /// <param name="logger">The logger.</param>
+    /// <param name="time">The clock titles are watched, settled and forgotten on.</param>
     public AwaitedTitleAnnouncer(
         ILibraryManager libraryManager,
         IUserManager userManager,
         NotificationHelper notificationHelper,
         LocalizationHelper localization,
-        ILogger<AwaitedTitleAnnouncer> logger)
+        ILogger<AwaitedTitleAnnouncer> logger,
+        TimeProvider? time = null)
     {
         _libraryManager = libraryManager;
         _userManager = userManager;
         _notificationHelper = notificationHelper;
         _localization = localization;
         _logger = logger;
+        _time = time ?? TimeProvider.System;
     }
 
     /// <summary>
@@ -148,14 +152,13 @@ public class AwaitedTitleAnnouncer
     /// The title an update settles, among the ones watched for their ids.
     /// </summary>
     /// <param name="updated">What was updated.</param>
-    /// <param name="nowUtc">Now.</param>
     /// <returns>The title, or <c>null</c>.</returns>
     /// <remarks>
     /// A show counts as arrived with its first episode, as when it is added. Asked once its id is
     /// there, rather than for each show when the server starts, which would wait for the answers.
     /// </remarks>
-    public BaseItem? SettledBy(BaseItem updated, DateTime nowUtc) =>
-        SettledBy(_pending, updated, nowUtc) is { } title && (updated is not Series || HasArrived(updated)) ? title : null;
+    public BaseItem? SettledBy(BaseItem updated) =>
+        SettledBy(_pending, updated, _time.GetUtcNow().UtcDateTime) is { } title && (updated is not Series || HasArrived(updated)) ? title : null;
 
     /// <summary>
     /// Watches the titles the library still has without an id, when the server starts: one added
@@ -170,7 +173,7 @@ public class AwaitedTitleAnnouncer
     {
         try
         {
-            var now = DateTime.UtcNow;
+            var now = _time.GetUtcNow().UtcDateTime;
             // One kind after the other, so shows that cannot be read leave the movies watched.
             foreach (var kind in new[] { BaseItemKind.Movie, BaseItemKind.Series })
             {
@@ -241,7 +244,7 @@ public class AwaitedTitleAnnouncer
         {
             if (Arrive(title) is { } sending)
             {
-                _pending.Take(title.Id, DateTime.UtcNow);
+                _pending.Take(title.Id, _time.GetUtcNow().UtcDateTime);
                 // Settled already: a message Expo did not take is held again, and the task tells
                 // them at its next run.
                 _ = Detached.Observe(sending, e => _logger.LogError(e, "Failed to tell who waited for {Title} that it arrived", title.Name.ForLog()));
@@ -249,7 +252,7 @@ public class AwaitedTitleAnnouncer
             }
 
             // No id yet: the metadata brings it.
-            _pending.Add(title.Id, DateTime.UtcNow);
+            _pending.Add(title.Id, _time.GetUtcNow().UtcDateTime);
         }
         catch (Exception e)
         {
@@ -377,7 +380,7 @@ public class AwaitedTitleAnnouncer
     /// </summary>
     /// <returns>How many records went.</returns>
     public int ForgetTold() =>
-        StreamyfinPlugin.Instance?.Database.ForgetAnnouncedBefore(DateTime.UtcNow - AwaitedTitles.ToldKeptFor) ?? 0;
+        StreamyfinPlugin.Instance?.Database.ForgetAnnouncedBefore(_time.GetUtcNow().UtcDateTime - AwaitedTitles.ToldKeptFor) ?? 0;
 
     /// <summary>
     /// Announces each arrival in turn, the next one even when one fails.
@@ -450,7 +453,7 @@ public class AwaitedTitleAnnouncer
         var targets = NotificationTargets.From(database);
         var preferences = database.AllNotificationPreferences();
         var serverOn = StreamyfinPlugin.Instance?.Settings.Current.notifications?.AwaitedTitle is { Enabled: true };
-        var now = DateTime.UtcNow;
+        var now = _time.GetUtcNow().UtcDateTime;
 
         return (row, title) =>
         {
