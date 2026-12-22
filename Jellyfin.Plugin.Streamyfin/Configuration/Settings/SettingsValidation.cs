@@ -76,7 +76,7 @@ public static class SettingsValidation
             }
 
             // The Yaml reader takes any number for an enum, and the numbers below are only a
-            // setting's own value, never one inside its block: 4000000 under byKind.cast was
+            // setting's own value, never one inside its block: 3000000 under byKind.cast was
             // stored, and the app, which reads a key, cast at Auto without a word.
             if (value is RemotePlaybackQuality { byKind.cast: { } cast } && !Enum.IsDefined(cast))
             {
