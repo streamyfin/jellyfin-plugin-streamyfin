@@ -6,10 +6,10 @@
 // stand-ins that record what they are asked, gh's in release-bench.js. What finishing a release
 // does in each case is tested once, in publish-release.test.js.
 
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { bench, changes, cleanUp, configure, git, leave, onOrigin, releasesOf, sh, tell, untell, zipsOf } from "./release-bench.js";
+import { bench, changes, cleanUp, git, leave, onOrigin, releasesOf, sh, tell, untell, zipsOf } from "./release-bench.js";
 
 const steps = Bun.YAML.parse(readFileSync(resolve(".github/workflows/release.yml"), "utf8")).jobs.release.steps;
 const scriptOf = (name) => steps.find((step) => step.name === name).run;
@@ -54,6 +54,8 @@ esac
 `;
 
 afterAll(cleanUp);
+// Each test starts dozens of processes, which a busy machine makes slower than bun's five seconds.
+setDefaultTimeout(30_000);
 
 // An origin whose main carries the commit the release is dispatched on.
 const sandbox = () => {
@@ -63,7 +65,6 @@ const sandbox = () => {
     git(root, "init", "-q", "--bare", "-b", "main", box.origin);
     box.seed = join(root, "seed");
     git(root, "init", "-q", "-b", "main", box.seed);
-    configure(box.seed);
     mkdirSync(join(box.seed, "Jellyfin.Plugin.Streamyfin"));
     mkdirSync(join(box.seed, "abi"));
     writeFileSync(join(box.seed, "Jellyfin.Plugin.Streamyfin/Jellyfin.Plugin.Streamyfin.csproj"), "<AssemblyVersion>0.68.1.0</AssemblyVersion>\n");
@@ -98,7 +99,6 @@ const landOnMain = (box, file, content, subject) => {
 const attempt = (box, { rebuilt = false } = {}) => {
     const dir = join(box.root, `attempt-${++box.attempts}`);
     git(box.root, "init", "-q", dir);
-    configure(dir);
     git(dir, "remote", "add", "origin", box.origin);
     git(dir, "fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*", "+refs/tags/*:refs/tags/*");
     git(dir, "update-ref", "refs/remotes/origin/main", box.dispatched);

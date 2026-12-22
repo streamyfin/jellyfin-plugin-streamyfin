@@ -10,7 +10,16 @@ import { join } from "node:path";
 // paths, and every git below would then act on the developer's own repository. None of
 // them, and no global or system configuration either.
 const isolated = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
-const base = { ...isolated, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1" };
+const base = {
+    ...isolated,
+    GIT_CONFIG_GLOBAL: "/dev/null",
+    GIT_CONFIG_NOSYSTEM: "1",
+    // Who commits, here rather than in each repository: four processes less for every one made.
+    GIT_AUTHOR_NAME: "test",
+    GIT_AUTHOR_EMAIL: "test@example.com",
+    GIT_COMMITTER_NAME: "test",
+    GIT_COMMITTER_EMAIL: "test@example.com",
+};
 
 const decode = (bytes) => new TextDecoder().decode(bytes);
 export const sh = (cwd, args, env = {}) => {
@@ -21,12 +30,6 @@ export const git = (cwd, ...args) => {
     const result = sh(cwd, ["git", ...args]);
     if (result.code !== 0) throw new Error(`git ${args.join(" ")} failed: ${result.output}`);
     return result.output.trim();
-};
-export const configure = (dir) => {
-    git(dir, "config", "user.email", "test@example.com");
-    git(dir, "config", "user.name", "test");
-    git(dir, "config", "commit.gpgsign", "false");
-    git(dir, "config", "tag.gpgsign", "false");
 };
 
 // gh as the workflows use it. Each release is a folder with its tag and author, so a tag

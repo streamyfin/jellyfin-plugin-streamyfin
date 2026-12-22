@@ -6,10 +6,10 @@
 // for its own. git is real; gh is the stand-in of release-bench.js. What finishing a release does
 // in each case is tested once, in publish-release.test.js.
 
-import { afterAll, describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, setDefaultTimeout, test } from "bun:test";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { BOT, bench, changes, cleanUp, configure, git, leave, onOrigin, releasesOf, sh, tell, untell, zipsOf } from "./release-bench.js";
+import { BOT, bench, changes, cleanUp, git, leave, onOrigin, releasesOf, sh, tell, untell, zipsOf } from "./release-bench.js";
 
 const steps = Bun.YAML.parse(readFileSync(resolve(".github/workflows/prerelease.yml"), "utf8")).jobs.publish.steps;
 const TAG_STEP = steps.find((step) => step.name === "Tag and release").run;
@@ -20,6 +20,8 @@ const [JF11, JF12] = zipsOf(VERSION);
 const BUILT = { [JF11]: "jf11 build", [JF12]: "jf12 build" };
 
 afterAll(cleanUp);
+// Each test starts dozens of processes, which a busy machine makes slower than bun's five seconds.
+setDefaultTimeout(30_000);
 
 // An origin whose develop holds the commit the build is made from, the branch the workflow was
 // dispatched from, and a runner's checkout of the first with the two zips the build jobs handed
@@ -32,7 +34,6 @@ const sandbox = ({ gone = false } = {}) => {
     // GitHub gives any commit it still has to who asks for it by its id.
     git(box.origin, "config", "uploadpack.allowAnySHA1InWant", "true");
     git(box.root, "init", "-q", "-b", "develop", seed);
-    configure(seed);
     git(seed, "remote", "add", "origin", box.origin);
     writeFileSync(join(seed, ".gitignore"), "dist/\n");
     git(seed, "add", "-A");
@@ -50,7 +51,6 @@ const sandbox = ({ gone = false } = {}) => {
     // What actions/checkout leaves with fetch-depth 0: every branch and tag, on the commit asked for.
     box.work = join(box.root, "work");
     git(box.root, "init", "-q", box.work);
-    configure(box.work);
     git(box.work, "remote", "add", "origin", box.origin);
     git(box.work, "fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*", "+refs/tags/*:refs/tags/*");
     git(box.work, "checkout", "-q", "--detach", box.sha);
