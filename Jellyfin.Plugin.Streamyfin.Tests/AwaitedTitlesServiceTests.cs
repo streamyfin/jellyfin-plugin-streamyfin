@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
@@ -95,6 +96,39 @@ public class AwaitedTitlesServiceTests
     }
 
     /// <summary>
+    /// The start asks the library twice, however many shows have no id: a library identified by
+    /// AniDB alone has them all in that case, and the server waits for the answers.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task TheStartDoesNotAskAboutEachShow()
+    {
+        var asked = 0;
+        var show = new Series { Id = Guid.NewGuid() };
+        var announcer = await Started(() => [], () => [show.Id, .. Enumerable.Range(0, 50).Select(_ => Guid.NewGuid())], asked: () => asked++);
+
+        Assert.Equal(2, asked);
+
+        // An episode's own update says that its show has one.
+        var episode = new Episode { Id = Guid.NewGuid(), SeriesId = show.Id };
+        Assert.Same(show, MediaNotificationTests.WithLibrary([show], () => announcer.SettledBy(episode, DateTime.UtcNow)));
+        Assert.Equal(2, asked);
+    }
+
+    /// <summary>
+    /// Shows that cannot be read leave the movies watched.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task ShowsThatCannotBeReadLeaveTheMoviesWatched()
+    {
+        var movie = new Movie { Id = Guid.NewGuid() };
+        var announcer = await Started(() => [movie.Id], () => throw new InvalidOperationException("no shows"));
+
+        Assert.Same(movie, announcer.SettledBy(movie, DateTime.UtcNow));
+    }
+
+    /// <summary>
     /// A library that cannot be read does not keep the server from starting.
     /// </summary>
     /// <returns>A task.</returns>
@@ -107,11 +141,11 @@ public class AwaitedTitlesServiceTests
     }
 
     // The announcer of a service just started on a library, which answers which titles have no id.
-    private static async Task<AwaitedTitleAnnouncer> Started(Func<Guid[]> movies, Func<Guid[]>? shows = null, Guid withEpisode = default)
+    private static async Task<AwaitedTitleAnnouncer> Started(Func<Guid[]> movies, Func<Guid[]>? shows = null, Guid withEpisode = default, Action? asked = null)
     {
         var library = DispatchProxy.Create<ILibraryManager, UnidentifiedStub>();
         var stub = (UnidentifiedStub)(object)library;
-        (stub.Movies, stub.Shows, stub.WithEpisode) = (movies, shows ?? (() => []), withEpisode);
+        (stub.Movies, stub.Shows, stub.WithEpisode, stub.Asked) = (movies, shows ?? (() => []), withEpisode, asked);
         var announcer = new AwaitedTitleAnnouncer(library, null!, null!, new LocalizationHelper(null, null), NullLogger<AwaitedTitleAnnouncer>.Instance);
         await new AwaitedTitlesService(library, announcer).StartAsync(CancellationToken.None);
         return announcer;
@@ -132,14 +166,25 @@ public class AwaitedTitlesServiceTests
         /// <summary>Gets or sets the show that has an episode.</summary>
         public Guid WithEpisode { get; set; }
 
+        /// <summary>Gets or sets what to do each time the library is asked.</summary>
+        public Action? Asked { get; set; }
+
         /// <inheritdoc />
-        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args) =>
-            targetMethod?.Name != nameof(ILibraryManager.GetItemIds) ? null : args switch
+        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
+        {
+            if (targetMethod?.Name != nameof(ILibraryManager.GetItemIds))
+            {
+                return null;
+            }
+
+            Asked?.Invoke();
+            return args switch
             {
                 [InternalItemsQuery { HasTmdbId: false, HasTvdbId: false, IncludeItemTypes: [BaseItemKind.Movie] }] => Movies(),
                 [InternalItemsQuery { HasTmdbId: false, HasTvdbId: false, IncludeItemTypes: [BaseItemKind.Series] }] => Shows(),
                 [InternalItemsQuery { IsVirtualItem: false, AncestorIds: [var show], IncludeItemTypes: [BaseItemKind.Episode] }] when show == WithEpisode => [Guid.NewGuid()],
                 _ => Array.Empty<Guid>()
             };
+        }
     }
 }
