@@ -239,6 +239,13 @@ the app reads its settings, `byTarget` and `known` read as empty, and the device
 once it is unlocked. No default, so nothing changes until an administrator locks one. The form
 offers no control for the object: it is written on the Yaml tab, as `byKind.cast`.
 
+**The Cast receiver, streamyfin#2646.** `castReceiverChannel` is the Streamyfin receiver a cast
+launches, `stable` or `beta`, which gets every change first. It is a string offered from a list, as
+`hiddenHomeHeroSections` is, so an administrator's YAML still loads the day the app adds a channel,
+and the generator reads the list from `CHANNEL_LABEL_KEYS` in the app's `CastReceiverSettings.tsx`.
+It has no default: left empty, each device follows the receiver its app version names. Locked, the
+app greys its own row and launches the administrator's channel.
+
 ## The manifest, and the test that reads it
 
 `Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json` lists what the app
