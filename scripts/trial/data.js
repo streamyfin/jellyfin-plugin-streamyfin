@@ -1,6 +1,7 @@
 // What the trial stores before an update, through the routes, and how it is read back and compared
 // after. Only what was written is compared: a setting taken out of the app must not fail an update.
 
+const crypto = require('crypto');
 const path = require('path');
 const server = require('./server');
 
@@ -131,7 +132,65 @@ async function devices(tools, made) {
     }));
 }
 
+// 0.68.1.0's own YAML with one setting changed, since that version takes the whole document.
+function lockOld(yaml) {
+    const lines = yaml.split('\n');
+    const start = lines.findIndex((line) => /^\s*forwardSkipTime:\s*$/.test(line));
+    const depth = (line) => /^\s*/.exec(line)[0].length;
+    const changed = new Set();
+    for (let i = start + 1; start >= 0 && i < lines.length && depth(lines[i]) > depth(lines[start]); i++) {
+        lines[i] = lines[i].replace(/^(\s*)(locked|value):.*$/, (_, indent, name) => {
+            changed.add(name);
+            return `${indent}${name}: ${name === 'locked' ? 'true' : '45'}`;
+        });
+    }
+    if (changed.size !== 2) {
+        throw new Error("0.68.1.0's YAML has no forwardSkipTime block");
+    }
+
+    return lines.join('\n');
+}
+
+const OLD_DEVICE = { deviceId: '00000000-0000-4000-8000-0000000a5a5a', token: 'ExponentPushToken[trial-old]' };
+
+async function writeOld(tools, made, { admin, user }) {
+    const yaml = await send(tools, made, admin, 'GET', 'config/yaml');
+    await send(tools, made, admin, 'POST', 'config/yaml', { Value: lockOld(yaml.value ?? yaml.Value) });
+    await send(tools, made, user, 'POST', 'device', { ...OLD_DEVICE, userId: user.id, timestamp: 133000000000000000 });
+}
+
+async function readOld(tools, made, { admin, user }, route = 'config') {
+    const servedTo = async (who) => {
+        const served = await send(tools, made, who, 'GET', route);
+        return setting((served.settings ?? served).forwardSkipTime);
+    };
+
+    return { admin: await servedTo(admin), user: await servedTo(user) };
+}
+
+// Jellyfin writes an id without its dashes, the database with them.
+const bare = (id) => id.toLowerCase().replaceAll('-', '');
+
+const holdsOldDevice = (held, { user }) => held.some((one) =>
+    one.deviceId === OLD_DEVICE.deviceId && one.token === OLD_DEVICE.token && bare(one.userId) === bare(user.id));
+
+// 0.68.1.0's two files, which its replacement reads and has to leave alone, so that going back is
+// possible. The -wal and -shm it leaves beside the old database are not in it.
+async function fingerprints(tools, made) {
+    const of = async (file) => {
+        const bytes = await server.takeOut(tools, made, file);
+        return bytes && crypto.createHash('sha256').update(bytes).digest('hex');
+    };
+
+    return {
+        xml: await of('/config/plugins/configurations/Jellyfin.Plugin.Streamyfin.xml'),
+        database: await of('/config/data/streamyfin_plugin.db'),
+    };
+}
+
 const missing = (before, after) => before.filter((one) =>
     !after.some((other) => other.deviceId === one.deviceId && other.token === one.token && other.userId === one.userId));
 
-module.exports = { write, read, notStored, differences, devices, missing };
+module.exports = {
+    write, read, notStored, differences, devices, missing, lockOld, writeOld, readOld, holdsOldDevice, fingerprints,
+};

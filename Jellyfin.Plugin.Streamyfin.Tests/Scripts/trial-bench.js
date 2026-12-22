@@ -23,6 +23,7 @@ export const build = () => {
     return made;
 };
 
+export const sha256 = (text) => createHash("sha256").update(text).digest("hex");
 export const md5 = (text) => createHash("md5").update(text).digest("hex");
 
 export const clean = () => {
@@ -45,9 +46,10 @@ const shaped = (table, request) => Object.keys(table)
  * answers: "METHOD /path" to [status, json], or to a function of { who, body, path } that gives one.
  * A path can leave a part open, as {id}. A path with no answer refuses the connection. A string is sent as it is, anything else as JSON.
  * ports: what `docker port` prints, one for each start.
+ * files: what `docker cp` finds in the server, by path; any other path under /config is not there.
  * outputs: the start of a command line to { code, stdout, stderr }, or to a function of its arguments.
  */
-export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {} } = {}) => {
+export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {}, files } = {}) => {
     let clock = 0;
     let made = 0;
     let starts = 0;
@@ -57,6 +59,14 @@ export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {} 
         "docker create": () => ({ stdout: `container-${++made}\n` }),
         "docker start": () => {
             starts++;
+            return {};
+        },
+        "docker cp": ([, from, to]) => {
+            const path = from.split(":")[1];
+            if (files === undefined || path === undefined) return {};
+            const held = typeof files === "function" ? files(path) : files[path];
+            if (held === undefined) return { code: 1, stderr: `Could not find the file ${path}` };
+            writeFileSync(to, held);
             return {};
         },
         "docker port": () => ({ stdout: `${ports[Math.min(starts, ports.length) - 1]}\n` }),
@@ -192,8 +202,10 @@ export const SEEN = {
     awaited: [{ mediaType: "movie", tmdbId: 603, title: "The Matrix", year: 1999 }],
 };
 
-/** A server that takes every write. */
+/** A server that takes every write, by the routes of today and by those 0.68.1.0 had. */
 export const storing = (overrides = {}) => ({
+    "POST /streamyfin/config/yaml": [200, { Error: false }],
+    "POST /streamyfin/device": [200, {}],
     "POST /streamyfin/v1/config/yaml": [200, { error: false, message: "" }],
     "POST /streamyfin/v1/groups": [200, { id: "G" }],
     "PUT /streamyfin/v1/users/{userId}/settings": [204],
@@ -211,7 +223,7 @@ const NAMED = { ta: "admin", tu: "user", tl: "limited", "admin-token": "admin", 
 export const served = ({ wrapped = false, seen = () => SEEN } = {}) => ({
     "GET /streamyfin/v1/config/resolved": ({ who }) => {
         // A setting nobody locked may come without `locked`.
-        const settings = Object.fromEntries(Object.entries(seen().resolved[NAMED[who]])
+        const settings = Object.fromEntries(Object.entries(seen().resolved[NAMED[who] ?? "admin"])
             .map(([name, { value, locked }]) => [name, locked ? { value, locked } : { value }]));
         return [200, wrapped ? { settings: { ...others, ...settings } } : { ...others, ...settings }];
     },
@@ -234,6 +246,13 @@ const release = (version, target, targetAbi) => ({
 });
 const CATALOGUE = [release("0.71.0.0", "jf12", "12.0.0.0"), release("0.71.0.0", "jf11", "10.11.9.0"), release("0.68.1.0", "", "10.11.11.0")];
 
+// What a server that stores and serves answers, to those the table says it answers at all.
+const allowed = (table, answers) => Object.fromEntries(Object.entries(answers).map(([route, answer]) => [route, (asked) => {
+    const told = table[route]?.(asked);
+    if (told && told[0] >= 300) return told;
+    return typeof answer === "function" ? answer(asked) : answer;
+}]));
+
 const changed = (seen, changes = {}) => {
     const copy = structuredClone(seen);
     for (const [path, value] of Object.entries(changes)) {
@@ -250,8 +269,10 @@ const changed = (seen, changes = {}) => {
  * before, after: what it serves otherwise than SEEN, by path, up to the first stop and from then on.
  * devicesAfter: the devices it holds from then on. stateAfter: the plugin's status from then on.
  */
-export const keeping = ({ before = {}, after = {}, devicesAfter, stateAfter = "Active" } = {}) => {
-    const HELD = [{ DeviceId: "00000000-0000-4000-8000-00000000DA7A", Token: "ExponentPushToken[trial-data]", UserId: "alex-id" }];
+export const keeping = ({
+    before = {}, after = {}, devicesAfter, stateAfter = "Active",
+    held = [{ DeviceId: "00000000-0000-4000-8000-00000000DA7A", Token: "ExponentPushToken[trial-data]", UserId: "alex-id" }],
+} = {}) => {
     let version = null;
     let restarted = false;
     let reads = 0;
@@ -259,12 +280,13 @@ export const keeping = ({ before = {}, after = {}, devicesAfter, stateAfter = "A
         restarted = false;
         reads = 0;
     };
+    const table = plugin();
     const answers = {
         ...jellyfin(),
+        ...table,
         "GET /streamyfin/jellyfin-plugin-streamyfin/main/manifest.json": [200, [{ name: "Streamyfin", versions: CATALOGUE }]],
         ...Object.fromEntries(CATALOGUE.map((one) => [`GET ${new URL(one.sourceUrl).pathname}`, [200, `zip of ${one.version} ${/-(jf1\d)\.zip$/.exec(one.sourceUrl)?.[1] ?? ""}`]])),
-        ...storing(),
-        ...served({ seen: () => changed(SEEN, restarted ? { ...before, ...after } : before) }),
+        ...allowed(table, { ...storing(), ...served({ seen: () => changed(SEEN, restarted ? { ...before, ...after } : before) }) }),
         "GET /Plugins": () => [200, [{ Name: "Streamyfin", Version: version, Status: restarted ? stateAfter : "Active" }]],
     };
     const outputs = {
@@ -280,7 +302,45 @@ export const keeping = ({ before = {}, after = {}, devicesAfter, stateAfter = "A
             if (from.endsWith("/plugins")) version = readdirSync(from)[0].replace("Streamyfin_", "");
             return {};
         },
-        "sqlite3 -readonly": () => ({ stdout: JSON.stringify(reads++ === 0 ? HELD : devicesAfter ?? HELD) }),
+        "sqlite3 -readonly": () => ({ stdout: JSON.stringify(reads++ === 0 ? held : devicesAfter ?? held) }),
     };
     return { answers, outputs };
+};
+
+const OLD_XML = "/config/plugins/configurations/Jellyfin.Plugin.Streamyfin.xml";
+const OLD_DATABASE = "/config/data/streamyfin_plugin.db";
+export const OLD = "settings:\n  forwardSkipTime:\n    locked: false\n    value: 30\n  rewindSkipTime:\n    locked: false\n    value: 10\n";
+
+/**
+ * The same, with 0.68.1.0 in it first and the routes that version had.
+ * xmlAfter, oldDatabaseAfter: what its two files hold once it has been replaced. devicesAfter: the
+ * devices in the new database. after: what a route serves someone then, by route and by who.
+ */
+export const keepingOld = ({ xmlAfter = "<xml/>", oldDatabaseAfter = "old", devicesAfter, after = {} } = {}) => {
+    const locked = { value: 45, locked: true };
+    const held = [{ DeviceId: "00000000-0000-4000-8000-0000000A5A5A", Token: "ExponentPushToken[trial-old]", UserId: "alex-id" }];
+    let replaced = false;
+    const given = keeping();
+    const config = (route) => ({ who }) => [200, { settings: { ...others, forwardSkipTime: (replaced && after[route]?.[NAMED[who]]) || locked } }];
+    const place = given.outputs["docker cp"];
+
+    return {
+        answers: {
+            ...given.answers,
+            "GET /streamyfin/config/yaml": [200, { Value: OLD }],
+            "GET /streamyfin/config": config("config"),
+            "GET /streamyfin/v1/config": config("v1/config"),
+        },
+        outputs: {
+            ...given.outputs,
+            "docker cp": (args) => {
+                const [, from, to] = args;
+                if (from.endsWith("/plugins")) replaced = !readdirSync(from)[0].endsWith("_0.68.1.0");
+                if (from.endsWith(OLD_XML)) writeFileSync(to, replaced ? xmlAfter : "<xml/>");
+                if (from.endsWith(OLD_DATABASE)) writeFileSync(to, replaced ? oldDatabaseAfter : "old");
+                return place(args);
+            },
+            "sqlite3 -readonly": () => ({ stdout: JSON.stringify(devicesAfter ?? held) }),
+        },
+    };
 };

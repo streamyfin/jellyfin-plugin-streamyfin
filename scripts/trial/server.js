@@ -38,7 +38,7 @@ async function container(tools, image, config, cache) {
     return { id, image, config, cache, base: null };
 }
 
-async function create(tools, image) {
+async function pull(tools, image) {
     const there = await tools.run('docker', ['image', 'inspect', image]);
     if (there.code !== 0) {
         const pulled = await tools.run('docker', ['pull', image], 600000);
@@ -46,11 +46,24 @@ async function create(tools, image) {
             throw new Error(`could not pull ${image}: ${pulled.stderr.trim()}`);
         }
     }
+}
 
+async function create(tools, image) {
+    await pull(tools, image);
     const config = await docker(tools, ['volume', 'create']);
     const cache = await docker(tools, ['volume', 'create']);
 
     return container(tools, image, config, cache);
+}
+
+// The same server under another Jellyfin, as when its image is updated: the data stays, the
+// container goes.
+async function onVolumesOf(tools, server, image) {
+    await pull(tools, image);
+    const moved = await container(tools, image, server.config, server.cache);
+    await docker(tools, ['rm', '-f', server.id]);
+
+    return moved;
 }
 
 // Jellyfin answers its routes one after the other while it starts, so what is waited for is
@@ -98,6 +111,14 @@ async function logs(tools, server, since) {
     }
 
     return stdout + stderr;
+}
+
+// A file of the server, which has to be stopped, or null when it has none there.
+async function takeOut(tools, server, file) {
+    const copy = path.join(tools.temp(), path.basename(file));
+    const { code } = await tools.run('docker', ['cp', `${server.id}:${file}`, copy]);
+
+    return code === 0 ? fs.readFileSync(copy) : null;
 }
 
 async function putPlugin(tools, server, { folder, version, abi }) {
@@ -256,5 +277,5 @@ async function jellyfinVersion(tools, server) {
 }
 
 module.exports = {
-    create, boot, stop, remove, logs, putPlugin, waitFor, call, need, firstSetUp, people, afterRestart, pluginState, jellyfinVersion,
+    create, onVolumesOf, boot, stop, remove, logs, takeOut, putPlugin, waitFor, call, need, firstSetUp, people, afterRestart, pluginState, jellyfinVersion,
 };

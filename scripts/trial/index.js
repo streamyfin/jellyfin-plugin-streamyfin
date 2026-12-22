@@ -249,11 +249,100 @@ async function update(tools, { image, target, plugin, version, logs }) {
     });
 }
 
+// The last version before the rewrite, which kept its settings in an XML file and its devices in
+// another database. Both are taken over, and both are left as they were.
+async function fromOld(tools, { image, plugin, version, logs }) {
+    return onServer(tools, { name: `update-from-0.68.1.0-on-${image}`, logs }, async (held, problems) => {
+        const entry = catalog.named(await catalog.versions(tools), '0.68.1.0');
+        tools.say(`== update from ${entry.version} on ${image} with jf11`);
+
+        const people = await startFrom(tools, held, image, entry);
+        await data.writeOld(tools, held.server, people);
+        const before = await data.readOld(tools, held.server, people);
+        if (Object.values(before).some(({ value, locked }) => value !== 45 || !locked)) {
+            throw new Error(`0.68.1.0 did not store what was written: ${JSON.stringify(before)}`);
+        }
+        await server.stop(tools, held.server);
+        const files = await data.fingerprints(tools, held.server);
+        if (!files.xml || !files.database) {
+            throw new Error(`0.68.1.0 left no ${files.xml ? 'database' : 'XML'} to compare`);
+        }
+
+        if (!await replaceWith(tools, held, { plugin, version, target: 'jf11' }, people.admin, problems)) {
+            return;
+        }
+        const found = [];
+        for (const route of ['config', 'v1/config']) {
+            const after = await data.readOld(tools, held.server, people, route);
+            for (const who of Object.keys(before)) {
+                const [one, other] = [before[who], after[who]].map((setting) => JSON.stringify(setting));
+                if (one !== other) {
+                    found.push(`data: forwardSkipTime for ${who} by ${route}: ${one} before, ${other} after`);
+                }
+            }
+        }
+
+        await server.stop(tools, held.server);
+        const left = await data.fingerprints(tools, held.server);
+        if (left.xml !== files.xml) {
+            found.push('the old XML changed');
+        }
+        if (left.database !== files.database) {
+            found.push('the old database changed');
+        }
+        if (!data.holdsOldDevice(await data.devices(tools, held.server), people)) {
+            found.push('devices: the one 0.68.1.0 held is not in the new database');
+        }
+        if (found.length === 0) {
+            tools.say('kept: the setting and the device were taken over, and the old files are as they were');
+        }
+        problems.push(...found);
+    });
+}
+
+// A server that moves from 10.11 to 12 keeps the jf11 build until the next release.
+async function moves(tools, { image11, image12, plugin, version, logs }) {
+    return onServer(tools, { name: `move-from-${image11}-to-${image12}`, logs }, async (held, problems) => {
+        const title = `Jellyfin moves from ${image11} to ${image12} with jf11`;
+        tools.say(`== ${title}`);
+
+        held.server = await server.create(tools, image11);
+        await server.putPlugin(tools, held.server, { folder: plugin, version, abi: await abiOf(tools, 'jf11') });
+        await server.boot(tools, held.server);
+        const people = await server.people(tools, held.server, await server.firstSetUp(tools, held.server));
+        if (!await checkState(tools, held.server, people.admin, version, problems)) {
+            return;
+        }
+        const before = await writeAndRead(tools, held.server, people, `the build on ${image11}`);
+        await server.stop(tools, held.server);
+        const devices = await data.devices(tools, held.server);
+
+        // Jellyfin 12 rewrites its own database the first time it starts on 10.11's.
+        const limit = 300000;
+        held.server = await server.onVolumesOf(tools, held.server, image12);
+        const started = tools.now();
+        await server.boot(tools, held.server, limit);
+        await server.afterRestart(tools, held.server, people.admin, limit);
+        tools.say(`moved in ${seconds(tools, started)} s`);
+        if (!await checkState(tools, held.server, people.admin, version, problems)) {
+            return;
+        }
+
+        // Compared before the table is played: the table changes what it is compared to.
+        const differing = data.differences(before, await data.read(tools, held.server, people), KNOWN_DIFFERENCES);
+        await playTable(tools, held.server, people, title, problems);
+        await server.stop(tools, held.server);
+        sayKept(tools, differing, devices, data.missing(devices, await data.devices(tools, held.server)), problems);
+    });
+}
+
 // Every scenario runs, whatever the one before said.
 async function long(tools, { image11, image12, jf11, jf12, version, logs }) {
     const results = [
         await update(tools, { image: image11, target: 'jf11', plugin: jf11, version, logs }),
         await update(tools, { image: image12, target: 'jf12', plugin: jf12, version, logs }),
+        await fromOld(tools, { image: image11, plugin: jf11, version, logs }),
+        await moves(tools, { image11, image12, plugin: jf11, version, logs }),
     ];
 
     return { ok: results.every(({ ok }) => ok), problems: results.flatMap(({ problems }) => problems) };
@@ -355,7 +444,7 @@ function realTools() {
     };
 }
 
-module.exports = { short, update, long, firstReads, abiOf, versionOf, main };
+module.exports = { short, update, fromOld, moves, long, firstReads, abiOf, versionOf, main };
 
 if (require.main === module) {
     main(process.argv.slice(2), realTools()).then(

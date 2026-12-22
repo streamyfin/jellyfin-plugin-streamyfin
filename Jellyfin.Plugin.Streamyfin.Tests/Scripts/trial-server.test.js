@@ -113,3 +113,23 @@ test("the six callers are made, the disabled one signed in before it is disabled
     expect(all.key).toEqual({ name: "key", token: "key-token" });
     expect(tools.hidden).toEqual(expect.arrayContaining(["alex-token", "kid-token", "dana-token", "key-token"]));
 });
+
+test("another image takes over the same two volumes, and the container before it goes", async () => {
+    const tools = bench();
+    const made = await server.create(tools, "jellyfin/jellyfin:10.11");
+    const moved = await server.onVolumesOf(tools, made, "jellyfin/jellyfin:12");
+    const created = tools.ran.filter(([, verb]) => verb === "create").at(-1);
+
+    expect([moved.config, moved.cache]).toEqual([made.config, made.cache]);
+    expect(moved.id).not.toBe(made.id);
+    expect(created.at(-1)).toBe("jellyfin/jellyfin:12");
+    expect(tools.ran.some(([, verb, flag, id]) => verb === "rm" && flag === "-f" && id === made.id)).toBe(true);
+    expect(tools.ran.some(([, verb, action]) => verb === "volume" && action === "rm")).toBe(false);
+    expect(tools.ran.filter(([, verb, from]) => verb === "cp" && from.endsWith("/media"))).toHaveLength(2);
+});
+
+test("a file that is not in the server comes out as nothing, not as an error", async () => {
+    const tools = bench({ outputs: { "docker cp": { code: 1, stderr: "Could not find the file" } } });
+
+    expect(await server.takeOut(tools, { id: "c1" }, "/config/data/streamyfin_plugin.db")).toBeNull();
+});

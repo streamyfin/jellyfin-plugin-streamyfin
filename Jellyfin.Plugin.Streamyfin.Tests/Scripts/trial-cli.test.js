@@ -4,8 +4,8 @@
 import { afterAll, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { long, main, short, update } from "../../scripts/trial";
-import { bench, build, clean, folder, jellyfin, keeping, SAMPLE } from "./trial-bench";
+import { fromOld, long, main, moves, short, update } from "../../scripts/trial";
+import { bench, build, clean, folder, jellyfin, keeping, keepingOld, SAMPLE } from "./trial-bench";
 
 afterAll(clean);
 
@@ -163,5 +163,45 @@ test("the long trial runs every scenario, whatever the one before said", async (
     expect(tools.said.filter((line) => line.startsWith("== update from"))).toEqual([
         "== update from 0.71.0.0 on jellyfin/jellyfin:10.11 with jf11",
         "== update from 0.71.0.0 on jellyfin/jellyfin:12 with jf12",
+        "== update from 0.68.1.0 on jellyfin/jellyfin:10.11 with jf11",
+    ]);
+    expect(tools.said).toContain("== Jellyfin moves from jellyfin/jellyfin:10.11 to jellyfin/jellyfin:12 with jf11");
+});
+
+test.each([
+    [{ xmlAfter: "<changed/>" }, "the old XML changed"],
+    [{ oldDatabaseAfter: "changed" }, "the old database changed"],
+    [{ devicesAfter: [] }, "devices: the one 0.68.1.0 held is not in the new database"],
+    [{ after: { "v1/config": { user: { value: 30, locked: false } } } }, 'data: forwardSkipTime for user by v1/config: {"value":45,"locked":true} before, {"value":30,"locked":false} after'],
+])("from 0.68.1.0, %j fails it", async (broken, problem) => {
+    const tools = bench(keepingOld(broken));
+
+    expect((await fromOld(tools, { image: "jellyfin/jellyfin:10.11", plugin: build(), version: "0.72.0.0", logs: folder("logs-") })).problems).toEqual([problem]);
+});
+
+test("when Jellyfin moves, the table is played again on the 12 that took over the data", async () => {
+    const tools = bench(keeping());
+    const result = await moves(tools, { image11: "jellyfin/jellyfin:10.11", image12: "jellyfin/jellyfin:12", plugin: build(), version: "0.72.0.0", logs: folder("logs-") });
+
+    expect(result).toEqual({ ok: true, problems: [] });
+    expect(tools.said).toContain("== Jellyfin moves from jellyfin/jellyfin:10.11 to jellyfin/jellyfin:12 with jf11");
+    expect(tools.said).toContain("routes: 58 rows, none differs");
+});
+
+test("a plugin Jellyfin 12 will not run after the move fails it", async () => {
+    const tools = bench(keeping({ stateAfter: "Malfunctioned" }));
+
+    expect((await moves(tools, { image11: "jellyfin/jellyfin:10.11", image12: "jellyfin/jellyfin:12", plugin: build(), version: "0.72.0.0", logs: folder("logs-") })).problems).toContain("Streamyfin is Malfunctioned, not Active");
+});
+
+test("the long trial is four scenarios, in this order", async () => {
+    const tools = bench(keeping());
+    await long(tools, { image11: "jellyfin/jellyfin:10.11", image12: "jellyfin/jellyfin:12", jf11: build(), jf12: build(), version: "0.72.0.0", logs: folder("logs-") });
+
+    expect(tools.said.filter((line) => line.startsWith("== "))).toEqual([
+        "== update from 0.71.0.0 on jellyfin/jellyfin:10.11 with jf11",
+        "== update from 0.71.0.0 on jellyfin/jellyfin:12 with jf12",
+        "== update from 0.68.1.0 on jellyfin/jellyfin:10.11 with jf11",
+        "== Jellyfin moves from jellyfin/jellyfin:10.11 to jellyfin/jellyfin:12 with jf11",
     ]);
 });

@@ -1,8 +1,8 @@
 // What the trial stores before an update, and how it is read back and compared after.
 
 import { afterAll, expect, test } from "bun:test";
-import { devices, differences, missing, read, write } from "../../scripts/trial/data";
-import { bench, clean, SEEN, served, storing } from "./trial-bench";
+import { devices, differences, fingerprints, lockOld, missing, read, write, writeOld } from "../../scripts/trial/data";
+import { bench, clean, SEEN, served, sha256, storing } from "./trial-bench";
 
 afterAll(clean);
 
@@ -82,4 +82,31 @@ test("the devices are read from a copy of the database, journal included, not fr
     expect(read.slice(1, 3)).toEqual(["-readonly", "-json"]);
     expect(read.at(-1)).toBe("SELECT DeviceId, Token, UserId FROM DeviceTokens ORDER BY DeviceId");
     expect(found).toEqual([{ deviceId: "00000000-0000-4000-8000-00000000da7a", token: "ExponentPushToken[trial-data]", userId: "u" }]);
+});
+
+const OLD = "settings:\n  forwardSkipTime:\n    locked: false\n    value: 30\n  rewindSkipTime:\n    locked: false\n    value: 10\n";
+
+test("0.68.1.0's YAML gets the one setting changed and nothing else", () => {
+    expect(lockOld(OLD)).toBe("settings:\n  forwardSkipTime:\n    locked: true\n    value: 45\n  rewindSkipTime:\n    locked: false\n    value: 10\n");
+});
+
+test("a YAML without that setting stops the trial rather than writing nothing", () => {
+    expect(() => lockOld("settings: {}\n")).toThrow("0.68.1.0's YAML has no forwardSkipTime block");
+});
+
+test("0.68.1.0 is written to through the routes it had", async () => {
+    const tools = bench({ answers: storing({ "GET /streamyfin/config/yaml": [200, { Value: OLD }] }) });
+    await writeOld(tools, SERVER, PEOPLE);
+
+    expect(tools.asked.map(({ who, method, path }) => [who, `${method} ${path}`])).toEqual([
+        ["ta", "GET /streamyfin/config/yaml"], ["ta", "POST /streamyfin/config/yaml"], ["tu", "POST /streamyfin/device"],
+    ]);
+    expect(tools.asked[1].body).toEqual({ Value: lockOld(OLD) });
+    expect(tools.asked[2].body).toEqual({ deviceId: "00000000-0000-4000-8000-0000000a5a5a", token: "ExponentPushToken[trial-old]", userId: "U", timestamp: 133000000000000000 });
+});
+
+test("the old file and the old database are told apart by their bytes, a missing one by nothing", async () => {
+    const tools = bench({ files: { "/config/plugins/configurations/Jellyfin.Plugin.Streamyfin.xml": "<xml/>" } });
+
+    expect(await fingerprints(tools, { id: "c1" })).toEqual({ xml: sha256("<xml/>"), database: null });
 });
