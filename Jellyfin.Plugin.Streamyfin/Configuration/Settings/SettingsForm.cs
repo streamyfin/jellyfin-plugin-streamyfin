@@ -227,7 +227,7 @@ public static class SettingsForm
         // A shape made only of switches and choices, a library's display options, is
         // drawn as those. One with fields of its own, the home layout, gets a control
         // written for it rather than a generic one that would describe it badly.
-        if (underlying.IsClass && Offered(underlying).Any() && Offered(underlying).All(IsSimplePart))
+        if (underlying.IsClass && SwitchesAndChoices(underlying) is not null)
         {
             return SettingsControl.Fields;
         }
@@ -242,26 +242,48 @@ public static class SettingsForm
             .Where(p => p.CanRead && p.CanWrite)
             .Where(p => p.GetCustomAttribute<System.ComponentModel.BrowsableAttribute>()?.Browsable != false);
 
-    private static bool IsSimplePart(PropertyInfo property) =>
-        property.PropertyType == typeof(bool) || property.PropertyType.IsEnum;
+    // The switches and choices a shape is made of, those of a shape inside it included, each by
+    // its path: byKind.cast. Null when it holds nothing, or anything else.
+    private static List<(string Path, PropertyInfo Property)>? SwitchesAndChoices(Type type)
+    {
+        var found = new List<(string Path, PropertyInfo Property)>();
+        foreach (var property in Offered(type))
+        {
+            if (property.PropertyType == typeof(bool) || EnumTypeOf(property.PropertyType) is not null)
+            {
+                found.Add((property.Name, property));
+            }
+            else if (property.PropertyType.IsClass && SwitchesAndChoices(property.PropertyType) is { } inside)
+            {
+                found.AddRange(inside.Select(part => ($"{property.Name}.{part.Path}", part.Property)));
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+        return found.Count > 0 ? found : null;
+    }
 
     // One switch or one dropdown per member, labelled by its Display name.
     private static List<SettingsFormField> PartsOf(Type type) =>
-        Offered(type)
-            .Select(property => new SettingsFormField(
-                Key: property.Name,
+        SwitchesAndChoices(type)!
+            .Select(part => (part.Path, part.Property, Enum: EnumTypeOf(part.Property.PropertyType)))
+            .Select(part => new SettingsFormField(
+                Key: part.Path,
                 Category: null,
                 Group: null,
-                Title: property.GetCustomAttribute<DisplayAttribute>()?.Name ?? Humanize(property.Name),
+                Title: part.Property.GetCustomAttribute<DisplayAttribute>()?.Name ?? Humanize(part.Property.Name),
                 Description: null,
-                Control: property.PropertyType == typeof(bool) ? SettingsControl.Toggle : SettingsControl.Select,
+                Control: part.Enum is null ? SettingsControl.Toggle : SettingsControl.Select,
                 Lockable: false,
                 Minimum: null,
                 Maximum: null,
                 Step: null,
-                Options: property.PropertyType.IsEnum ? Choices(property.PropertyType, false) : _noOptions,
+                Options: part.Enum is null ? _noOptions : Choices(part.Enum, false),
                 // "imageStyle=cover": a part that matters only while another holds a value.
-                DependsOn: property.GetCustomAttribute<DependsOnAttribute>() is { } depends
+                DependsOn: part.Property.GetCustomAttribute<DependsOnAttribute>() is { } depends
                     ? depends.Value is null ? depends.Key : $"{depends.Key}={depends.Value}"
                     : null,
                 Integer: false,

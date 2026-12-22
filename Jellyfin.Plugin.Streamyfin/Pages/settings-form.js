@@ -150,12 +150,21 @@ const describe = (text) => {
     return p;
 };
 
+// A part's key is its path in the value: byKind.cast is the cast of its byKind.
+const partOf = (value, key) => key.split(".").reduce((at, name) => at?.[name], value);
+const withPart = (value, key, part) => {
+    const [name, ...rest] = key.split(".");
+    return { ...value, [name]: rest.length ? withPart(value?.[name], rest.join("."), part) : part };
+};
+
 const typeDefault = (field) => {
     switch (field.control) {
         case "Toggle": return false;
         case "Text": case "Secret": return "";
         case "List": return [];
-        case "Fields": return {};
+        // What the parts show before anybody touches them.
+        case "Fields": return (field.parts ?? []).reduce((value, part) =>
+            withPart(value, part.key, part.control === "Toggle" ? false : part.options?.[0]?.value ?? null), {});
         default: return null;
     }
 };
@@ -374,7 +383,7 @@ const ensureOption = (select, wanted) => {
 
 const writeParts = (control, value) => {
     for (const input of control.querySelectorAll("[data-part]")) {
-        const part = value?.[input.dataset.part];
+        const part = partOf(value, input.dataset.part);
         if (input.type === "checkbox") {
             input.checked = part === true;
             continue;
@@ -499,11 +508,9 @@ const readControl = (row, cultures) => {
             // From the default, then what is stored, so a part the value left out is
             // written as the server would read it, and a member the form does not offer,
             // the library's card style, keeps its value.
-            const value = { ...(row.fallback ?? {}), ...(row.value ?? {}) };
-            for (const input of control.querySelectorAll("[data-part]")) {
-                value[input.dataset.part] = input.type === "checkbox" ? input.checked : input.value;
-            }
-            return value;
+            return [...control.querySelectorAll("[data-part]")].reduce(
+                (value, input) => withPart(value, input.dataset.part, input.type === "checkbox" ? input.checked : input.value),
+                { ...(row.fallback ?? {}), ...(row.value ?? {}) });
         }
         case "Language": {
             const culture = (cultures ?? []).find((c) => c.ThreeLetterISOLanguageName === control.value);
@@ -706,7 +713,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     const firstValue = (field) => {
         if (field.control === "Toggle") return false;
         // A shape starts from its default, so setting it writes a whole one.
-        if (field.control === "Fields") return structuredClone(defaultValue(field) ?? {});
+        if (field.control === "Fields") return structuredClone(defaultValue(field) ?? typeDefault(field));
         return typeDefault(field) === undefined ? null : typeDefault(field);
     };
 
@@ -729,7 +736,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
                 ? value.map((one) => (field.options ?? []).find((o) => o.value === one)?.label ?? one).join(", ")
                 : "nothing";
             case "Fields": return (field.parts ?? []).map((part) => {
-                const one = value?.[part.key];
+                const one = partOf(value, part.key);
                 return part.control === "Toggle"
                     ? `${part.title} ${one ? "on" : "off"}`
                     : `${part.title} ${(part.options ?? []).find((o) => o.value === one)?.label ?? one}`;
@@ -857,10 +864,15 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             // The home layout has a tab of its own to edit it on; any other shape is written on the Yaml tab.
             const [tab, tabName] = field.key === "home" ? ["Home", "Home"] : ["Yaml", "Yaml Editor"];
             const foot = el("div", "sf-foot");
-            const note = el("span", "sf-note", `Edited on the ${tabName} tab. `);
-            const link = el("a", null, `Open the ${tabName} tab`);
-            link.href = `#/configurationpage?name=${tab}`;
-            note.appendChild(link);
+            // Those tabs edit the server's configuration: on a level the link led to changing everyone's.
+            const note = el("span", "sf-note", overridesOnly
+                ? `Set through the API. The ${tabName} tab edits the server's, not this one.`
+                : `Edited on the ${tabName} tab. `);
+            if (!overridesOnly) {
+                const link = el("a", null, `Open the ${tabName} tab`);
+                link.href = `#/configurationpage?name=${tab}`;
+                note.appendChild(link);
+            }
             foot.appendChild(note);
             row.el.appendChild(foot);
         } else if (field.control !== "Toggle") {

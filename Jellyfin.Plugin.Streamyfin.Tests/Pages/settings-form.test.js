@@ -264,12 +264,12 @@ describe("createForm", () => {
     });
 
     test("a composite setting with no tab of its own is sent to the Yaml tab", () => {
-        const quality = field("remotePlaybackQuality", "Composite", { group: "Quality", title: "Chromecast quality" });
-        const { mount } = mountForm({}, { fields: [quality] });
+        const block = field("someBlock", "Composite", { title: "Some block" });
+        const { mount } = mountForm({}, { fields: [block] });
 
-        const link = row(mount, "remotePlaybackQuality").querySelector(".sf-note a");
+        const link = row(mount, "someBlock").querySelector(".sf-note a");
         expect(link.getAttribute("href")).toBe("#/configurationpage?name=Yaml");
-        expect(row(mount, "remotePlaybackQuality").textContent).not.toContain("Home tab");
+        expect(row(mount, "someBlock").textContent).not.toContain("Home tab");
     });
 
     test("a composite setting with no stored value cannot be turned on here", () => {
@@ -997,6 +997,35 @@ describe("a setting made of switches and choices", () => {
     });
 });
 
+// The Chromecast quality is byKind.cast inside the setting, and was only editable on the Yaml tab,
+// which has no group (#327).
+describe("a choice inside a shape inside a setting", () => {
+    const QUALITY = field("remotePlaybackQuality", "Fields", {
+        title: "Chromecast quality",
+        parts: [field("byKind.cast", "Select", { title: "Chromecast", options: ["Auto", "Max", "8 Mb/s"].map((one) => ({ value: one, label: one })) })],
+    });
+    const part = (mount) => row(mount, "remotePlaybackQuality").querySelector("select[data-part]");
+
+    test("shows what is stored, and writes the choice where it was read", () => {
+        const { mount, form } = mountForm({ remotePlaybackQuality: { value: { byKind: { cast: "8 Mb/s" } }, locked: true } }, { fields: [QUALITY] });
+
+        expect(part(mount).value).toBe("8 Mb/s");
+        change(part(mount), (select) => { select.value = "Max"; });
+
+        expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: "Max" } }, locked: true });
+    });
+
+    test("a level can add it, and stores the choice it shows", () => {
+        const { mount, form } = mountForm({}, { fields: [QUALITY], defaults: {}, mode: "overrides" });
+
+        expect(form.candidates().map((one) => one.key)).toEqual(["remotePlaybackQuality"]);
+        form.set("remotePlaybackQuality", "locked");
+
+        expect(part(mount).value).toBe("Auto");
+        expect(form.toSettings().remotePlaybackQuality).toEqual({ value: { byKind: { cast: "Auto" } }, locked: true });
+    });
+});
+
 describe("themeFromBackground", () => {
     test("a dark dashboard background is dark, a light one is light", () => {
         expect(themeFromBackground("rgb(16, 16, 16)")).toBe("dark");
@@ -1051,6 +1080,15 @@ describe("overrides mode", () => {
         expect(form.overridden()).toEqual([]);
         expect(form.toSettings()).not.toHaveProperty("forwardSkipTime");
         expect(form.dirtyCount()).toBe(1);
+    });
+
+    // The Home tab edits the server's layout, so a link to it sent the administrator to change
+    // everyone's (#327).
+    test("a level's own home layout is not sent to the Home tab", () => {
+        const { mount } = mountLevel({ home: { value: { sections: [] }, locked: true } });
+
+        expect(row(mount, "home").querySelector(".sf-note a")).toBeNull();
+        expect(row(mount, "home").querySelector(".sf-note").textContent).toContain("not this one");
     });
 
     test("an override starts from what everyone gets, and says what that is", () => {
