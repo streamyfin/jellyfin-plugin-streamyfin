@@ -139,6 +139,28 @@ public class ToldMoviesTests
         Assert.False(_told.Knows(copy, _alex, _hour));
     }
 
+    /// <summary>
+    /// The id also finds a copy when an earlier file had it, gone since or announced too long ago.
+    /// </summary>
+    /// <param name="gone">Whether the earlier file is gone, rather than its window over.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AnIdFindsACopyPastAnEarlierFileThatNoLongerCounts(bool gone)
+    {
+        _told.Add(Film("/movies/earlier.mkv", tmdb: 19), [_alex], _hour);
+        _clock.Advance(TimeSpan.FromMinutes(gone ? 1 : 61));
+        if (gone)
+        {
+            _gone.Add("/movies/earlier.mkv");
+        }
+
+        _told.Add(Film("/movies/film.mkv"), [_alex], _hour);
+
+        Assert.True(_told.Knows(Film("/movies/film.mkv", tmdb: 19), _alex, _hour));
+        Assert.True(_told.Knows(Film("/movies-4k/film.mkv", tmdb: 19), _alex, _hour));
+    }
+
     private static Movie Film(string path, int? tmdb = null) => new()
     {
         Id = Guid.NewGuid(),

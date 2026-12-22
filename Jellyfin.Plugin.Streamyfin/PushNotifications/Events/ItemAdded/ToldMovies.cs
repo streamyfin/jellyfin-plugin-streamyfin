@@ -100,18 +100,18 @@ internal sealed class ToldMovies(TimeProvider time, Func<string, bool> there)
         lock (_gate)
         {
             var now = Now();
-            var told = known
-                .Select(key => Standing(key, person))
-                .FirstOrDefault(told => told is not null
-                    && now - told.At <= within + held
-                    && (told.File == movie.Path || (told.File is { } file && there(file))));
+            bool Counts(Told? told) => told is not null
+                && now - told.At <= within + held
+                && (told.File == movie.Path || (told.File is { } file && there(file)));
+
+            var told = known.Select(key => Standing(key, person)).FirstOrDefault(Counts);
             if (told is null)
             {
                 return false;
             }
 
             // An id this file got since its message is one more thing to know a later copy by.
-            foreach (var key in known.Where(key => told.File == movie.Path && Standing(key, person) is null))
+            foreach (var key in known.Where(key => told.File == movie.Path && !Counts(Standing(key, person))))
             {
                 _told[(key, person)] = told;
             }
