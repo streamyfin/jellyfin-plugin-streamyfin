@@ -55,7 +55,7 @@ public class ItemAddedNotificationConfiguration: NotificationConfiguration
     [JsonPropertyName(name: "waitForTitleId")]
     public double? WaitForTitleId { get; set; }
 
-    [Display(Name = "Copies of a title within", Description = "How long, in seconds, after the people who waited for a title were told it arrived, a copy of it in another library, a 4K one beside the main one, still leaves them out of its new item message. 0 never does. An hour when left empty, a day at most.")]
+    [Display(Name = "Copies of a title within", Description = "How long, in seconds, after people were told a movie arrived, or a title they waited for, a copy of it leaves them out of its new item message: one in another library, a 4K one beside the main one, or the same file Jellyfin adds twice. 0 never does. An hour when left empty, a day at most.")]
     [Bounds(0, LongestCopiesWithin)]
     [JsonPropertyName(name: "copiesWithin")]
     public double? CopiesWithin { get; set; }

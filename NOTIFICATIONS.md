@@ -226,6 +226,12 @@ were told: "Copies of a title within" on the Item added card sets another window
 and 0 never leaves them out of a copy's message. Everyone else gets it as before, and a later
 batch of episodes reaches them like anyone.
 
+The same window holds for a movie nobody waited for: whoever got its new item message does not get
+another one for a copy, or for the same file when Jellyfin adds it twice, as it can when its monitor
+sees a folder and its next scan reads it again. A copy is known by the movie's TMDB or TVDB id, so
+one that has none yet when its message goes is announced as before. A file that replaces another
+still gets its updated message. The plugin keeps who was told in memory, until the server restarts.
+
 While the message may leave somebody out, a person waiting for a title of its kind, one a pause
 holds back, or one told about such a title within that window, a new movie's message waits until
 Jellyfin knows the movie's TMDB or TVDB id, which is what tells who waited for it, and a batch of
