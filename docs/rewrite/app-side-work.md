@@ -21,7 +21,6 @@ request rather than deleting it.
 | Seerr integration on tvOS | issue #108 | with P6 |
 | Seerr authentication by user token | issue #82, seerr#2244 | **now urgent**, P1.4 landed |
 | Rotate the Seerr admin key | P1.4 | once P1.4 ships |
-| Give `downloadQuality` a shape the plugin can send | P1.7 | any time, small |
 
 ## Details
 
@@ -60,24 +59,6 @@ It was found by accident while triaging a plugin pull request, which is the part
 worth acting on. `components/settings/OtherSettings.tsx` shows the pattern, reading
 `pluginSettings?.defaultVideoOrientation?.locked`. Every lockable setting needs the
 same, and nothing checks that today.
-
-### Give `downloadQuality` a shape the plugin can send
-
-P1.7 declared 92 of the app's settings and left this one out. The app types it as
-`DownloadOption`, which is `{ label, value }`, while the generic fallback in
-`normalizePluginValue` only rebuilds `{ key, value }`. A value the plugin sends
-today would arrive in a shape the app cannot use, so the plugin keeps it in its
-`NotDeclared` list with that as the written reason.
-
-Either fix works and both are small. The app can gain a normalizer case for
-`downloadQuality`, the way `defaultBitrate` already has one, or `DownloadOption`
-can gain a `key` alongside its `label` and fall into the generic path. The second
-is fewer moving parts. Whichever lands, the plugin then deletes one line.
-
-Worth knowing while looking at this: `utils/jellyfin/userConfiguration.ts` already
-maps six Streamyfin settings onto Jellyfin's own `UserConfiguration`, in the app to
-server direction. Anything that ends up wiring the app to what jellyfin-web writes
-starts from there rather than from nothing.
 
 ### Consume the server resolved effective set
 
@@ -198,3 +179,26 @@ so `SettingsParityTests` no longer carries an entry for `seerr`. The flat keys c
 out of what the plugin serves the day every copy in the field reads the block: that
 change is ready as a draft, a breaking release on the plugin's side with nothing left
 for the app.
+
+### Give `downloadQuality` a shape the plugin can send
+
+P1.7 declared 92 of the app's settings and left this one out. The app types it as
+`DownloadOption`, which is `{ label, value }`, while the generic fallback in
+`normalizePluginValue` only rebuilds `{ key, value }`. A value the plugin sends
+today would arrive in a shape the app cannot use, so the plugin keeps it in its
+`NotDeclared` list with that as the written reason.
+
+Either fix works and both are small. The app can gain a normalizer case for
+`downloadQuality`, the way `defaultBitrate` already has one, or `DownloadOption`
+can gain a `key` alongside its `label` and fall into the generic path. The second
+is fewer moving parts. Whichever lands, the plugin then deletes one line.
+
+Worth knowing while looking at this: `utils/jellyfin/userConfiguration.ts` already
+maps six Streamyfin settings onto Jellyfin's own `UserConfiguration`, in the app to
+server direction. Anything that ends up wiring the app to what jellyfin-web writes
+starts from there rather than from nothing.
+
+It needed neither. Nothing in the app read the setting, and the app dropped it with
+four other settings it read nowhere, in
+[streamyfin#2589](https://github.com/streamyfin/streamyfin/pull/2589). Its line in the
+manifest and its `NotDeclared` entry went with it, so there is nothing left to send.
