@@ -59,6 +59,7 @@ public class PluginDatabase
         Step(ImportLegacyDeviceTokens, "import the device tokens of the previous database");
         Step(KeepOneRowPerToken, "keep one registration per push token");
         Step(RemoveTokensPastTheBound, "remove the registrations whose push token is too long");
+        Step(KeepTheMostRecentDevices, "keep the most recent devices of each account");
         Step(RepairGroupNames, "repair the names of the groups");
     }
 
@@ -230,7 +231,29 @@ public class PluginDatabase
                 Timestamp = excluded.Timestamp
             """);
 
+        // The app registers each time it starts, so the oldest is the device nobody opens any
+        // more (#242). One stamped in the future, by a clock set right since, counts as older
+        // than all: it would keep its place for as long as the clock was wrong by. The one being
+        // registered always stays, also among others of the same instant.
+        var dropped = context.DeviceTokens
+            .Where(t => t.UserId == token.UserId)
+            .OrderByDescending(t => t.DeviceId == token.DeviceId)
+            .ThenBy(t => t.Timestamp > timestamp)
+            .ThenByDescending(t => t.Timestamp)
+            .ThenByDescending(t => t.DeviceId)
+            .Skip(DeviceToken.MostPerAccount)
+            .ExecuteDelete();
+
         transaction.Commit();
+
+        if (dropped > 0)
+        {
+            _logger?.LogInformation(
+                "Removed the {Count} oldest device registration(s) of account {UserId}, which keeps its {Most} most recent",
+                dropped,
+                token.UserId,
+                DeviceToken.MostPerAccount);
+        }
 
         token.Timestamp = timestamp;
         return token;
@@ -1575,6 +1598,47 @@ public class PluginDatabase
             _logger?.LogWarning(
                 ex,
                 "Could not remove the registrations whose push token is too long. This is tried again on the next start");
+        }
+    }
+
+    /// <summary>
+    /// Leaves each account its <see cref="DeviceToken.MostPerAccount"/> most recent devices.
+    /// </summary>
+    /// <remarks>
+    /// Registration keeps it that way from this version on, for the account registering. This is
+    /// for one an earlier build let past it and that registers nothing any more. Not fatal, like
+    /// the statements above.
+    /// </remarks>
+    /// <param name="context">An open context on the new database.</param>
+    private void KeepTheMostRecentDevices(StreamyfinDbContext context)
+    {
+        try
+        {
+            // In the order registration keeps them, a date in the future last.
+            var now = _time.GetUtcNow().ToFileTime();
+            var removed = context.Database.ExecuteSqlInterpolated($"""
+                DELETE FROM DeviceTokens
+                WHERE DeviceId IN (
+                    SELECT DeviceId FROM (
+                        SELECT DeviceId, ROW_NUMBER() OVER (
+                            PARTITION BY UserId ORDER BY Timestamp > {now}, Timestamp DESC, DeviceId DESC) AS Place
+                        FROM DeviceTokens)
+                    WHERE Place > {DeviceToken.MostPerAccount})
+                """);
+
+            if (removed > 0)
+            {
+                _logger?.LogInformation(
+                    "Removed {Count} device registration(s) past the {Most} most recent of their account",
+                    removed,
+                    DeviceToken.MostPerAccount);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger?.LogWarning(
+                ex,
+                "Could not remove the oldest devices of the accounts that have too many. This is tried again on the next start");
         }
     }
 
