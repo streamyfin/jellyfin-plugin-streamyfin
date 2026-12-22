@@ -1,0 +1,99 @@
+// The throwaway Jellyfin the trial runs on: how it is made, reached, set up and removed.
+
+import { afterAll, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import server from "../../scripts/trial/server";
+import { bench, build, clean, jellyfin } from "./trial-bench";
+
+afterAll(clean);
+
+test("is created with a port Docker picks, two volumes of its own, and nothing from the runner's disk", async () => {
+    const tools = bench();
+    const made = await server.create(tools, "jellyfin/jellyfin:12");
+    const create = tools.ran.find(([, verb]) => verb === "create");
+
+    expect(create.slice(2, 6)).toEqual(["-p", "127.0.0.1::8096", "--add-host", "exp.host:127.0.0.1"]);
+    expect(create.filter((_, i) => create[i - 1] === "-v")).toEqual([`${made.config}:/config`, `${made.cache}:/cache`]);
+    expect(made.config).not.toBe(made.cache);
+    expect(create.at(-1)).toBe("jellyfin/jellyfin:12");
+});
+
+test("an image that is not there is pulled once, and one that cannot be is named", async () => {
+    const tools = bench({ outputs: { "docker image inspect": { code: 1 }, "docker pull": { code: 1, stderr: "toomanyrequests" } } });
+
+    await expect(server.create(tools, "jellyfin/jellyfin:12")).rejects.toThrow("could not pull jellyfin/jellyfin:12");
+    expect(tools.ran.filter(([, verb]) => verb === "pull")).toHaveLength(1);
+});
+
+test("is reached on the port read back after every start", async () => {
+    const tools = bench({ answers: jellyfin(), ports: ["127.0.0.1:49201", "127.0.0.1:49307"] });
+    const made = await server.create(tools, "jellyfin/jellyfin:12");
+
+    expect(await server.boot(tools, made)).toBe("http://127.0.0.1:49201");
+    await server.stop(tools, made);
+    expect(await server.boot(tools, made)).toBe("http://127.0.0.1:49307");
+});
+
+test("that never answers is said so at the limit, on the clock rather than by waiting", async () => {
+    const tools = bench({ answers: {} });
+    const made = await server.create(tools, "jellyfin/jellyfin:12");
+
+    await expect(server.boot(tools, made)).rejects.toThrow("Jellyfin did not answer within 120 s");
+    expect(tools.now()).toBeGreaterThanOrEqual(120000);
+});
+
+test("gets the build as a catalogue install leaves it, after the version it had is gone", async () => {
+    const tools = bench();
+    const made = await server.create(tools, "jellyfin/jellyfin:10.11");
+    await server.putPlugin(tools, made, { folder: build(), version: "0.71.0.0", abi: "10.11.9.0" });
+
+    const verbs = tools.ran.map(([, verb]) => verb);
+    const copy = tools.ran.findLast(([, verb]) => verb === "cp");
+    const placed = join(copy[2], "Streamyfin_0.71.0.0");
+
+    expect(tools.ran.find(([, verb]) => verb === "run").at(-1)).toBe("rm -rf /config/plugins/Streamyfin_*");
+    expect(verbs.indexOf("run")).toBeLessThan(verbs.lastIndexOf("cp"));
+    expect([basename(copy[2]), copy[3]]).toEqual(["plugins", `${made.id}:/config/`]);
+    expect(existsSync(join(placed, "Jellyfin.Plugin.Streamyfin.dll"))).toBe(true);
+    expect(JSON.parse(readFileSync(join(placed, "meta.json"), "utf8"))).toMatchObject({
+        guid: "1e9e5d38-6e67-4615-8719-e98a5c34f004", name: "Streamyfin", version: "0.71.0.0",
+        targetAbi: "10.11.9.0", status: "Active", autoUpdate: false,
+    });
+});
+
+test("has its wizard finished in the order Jellyfin wants, and its administrator signed in", async () => {
+    const tools = bench({ answers: jellyfin() });
+    const made = await server.create(tools, "jellyfin/jellyfin:12");
+    await server.boot(tools, made);
+    tools.asked.length = 0;
+
+    const admin = await server.firstSetUp(tools, made);
+
+    expect(tools.asked.map(({ method, path }) => `${method} ${path}`)).toEqual([
+        "GET /Startup/Configuration", "POST /Startup/Configuration", "GET /Startup/User", "POST /Startup/User",
+        "POST /Startup/RemoteAccess", "POST /Startup/Complete", "POST /Users/AuthenticateByName",
+    ]);
+    expect(admin).toMatchObject({ name: "admin", id: "admin-id", token: "admin-token" });
+    expect(tools.hidden).toContain("admin-token");
+    expect(tools.said.join("\n")).not.toContain(admin.password);
+});
+
+test("carries a token in the header and never in the address", async () => {
+    const tools = bench({ answers: jellyfin() });
+    const made = { base: "http://127.0.0.1:1" };
+
+    await server.call(tools, made, { name: "admin", token: "admin-token" }, "GET", "/Plugins");
+    await server.call(tools, made, null, "GET", "/Plugins");
+
+    expect(tools.asked[0].headers.Authorization).toBe('MediaBrowser Client="trial", Device="ci", DeviceId="trial-admin", Version="1.0", Token="admin-token"');
+    expect(tools.asked[0].path).toBe("/Plugins");
+    expect(tools.asked[1].headers.Authorization).toBeUndefined();
+});
+
+test("is removed whatever Docker answers", async () => {
+    const tools = bench({ outputs: { "docker rm": { code: 1 }, "docker volume rm": { code: 1 } } });
+    const made = await server.create(tools, "jellyfin/jellyfin:12");
+
+    await expect(server.remove(tools, made)).resolves.toBeUndefined();
+});

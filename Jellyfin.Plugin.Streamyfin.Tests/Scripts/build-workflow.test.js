@@ -113,3 +113,33 @@ describe("the conditions are read as GitHub reads them", () => {
         expect(() => evaluate("contains(github.ref, 'main')", pullRequest(REPOSITORY))).toThrow();
     });
 });
+
+describe("the trial on a real server", () => {
+    const steps = build.jobs.abi.steps;
+    const names = steps.map((step) => step.name ?? step.uses.split("@")[0]);
+    const trial = steps.find((step) => step.name === "Start Jellyfin with each build");
+    const kept = steps.find((step) => step.name === "Keep the server's log when the trial failed");
+
+    test("comes after the static check, and runs whatever that check said", () => {
+        expect(names.indexOf("Start Jellyfin with each build")).toBeGreaterThan(names.indexOf("Compile every method against it"));
+        expect(steps.find((step) => step.name === "Take Jellyfin out of its image").id).toBe("jellyfin");
+        expect(trial.if).toBe("${{ !cancelled() && steps.jellyfin.outcome == 'success' }}");
+    });
+
+    test("is given every build the line is offered, on the image the job pulled", () => {
+        expect(trial.run).toContain("for build in ${{ matrix.builds }}");
+        expect(trial.run).toContain('--image "jellyfin/jellyfin:${{ matrix.jellyfin }}"');
+        expect(trial.run).toContain('--plugin "builds/Jellyfin.Plugin.Streamyfin-$build"');
+    });
+
+    test("needs no secret and no write, so the pull request of a fork runs it", () => {
+        expect(JSON.stringify(build.jobs.abi)).not.toContain("secrets.");
+        expect(build.jobs.abi.permissions).toBeUndefined();
+        expect(build.permissions).toEqual({ contents: "read" });
+    });
+
+    test("keeps the server's log for a week when it failed", () => {
+        expect(kept.if).toBe("${{ failure() }}");
+        expect(kept.with).toMatchObject({ name: "trial-logs-${{ matrix.jellyfin }}", path: "trial-logs/", "retention-days": 7 });
+    });
+});
