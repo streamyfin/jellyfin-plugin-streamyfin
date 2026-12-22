@@ -48,16 +48,17 @@ foreach (var assembly in Directory.GetFiles(pluginFolder, "*.dll", SearchOption.
 
         foreach (var method in methods.Where(HasCode))
         {
+            Type[] generic = [
+                .. type.IsGenericTypeDefinition ? type.GetGenericArguments() : [],
+                .. method.IsGenericMethodDefinition ? method.GetGenericArguments() : []];
             try
             {
-                Type[] generic = [
-                    .. type.IsGenericTypeDefinition ? type.GetGenericArguments() : [],
-                    .. method.IsGenericMethodDefinition ? method.GetGenericArguments() : []];
                 RuntimeHelpers.PrepareMethod(method.MethodHandle, generic.Length == 0 ? null : [.. generic.Select(Argument)]);
                 compiled++;
             }
-            catch (Exception e) when (e is ArgumentException or System.Security.VerificationException
-                || (e is TypeLoadException && e.Message.Contains("violates the constraint", StringComparison.Ordinal)))
+            // Only where a type had to be guessed: elsewhere, a broken constraint is this Jellyfin's.
+            catch (Exception e) when (generic.Length > 0 && (e is ArgumentException or System.Security.VerificationException
+                || (e is TypeLoadException && e.Message.Contains("violates the constraint", StringComparison.Ordinal))))
             {
                 skipped++;
             }
