@@ -5,6 +5,17 @@ const crypto = require('crypto');
 const path = require('path');
 const server = require('./server');
 
+const CONFIG = [
+    'settings:',
+    '  forwardSkipTime:',
+    '    locked: true',
+    '    value: 45',
+    'notifications:',
+    '  itemAdded:',
+    '    enabled: true',
+    '',
+].join('\n');
+
 const DEVICE = '00000000-0000-4000-8000-00000000da7a';
 
 async function send(tools, made, who, method, route, body) {
@@ -21,7 +32,8 @@ async function send(tools, made, who, method, route, body) {
 }
 
 async function write(tools, made, { admin, user, limited }) {
-    await send(tools, made, admin, 'POST', 'v1/config/yaml', { value: 'settings:\n  forwardSkipTime:\n    locked: true\n    value: 45\n' });
+    // itemAdded on for the server: a person is only served their choice about an event that can reach them.
+    await send(tools, made, admin, 'POST', 'v1/config/yaml', { value: CONFIG });
     await send(tools, made, admin, 'POST', 'v1/groups', { name: 'trial data', priority: 5, settings: { rewindSkipTime: { value: 20 } }, userIds: [user.id] });
     await send(tools, made, admin, 'PUT', `v1/users/${limited.id}/settings`, { settings: { rewindSkipTime: { value: 25 } } });
     await send(tools, made, user, 'POST', 'v1/devices', { deviceId: DEVICE, token: 'ExponentPushToken[trial-data]' });

@@ -17,7 +17,7 @@ test("the seven writes, each by who makes it", async () => {
     await write(tools, SERVER, PEOPLE);
 
     expect(tools.asked.map(({ who, method, path, body }) => [who, `${method} ${path}`, body])).toEqual([
-        ["ta", "POST /streamyfin/v1/config/yaml", { value: "settings:\n  forwardSkipTime:\n    locked: true\n    value: 45\n" }],
+        ["ta", "POST /streamyfin/v1/config/yaml", { value: "settings:\n  forwardSkipTime:\n    locked: true\n    value: 45\nnotifications:\n  itemAdded:\n    enabled: true\n" }],
         ["ta", "POST /streamyfin/v1/groups", { name: "trial data", priority: 5, settings: { rewindSkipTime: { value: 20 } }, userIds: ["U"] }],
         ["ta", "PUT /streamyfin/v1/users/L/settings", { settings: { rewindSkipTime: { value: 25 } } }],
         ["tu", "POST /streamyfin/v1/devices", { deviceId: "00000000-0000-4000-8000-00000000da7a", token: "ExponentPushToken[trial-data]" }],
