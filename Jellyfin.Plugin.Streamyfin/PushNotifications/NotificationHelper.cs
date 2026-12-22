@@ -194,6 +194,39 @@ public class NotificationHelper
     }
 
     /// <summary>
+    /// The messages a posted notification makes: one for every device, or, relayed for an event,
+    /// one per kind of device, so a channel only goes to a device that created it, and per person
+    /// where it has buttons.
+    /// </summary>
+    /// <param name="devices">The devices to send to.</param>
+    /// <param name="notification">What was posted.</param>
+    /// <param name="serverId">This server's id, as Jellyfin gives it to the app.</param>
+    /// <returns>Each message, with the devices it goes to.</returns>
+    internal static List<ExpoNotificationRequest> PostedTo(IEnumerable<DeviceToken> devices, Notification notification, string? serverId)
+    {
+        ArgumentNullException.ThrowIfNull(devices);
+        ArgumentNullException.ThrowIfNull(notification);
+
+        var subject = notification.EventKey is { } key ? new NotificationSubject(key) : null;
+
+        return devices
+            // Without an event there is nothing to mark, so every device gets the same message.
+            .GroupBy(device => subject is null ? default : ShownBy(device))
+            .Select(together =>
+            {
+                var message = notification.ToExpoNotification();
+                message.To = [.. together.Select(device => device.Token).Distinct()];
+                if (subject is not null)
+                {
+                    MessageMarks.Apply(subject, message, new Audience(null, null, together.Key.Channels, together.Key.Categories, together.Key.User), serverId);
+                }
+
+                return message;
+            })
+            .ToList();
+    }
+
+    /// <summary>
     /// Whether an event is worth building at all.
     /// </summary>
     /// <param name="eventKey">The event, by the key the configuration and the page use.</param>

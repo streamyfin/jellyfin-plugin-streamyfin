@@ -67,9 +67,10 @@ goes a minute after the movie arrives, as a batch of episodes already did.
 
 The app acts on a button with the server and the account it is signed in to when the button is
 pressed, which may not be the ones the notification came from. A notification that offers buttons
-names both in its data, as Jellyfin gives them to the app: `serverId` and `userId`. The app checks
-them before it carries a button out. This goes for what the plugin relays from Seerr too; a
-notification an administrator posts has no buttons, and its data stays empty.
+names both in its data, as Jellyfin gives them to the app: `serverId` and `userId`. An app can
+compare them with its own session before it carries a button out; Streamyfin does not do it yet, see
+[streamyfin#2277](https://github.com/streamyfin/streamyfin/issues/2277). What the plugin relays from
+Seerr names them too; a notification an administrator posts has no buttons, and its data stays empty.
 
 ## Languages
 

@@ -1,8 +1,10 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.Db;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
+using Jellyfin.Plugin.Streamyfin.PushNotifications.models;
 using Xunit;
 
 namespace Jellyfin.Plugin.Streamyfin.Tests;
@@ -111,5 +113,28 @@ public class DeviceCapabilitiesTests : IDisposable
         Assert.Equal(["a", "a2"], audiences.Single(group => group.Audience.UserId == alice).Tokens);
         Assert.Equal(["b"], audiences.Single(group => group.Audience.UserId == bob).Tokens);
         Assert.Equal(["c", "d"], audiences.Single(group => group.Audience.UserId == Guid.Empty).Tokens);
+    }
+
+    /// <summary>
+    /// What an administrator posts has no buttons and says nothing about anybody, so it stays one
+    /// message for every device. The same text relayed for an event is written per person.
+    /// </summary>
+    /// <param name="eventKey">The event it is relayed for, if any.</param>
+    /// <param name="messages">The devices of each message.</param>
+    [Theory]
+    [InlineData(null, new[] { "a,b,c" })]
+    [InlineData(NotificationEvents.SeerrRequests, new[] { "a", "b", "c" })]
+    public void WhatAnAdministratorPostsStaysOneMessage(string? eventKey, string[] messages)
+    {
+        DeviceToken Device(string token, int categories) =>
+            new() { Token = token, UserId = Guid.NewGuid(), Capabilities = new DeviceCapabilities { Categories = categories } };
+
+        var posted = NotificationHelper.PostedTo(
+            [Device("a", 1), Device("b", 1), Device("c", 0)],
+            new Notification { Title = "Maintenance tonight", EventKey = eventKey },
+            "server");
+
+        Assert.Equal(messages, posted.Select(message => string.Join(',', message.To)));
+        Assert.Equal(eventKey is not null, posted[0].Data is not null);
     }
 }
