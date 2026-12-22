@@ -230,7 +230,8 @@ public class NotificationHelper
     /// buttons of its messages; the event alone when nothing more is known.
     /// </param>
     /// <param name="watching">How to ask whether somebody follows a show, for new episodes.</param>
-    /// <returns>Expo's response, or null when nobody is to be told.</returns>
+    /// <param name="telling">Hears who it goes to, by Jellyfin user id, just before it goes.</param>
+    /// <returns>Expo's response, or null when nobody is to be told or Expo did not answer.</returns>
     public async Task<ExpoNotificationResponse?> SendForEvent(
         string eventKey,
         NotificationConfiguration? server,
@@ -238,7 +239,8 @@ public class NotificationHelper
         Func<User, bool>? andAlso,
         Func<Audience, ExpoNotificationRequest[]> write,
         NotificationSubject? subject = null,
-        IShowWatching? watching = null)
+        IShowWatching? watching = null,
+        Action<IReadOnlyCollection<Guid>>? telling = null)
     {
         ArgumentNullException.ThrowIfNull(byDefault);
         ArgumentNullException.ThrowIfNull(write);
@@ -278,6 +280,8 @@ public class NotificationHelper
             _logger?.LogInformation("Nobody is to be told about {Event}, so nothing was sent", eventKey);
             return null;
         }
+
+        telling?.Invoke([.. recipients.Select(device => device.UserId).Distinct()]);
 
         return await SendToDevices(recipients, write, about).ConfigureAwait(false);
     }
