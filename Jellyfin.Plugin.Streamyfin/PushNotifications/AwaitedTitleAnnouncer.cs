@@ -41,6 +41,8 @@ public class AwaitedTitleAnnouncer
 {
     // The titles added before their metadata, until it brings their id and their rating.
     private readonly PendingTitles _pending = new(TimeSpan.FromHours(24));
+    // How many titles arrived: one that comes while the task reads the copies is not among them.
+    private int _arrivals;
     private readonly ILibraryManager _libraryManager;
     private readonly IUserManager _userManager;
     private readonly NotificationHelper _notificationHelper;
@@ -347,6 +349,8 @@ public class AwaitedTitleAnnouncer
             return null;
         }
 
+        Interlocked.Increment(ref _arrivals);
+
         // Built on the first waiting row only: most arrivals find nobody waiting.
         var decide = new Lazy<Func<AwaitedTitle, BaseItem, AwaitedOutcome>>(() => Deciding(database));
         var mediaType = title is Movie ? AwaitedTitles.Movie : AwaitedTitles.Tv;
@@ -374,6 +378,7 @@ public class AwaitedTitleAnnouncer
         }
 
         // Before the rows are settled, which locks the plugin's database.
+        var arrivals = Volatile.Read(ref _arrivals);
         var copies = database.AllAwaitedTitles()
             .Where(row => row.ArrivedItemId is not null)
             .Select(TitleAwaited)
@@ -395,7 +400,7 @@ public class AwaitedTitleAnnouncer
                 return AwaitedOutcome.Hold;
             }
 
-            // Every copy closed to them or gone: wait for another one.
+            // Every copy closed to them or gone: wait for another one, unless it may have just come.
             var outcome = AwaitedOutcome.KeepWaiting;
             foreach (var copy in here)
             {
@@ -413,7 +418,7 @@ public class AwaitedTitleAnnouncer
                 }
             }
 
-            return outcome;
+            return outcome == AwaitedOutcome.KeepWaiting && Volatile.Read(ref _arrivals) != arrivals ? AwaitedOutcome.Hold : outcome;
         });
 
         await AnnounceEach(
@@ -459,21 +464,34 @@ public class AwaitedTitleAnnouncer
     /// Whether a person may read in their list that a title held back for them is there: not
     /// before Jellyfin knows that they may open it.
     /// </summary>
+    /// <param name="library">Jellyfin's library.</param>
     /// <param name="user">The person.</param>
-    /// <param name="title">The title held, or <c>null</c> when it is gone.</param>
+    /// <param name="held">The id of the title held, which may be gone.</param>
     /// <returns><c>true</c> when it can be said.</returns>
-    internal static bool MaySayItIsHere(User user, BaseItem? title)
+    internal static bool MaySayItIsHere(ILibraryManager library, User user, Guid held)
     {
+        ArgumentNullException.ThrowIfNull(library);
         ArgumentNullException.ThrowIfNull(user);
 
-        return !NotificationHelper.HasParentalControl(user)
-            || (title is not null && Knows(user, [title]) && title.IsVisibleStandalone(user));
+        if (!NotificationHelper.HasParentalControl(user))
+        {
+            return true;
+        }
+
+        // Jellyfin throws on an empty id, which a restored file can carry.
+        if (held == Guid.Empty || library.RetrieveItem(held) is not { } title)
+        {
+            return false;
+        }
+
+        var titles = WithMainMovie(library, title);
+        return Knows(user, titles) && NotificationHelper.CanOpenEvery(titles)(user);
     }
 
     // The title, then its main movie when it is another version of one: Jellyfin copies the rating
     // of that one to the others.
-    private List<BaseItem> WithMainMovie(BaseItem title) =>
-        title.OwnerId != Guid.Empty && _libraryManager.RetrieveItem(title.OwnerId) is { } main ? [title, main] : [title];
+    private static List<BaseItem> WithMainMovie(ILibraryManager library, BaseItem title) =>
+        title.OwnerId != Guid.Empty && library.RetrieveItem(title.OwnerId) is { } main ? [title, main] : [title];
 
     /// <summary>
     /// Forgets who was told about which title, once the new item messages about those titles
@@ -561,7 +579,7 @@ public class AwaitedTitleAnnouncer
             var user = _userManager.GetUserById(row.UserId);
             var exists = user is not null && !user.IsDisabled();
             var mine = preferences.GetValueOrDefault(row.UserId);
-            var titles = WithMainMovie(title);
+            var titles = WithMainMovie(_libraryManager, title);
             var known = !exists || Knows(user!, titles);
 
             if (!known && row.ArrivedItemId is null)

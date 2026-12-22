@@ -41,6 +41,9 @@ public sealed class AwaitedTitleRatingTests : IDisposable
     private readonly Opening _movie;
     private readonly List<BaseItem> _library = [];
 
+    // What Jellyfin does right after the library was listed once.
+    private Action? _afterListing;
+
     // What the kid may open once the title is rated.
     private bool _forKids;
 
@@ -227,16 +230,72 @@ public sealed class AwaitedTitleRatingTests : IDisposable
     [Fact]
     public void AHeldTitleIsSaidToBeThereOnlyToWhoMayOpenIt()
     {
-        Assert.True(AwaitedTitleAnnouncer.MaySayItIsHere(_adult, _movie));
-        Assert.True(AwaitedTitleAnnouncer.MaySayItIsHere(_adult, null));
-        Assert.False(AwaitedTitleAnnouncer.MaySayItIsHere(_kid, _movie));
-        Assert.False(AwaitedTitleAnnouncer.MaySayItIsHere(_kid, null));
+        Assert.True(SaysItIsHere(_adult, _movie.Id));
+        Assert.True(SaysItIsHere(_adult, Guid.NewGuid()));
+        Assert.False(SaysItIsHere(_kid, _movie.Id));
+        Assert.False(SaysItIsHere(_kid, Guid.NewGuid()));
 
         Rate("R", forKids: false);
-        Assert.False(AwaitedTitleAnnouncer.MaySayItIsHere(_kid, _movie));
+        Assert.False(SaysItIsHere(_kid, _movie.Id));
 
         Rate("PG", forKids: true);
-        Assert.True(AwaitedTitleAnnouncer.MaySayItIsHere(_kid, _movie));
+        Assert.True(SaysItIsHere(_kid, _movie.Id));
+    }
+
+    /// <summary>
+    /// Another version of a movie is not said to be there before the main one is rated, which its
+    /// message waits for too.
+    /// </summary>
+    [Fact]
+    public void AnotherVersionIsNotSaidToBeThereBeforeTheMainMovieIsRated()
+    {
+        var version = Nosferatu(_ => true);
+        version.OwnerId = _movie.Id;
+        version.DateLastRefreshed = DateTime.UtcNow;
+
+        Assert.False(SaysItIsHere(_kid, version.Id));
+
+        Rate("PG", forKids: true);
+
+        Assert.True(SaysItIsHere(_kid, version.Id));
+    }
+
+    /// <summary>
+    /// An empty id, which a restored file can carry, is not asked of Jellyfin, which throws on it:
+    /// the person would no longer get their list.
+    /// </summary>
+    [Fact]
+    public void AnEmptyIdIsNotAskedOfJellyfin()
+    {
+        Assert.True(SaysItIsHere(_adult, Guid.Empty));
+        Assert.False(SaysItIsHere(_kid, Guid.Empty));
+    }
+
+    /// <summary>
+    /// A better file that arrives while the task reads the copies of a title whose first file is
+    /// gone is not lost: the task leaves the request for its next run.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task ACopyThatArrivesWhileTheTaskLooksIsNotLost()
+    {
+        _db.SaveNotificationPreferences(_kid.Id, new NotificationPreferences { Pause = new NotificationPause() });
+        Rate("PG", forKids: true);
+        _announcer.Consider(_movie);
+        _library.Remove(_movie);
+        _afterListing = () =>
+        {
+            var better = Nosferatu(_ => true);
+            better.OfficialRating = "PG";
+            _announcer.Consider(better);
+        };
+
+        Assert.Equal(0, await _announcer.SettleHeld());
+
+        _db.SaveNotificationPreferences(_kid.Id, new NotificationPreferences());
+
+        Assert.Equal(1, await _announcer.SettleHeld());
+        Assert.Equal([Token(_adult), Token(_kid)], Told());
     }
 
     /// <summary>
@@ -336,12 +395,27 @@ public sealed class AwaitedTitleRatingTests : IDisposable
     private List<string> Told() =>
         [.. _sent.SelectMany(body => new[] { _adult, _kid }.Select(Token).Where(token => body.Contains(token, StringComparison.Ordinal)))];
 
-    private AwaitedTitleAnnouncer Announcer()
+    private bool SaysItIsHere(User user, Guid held) => AwaitedTitleAnnouncer.MaySayItIsHere(Library(), user, held);
+
+    private ILibraryManager Library()
     {
         var library = DispatchProxy.Create<ILibraryManager, Holding>();
-        ((Holding)(object)library).Answer = (_, id) => _library.FirstOrDefault(item => item.Id == id);
+        ((Holding)(object)library).Answer = (_, id) =>
+            id == Guid.Empty ? throw new ArgumentException("Guid can't be empty", nameof(id)) : _library.FirstOrDefault(item => item.Id == id);
         ((Holding)(object)library).Listed = query =>
-            query is { IncludeItemTypes: [BaseItemKind.Movie], IsVirtualItem: false, User: null } && query.HasAnyProviderId!["Tmdb"] == "653" ? _library : [];
+        {
+            List<BaseItem> listed = query is { IncludeItemTypes: [BaseItemKind.Movie], IsVirtualItem: false, User: null } && query.HasAnyProviderId!["Tmdb"] == "653" ? [.. _library] : [];
+            var then = _afterListing;
+            _afterListing = null;
+            then?.Invoke();
+            return listed;
+        };
+        return library;
+    }
+
+    private AwaitedTitleAnnouncer Announcer()
+    {
+        var library = Library();
         var users = DispatchProxy.Create<IUserManager, Holding>();
         ((Holding)(object)users).Answer = (method, id) =>
             method == nameof(IUserManager.GetUserById) ? new[] { _adult, _kid }.FirstOrDefault(user => user.Id == id) : null;

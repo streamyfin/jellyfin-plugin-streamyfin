@@ -77,7 +77,8 @@ the metadata, or by the scheduled task "Streamyfin awaited titles", which looks 
 of the title every 15 minutes, also after a restart. Until then the new item messages about that title leave them out too.
 If the title turns out to be one they may not open, they are not told and go on waiting for a copy
 they may open. Everyone else is told once Jellyfin knows the title's id, which a folder name can give
-before the metadata does. The two waits above do not change this.
+before the metadata does. The two waits above do not change this. A title without an id is watched for a day,
+counted again from each restart: an id that comes later goes unnoticed.
 
 ## A file that replaces another
 
