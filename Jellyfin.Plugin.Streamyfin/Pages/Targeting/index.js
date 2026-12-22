@@ -53,8 +53,6 @@ const send = (type, path, body) =>
 // server's log, which has nothing about a request that was refused or never left (#322). In
 // this file, and the same in the Application tab's, since shared.js may be what did not load.
 export const whyNotLoaded = (error) => {
-    // ApiClient gives up on a request after a while, with no reason.
-    if (error === undefined) return "the server did not answer in time.";
     // ApiClient rejects with the response itself.
     if (typeof error?.status === "number") {
         const path = error.url ? new URL(error.url).pathname : "The server";

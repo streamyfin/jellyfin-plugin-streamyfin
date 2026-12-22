@@ -63,8 +63,6 @@ describe("a tab that cannot load", () => {
 
             expect(whyNotLoaded(refused("streamyfin/v1/settings/form", 403)))
                 .toBe("/streamyfin/v1/settings/form answered 403.");
-            // ApiClient gives up on a request with nothing to say why.
-            expect(whyNotLoaded(undefined)).toBe("the server did not answer in time.");
             // The one case the server's log has something about.
             expect(whyNotLoaded(refused("streamyfin/v1/settings/form", 500)))
                 .toBe("/streamyfin/v1/settings/form answered 500. The server log has the reason.");
