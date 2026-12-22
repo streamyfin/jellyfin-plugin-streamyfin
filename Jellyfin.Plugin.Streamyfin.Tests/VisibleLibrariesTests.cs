@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Jellyfin.Database.Implementations.Entities;
 using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Entities.TV;
 using Jellyfin.Database.Implementations.Enums;
 using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Configuration.Settings;
@@ -479,6 +480,21 @@ public class VisibleLibrariesTests
         Assert.Equal([season, episode], still.Value.Named);
         Assert.Equal([first], still.Value.Episodes);
         Assert.Null(ItemAddedService.StillThere(season, [first, second], _ => null));
+    }
+
+    /// <summary>
+    /// An episode whose metadata did not come is judged by its show's rating, which can be below
+    /// its own: the accounts with parental control are only told about the others (#362).
+    /// </summary>
+    [Fact]
+    public void AccountsWithParentalControlAreOnlyToldAboutTheEpisodesDescribed()
+    {
+        var rated = new Episode { OfficialRating = "TV-PG" };
+        var late = new Episode();
+
+        Assert.Equal([rated], ItemAddedService.Counted([rated, late], Recipients.WithParentalControl));
+        Assert.Equal([rated, late], ItemAddedService.Counted([rated, late], Recipients.WithoutParentalControl));
+        Assert.Equal([rated, late], ItemAddedService.Counted([rated, late], Recipients.Everyone));
     }
 
     private static User Account() => new("zz-test", "provider", "reset");
