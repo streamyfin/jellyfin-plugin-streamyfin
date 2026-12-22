@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.models;
 
@@ -15,7 +16,8 @@ public static class MessageMarks
     /// <param name="subject">What the message is about.</param>
     /// <param name="message">The message, changed in place.</param>
     /// <param name="audience">The devices it is written for.</param>
-    public static void Apply(NotificationSubject subject, ExpoNotificationRequest message, Audience audience)
+    /// <param name="serverId">This server's id, as Jellyfin gives it to the app.</param>
+    public static void Apply(NotificationSubject subject, ExpoNotificationRequest message, Audience audience, string? serverId)
     {
         ArgumentNullException.ThrowIfNull(subject);
         ArgumentNullException.ThrowIfNull(message);
@@ -32,6 +34,13 @@ public static class MessageMarks
         if (audience.Categories)
         {
             message.CategoryId = subject.CategoryId;
+
+            // The app may be signed in to another server or account when a button is pressed.
+            message.Data = new Dictionary<string, object?>(message.Data ?? [])
+            {
+                ["serverId"] = serverId,
+                ["userId"] = audience.UserId.ToString("N")
+            };
         }
     }
 }

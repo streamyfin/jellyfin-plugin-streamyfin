@@ -60,7 +60,7 @@ public class SettingsFormTests
     [InlineData("hiddenLibraries", SettingsControl.List)]
     [InlineData("defaultAudioLanguage", SettingsControl.Language)]
     [InlineData("home", SettingsControl.Composite)]
-    [InlineData("remotePlaybackQuality", SettingsControl.Composite)]
+    [InlineData("remotePlaybackQuality", SettingsControl.Fields)]
     public void TheControlFollowsTheValueType(string key, SettingsControl expected)
     {
         Assert.Equal(expected, Field(key).Control);
@@ -100,6 +100,22 @@ public class SettingsFormTests
         Assert.Equal(new[] { "Row", "List" }, field.Parts!.Single(p => p.Key == "display").Options.Select(o => o.Label));
         // The app greys Show titles out under the poster style, whose cards draw none.
         Assert.Equal("imageStyle=cover", field.Parts!.Single(p => p.Key == "showTitles").DependsOn);
+    }
+
+    /// <summary>
+    /// The Chromecast quality is a choice inside a shape inside the setting. It is drawn as that
+    /// choice, by its path, so a group can set its own (#327).
+    /// </summary>
+    [Fact]
+    public void AChoiceInsideAShapeIsDrawnByItsPath()
+    {
+        var part = Assert.Single(Field("remotePlaybackQuality").Parts!);
+
+        Assert.Equal("byKind.cast:Chromecast", $"{part.Key}:{part.Title}");
+        Assert.Equal(["Auto", "Max", "8 Mb/s", "4 Mb/s", "2 Mb/s", "1 Mb/s", "500 Kb/s", "250 Kb/s"], part.Options.Select(o => o.Value));
+        // The app's default names no quality, and holds members the server refuses: Reset would store it.
+        Assert.Null(Field("remotePlaybackQuality").AppDefault);
+        Assert.True(Field("remotePlaybackQuality").LockedOnly);
     }
 
     /// <summary>
