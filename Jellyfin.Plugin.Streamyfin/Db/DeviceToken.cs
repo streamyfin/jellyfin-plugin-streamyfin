@@ -22,6 +22,12 @@ public class DeviceToken
     public const int LongestToken = 256;
 
     /// <summary>
+    /// How many devices an account keeps, the ones registered last. Each is a row and a push in
+    /// every send to that account, and an account could post as many device ids as it liked.
+    /// </summary>
+    public const int MostPerAccount = 50;
+
+    /// <summary>
     /// Gets or sets the Expo push token.
     /// </summary>
     [JsonProperty(PropertyName = "token")]

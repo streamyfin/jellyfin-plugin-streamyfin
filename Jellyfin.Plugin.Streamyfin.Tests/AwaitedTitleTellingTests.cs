@@ -244,27 +244,40 @@ public sealed class AwaitedTitleTellingTests : IDisposable
     /// was taken: the people of a later request Expo turned away stayed told and heard nothing,
     /// and a later request that never reached Expo held everybody again, those already told too.
     /// </remarks>
-    /// <param name="answer">What Expo does with Bob's request.</param>
+    /// <param name="answer">What Expo does with the request Bob is in.</param>
     /// <returns>A task.</returns>
     [Theory]
     [InlineData("429")]
     [InlineData("unreachable")]
     public async Task ARequestExpoDidNotTakeHoldsOnlyItsOwnPeople(string answer)
     {
-        _db.AddAwaitedTitle(Matrix(_alice));
-        _db.AddAwaitedTitle(Matrix(_bob));
-        Devices(_alice, 60);
-        Devices(_bob, 60);
-        var bobs = $"ExponentPushToken[{_bob:N}-";
-        var expo = new Expo(body => !body.Contains(bobs, StringComparison.Ordinal)
-            ? Ok()
-            : answer == "429"
+        // Two full accounts fill a request, so the third is in another one, whichever it is.
+        Guid[] people = [_alice, _bob, Guid.NewGuid()];
+        foreach (var person in people)
+        {
+            _db.AddAwaitedTitle(Matrix(person));
+            Devices(person, DeviceToken.MostPerAccount);
+        }
+
+        HashSet<Guid> refused = [];
+        var expo = new Expo(body =>
+        {
+            var theirs = people.Where(person => body.Contains($"ExponentPushToken[{person:N}-", StringComparison.Ordinal)).ToList();
+            if (!theirs.Contains(_bob))
+            {
+                return Ok();
+            }
+
+            refused.UnionWith(theirs);
+            return answer == "429"
                 ? new HttpResponseMessage(HttpStatusCode.TooManyRequests)
-                : throw new HttpRequestException(HttpRequestError.ConnectionError, "no route to exp.host"));
+                : throw new HttpRequestException(HttpRequestError.ConnectionError, "no route to exp.host");
+        });
 
         await Announcer(expo).Announce(_db, _matrix, Arrive());
 
-        Assert.Equal(_bob, Assert.Single(_db.SettleHeld(_ => AwaitedOutcome.Announce)).UserId);
+        Assert.InRange(refused.Count, 1, people.Length - 1);
+        Assert.Equal(refused.Order(), _db.SettleHeld(_ => AwaitedOutcome.Announce).Select(held => held.UserId).Order());
     }
 
     /// <summary>

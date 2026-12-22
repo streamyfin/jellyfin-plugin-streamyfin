@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -247,6 +248,115 @@ public class DatabaseTests : IDisposable
 
         Assert.Single(reopened.GetAllDeviceTokens());
     }
+
+    /// <summary>
+    /// An account keeps its most recent devices: one more takes the place of the one registered
+    /// longest ago, and no other account loses any (#242).
+    /// </summary>
+    [Fact]
+    public void ADevicePastTheBoundReplacesTheOldestOfItsAccount()
+    {
+        var clock = new TestClock();
+        var db = new PluginDatabase(_directory, time: clock);
+        var alice = Guid.NewGuid();
+        var bob = Guid.NewGuid();
+        var bobs = Register(db, clock, bob);
+        var devices = Enumerable.Range(0, DeviceToken.MostPerAccount).Select(_ => Register(db, clock, alice)).ToList();
+
+        Assert.Equal(devices.Order(), DevicesOf(db, alice));
+
+        // The first one registers again, so the second is the oldest now.
+        Register(db, clock, alice, devices[0]);
+        var added = Register(db, clock, alice);
+
+        Assert.Equal(devices.Where(device => device != devices[1]).Append(added).Order(), DevicesOf(db, alice));
+        Assert.Equal([bobs], DevicesOf(db, bob));
+    }
+
+    /// <summary>
+    /// Devices stamped in the future, by a server clock that ran ahead and was set right since,
+    /// go before those registered now, at a registration and at a start. Ranked by their date
+    /// alone they kept their places, and the phones in use took each other's.
+    /// </summary>
+    [Fact]
+    public void DevicesStampedInTheFutureGoFirst()
+    {
+        var clock = new TestClock();
+        var user = Guid.NewGuid();
+        var later = clock.GetUtcNow().AddDays(1).ToFileTime();
+        Store(Enumerable.Range(0, DeviceToken.MostPerAccount).Select(i => Row(user, later + i)).ToArray());
+
+        var db = new PluginDatabase(_directory, time: clock);
+        var phones = new[] { Register(db, clock, user), Register(db, clock, user) };
+
+        Assert.Equal(DeviceToken.MostPerAccount, DevicesOf(db, user).Count);
+        Assert.Subset(DevicesOf(db, user).ToHashSet(), phones.ToHashSet());
+
+        Store(Row(user, later + 100), Row(user, later + 101));
+        var reopened = new PluginDatabase(_directory, time: clock);
+
+        Assert.Equal(DeviceToken.MostPerAccount, DevicesOf(reopened, user).Count);
+        Assert.Subset(DevicesOf(reopened, user).ToHashSet(), phones.ToHashSet());
+    }
+
+    /// <summary>
+    /// A device that signs in to a full account takes a place there and frees its own in the
+    /// account it leaves.
+    /// </summary>
+    [Fact]
+    public void ADeviceThatChangesAccountCountsForTheNewOne()
+    {
+        var clock = new TestClock();
+        var db = new PluginDatabase(_directory, time: clock);
+        var alice = Guid.NewGuid();
+        var bob = Guid.NewGuid();
+        var devices = Enumerable.Range(0, DeviceToken.MostPerAccount).Select(_ => Register(db, clock, alice)).ToList();
+        var moving = Register(db, clock, bob);
+
+        Register(db, clock, alice, moving);
+
+        Assert.Equal(devices.Skip(1).Append(moving).Order(), DevicesOf(db, alice));
+        Assert.Empty(DevicesOf(db, bob));
+    }
+
+    /// <summary>
+    /// An account an earlier build left with more devices than the bound keeps the most recent
+    /// ones once the database is opened, ties included, and the others keep all of theirs.
+    /// </summary>
+    [Fact]
+    public void OpeningKeepsTheMostRecentDevicesOfAnAccount()
+    {
+        var many = Guid.NewGuid();
+        var few = Guid.NewGuid();
+        var tied = Guid.NewGuid();
+        var rows = Enumerable.Range(0, DeviceToken.MostPerAccount + 3).Select(i => Row(many, 100 + i)).ToList();
+        var others = new[] { Row(few, 1), Row(few, 2) };
+        Store([.. rows, .. others, .. Enumerable.Range(0, DeviceToken.MostPerAccount + 2).Select(_ => Row(tied, 300))]);
+
+        var reopened = new PluginDatabase(_directory);
+
+        Assert.Equal(rows.Skip(3).Select(t => t.DeviceId).Order(), DevicesOf(reopened, many));
+        Assert.Equal(others.Select(t => t.DeviceId).Order(), DevicesOf(reopened, few));
+        Assert.Equal(DeviceToken.MostPerAccount, DevicesOf(reopened, tied).Count);
+    }
+
+    private static DeviceToken Row(Guid user, long timestamp)
+    {
+        var device = Guid.NewGuid();
+        return new DeviceToken { DeviceId = device, Token = device.ToString(), UserId = user, Timestamp = timestamp };
+    }
+
+    // One minute apart, so which device is the oldest never depends on how fast the test runs.
+    private static Guid Register(PluginDatabase db, TestClock clock, Guid user, Guid? device = null)
+    {
+        clock.Advance(TimeSpan.FromMinutes(1));
+        var id = device ?? Guid.NewGuid();
+        db.AddDeviceToken(new DeviceToken { DeviceId = id, Token = id.ToString(), UserId = user });
+        return id;
+    }
+
+    private static List<Guid> DevicesOf(PluginDatabase db, Guid user) =>
+        db.GetUserDeviceTokens(user).Select(t => t.DeviceId).Order().ToList();
 
     /// <summary>
     /// A device says which language it is in and where it reaches the server, and a
