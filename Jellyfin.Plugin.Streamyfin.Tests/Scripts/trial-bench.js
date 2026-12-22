@@ -196,7 +196,7 @@ export const jellyfin = (overrides = {}, answered = plugin()) => ({
 /** What the trial is served once it has written: the four settings it touched, and nothing of the forty others. */
 export const SEEN = {
     resolved: {
-        admin: { forwardSkipTime: { value: 45, locked: true }, rewindSkipTime: { value: 10, locked: false } },
+        admin: { forwardSkipTime: { value: 45, locked: true } },
         user: { forwardSkipTime: { value: 45, locked: true }, rewindSkipTime: { value: 20, locked: false } },
         limited: { forwardSkipTime: { value: 45, locked: true }, rewindSkipTime: { value: 25, locked: false } },
     },
@@ -220,7 +220,11 @@ export const storing = (overrides = {}) => ({
     ...overrides,
 });
 
-const others = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`other${i}`, { value: i, locked: false }]));
+// rewindSkipTime is among them for the administrator, to whom nothing gave a value of it.
+const others = {
+    ...Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`other${i}`, { value: i, locked: false }])),
+    rewindSkipTime: { value: 10, locked: false },
+};
 const NAMED = { ta: "admin", tu: "user", tl: "limited", "admin-token": "admin", "alex-token": "user", "kid-token": "limited" };
 
 /** A server that answers the five reads with `seen`, among everything else it holds. `wrapped` puts the settings under `settings`. */

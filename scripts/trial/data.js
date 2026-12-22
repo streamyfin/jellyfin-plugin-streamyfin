@@ -33,12 +33,17 @@ async function write(tools, made, { admin, user, limited }) {
 const setting = (given) => ({ value: given?.value, locked: given?.locked === true });
 
 async function read(tools, made, { admin, user, limited }) {
-    const resolvedFor = async (who) => {
+    const resolvedFor = async (who, ...names) => {
         const served = await send(tools, made, who, 'GET', 'v1/config/resolved');
         const settings = served.settings ?? served;
-        return { forwardSkipTime: setting(settings.forwardSkipTime), rewindSkipTime: setting(settings.rewindSkipTime) };
+        return Object.fromEntries(names.map((name) => [name, setting(settings[name])]));
     };
-    const resolved = { admin: await resolvedFor(admin), user: await resolvedFor(user), limited: await resolvedFor(limited) };
+    // Nothing gave the administrator a rewindSkipTime: theirs is the plugin's default, which may move.
+    const resolved = {
+        admin: await resolvedFor(admin, 'forwardSkipTime'),
+        user: await resolvedFor(user, 'forwardSkipTime', 'rewindSkipTime'),
+        limited: await resolvedFor(limited, 'forwardSkipTime', 'rewindSkipTime'),
+    };
 
     const group = (await send(tools, made, admin, 'GET', 'v1/groups')).find(({ name }) => name === 'trial data');
     const override = await send(tools, made, admin, 'GET', `v1/users/${limited.id}/settings`);

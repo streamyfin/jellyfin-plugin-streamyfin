@@ -67,6 +67,8 @@ async function readLog(tools, held, name, problems) {
         problems.push('log: nothing in it names the plugin, so nothing was checked');
     }
     problems.push(...unexpected.map((entry) => `log: ${entry.text.split('\n')[0]}`));
+
+    return text;
 }
 
 // Runs a trial on the server it puts in `held`. What it throws is a problem like any other, and
@@ -74,7 +76,8 @@ async function readLog(tools, held, name, problems) {
 async function onServer(tools, { name, logs }, trial) {
     const problems = [];
     // since: when what is on trial went in, for a server that ran something else before.
-    const held = { server: null, since: undefined };
+    // earlier: the log of a container that is gone, for a server that moved to another.
+    const held = { server: null, since: undefined, earlier: '' };
     const started = tools.now();
 
     try {
@@ -88,7 +91,7 @@ async function onServer(tools, { name, logs }, trial) {
             await readLog(tools, held, name, problems);
             if (problems.length > 0) {
                 fs.mkdirSync(logs, { recursive: true });
-                fs.writeFileSync(path.join(logs, `${name.replace(/[/:]/g, '-')}.log`), await server.logs(tools, held.server));
+                fs.writeFileSync(path.join(logs, `${name.replace(/[/:]/g, '-')}.log`), held.earlier + await server.logs(tools, held.server));
             }
         } catch (error) {
             problems.push(error.message);
@@ -318,6 +321,7 @@ async function moves(tools, { image11, image12, plugin, version, logs }) {
 
         // Jellyfin 12 rewrites its own database the first time it starts on 10.11's.
         const limit = 300000;
+        held.earlier = await readLog(tools, held, image11, problems);
         held.server = await server.onVolumesOf(tools, held.server, image12);
         const started = tools.now();
         await server.boot(tools, held.server, limit);

@@ -247,3 +247,15 @@ test("a version before that held no device proves nothing about devices, and is 
 
     expect((await update(tools, given())).problems).toEqual(["the version before did not store what was written: the device"]);
 });
+
+test("what the plugin logs on 10.11 counts too, and is kept, though that container goes when Jellyfin moves", async () => {
+    const given = keeping();
+    let read = 0;
+    const tools = bench({ ...given, outputs: { ...given.outputs, "docker logs": () => ({ stdout: read++ === 0 ? SAMPLE : "[21:14:03.114] [INF] [1] PluginManager: Loaded plugin: Streamyfin 0.72.0.0" }) } });
+    const logs = folder("logs-");
+    const { problems } = await moves(tools, { image11: "jellyfin/jellyfin:10.11", image12: "jellyfin/jellyfin:12", plugin: build(), version: "0.72.0.0", logs });
+
+    expect(problems).toHaveLength(2);
+    expect(problems[1]).toContain("carries no push token");
+    expect(readFileSync(join(logs, readdirSync(logs)[0]), "utf8")).toContain("carries no push token");
+});
