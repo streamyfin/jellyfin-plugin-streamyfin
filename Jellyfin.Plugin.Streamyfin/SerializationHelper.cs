@@ -38,6 +38,7 @@ public class SerializationHelper
     public SerializationHelper()
     {
         _yamlSerializer = new SerializerBuilder()
+            .WithEventEmitter(next => new QuotedTexts(next))
             .WithNamingConvention(CamelCaseNamingConvention.Instance)
             // We cannot use OmitDefaults since SubtitlePlaybackMode.Default gets removed. Create comb. of flags
             .ConfigureDefaultValuesHandling(DefaultValuesHandling.OmitNull | DefaultValuesHandling.OmitEmptyCollections)

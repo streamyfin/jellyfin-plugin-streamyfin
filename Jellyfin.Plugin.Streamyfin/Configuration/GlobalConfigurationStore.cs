@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
@@ -49,6 +51,9 @@ public sealed class GlobalConfigurationStore
 
     private Config? _cached;
 
+    // The version of what is stored, worked out when somebody asks for it after a write.
+    private string? _version;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="GlobalConfigurationStore"/> class.
     /// </summary>
@@ -88,7 +93,26 @@ public sealed class GlobalConfigurationStore
     }
 
     /// <summary>
-    /// Replaces the configuration.
+    /// Gets the version of the stored configuration, for <see cref="SaveOver"/>.
+    /// </summary>
+    /// <remarks>
+    /// A digest of what is stored rather than a number kept beside it: it needs no column, a
+    /// restart does not change it, and the same configuration stored again is the same version.
+    /// </remarks>
+    public string Version
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _version ??= Convert.ToHexString(
+                    SHA256.HashData(Encoding.UTF8.GetBytes(_database.GetGlobalConfigJson() ?? string.Empty)).AsSpan(0, 16));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Replaces the configuration, whatever it is.
     /// </summary>
     /// <param name="config">The new configuration.</param>
     public void Save(Config config)
@@ -97,9 +121,45 @@ public sealed class GlobalConfigurationStore
 
         lock (_gate)
         {
-            _database.SaveGlobalConfigJson(_serialization.SerializeToJson(config));
-            _cached = config;
+            Write(config);
         }
+    }
+
+    /// <summary>
+    /// Replaces the configuration, unless it is no longer the one the new one was made from
+    /// (#284).
+    /// </summary>
+    /// <param name="config">The new configuration.</param>
+    /// <param name="version">
+    /// The <see cref="Version"/> the new one was made from, or <c>null</c> from a caller that
+    /// does not say, whose document is stored as it always was.
+    /// </param>
+    /// <returns>
+    /// The version of what was written, read before anybody else can write, or <c>null</c> when
+    /// another configuration was stored since and nothing was written.
+    /// </returns>
+    public string? SaveOver(Config config, string? version)
+    {
+        ArgumentNullException.ThrowIfNull(config);
+
+        lock (_gate)
+        {
+            if (version is not null && !string.Equals(version, Version, StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            Write(config);
+            return Version;
+        }
+    }
+
+    // Under the lock.
+    private void Write(Config config)
+    {
+        _version = null;
+        _database.SaveGlobalConfigJson(_serialization.SerializeToJson(config));
+        _cached = config;
     }
 
     /// <summary>
@@ -130,8 +190,7 @@ public sealed class GlobalConfigurationStore
                 if (config.notifications.AwaitedTitle is null)
                 {
                     config.notifications.AwaitedTitle = new NotificationConfiguration { Enabled = true };
-                    _database.SaveGlobalConfigJson(_serialization.SerializeToJson(config));
-                    _cached = config;
+                    Write(config);
                     _logger?.LogInformation("Turned on the awaited titles notification, which this server had never mentioned");
                 }
             }
@@ -173,8 +232,7 @@ public sealed class GlobalConfigurationStore
                 var config = _cached ??= Read();
                 if (LockedMaxBitrate.CarryOver(config.settings))
                 {
-                    _database.SaveGlobalConfigJson(_serialization.SerializeToJson(config));
-                    _cached = config;
+                    Write(config);
                     _logger?.LogInformation("Locked the playback quality at Max, which an earlier version stored as no value");
                 }
             }
@@ -334,8 +392,7 @@ public sealed class GlobalConfigurationStore
 
                 IntegrationBlocks.Fold(stored.settings);
 
-                _database.SaveGlobalConfigJson(_serialization.SerializeToJson(stored));
-                _cached = stored;
+                Write(stored);
                 _logger?.LogInformation(
                     "Took out the placeholder text an earlier version of the plugin stored in {Settings}",
                     string.Join(", ", taken));
