@@ -9,11 +9,14 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const { buildManifest, readSettings, readWireNames, Unreadable } = require("../../scripts/app-settings-manifest");
+const {
+    buildManifest, Disagreement, readApp, readSettings, readWireNames, report, serialize, Unreadable,
+} = require("../../scripts/app-settings-manifest");
 
 const made = [];
 
 // A checkout: the two files the script reads, plus whatever other files a test gives it.
+// A file given as null is left out, and so is settings.ts when `settings` is null.
 function checkout(settings, files = {}) {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "app-settings-manifest-"));
     made.push(root);
@@ -25,6 +28,7 @@ function checkout(settings, files = {}) {
         ...files,
     };
     for (const [file, text] of Object.entries(all)) {
+        if (text === null) continue;
         fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
         fs.writeFileSync(path.join(root, file), text);
     }
@@ -493,6 +497,7 @@ const toggle = (next) => updateSettings({ hiddenHomeHeroMediaTypes: next });
         expect(() => buildManifest(app({ en }))).toThrow(/en\.json has no string for home\.hero\.tv_shows/);
     });
 
+
     test("a carousel that no longer writes the setting stops the run", () => {
         const hero = HERO.replace("hiddenHomeHeroMediaTypes", "hiddenHeroKinds");
 
@@ -506,4 +511,234 @@ test("the entries come out sorted by key", () => {
         "  zeta: 1,\n  alpha: 2,"));
 
     expect(buildManifest(root).map((entry) => entry.key)).toEqual(["alpha", "autoLoginSeerr", "seerrServerUrl", "zeta"]);
+});
+
+// The app commits its settings manifest, schema 1. Its first nine fields of each setting
+// are this file, so the script takes them from there, checks them against the TypeScript
+// while that can still be read, and reads the TypeScript alone only where there is none.
+describe("the app's manifest", () => {
+    const APP_MANIFEST = "utils/settings/settings-manifest.json";
+    const COMMITTED = path.join(__dirname, "..", "..", "Jellyfin.Plugin.Streamyfin", "AppSettingsManifest.json");
+
+    // The app's manifest around entries of this file's shape, with the fields schema 1
+    // adds after the nine, which this file leaves out.
+    const appManifest = (entries, { schema = 1 } = {}) => JSON.stringify({
+        schema,
+        sections: [{ id: "video-audio", title: "Video and audio", pages: ["playback"] }],
+        pages: [{ id: "playback", section: "video-audio", title: "Playback", groups: [] }],
+        settings: entries.map((entry) => ({
+            ...entry,
+            value: { kind: "text", name: null, members: null },
+            declared: true,
+            notDeclaredReason: null,
+            secret: false,
+            title: `The ${entry.key}`,
+            description: null,
+            page: "playback",
+            group: null,
+            platforms: null,
+            control: null,
+            bounds: null,
+            step: null,
+            unit: null,
+            dependsOn: null,
+            internal: null,
+            scope: "device",
+        })),
+        retired: [{ key: "maxAutoPlayEpisodeCount", default: 3, reason: "replaced by stillWatchingPreset" }],
+    }, null, 2);
+
+    // An app with nothing but its manifest.
+    const manifestOnly = (text) => checkout(null, { [APP_MANIFEST]: text, "utils/atoms/settingsOverrides.ts": null });
+
+    const SEERR = "  seerrServerUrl?: string;\n  autoLoginSeerr: boolean;";
+    const typescript = () => settings(`  rewindSkipTime: number;\n${SEERR}`, "  rewindSkipTime: 10,\n  autoLoginSeerr: true,");
+    // What the TypeScript above reads as, so a manifest can be made to agree with it.
+    const readFrom = (text) => buildManifest(checkout(text));
+
+    test("gives this repository's file back, byte for byte", () => {
+        const committed = fs.readFileSync(COMMITTED, "utf8");
+        const root = manifestOnly(appManifest(JSON.parse(committed)));
+
+        expect(serialize(buildManifest(root))).toBe(committed);
+    });
+
+    test("is projected to the nine fields, in their order, whatever order the app writes them in", () => {
+        const entry = {
+            title: "Server",
+            options: [{ value: "a", label: "A" }],
+            wireNames: ["seerr.serverUrl"],
+            wireNote: null,
+            wireDefault: null,
+            noDefaultReason: "none",
+            hasDefault: false,
+            default: null,
+            type: "string",
+            key: "seerrServerUrl",
+            scope: "device",
+        };
+        const root = manifestOnly(JSON.stringify({ schema: 1, sections: [], pages: [], settings: [entry], retired: [] }));
+
+        expect(Object.keys(buildManifest(root)[0])).toEqual([
+            "key", "type", "default", "hasDefault", "noDefaultReason", "wireDefault", "wireNote", "wireNames", "options",
+        ]);
+    });
+
+    test("without one, the TypeScript is read as before", () => {
+        const root = checkout(typescript());
+
+        expect(readApp(root)).toMatchObject({ from: "typescript", checked: false });
+        expect(readApp(root).entries).toEqual(buildManifest(root));
+        expect(buildManifest(root).find((entry) => entry.key === "rewindSkipTime")).toMatchObject({ default: 10, hasDefault: true });
+    });
+
+    test("is taken once the TypeScript agrees with it", () => {
+        const entries = readFrom(typescript());
+        const root = checkout(typescript(), { [APP_MANIFEST]: appManifest(entries) });
+
+        expect(readApp(root)).toMatchObject({ from: "manifest", checked: true, note: null });
+        expect(buildManifest(root)).toEqual(entries);
+    });
+
+    test("stops the run when the TypeScript disagrees with it, saying where", () => {
+        const entries = readFrom(typescript())
+            .filter((entry) => entry.key !== "autoLoginSeerr")
+            .map((entry) => (entry.key === "rewindSkipTime" ? { ...entry, default: 15 } : entry))
+            .concat([{ ...readFrom(typescript())[0], key: "zeta" }]);
+        const root = checkout(typescript(), { [APP_MANIFEST]: appManifest(entries) });
+
+        expect(() => buildManifest(root)).toThrow(Disagreement);
+        expect(() => buildManifest(root)).toThrow(/rewindSkipTime\.default: 15 in the manifest, 10 in the TypeScript/);
+        expect(() => buildManifest(root)).toThrow(/zeta: in the manifest only/);
+        expect(() => buildManifest(root)).toThrow(/autoLoginSeerr: in the TypeScript only/);
+    });
+
+    test("names the field when only another name or a list differs", () => {
+        const entries = readFrom(typescript()).map((entry) => (entry.key === "autoLoginSeerr"
+            ? { ...entry, wireNames: ["seerr.autoLogin"] }
+            : entry));
+        const root = checkout(typescript(), { [APP_MANIFEST]: appManifest(entries) });
+
+        expect(() => buildManifest(root)).toThrow(/autoLoginSeerr\.wireNames: \["seerr\.autoLogin"\] in the manifest, \["autoLoginJellyseerr","seerr\.autoLogin"\] in the TypeScript/);
+    });
+
+    test("is taken alone once the TypeScript is gone", () => {
+        const entries = readFrom(typescript());
+        const root = manifestOnly(appManifest(entries));
+
+        expect(readApp(root)).toMatchObject({ from: "manifest", checked: false });
+        expect(readApp(root).note).toMatch(/settings\.ts/);
+        expect(buildManifest(root)).toEqual(entries);
+    });
+
+    // The app moves type Settings and defaultValues into its registry before this
+    // repository drops the TypeScript reading. That move, and nothing else, lets the
+    // manifest be taken alone while settings.ts is still there.
+    test("is taken alone once settings.ts no longer holds the settings, saying why", () => {
+        const entries = readFrom(typescript());
+        const shape = `  rewindSkipTime: number;\n${SEERR}`;
+        for (const [moved, why] of [
+            ["export type Settings = SettingsOf<typeof SETTINGS_REGISTRY>;\n", /type Settings/],
+            [settings(shape, "").replace(/export const defaultValues: Settings = \{\s*\};/,
+                "export const defaultValues = defaultsOf(SETTINGS_REGISTRY);"), /defaultValues/],
+        ]) {
+            const root = checkout(moved, { [APP_MANIFEST]: appManifest(entries) });
+
+            expect(readApp(root)).toMatchObject({ from: "manifest", checked: false });
+            expect(readApp(root).note).toMatch(why);
+            expect(buildManifest(root)).toEqual(entries);
+        }
+    });
+
+    // A TypeScript reading that breaks by mistake must show, not turn the check off.
+    test("stops the run when the TypeScript cannot be read for any other reason", () => {
+        const entries = readFrom(typescript());
+        const unreadable = settings(`  rewindSkipTime: number;\n${SEERR}`, "  rewindSkipTime: minutes(10),\n  autoLoginSeerr: true,");
+        const noBlocks = { "utils/atoms/settingsOverrides.ts": "export const LEGACY_SEERR_SETTINGS = [];\n" };
+
+        expect(() => buildManifest(checkout(unreadable, { [APP_MANIFEST]: appManifest(entries) })))
+            .toThrow(/the default of rewindSkipTime/);
+        expect(() => buildManifest(checkout(typescript(), { [APP_MANIFEST]: appManifest(entries), ...noBlocks })))
+            .toThrow(/readIntegrationBlocks/);
+    });
+
+    test("with a schema this script does not know stops the run, and the TypeScript is not read instead", () => {
+        const entries = readFrom(typescript());
+        for (const schema of [2, null, "1"]) {
+            const root = checkout(typescript(), { [APP_MANIFEST]: appManifest(entries, { schema }) });
+
+            expect(() => buildManifest(root)).toThrow(new RegExp(`schema ${JSON.stringify(schema)}`));
+        }
+        const without = JSON.parse(appManifest(entries));
+        delete without.schema;
+        expect(() => buildManifest(checkout(typescript(), { [APP_MANIFEST]: JSON.stringify(without) })))
+            .toThrow(/schema nothing/);
+        expect(() => buildManifest(manifestOnly(appManifest(entries, { schema: 2 })))).toThrow(/schema 2/);
+    });
+
+    test("that is not JSON stops the run", () => {
+        expect(() => buildManifest(checkout(typescript(), { [APP_MANIFEST]: "{" }))).toThrow(/settings-manifest\.json/);
+    });
+
+    test("with an entry missing one of the nine fields, or a key twice, stops the run, naming it", () => {
+        const [first] = readFrom(typescript());
+        const { hasDefault, ...missing } = first;
+
+        expect(() => buildManifest(manifestOnly(appManifest([missing])))).toThrow(/autoLoginSeerr has no hasDefault/);
+        expect(() => buildManifest(manifestOnly(appManifest([first, first])))).toThrow(/autoLoginSeerr twice/);
+    });
+
+    test("with a field of the wrong kind stops the run, naming it", () => {
+        const [first] = readFrom(typescript());
+        for (const [field, value] of [
+            ["type", 3], ["hasDefault", "false"], ["noDefaultReason", "never"], ["wireNote", 5],
+            ["wireNames", []], ["wireNames", "seerr.autoLogin"], ["wireNames", ["seerr.autoLogin", "seerr.autoLogin"]],
+            ["options", [{ label: "A" }]],
+        ]) {
+            expect(() => buildManifest(manifestOnly(appManifest([{ ...first, [field]: value }]))))
+                .toThrow(new RegExp(`autoLoginSeerr\\.${field}`));
+        }
+    });
+
+    // As the TypeScript reading writes them, which is what SettingsParityTests reads.
+    test("writes other names sorted, and options as value and label sorted by value", () => {
+        const [first] = readFrom(typescript());
+        const entry = {
+            ...first,
+            wireNames: ["seerr.autoLogin", "autoLoginJellyseerr"],
+            options: [{ label: "B", value: "b" }, { label: "A", value: "a" }],
+        };
+        const [written] = buildManifest(manifestOnly(appManifest([entry])));
+
+        expect(written.wireNames).toEqual(["autoLoginJellyseerr", "seerr.autoLogin"]);
+        expect(JSON.stringify(written.options)).toBe('[{"value":"a","label":"A"},{"value":"b","label":"B"}]');
+        expect("wireNames" in buildManifest(manifestOnly(appManifest([{ ...first, wireNames: null }])))[0]).toBe(false);
+    });
+
+    test("neither it nor settings.ts in the checkout stops the run, naming both", () => {
+        const root = checkout(null, { "utils/atoms/settingsOverrides.ts": null });
+
+        expect(() => buildManifest(root)).toThrow(/settings-manifest\.json.*settings\.ts|settings\.ts.*settings-manifest\.json/);
+    });
+});
+
+describe("what a run says it read", () => {
+    const alone = { from: "manifest", checked: false, note: 'settings.ts has no "defaultValues"\n100%' };
+
+    test("names the source, and why the TypeScript was not read", () => {
+        expect(report({ from: "typescript", checked: false, note: null }))
+            .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json/)]);
+        expect(report({ from: "manifest", checked: true, note: null })).toEqual([expect.stringMatching(/the TypeScript agrees/)]);
+        expect(report(alone)).toEqual([expect.stringMatching(/alone: settings\.ts has no "defaultValues"/)]);
+    });
+
+    // A check that passes is rarely opened, so the reason goes on the run's summary too.
+    test("under GitHub Actions, the manifest taken alone is a warning on the run as well", () => {
+        expect(report(alone, { githubActions: true })).toEqual([
+            expect.stringMatching(/alone: /),
+            "::warning title=The app's TypeScript was not read::settings.ts has no \"defaultValues\"%0A100%25",
+        ]);
+        expect(report({ from: "manifest", checked: true, note: null }, { githubActions: true })).toHaveLength(1);
+        expect(report({ from: "typescript", checked: false, note: null }, { githubActions: true })).toHaveLength(1);
+    });
 });
