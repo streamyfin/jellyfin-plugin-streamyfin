@@ -95,6 +95,8 @@ public class YamlSaveTests : IDisposable
         Assert.False(first.Error);
         Assert.True(second.Error);
         Assert.Equal(StreamyfinController.OlderYaml, second.Message);
+        Assert.Null(second.Value);
+        Assert.Null(second.Version);
         Assert.Equal(stored, Stored());
 
         Assert.False(StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 20\n", _store, first.Version).Error);
@@ -112,6 +114,43 @@ public class YamlSaveTests : IDisposable
 
         Assert.False(StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 10\n", _store).Error);
         Assert.Equal(10, _store.Current.settings?.forwardSkipTime?.value);
+    }
+
+    /// <summary>
+    /// The version a save answers is that of what it wrote, not of what another save put there
+    /// before the answer left: that one would let the next save go over the other unseen.
+    /// </summary>
+    [Fact]
+    public void TheVersionAnsweredIsThatOfTheSaveItself()
+    {
+        var mine = new Config { settings = new Settings { forwardSkipTime = new Lockable<int> { value = 10 } } };
+        var version = _store.SaveOver(mine, _store.Version);
+        Assert.NotNull(version);
+
+        _store.Save(new Config());
+        Assert.NotEqual(version, _store.Version);
+
+        _store.Save(mine);
+        Assert.Equal(version, _store.Version);
+    }
+
+    /// <summary>
+    /// The answer to a save carries what is stored now, as <c>GET config/yaml</c> gives it to an
+    /// administrator, so the page has no need to read it again.
+    /// </summary>
+    [Fact]
+    public void TheAnswerToASaveCarriesWhatWasStored()
+    {
+        var answer = StreamyfinController.SaveYaml(
+            _serialization,
+            "settings:\n  home:\n    value:\n      sections:\n      - title: Movies\n        items: {}\n",
+            _store,
+            _store.Version);
+
+        var served = new SettingsResolutionService(_serialization).ForCaller(new GlobalConfigurationStore(_db, _serialization).Current, null, null, isElevated: true);
+        Assert.False(answer.Error);
+        Assert.Equal(_serialization.SerializeToYaml(served), answer.Value);
+        Assert.Equal(_store.Version, answer.Version);
     }
 
     /// <summary>

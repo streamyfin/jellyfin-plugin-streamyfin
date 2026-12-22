@@ -67,6 +67,12 @@ public class ConfigSaveResponse
   public bool Error { get; set; }
   public string Message { get; set; } = default!;
 
+  /// <summary>
+  /// Gets or sets what is stored now, once the document is, as <c>GET config/yaml</c> gives it to
+  /// an administrator: not always the document as it was sent.
+  /// </summary>
+  public string? Value { get; set; }
+
   /// <summary>Gets or sets the version of what is stored now, once the document is.</summary>
   public string? Version { get; set; }
 }
@@ -197,9 +203,17 @@ public class StreamyfinController : ControllerBase
       return new ConfigSaveResponse { Error = true, Message = problem! };
     }
 
-    return store.SaveOver(p, version)
-      ? new ConfigSaveResponse { Error = false, Version = store.Version }
-      : new ConfigSaveResponse { Error = true, Message = OlderYaml };
+    if (store.SaveOver(p, version) is not { } stored)
+    {
+      return new ConfigSaveResponse { Error = true, Message = OlderYaml };
+    }
+
+    return new ConfigSaveResponse
+    {
+      Error = false,
+      Value = serialization.SerializeToYaml(new SettingsResolutionService(serialization).ForCaller(p, null, null, isElevated: true)),
+      Version = stored
+    };
   }
 
   /// <summary>

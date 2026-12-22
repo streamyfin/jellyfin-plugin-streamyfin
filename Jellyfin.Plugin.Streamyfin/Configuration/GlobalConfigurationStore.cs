@@ -134,8 +134,11 @@ public sealed class GlobalConfigurationStore
     /// The <see cref="Version"/> the new one was made from, or <c>null</c> from a caller that
     /// does not say, whose document is stored as it always was.
     /// </param>
-    /// <returns><c>false</c> when another one was stored since, and nothing was written.</returns>
-    public bool SaveOver(Config config, string? version)
+    /// <returns>
+    /// The version of what was written, read before anybody else can write, or <c>null</c> when
+    /// another configuration was stored since and nothing was written.
+    /// </returns>
+    public string? SaveOver(Config config, string? version)
     {
         ArgumentNullException.ThrowIfNull(config);
 
@@ -143,11 +146,11 @@ public sealed class GlobalConfigurationStore
         {
             if (version is not null && !string.Equals(version, Version, StringComparison.Ordinal))
             {
-                return false;
+                return null;
             }
 
             Write(config);
-            return true;
+            return Version;
         }
     }
 
