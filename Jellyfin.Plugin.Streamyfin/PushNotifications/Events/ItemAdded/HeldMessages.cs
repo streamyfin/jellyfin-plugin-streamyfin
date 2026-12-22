@@ -359,7 +359,9 @@ internal sealed class HeldMessages : IDisposable
         }
 
         var title = titles[0];
-        var settled = titles.All(read => !IsNew(message, read.Id, now) || TitleMetadata.Came(read));
+        // Asked of each before any is judged: the asking is what keeps a title new to the message.
+        var fresh = titles.Where(read => IsNew(message, read.Id, now)).ToList();
+        var settled = fresh.All(TitleMetadata.Came);
         var last = message.Entered + (message.MetadataWait > message.RatingWait ? message.MetadataWait : message.RatingWait);
 
         if (message.FirstWent)

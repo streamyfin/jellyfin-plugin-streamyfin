@@ -575,6 +575,26 @@ public sealed class HeldMessagesTests : IDisposable
         Assert.Equal<IEnumerable<BaseItem>>([version, main], Assert.Single(_about));
     }
 
+    /// <summary>
+    /// The main movie stays new to the message too, from its first look: its two hours running
+    /// out while the version waits does not pass for its metadata.
+    /// </summary>
+    [Fact]
+    public void AMainMovieStaysNewWhileItsVersionWaits()
+    {
+        var main = NewMovie();
+        var version = NewMovie();
+        version.OwnerId = main.Id;
+        _clock.Advance(HeldMessages.NewFor - TimeSpan.FromSeconds(300));
+        Add(version);
+
+        _clock.Advance(TimeSpan.FromSeconds(400));
+        Rate(version, "G");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(version.Id, Recipients.WithoutParentalControl)], _sent);
+    }
+
     /// <summary>Another version of a movie that was already there waits only for itself.</summary>
     [Fact]
     public void AnotherVersionOfAMovieAlreadyThereWaitsOnlyForItself()
