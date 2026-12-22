@@ -8,6 +8,36 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-22, GitHub signs the zips
+
+#356, for #291. A job of its own has GitHub attest both zips of a release and of an unstable build, and the
+publishing job checks that signature before the tag, the commit on main and the release. `actions/attest` rather
+than the `cosign` and Trivy the issue planned: one action instead of two, and Trivy's own had been taken over in
+March. No SBOM: the zip has four libraries, all named in the project file.
+
+The first signed build is the unstable 0.71.0.7, made from main at 80dcedb. Both zips, downloaded from its release,
+pass `gh attestation verify`, and are refused with one byte added, or when `release.yml` is asked for as the workflow
+that signed them. The stable zips up to 0.71.0.0 have no signature.
+
+## 2026-12-22, the app's settings can be read from its own manifest
+
+#331, the plugin's half of streamyfin/streamyfin#2742. `scripts/app-settings-manifest.js` reads the manifest the app
+will carry and checks it against the TypeScript, and stops where the two disagree. Once `settings.ts` no longer holds
+the settings, it reads the manifest alone and says so as a warning on the run. Until #2742 lands in the app, it reads
+the TypeScript as before, and `AppSettingsManifest.json` came out the same.
+
+## 2026-12-22, an account keeps its fifty most recent devices
+
+#357, the last point of #242. A device past fifty takes the place of the one registered longest ago, at a
+registration and at a start. A device stamped in the future goes first, and the one being registered always stays.
+On 10.11.11 and 12.4, 55 devices became the 50 most recent, and no other account lost any.
+
+## 2026-12-22, what SignPath asks for is on the page
+
+#360, for #359. The README says what the plugin sends and to whom, how to uninstall it, and who approves the
+signature of a release. SignPath reads the page of main, so main was moved to develop without a release. The form
+is with the owner of the organisation. No release carries that signature yet.
+
 ## 2026-12-22, 0.71.0.0 released
 
 develop's head, 5f74783, went to main as a fast-forward, so main's tree was develop's. Create release
