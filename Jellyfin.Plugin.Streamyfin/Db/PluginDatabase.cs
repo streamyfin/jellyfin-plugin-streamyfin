@@ -233,10 +233,12 @@ public class PluginDatabase
 
         // The app registers each time it starts, so the oldest is the device nobody opens any
         // more (#242). One stamped in the future, by a clock set right since, counts as older
-        // than all: it would keep its place for as long as the clock was wrong by.
+        // than all: it would keep its place for as long as the clock was wrong by. The one being
+        // registered always stays, also among others of the same instant.
         var dropped = context.DeviceTokens
             .Where(t => t.UserId == token.UserId)
-            .OrderBy(t => t.Timestamp > timestamp)
+            .OrderByDescending(t => t.DeviceId == token.DeviceId)
+            .ThenBy(t => t.Timestamp > timestamp)
             .ThenByDescending(t => t.Timestamp)
             .ThenByDescending(t => t.DeviceId)
             .Skip(DeviceToken.MostPerAccount)

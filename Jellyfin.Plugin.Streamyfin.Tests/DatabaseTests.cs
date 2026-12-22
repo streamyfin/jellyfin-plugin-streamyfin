@@ -300,6 +300,27 @@ public class DatabaseTests : IDisposable
     }
 
     /// <summary>
+    /// The device being registered stays, also when its account is full of devices stamped at
+    /// the same instant and its id ranks last among them.
+    /// </summary>
+    [Fact]
+    public void TheDeviceBeingRegisteredStaysWhenAllShareItsInstant()
+    {
+        var db = new PluginDatabase(_directory, time: new TestClock());
+        var user = Guid.NewGuid();
+
+        for (var id = DeviceToken.MostPerAccount; id >= 0; id--)
+        {
+            var device = new Guid(id, 0, 0, new byte[8]);
+            db.AddDeviceToken(new DeviceToken { DeviceId = device, Token = device.ToString(), UserId = user });
+
+            Assert.Contains(device, DevicesOf(db, user));
+        }
+
+        Assert.Equal(DeviceToken.MostPerAccount, DevicesOf(db, user).Count);
+    }
+
+    /// <summary>
     /// A device that signs in to a full account takes a place there and frees its own in the
     /// account it leaves.
     /// </summary>
