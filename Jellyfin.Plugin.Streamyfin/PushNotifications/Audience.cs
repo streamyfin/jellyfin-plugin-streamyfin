@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 
 namespace Jellyfin.Plugin.Streamyfin.PushNotifications;
@@ -13,8 +14,12 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications;
 /// </param>
 /// <param name="Channels">Whether they created our Android channels.</param>
 /// <param name="Categories">Whether they declared our notification buttons.</param>
+/// <param name="UserId">
+/// Whose devices they are, when they show the buttons, which act on that person's account.
+/// </param>
 /// <remarks>
 /// A message is written once per audience rather than once per device: a server with fifty
-/// phones, two languages and one address writes two messages.
+/// phones, two languages and one address writes two messages, and one more per person whose
+/// devices show the buttons.
 /// </remarks>
-public sealed record Audience(CultureInfo? Culture, string? ServerUrl, bool Channels = false, bool Categories = false);
+public sealed record Audience(CultureInfo? Culture, string? ServerUrl, bool Channels = false, bool Categories = false, Guid UserId = default);
