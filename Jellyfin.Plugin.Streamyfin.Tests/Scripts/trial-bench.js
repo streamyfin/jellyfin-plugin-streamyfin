@@ -53,6 +53,7 @@ export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {} 
             return {};
         },
         "docker port": () => ({ stdout: `${ports[Math.min(starts, ports.length) - 1]}\n` }),
+        "docker logs": { stdout: "[21:14:03] [INF] [1] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: Streamyfin 0.71.0.0\n" },
         "docker version": { stdout: "28.0.4\n" },
         "dotnet msbuild": (args) => {
             const target = args.find((arg) => arg.startsWith("-p:JellyfinTarget=")).split("=")[1];
@@ -65,6 +66,7 @@ export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {} 
         asked: [],
         said: [],
         hidden: [],
+        summarised: [],
         async run(command, args) {
             tools.ran.push([command, ...args]);
             const line = [command, ...args].join(" ");
@@ -102,12 +104,27 @@ export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {} 
         say: (line) => {
             tools.said.push(line);
         },
+        summary: (markdown) => {
+            tools.summarised.push(markdown);
+        },
         hide: (value) => {
             tools.hidden.push(value);
         },
     };
     return tools;
 };
+
+/** A log with one of each: the plugin's own entries, Jellyfin's, and an error that names it only in its trace. */
+export const SAMPLE = [
+    "Jellyfin starting, a line with no date",
+    "[21:14:03] [INF] [1] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: Streamyfin 0.71.0.0",
+    "[21:14:04] [WRN] [12] Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager: No XML encryptor configured.",
+    "[21:14:05] [ERR] [9] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request. URL GET /Users/Me.",
+    "System.MissingMethodException: Method not found: 'Void X()'.",
+    "   at Jellyfin.Plugin.Streamyfin.Compat.Dtos.Of(IDtoService dtoService)",
+    "[21:14:06] [ERR] [9] Emby.Server.Implementations.Updates.InstallationManager: An error occurred while accessing the plugin manifest: https://repo.jellyfin.org/files/plugin/manifest.json",
+    "[21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f whose push token is 1048576 characters long",
+].join("\n");
 
 /** The answers of a fresh server that is well, with the plugin active. */
 export const jellyfin = (overrides = {}) => ({

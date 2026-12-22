@@ -91,7 +91,10 @@ async function remove(tools, server) {
 }
 
 async function logs(tools, server, since) {
-    const { stdout, stderr } = await tools.run('docker', ['logs', ...(since ? ['--since', since] : []), server.id]);
+    const { code, stdout, stderr } = await tools.run('docker', ['logs', ...(since ? ['--since', since] : []), server.id]);
+    if (code !== 0) {
+        throw new Error(`docker logs failed: ${stderr.trim()}`);
+    }
 
     return stdout + stderr;
 }

@@ -10,7 +10,10 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { parseArgs } = require('util');
+const log = require('./log');
 const server = require('./server');
+
+const KNOWN_LOG_ENTRIES = require('./known-log-entries.json');
 
 const USAGE = 'usage: node scripts/trial short --image <image> --target <jf11|jf12> --plugin <folder> [--version <version>] --logs <folder>';
 
@@ -32,11 +35,36 @@ const abiOf = (tools, target) => property(tools, 'JellyfinAbi', target);
 // A build of a pull request is not stamped, so it carries the version of the project.
 const versionOf = (tools, target) => property(tools, 'AssemblyVersion', target);
 
+// Read last, so that it holds what everything before it made the plugin say.
+async function readLog(tools, held, name, problems) {
+    const text = await server.logs(tools, held.server, held.since);
+    const { unexpected, others } = log.verdict(text, KNOWN_LOG_ENTRIES);
+    const naming = log.naming(text);
+
+    tools.say(`log: ${naming} entries name the plugin, ${unexpected.length} not expected`);
+    for (const entry of unexpected) {
+        tools.say(entry.text);
+    }
+    if (others.length > 0) {
+        const own = others.map((entry) => entry.text).join('\n');
+        tools.say(`Jellyfin's own errors, shown only:\n${own}`);
+        tools.summary(`### ${name}\n\nJellyfin's own errors, shown only:\n\n\`\`\`text\n${own}\n\`\`\`\n`);
+    }
+
+    // Jellyfin says it loaded the plugin, so a log where nothing names it is one this cannot read,
+    // and finding nothing wrong in it proves nothing.
+    if (naming === 0 && problems.length === 0) {
+        problems.push('log: nothing in it names the plugin, so nothing was checked');
+    }
+    problems.push(...unexpected.map((entry) => `log: ${entry.text.split('\n')[0]}`));
+}
+
 // Runs a trial on a server of its own. What it throws is a problem like any other, and whatever
 // happens the log is kept first, then the server goes.
 async function onServer(tools, { image, name, logs }, trial) {
     const problems = [];
-    const held = { server: null };
+    // since: when what is on trial went in, for a server that ran something else before.
+    const held = { server: null, since: undefined };
     const started = tools.now();
 
     try {
@@ -47,9 +75,14 @@ async function onServer(tools, { image, name, logs }, trial) {
     }
 
     if (held.server) {
-        if (problems.length > 0) {
-            fs.mkdirSync(logs, { recursive: true });
-            fs.writeFileSync(path.join(logs, `${name.replace(/[/:]/g, '-')}.log`), await server.logs(tools, held.server));
+        try {
+            await readLog(tools, held, name, problems);
+            if (problems.length > 0) {
+                fs.mkdirSync(logs, { recursive: true });
+                fs.writeFileSync(path.join(logs, `${name.replace(/[/:]/g, '-')}.log`), await server.logs(tools, held.server));
+            }
+        } catch (error) {
+            problems.push(error.message);
         }
         await server.remove(tools, held.server);
     }
@@ -183,6 +216,11 @@ function realTools() {
         },
         secret: () => crypto.randomBytes(18).toString('base64url'),
         say: (line) => console.log(line),
+        summary: (markdown) => {
+            if (process.env.GITHUB_STEP_SUMMARY) {
+                fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
+            }
+        },
         hide: (value) => {
             if (process.env.GITHUB_ACTIONS) {
                 console.log(`::add-mask::${value}`);
