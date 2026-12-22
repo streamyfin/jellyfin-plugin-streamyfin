@@ -1,8 +1,14 @@
 using System;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using Jellyfin.Plugin.Streamyfin.PushNotifications;
 using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
+using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Entities.TV;
+using MediaBrowser.Controller.Library;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
 namespace Jellyfin.Plugin.Streamyfin.Tests;
@@ -55,5 +61,57 @@ public class AwaitedTitlesServiceTests
 
         Assert.Null(AwaitedTitleAnnouncer.SettledBy(pending, new Movie { Id = Guid.NewGuid() }, Now));
         Assert.Null(AwaitedTitleAnnouncer.SettledBy(pending, new Season { Id = Guid.NewGuid() }, Now));
+    }
+
+    /// <summary>
+    /// A title added before a restart, whose ids had not come, is still settled by the update that
+    /// brings them (#295).
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task ATitleWithoutIdsIsWatchedAgainAfterARestart()
+    {
+        var movie = new Movie { Id = Guid.NewGuid() };
+        var announcer = await Started(() => [movie.Id]);
+
+        Assert.Same(movie, announcer.SettledBy(movie, DateTime.UtcNow));
+        Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }, DateTime.UtcNow));
+    }
+
+    /// <summary>
+    /// A library that cannot be read does not keep the server from starting.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task ALibraryThatCannotBeReadDoesNotStopTheStart()
+    {
+        var announcer = await Started(() => throw new InvalidOperationException("no library"));
+
+        Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }, DateTime.UtcNow));
+    }
+
+    // The announcer of a service just started on a library, which answers which titles have no id.
+    private static async Task<AwaitedTitleAnnouncer> Started(Func<Guid[]> unidentified)
+    {
+        var library = DispatchProxy.Create<ILibraryManager, UnidentifiedStub>();
+        ((UnidentifiedStub)(object)library).Unidentified = unidentified;
+        var announcer = new AwaitedTitleAnnouncer(library, null!, null!, new LocalizationHelper(null, null), NullLogger<AwaitedTitleAnnouncer>.Instance);
+        await new AwaitedTitlesService(library, announcer).StartAsync(CancellationToken.None);
+        return announcer;
+    }
+
+    /// <summary>
+    /// An <see cref="ILibraryManager"/> that answers only which movies and shows have neither id.
+    /// </summary>
+    public class UnidentifiedStub : DispatchProxy
+    {
+        /// <summary>Gets or sets what it answers.</summary>
+        public Func<Guid[]> Unidentified { get; set; } = () => [];
+
+        /// <inheritdoc />
+        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args) =>
+            targetMethod?.Name == nameof(ILibraryManager.GetItemIds)
+                ? args is [InternalItemsQuery { HasTmdbId: false, HasTvdbId: false }] ? Unidentified() : Array.Empty<Guid>()
+                : null;
     }
 }

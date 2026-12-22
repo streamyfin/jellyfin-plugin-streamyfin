@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Jellyfin.Data.Enums;
 using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
 using Jellyfin.Plugin.Streamyfin.Db;
 using Jellyfin.Plugin.Streamyfin.Extensions;
@@ -150,6 +151,38 @@ public class AwaitedTitleAnnouncer
     /// <param name="nowUtc">Now.</param>
     /// <returns>The title, or <c>null</c>.</returns>
     public BaseItem? SettledBy(BaseItem updated, DateTime nowUtc) => SettledBy(_pending, updated, nowUtc);
+
+    /// <summary>
+    /// Watches the titles the library still has without an id, when the server starts: one added
+    /// before a restart would otherwise never be announced (#295).
+    /// </summary>
+    /// <remarks>
+    /// Asked once, rather than on each update of a scan. How long a title has been there is not
+    /// asked: Jellyfin dates it by its file, which can be years older. Never throws: the server
+    /// would not start.
+    /// </remarks>
+    public void WatchUnidentified()
+    {
+        try
+        {
+            var now = DateTime.UtcNow;
+            foreach (var id in _libraryManager.GetItemIds(new InternalItemsQuery
+            {
+                IncludeItemTypes = [BaseItemKind.Movie, BaseItemKind.Series],
+                HasTmdbId = false,
+                HasTvdbId = false,
+                IsVirtualItem = false,
+                Recursive = true
+            }))
+            {
+                _pending.Add(id, now);
+            }
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Could not read which titles have no id yet, so one added before the restart is not announced to who waits for it");
+        }
+    }
 
     /// <summary>
     /// Forgets the titles watched for their ids, when the server stops.
