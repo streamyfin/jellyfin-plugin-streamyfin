@@ -4,8 +4,8 @@
 import { afterAll, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { main, short } from "../../scripts/trial";
-import { bench, build, clean, folder, jellyfin, SAMPLE } from "./trial-bench";
+import { long, main, short, update } from "../../scripts/trial";
+import { bench, build, clean, folder, jellyfin, keeping, SAMPLE } from "./trial-bench";
 
 afterAll(clean);
 
@@ -114,4 +114,54 @@ test("a row that differs fails the trial and is printed as the file would hold i
 
     expect(result.problems).toContain("routes: 1 rows differ");
     expect(tools.summarised.join("\n")).toContain('{"route":"GET v1/groups","expect":{"anonymous":200,"user":200,"limited":200,"disabled":200,"admin":200,"key":200}}');
+});
+
+const given = () => ({ image: "jellyfin/jellyfin:10.11", target: "jf11", plugin: build(), version: "0.72.0.0", logs: folder("logs-") });
+
+test("the version before is put first, written to, stopped, replaced, and read again", async () => {
+    const tools = bench(keeping());
+    const result = await update(tools, given());
+    const verbs = tools.ran.map(([, verb]) => verb).filter((verb) => ["start", "stop", "cp"].includes(verb));
+
+    expect(result).toEqual({ ok: true, problems: [] });
+    expect(tools.said).toContain("== update from 0.71.0.0 on jellyfin/jellyfin:10.11 with jf11");
+    expect(tools.said).toContain("kept: everything written is served as before, and the 1 device is there");
+    // media, the version before, then the database read with the server stopped, the build, the database again
+    expect(verbs).toEqual(["cp", "cp", "start", "stop", "cp", "cp", "cp", "cp", "start", "stop", "cp", "cp", "cp"]);
+});
+
+test("a device that is gone after the update fails it", async () => {
+    const tools = bench(keeping({ devicesAfter: [] }));
+
+    expect((await update(tools, given())).problems).toEqual(["devices: 1 before, 0 of them after"]);
+});
+
+test("a value served differently after the update fails it, by its place", async () => {
+    const tools = bench(keeping({ after: { "resolved.limited.rewindSkipTime.value": 10 } }));
+
+    expect((await update(tools, given())).problems).toEqual(["data: resolved.limited.rewindSkipTime.value: 25 before, 10 after"]);
+});
+
+test("only what is logged since the build went in is read", async () => {
+    const tools = bench(keeping());
+    await update(tools, given());
+
+    expect(tools.ran.findLast(([, verb]) => verb === "logs")).toContain("--since");
+});
+
+test("a version before that did not store what was written is said, and the build is not blamed", async () => {
+    const tools = bench(keeping({ before: { "resolved.user.rewindSkipTime.value": 10 } }));
+
+    expect((await update(tools, given())).problems).toEqual(["the version before did not store what was written: resolved.user.rewindSkipTime.value"]);
+});
+
+test("the long trial runs every scenario, whatever the one before said", async () => {
+    const tools = bench(keeping({ devicesAfter: [] }));
+    const result = await long(tools, { image11: "jellyfin/jellyfin:10.11", image12: "jellyfin/jellyfin:12", jf11: build(), jf12: build(), version: "0.72.0.0", logs: folder("logs-") });
+
+    expect(result.ok).toBe(false);
+    expect(tools.said.filter((line) => line.startsWith("== update from"))).toEqual([
+        "== update from 0.71.0.0 on jellyfin/jellyfin:10.11 with jf11",
+        "== update from 0.71.0.0 on jellyfin/jellyfin:12 with jf12",
+    ]);
 });

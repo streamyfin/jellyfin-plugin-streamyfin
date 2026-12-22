@@ -2,7 +2,8 @@
 // No Docker, no network and no waiting: commands and requests are answered from tables and kept,
 // and sleeping only moves a clock.
 
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -21,6 +22,8 @@ export const build = () => {
     writeFileSync(join(made, "Jellyfin.Plugin.Streamyfin.dll"), "");
     return made;
 };
+
+export const md5 = (text) => createHash("md5").update(text).digest("hex");
 
 export const clean = () => {
     for (const one of folders.splice(0)) rmSync(one, { recursive: true, force: true });
@@ -175,3 +178,109 @@ export const jellyfin = (overrides = {}) => ({
     ...plugin(),
     ...overrides,
 });
+
+/** What the trial is served once it has written: the four settings it touched, and nothing of the forty others. */
+export const SEEN = {
+    resolved: {
+        admin: { forwardSkipTime: { value: 45, locked: true }, rewindSkipTime: { value: 10, locked: false } },
+        user: { forwardSkipTime: { value: 45, locked: true }, rewindSkipTime: { value: 20, locked: false } },
+        limited: { forwardSkipTime: { value: 45, locked: true }, rewindSkipTime: { value: 25, locked: false } },
+    },
+    group: { name: "trial data", priority: 5, rewindSkipTime: { value: 20 }, userIds: ["U"] },
+    override: { rewindSkipTime: { value: 25 } },
+    choices: { itemAdded: false, pausedUntil: "2026-12-24T10:00:00Z" },
+    awaited: [{ mediaType: "movie", tmdbId: 603, title: "The Matrix", year: 1999 }],
+};
+
+/** A server that takes every write. */
+export const storing = (overrides = {}) => ({
+    "POST /streamyfin/v1/config/yaml": [200, { error: false, message: "" }],
+    "POST /streamyfin/v1/groups": [200, { id: "G" }],
+    "PUT /streamyfin/v1/users/{userId}/settings": [204],
+    "POST /streamyfin/v1/devices": [200, {}],
+    "PUT /streamyfin/v1/notifications/mine": [200, {}],
+    "POST /streamyfin/v1/notifications/mine/pause": [200, {}],
+    "POST /streamyfin/v1/notifications/mine/awaited": [200, []],
+    ...overrides,
+});
+
+const others = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`other${i}`, { value: i, locked: false }]));
+const NAMED = { ta: "admin", tu: "user", tl: "limited", "admin-token": "admin", "alex-token": "user", "kid-token": "limited" };
+
+/** A server that answers the five reads with `seen`, among everything else it holds. `wrapped` puts the settings under `settings`. */
+export const served = ({ wrapped = false, seen = () => SEEN } = {}) => ({
+    "GET /streamyfin/v1/config/resolved": ({ who }) => {
+        // A setting nobody locked may come without `locked`.
+        const settings = Object.fromEntries(Object.entries(seen().resolved[NAMED[who]])
+            .map(([name, { value, locked }]) => [name, locked ? { value, locked } : { value }]));
+        return [200, wrapped ? { settings: { ...others, ...settings } } : { ...others, ...settings }];
+    },
+    "GET /streamyfin/v1/groups": () => {
+        const { rewindSkipTime, ...group } = seen().group;
+        return [200, [{ id: "O", name: "another", priority: 1, settings: {}, userIds: [] }, { id: "G", ...group, settings: { ...others, rewindSkipTime } }]];
+    },
+    "GET /streamyfin/v1/users/{userId}/settings": () => [200, { settings: { ...others, ...seen().override }, notifications: null }],
+    "GET /streamyfin/v1/notifications/mine": () => [200, {
+        pause: { until: seen().choices.pausedUntil },
+        events: [{ key: "sessionStarted", family: "x", enabled: true }, { key: "itemAdded", family: "x", enabled: seen().choices.itemAdded }],
+    }],
+    "GET /streamyfin/v1/notifications/mine/awaited": () => [200, seen().awaited.map((one) => ({ ...one, tvdbId: null, addedAt: "2026-12-23T10:00:00Z", arrived: false }))],
+});
+
+const LISTED = "/streamyfin/jellyfin-plugin-streamyfin/releases/download";
+const release = (version, target, targetAbi) => ({
+    version, targetAbi, checksum: md5(`zip of ${version} ${target}`),
+    sourceUrl: `https://github.com${LISTED}/${version}/streamyfin-${version}${target ? `-${target}` : ""}.zip`,
+});
+const CATALOGUE = [release("0.71.0.0", "jf12", "12.0.0.0"), release("0.71.0.0", "jf11", "10.11.9.0"), release("0.68.1.0", "", "10.11.11.0")];
+
+const changed = (seen, changes = {}) => {
+    const copy = structuredClone(seen);
+    for (const [path, value] of Object.entries(changes)) {
+        const names = path.split(".");
+        const last = names.pop();
+        names.reduce((object, name) => object[name], copy)[last] = value;
+    }
+    return copy;
+};
+
+/**
+ * What bench needs for a server that keeps its data from one start to the next, and the catalogue
+ * beside it. The version it reports is the one last put in it.
+ * before, after: what it serves otherwise than SEEN, by path, up to the first stop and from then on.
+ * devicesAfter: the devices it holds from then on. stateAfter: the plugin's status from then on.
+ */
+export const keeping = ({ before = {}, after = {}, devicesAfter, stateAfter = "Active" } = {}) => {
+    const HELD = [{ DeviceId: "00000000-0000-4000-8000-00000000DA7A", Token: "ExponentPushToken[trial-data]", UserId: "alex-id" }];
+    let version = null;
+    let restarted = false;
+    let reads = 0;
+    const fresh = () => {
+        restarted = false;
+        reads = 0;
+    };
+    const answers = {
+        ...jellyfin(),
+        "GET /streamyfin/jellyfin-plugin-streamyfin/main/manifest.json": [200, [{ name: "Streamyfin", versions: CATALOGUE }]],
+        ...Object.fromEntries(CATALOGUE.map((one) => [`GET ${new URL(one.sourceUrl).pathname}`, [200, `zip of ${one.version} ${/-(jf1\d)\.zip$/.exec(one.sourceUrl)?.[1] ?? ""}`]])),
+        ...storing(),
+        ...served({ seen: () => changed(SEEN, restarted ? { ...before, ...after } : before) }),
+        "GET /Plugins": () => [200, [{ Name: "Streamyfin", Version: version, Status: restarted ? stateAfter : "Active" }]],
+    };
+    const outputs = {
+        "docker volume create": () => {
+            fresh();
+            return { stdout: `volume-${crypto.randomUUID()}\n` };
+        },
+        "docker stop": () => {
+            restarted = true;
+            return {};
+        },
+        "docker cp": ([, from]) => {
+            if (from.endsWith("/plugins")) version = readdirSync(from)[0].replace("Streamyfin_", "");
+            return {};
+        },
+        "sqlite3 -readonly": () => ({ stdout: JSON.stringify(reads++ === 0 ? HELD : devicesAfter ?? HELD) }),
+    };
+    return { answers, outputs };
+};

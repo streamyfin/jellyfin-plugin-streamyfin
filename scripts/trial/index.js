@@ -3,6 +3,9 @@
 // from the root of the repository:
 //
 //   node scripts/trial short --image jellyfin/jellyfin:12 --target jf12 --plugin <unpacked build> --logs <folder>
+//
+// short is one server, from empty. long is what takes a server that already holds something: an
+// update, and what it held is served as before.
 
 const { spawn } = require('child_process');
 const crypto = require('crypto');
@@ -10,13 +13,19 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { parseArgs } = require('util');
+const catalog = require('./catalog');
+const data = require('./data');
 const log = require('./log');
 const routes = require('./routes');
 const server = require('./server');
 
+const KNOWN_DIFFERENCES = require('./known-differences.json');
 const KNOWN_LOG_ENTRIES = require('./known-log-entries.json');
 
-const USAGE = 'usage: node scripts/trial short --image <image> --target <jf11|jf12> --plugin <folder> [--version <version>] --logs <folder>';
+const USAGE = [
+    'usage: node scripts/trial short --image <image> --target <jf11|jf12> --plugin <folder> [--version <version>] --logs <folder>',
+    '       node scripts/trial long --image11 <image> --image12 <image> --jf11 <folder> --jf12 <folder> [--version <version>] --logs <folder>',
+].join('\n');
 
 const seconds = (tools, since) => Math.round((tools.now() - since) / 1000);
 
@@ -60,16 +69,15 @@ async function readLog(tools, held, name, problems) {
     problems.push(...unexpected.map((entry) => `log: ${entry.text.split('\n')[0]}`));
 }
 
-// Runs a trial on a server of its own. What it throws is a problem like any other, and whatever
+// Runs a trial on the server it puts in `held`. What it throws is a problem like any other, and whatever
 // happens the log is kept first, then the server goes.
-async function onServer(tools, { image, name, logs }, trial) {
+async function onServer(tools, { name, logs }, trial) {
     const problems = [];
     // since: when what is on trial went in, for a server that ran something else before.
     const held = { server: null, since: undefined };
     const started = tools.now();
 
     try {
-        held.server = await server.create(tools, image);
         await trial(held, problems);
     } catch (error) {
         problems.push(error.message);
@@ -151,7 +159,8 @@ async function short(tools, { image, target, plugin, version, logs }) {
     const title = `${target} on ${image}`;
     tools.say(`== ${title}`);
 
-    return onServer(tools, { image, name: `${target}-on-${image}`, logs }, async (held, problems) => {
+    return onServer(tools, { name: `${target}-on-${image}`, logs }, async (held, problems) => {
+        held.server = await server.create(tools, image);
         await server.putPlugin(tools, held.server, { folder: plugin, version, abi: await abiOf(tools, target) });
 
         const started = tools.now();
@@ -171,35 +180,110 @@ async function short(tools, { image, target, plugin, version, logs }) {
     });
 }
 
+// A server of its own with an older version in it, set up, and that version active.
+async function startFrom(tools, held, image, entry) {
+    const folder = await catalog.download(tools, entry);
+    held.server = await server.create(tools, image);
+    await server.putPlugin(tools, held.server, { folder, version: entry.version, abi: entry.targetAbi });
+    await server.boot(tools, held.server);
+    const people = await server.people(tools, held.server, await server.firstSetUp(tools, held.server));
+
+    // Not the build's fault, so not said as if it were.
+    const problems = [];
+    await checkState(tools, held.server, people.admin, entry.version, problems);
+    if (problems.length > 0) {
+        throw new Error(`the version before: ${problems[0]}`);
+    }
+
+    return people;
+}
+
+// The build takes the place of what the server ran, which is stopped, and it starts again.
+async function replaceWith(tools, held, { plugin, version, target }, admin, problems) {
+    held.since = new Date(tools.now()).toISOString();
+    await server.putPlugin(tools, held.server, { folder: plugin, version, abi: await abiOf(tools, target) });
+    await server.boot(tools, held.server);
+    await server.afterRestart(tools, held.server, admin);
+
+    return checkState(tools, held.server, admin, version, problems);
+}
+
+async function writeAndRead(tools, made, people, what) {
+    await data.write(tools, made, people);
+    const seen = await data.read(tools, made, people);
+    const lost = data.notStored(seen);
+    if (lost) {
+        throw new Error(`${what} did not store what was written: ${lost}`);
+    }
+
+    return seen;
+}
+
+function sayKept(tools, differing, held, gone, problems) {
+    if (differing.length === 0 && gone.length === 0) {
+        tools.say(`kept: everything written is served as before, and the ${held.length} device is there`);
+    }
+    problems.push(...differing.map((difference) => `data: ${difference}`));
+    if (gone.length > 0) {
+        problems.push(`devices: ${held.length} before, ${held.length - gone.length} of them after`);
+    }
+}
+
+// The release people have, then the build in its place.
+async function update(tools, { image, target, plugin, version, logs }) {
+    return onServer(tools, { name: `update-${target}-on-${image}`, logs }, async (held, problems) => {
+        const entry = catalog.before(await catalog.versions(tools), target);
+        tools.say(`== update from ${entry.version} on ${image} with ${target}`);
+
+        const people = await startFrom(tools, held, image, entry);
+        const before = await writeAndRead(tools, held.server, people, 'the version before');
+        await server.stop(tools, held.server);
+        const devices = await data.devices(tools, held.server);
+
+        if (!await replaceWith(tools, held, { plugin, version, target }, people.admin, problems)) {
+            return;
+        }
+        const differing = data.differences(before, await data.read(tools, held.server, people), KNOWN_DIFFERENCES);
+        await server.stop(tools, held.server);
+        sayKept(tools, differing, devices, data.missing(devices, await data.devices(tools, held.server)), problems);
+    });
+}
+
+// Every scenario runs, whatever the one before said.
+async function long(tools, { image11, image12, jf11, jf12, version, logs }) {
+    const results = [
+        await update(tools, { image: image11, target: 'jf11', plugin: jf11, version, logs }),
+        await update(tools, { image: image12, target: 'jf12', plugin: jf12, version, logs }),
+    ];
+
+    return { ok: results.every(({ ok }) => ok), problems: results.flatMap(({ problems }) => problems) };
+}
+
 async function sayTools(tools) {
     const docker = await tools.run('docker', ['version', '--format', '{{.Server.Version}}']);
     const found = async (command, args) => ((await tools.run(command, args)).code === 0 ? 'found' : 'missing');
     tools.say(`tools: docker ${docker.stdout.trim()}, node ${process.version}, unzip ${await found('unzip', ['-v'])}, sqlite3 ${await found('sqlite3', ['--version'])}`);
 }
 
-function read(argv) {
-    const [command, ...rest] = argv;
-    if (command !== 'short') {
+const COMMANDS = {
+    short: { trial: short, needs: ['image', 'target', 'plugin', 'logs'] },
+    long: { trial: long, needs: ['image11', 'image12', 'jf11', 'jf12', 'logs'] },
+};
+
+function read([command, ...rest]) {
+    if (!Object.hasOwn(COMMANDS, command ?? '')) {
         throw new Error(`${command ?? 'nothing'} is not a trial`);
     }
 
-    const { values } = parseArgs({
-        args: rest,
-        options: {
-            image: { type: 'string' },
-            target: { type: 'string' },
-            plugin: { type: 'string' },
-            version: { type: 'string' },
-            logs: { type: 'string' },
-        },
-    });
-    for (const name of ['image', 'target', 'plugin', 'logs']) {
+    const { trial, needs } = COMMANDS[command];
+    const { values } = parseArgs({ args: rest, options: Object.fromEntries([...needs, 'version'].map((name) => [name, { type: 'string' }])) });
+    for (const name of needs) {
         if (!values[name]) {
             throw new Error(`--${name} is missing`);
         }
     }
 
-    return values;
+    return { trial, values };
 }
 
 async function main(argv, tools) {
@@ -213,8 +297,9 @@ async function main(argv, tools) {
     }
 
     await sayTools(tools);
-    const version = given.version || await versionOf(tools, given.target);
-    const { ok } = await short(tools, { ...given, version });
+    const { trial, values } = given;
+    const version = values.version || await versionOf(tools, values.target ?? 'jf11');
+    const { ok } = await trial(tools, { ...values, version });
 
     return ok ? 0 : 1;
 }
@@ -270,7 +355,7 @@ function realTools() {
     };
 }
 
-module.exports = { short, firstReads, abiOf, versionOf, main };
+module.exports = { short, update, long, firstReads, abiOf, versionOf, main };
 
 if (require.main === module) {
     main(process.argv.slice(2), realTools()).then(

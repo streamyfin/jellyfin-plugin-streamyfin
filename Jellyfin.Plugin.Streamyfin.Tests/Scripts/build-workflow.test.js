@@ -79,8 +79,9 @@ test("the build can be started by hand", () => {
 // job added without a condition shows up here to be decided on.
 describe("the jobs that run", () => {
     test.each([
-        ["started by hand", event("workflow_dispatch", "refs/heads/fix/something"), ["build", "abi", "pages"]],
-        ["on a push", event("push", "refs/heads/develop"), ["build", "abi", "pages"]],
+        ["started by hand", event("workflow_dispatch", "refs/heads/fix/something"), ["build", "abi", "updates", "pages"]],
+        ["on a push to develop", event("push", "refs/heads/develop"), ["build", "abi", "updates", "pages"]],
+        ["on a push to main", event("push", "refs/heads/main"), ["build", "abi", "pages"]],
         ["for a pull request from a branch here", pullRequest(REPOSITORY), ["dependencies", "build", "abi", "comment-start", "comment", "pages"]],
         ["for a pull request from a fork", pullRequest("someone/jellyfin-plugin-streamyfin"), ["dependencies", "build", "abi", "pages"]],
     ])("%s", (_, context, jobs) => {
@@ -141,5 +142,24 @@ describe("the trial on a real server", () => {
     test("keeps the server's log for a week when it failed", () => {
         expect(kept.if).toBe("${{ failure() }}");
         expect(kept.with).toMatchObject({ name: "trial-logs-${{ matrix.jellyfin }}", path: "trial-logs/", "retention-days": 7 });
+    });
+});
+
+describe("the long trial", () => {
+    const updates = build.jobs.updates;
+    const run = updates.steps.find((step) => step.name === "Update, and read back what was written").run;
+
+    test("waits for the builds, and takes the last 10.11 and the last 12 the short trial runs on", () => {
+        const lines = build.jobs.abi.strategy.matrix.include.map((line) => String(line.jellyfin));
+
+        expect(updates.needs).toBe("build");
+        expect(lines).toEqual(expect.arrayContaining(["10.11", "12"]));
+        expect(run).toContain("--image11 jellyfin/jellyfin:10.11 --image12 jellyfin/jellyfin:12");
+    });
+
+    test("needs no secret and no write, and cannot hold a runner for ever", () => {
+        expect(JSON.stringify(updates)).not.toContain("secrets.");
+        expect(updates.permissions).toBeUndefined();
+        expect(updates["timeout-minutes"]).toBe(30);
     });
 });
