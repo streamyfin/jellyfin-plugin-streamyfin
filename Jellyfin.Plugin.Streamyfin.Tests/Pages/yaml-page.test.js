@@ -1,0 +1,249 @@
+// The Yaml tab's own script against a dashboard made of stubs, with an editor that keeps a text
+// and tells when it changes, which is all the tab asks of Monaco to save.
+import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { dashboard, versionedServer } from "./versioned-server.js";
+
+const PAGES = new URL("../../Jellyfin.Plugin.Streamyfin/Pages/", import.meta.url).pathname;
+
+window.Streamyfin ??= { shared: true };
+globalThis.LibraryMenu ??= { setTabs() {} };
+window.ApiClient = {
+    getUrl: (path) => {
+        const page = /configurationpage\?name=(.+)$/.exec(path);
+        return page ? `${PAGES}${page[1]}` : `http://server/${path}`;
+    },
+};
+
+const shared = await import(`${PAGES}shared.js`);
+const jsYaml = await import(`${PAGES}Libraries/js-yaml.min.js`);
+const { default: yamlTab } = await import(`${PAGES}YamlEditor/index.js`);
+
+const fakeMonaco = () => {
+    let models = [];
+    return {
+        editor: {
+            setTheme() {},
+            getModels: () => models,
+            getEditors: () => [],
+            createModel: (text) => {
+                let value = text;
+                const listeners = [];
+                const model = {
+                    getValue: () => value,
+                    // As Monaco's, it tells its listeners of a text set by a script too.
+                    setValue: (next) => {
+                        value = next;
+                        for (const listener of listeners) listener({ eol: "\n", changes: [{ text: next }] });
+                    },
+                    listeners,
+                    dispose: () => { models = models.filter((one) => one !== model); },
+                };
+                models = [...models, model];
+                return model;
+            },
+            create: (host, { model }) => ({
+                getModel: () => model,
+                onDidChangeModelContent: (listener) => model.listeners.push(listener),
+                updateOptions() {},
+                trigger() {},
+                dispose() {},
+            }),
+        },
+        languages: { registerCompletionItemProvider: () => ({ dispose() {} }), CompletionItemKind: {} },
+        Uri: { parse: (uri) => uri },
+        Range: class {},
+    };
+};
+
+const HELD = { settings: { forwardSkipTime: { locked: false, value: 30 } }, notifications: { itemAdded: { enabled: true } } };
+const TEXT = "settings:\n  rewindSkipTime:\n    value: 5\n";
+
+describe("the Yaml tab", () => {
+    const mounted = [];
+    let server;
+    let alerts;
+    let before;
+
+    beforeEach(() => {
+        before = { ajax: window.ApiClient.ajax, Dashboard: window.Dashboard, jsYaml: shared.tools.jsYaml };
+        shared.tools.jsYaml = jsYaml;
+        window.Dashboard = dashboard();
+        alerts = window.Dashboard.alerts;
+        window.monaco = fakeMonaco();
+        globalThis.monacoYaml = { configureMonacoYaml: () => ({ dispose() {} }) };
+        spyOn(console, "log").mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+        console.log.mockRestore();
+        for (const { host, view } of mounted.splice(0)) {
+            view.dispatchEvent(new Event("viewhide"));
+            host.remove();
+        }
+        shared.setOnConfigUpdatedListener("yaml-editor", undefined);
+        shared.setYamlConfig(undefined);
+        delete window.monaco;
+        delete globalThis.monacoYaml;
+        window.ApiClient.ajax = before.ajax;
+        window.Dashboard = before.Dashboard;
+        shared.tools.jsYaml = before.jsYaml;
+    });
+
+    const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+    const show = async (view) => {
+        view.dispatchEvent(new Event("viewshow"));
+        for (let tries = 0; tries < 200 && !monaco.editor.getModels().length; tries += 1) {
+            await new Promise((resolve) => setTimeout(resolve, 5));
+        }
+        await settle();
+    };
+    const open = async () => {
+        server = versionedServer(jsYaml, HELD);
+        window.ApiClient.ajax = async (request) => (String(request.url).endsWith("config/yaml")
+            ? server.ajax(request)
+            : { json: async () => ({ Items: [] }) });
+        shared.setYamlConfig(server.holds, server.version);
+
+        const host = document.createElement("div");
+        host.innerHTML = await Bun.file(`${PAGES}YamlEditor/index.html`).text();
+        document.body.appendChild(host);
+        const view = host.firstElementChild;
+        mounted.push({ host, view });
+        yamlTab(view);
+        await show(view);
+        return view;
+    };
+
+    const model = () => monaco.editor.getModels()[0];
+    const summary = (view) => view.querySelector("#sf-dock-summary").textContent;
+    const save = async (view) => {
+        view.querySelector("#save-btn").click();
+        await settle();
+    };
+    const learn = () => shared.setYamlConfig(server.holds, server.version);
+
+    test("opens on what the server holds, with nothing to save", async () => {
+        const view = await open();
+
+        expect(jsYaml.load(model().getValue())).toEqual(HELD);
+        expect(summary(view)).toBe("Nothing to save");
+
+        const held = model().getValue();
+        model().setValue(TEXT);
+        expect(summary(view)).toBe("Edited, not saved");
+        model().setValue(held);
+        expect(summary(view)).toBe("Nothing to save");
+    });
+
+    test("shows what the server made of the document it stored", async () => {
+        const view = await open();
+        const folded = { settings: { rewindSkipTime: { locked: false, value: 5 } } };
+        server.keep = () => jsYaml.dump(folded);
+
+        model().setValue(TEXT);
+        await save(view);
+
+        expect(jsYaml.load(model().getValue())).toEqual(folded);
+        expect(summary(view)).toBe("Nothing to save");
+        expect(view.querySelector("#save-btn").disabled).toBe(true);
+    });
+
+    test("a text nobody touched follows the configuration, and is not to save", async () => {
+        const view = await open();
+
+        server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+        learn();
+
+        expect(jsYaml.load(model().getValue()).settings.forwardSkipTime.value).toBe(60);
+        expect(summary(view)).toBe("Nothing to save");
+    });
+
+    // Another tab's save, answered while a text was being typed here, replaced the text: only a
+    // configuration read again after an answer that never came left it alone (#284).
+    test("a text being typed stays when the configuration changes, and that is said before it is sent", async () => {
+        const view = await open();
+        model().setValue(TEXT);
+        server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+        learn();
+
+        expect(model().getValue()).toBe(TEXT);
+        expect(summary(view)).toBe("Edited, not saved");
+
+        await save(view);
+        expect(server.posts).toEqual([]);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("Your text is still here");
+        expect(view.querySelector("#save-btn").disabled).toBe(false);
+
+        await save(view);
+        expect(jsYaml.load(server.posts[0].Value)).toEqual(jsYaml.load(TEXT));
+        expect(alerts).toHaveLength(1);
+        expect(summary(view)).toBe("Nothing to save");
+    });
+
+    test("a text refused as made from an older configuration stays, and Save again puts it in place", async () => {
+        const view = await open();
+        model().setValue(TEXT);
+        server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+
+        await save(view);
+        expect(server.stored().settings.forwardSkipTime.value).toBe(60);
+        expect(model().getValue()).toBe(TEXT);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("Your text is still here");
+
+        await save(view);
+        expect(server.stored()).toEqual(jsYaml.load(TEXT));
+        expect(alerts).toHaveLength(1);
+    });
+
+    test("an example loaded while the text is on its way is still to save", async () => {
+        const view = await open();
+        const release = server.hold();
+
+        model().setValue(TEXT);
+        view.querySelector("#save-btn").click();
+        model().setValue("settings: {}\n");
+        release();
+        await settle();
+
+        expect(model().getValue()).toBe("settings: {}\n");
+        expect(summary(view)).toBe("Edited, not saved");
+        expect(view.querySelector("#save-btn").disabled).toBe(false);
+    });
+
+    test("shown again and edited while a save is on its way, it can save once that one is answered", async () => {
+        const view = await open();
+        const release = server.hold();
+
+        model().setValue(TEXT);
+        view.querySelector("#save-btn").click();
+        view.dispatchEvent(new Event("viewhide"));
+        await show(view);
+        model().setValue("other:\n  homePage: Home\n");
+        const whileOnItsWay = view.querySelector("#save-btn").disabled;
+        release();
+        await settle();
+
+        expect(whileOnItsWay).toBe(true);
+        expect(model().getValue()).toBe("other:\n  homePage: Home\n");
+        expect(view.querySelector("#save-btn").disabled).toBe(false);
+    });
+
+    test("shown again after a text was left unsaved, it opens on what the server holds", async () => {
+        const view = await open();
+        model().setValue(TEXT);
+        view.dispatchEvent(new Event("viewhide"));
+        server.elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+        learn();
+        await show(view);
+
+        expect(jsYaml.load(model().getValue()).settings.forwardSkipTime.value).toBe(60);
+        expect(summary(view)).toBe("Nothing to save");
+
+        model().setValue(TEXT);
+        await save(view);
+        expect(alerts).toEqual([]);
+        expect(server.stored()).toEqual(jsYaml.load(TEXT));
+    });
+});

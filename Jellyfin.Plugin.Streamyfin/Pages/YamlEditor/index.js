@@ -14,18 +14,23 @@ const yamlEditor = () => page.querySelector('#yaml-editor');
 const exampleBtn = () => page.querySelector('#example-btn');
 const saveBtn = () => page.querySelector('#save-btn');
 
-// The editor is one field, so the dock says whether it has been touched rather than
-// counting rows the way the settings form does.
-const edited = () => {
-    page.querySelector('#sf-dot').hidden = false;
-    page.querySelector('#sf-dock-summary').textContent = 'Edited, not saved';
-    saveBtn().disabled = false;
-};
+// The text in the editor, that of what the server holds as the editor gives it back, and the one
+// being saved while it is on its way: Save is held until the answer.
+let shownText;
+let drawnText;
+let sending;
+// Raised when the configuration changed under a text being edited here, see shared.js.
+let under = null;
 
-const saved = () => {
-    page.querySelector('#sf-dot').hidden = true;
-    page.querySelector('#sf-dock-summary').textContent = 'Nothing to save';
-    saveBtn().disabled = true;
+// The editor is one field, so the dock says whether it differs from what the server holds rather
+// than counting rows the way the settings form does.
+const refreshDock = (text = shownText) => {
+    shownText = text;
+    const edited = text !== drawnText;
+    if (!edited) under.taken();
+    page.querySelector('#sf-dot').hidden = !edited;
+    page.querySelector('#sf-dock-summary').textContent = edited ? 'Edited, not saved' : 'Nothing to save';
+    saveBtn().disabled = !edited || sending !== undefined;
 };
 
 export default function (view, params) {
@@ -35,6 +40,7 @@ export default function (view, params) {
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then((shared) => {
             shared.setPage("Yaml");
             page = view;
+            under ??= shared.flag();
             return shared;
         }).then(async (shared) => {
             // The dashboard's theme is a user choice and its stylesheet only sets a
@@ -185,11 +191,14 @@ export default function (view, params) {
                     // Read only until the server answers: a stored document comes back as
                     // what the server holds, and would replace anything typed meanwhile.
                     Page.editor.updateOptions({ readOnly: true });
-                    saveBtn().disabled = true;
-                    shared.saveYamlConfig(Page.editor.getModel().getValue()).then((stored) => {
-                        if (stored) saved();
-                        else saveBtn().disabled = false;
-                    }).finally(() => Page.editor?.updateOptions({ readOnly: false }))
+                    sending = Page.editor.getModel().getValue();
+                    refreshDock(sending);
+                    shared.saveYamlConfig(sending, under).finally(() => {
+                        sending = undefined;
+                        // The tab left meanwhile has no editor, or another one.
+                        Page.editor?.updateOptions({ readOnly: false });
+                        refreshDock();
+                    })
                 },
                 loadConfig: function (config) {
                     Dashboard.hideLoadingMsg();
@@ -204,8 +213,11 @@ export default function (view, params) {
                         model: monaco.editor.createModel(shared.tools.jsYaml.dump(config), 'yaml', yamlModelUri),
                     });
 
+                    drawnText = Page.editor.getModel().getValue();
+                    refreshDock(drawnText);
+
                     Page.editor.onDidChangeModelContent(function (e) {
-                        edited();
+                        refreshDock(Page.editor.getModel().getValue());
 
                         if (e.eol === '\n' && e.changes[0].text.endsWith(" ")) {
                             // need timeout so it triggers after auto formatting
@@ -255,17 +267,28 @@ export default function (view, params) {
                     }
 
                     shared.setOnConfigUpdatedListener('yaml-editor', (config, raw, cause) => {
-                        // Read back after a save whose answer never came: what the
-                        // administrator wrote may not be stored, so it stays.
-                        if (cause === shared.REREAD && Page.editor != null) return;
-
                         // only set if editor isn't instantiated 
                         if (Page.editor == null) {
                             console.log("loading")
                             Page.loadConfig(config)
-                        } else {
-                            Page.editor.getModel().setValue(shared.tools.jsYaml.dump(config))
+                            return;
                         }
+
+                        const model = Page.editor.getModel();
+                        const before = drawnText;
+                        const text = model.getValue();
+                        const own = cause === under;
+                        drawnText = shared.tools.jsYaml.dump(config);
+
+                        // A text edited here stays, whatever the configuration became: only the
+                        // one that was just stored gives way to what the server made of it.
+                        if (text !== before && !(own && text === sending)) {
+                            if (!own && drawnText !== before && drawnText !== text) under.raise();
+                        } else if (text !== drawnText) {
+                            model.setValue(drawnText);
+                            drawnText = model.getValue();
+                        }
+                        refreshDock(model.getValue());
                     })
                 }
             };
