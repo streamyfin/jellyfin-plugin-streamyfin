@@ -38,13 +38,14 @@ told is matched by those ids, so the batch of episodes went to everyone, the peo
 record names the show itself too, and a show without any id is matched by that. With an id only the id
 counts: a show identified again as another one is not the one they were told about.
 
-## 2026-12-22, two administrators saving no longer undo each other
+## 2026-12-22, an administrator is told before a save replaces another one's
 
-#344, for #284. Every tab saves the whole configuration, so the last save won and the other was gone.
-The stored configuration has a version, a digest of what is stored: the page sends it back with a save, and
-the server refuses one made from another version. The page then reads again and keeps what was changed on
-screen, and a second Save stores it. Merging by itself was the other way: it gave the first version eight
-defects. A caller that sends no version, a script or an older page, is stored as before.
+#344, for #284. Every tab saves the whole configuration, so the last save won and the other was gone. The
+stored configuration has a version, a digest of what is stored: the page sends it back with a save, and the
+server refuses one made from another version. The page then reads again and keeps what was changed on screen,
+and a second Save stores it. The Yaml Editor tab keeps the whole text instead, so there a second Save replaces
+what the other one changed. Merging by itself was the other way: it gave the first version eight defects. A
+caller that sends no version, a script or an older page, is stored as before.
 
 ## 2026-12-22, Live TV and Playlists stay hidden after a move to Jellyfin 12
 
@@ -96,10 +97,11 @@ holds that list to what the plugin uses.
 
 ## 2026-12-22, each zip is compiled against every Jellyfin it is offered to
 
-#348, for #247. A server that moves from 10.11 to 12 keeps the `jf11` build until the next release, and
-twice that build called something 12 had changed (#241, #288). `scripts/abi-check` loads the zip as
-Jellyfin does and has .NET compile each of its methods, on 10.11.9, 10.11, 12.0, 12 and the nightly, which
-is reported without failing. A method kept for one line and never called on another is named in the job.
+#348, for #247. A server that moves from 10.11 to 12 keeps the `jf11` build until the next release, and twice
+that build called something 12 had changed (#241, #288). `scripts/abi-check` loads the zip as Jellyfin does
+and has .NET compile each of its methods, on 10.11.9, 10.11, 12.0, 12 and the nightly, which is reported
+without failing. A generic method whose type it cannot guess is skipped, and counted. A method kept for one
+line and never called on another is named in the job.
 
 ## 2026-12-22, a movie Jellyfin adds twice is announced once
 
@@ -156,13 +158,13 @@ what arrives: a movie by its own folder, which a DVD is, and an episode by its s
 from the file's name while Jellyfin has not numbered it. A movie's message waits a minute like a
 batch's, as Jellyfin 12 can remove the old item after adding the new one.
 
-The first version kept an inventory of the whole library, read while the server started. It could not
-tell a replacement from a second file that arrives with the first, so a new movie with two versions, a
-second DVD folder or a movie replaced before its message went were announced as updated: seen on
-Jellyfin 12.4.0 and 10.11.11. The inventory is gone. A file replaced before its message went leaves the
-next one new, and a removal counts only once the file is gone, since 10.11 removes the first version's
-item when a second one becomes the main version. Two things cannot be told: which movie of a folder
-that holds several was replaced, and, on 10.11, the episodes of a season removed whole, as it reports
+The first version kept an inventory of the whole library, read while the server started. It could not tell a
+replacement from a second file that arrives with the first, so a new movie with two versions, a second DVD
+folder or a movie replaced before its message went were announced as updated: seen on Jellyfin 12.4.0 and
+10.11.11. The inventory is gone. A file replaced before its message went leaves the next one new, unless it
+had itself replaced another one, and a removal counts only once the file is gone, since 10.11 removes the
+first version's item when a second one becomes the main version. Two things cannot be told: which movie of a
+folder that holds several was replaced, and, on 10.11, the episodes of a season removed whole, as it reports
 the folder only.
 
 ## 2026-12-22, a bare number is no longer another Chromecast quality
