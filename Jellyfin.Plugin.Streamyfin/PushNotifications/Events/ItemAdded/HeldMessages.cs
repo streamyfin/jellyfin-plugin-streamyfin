@@ -12,7 +12,7 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// <summary>
 /// Holds the message about a new title until Jellyfin brought the title's metadata, for a while
 /// at most, and longer for the accounts with parental control, who are only told about a title
-/// once its rating says they may open it (#296, #299).
+/// once its rating says they may open it (#296, #299), and about episodes once theirs do (#362).
 /// </summary>
 /// <remarks>
 /// One timer for everything held, which looks at one message after the other: with a timer per
@@ -36,7 +36,8 @@ internal sealed class HeldMessages : IDisposable
     private readonly object _gate = new();
     // When each new title was added.
     private readonly Dictionary<Guid, TimeSpan> _new = [];
-    // Every message, by its title and by its main movie, also while it is looked at.
+    // Every message, by its title, its main movie and the episode it waits for, also while it is
+    // looked at.
     private readonly Dictionary<Guid, List<Message>> _byTitle = [];
     // The messages waiting for a look, the next one first. One being looked at is not in it.
     private readonly SortedSet<Message> _waiting = new(
@@ -100,50 +101,39 @@ internal sealed class HeldMessages : IDisposable
         }
     }
 
-    /// <summary>Forgets a title Jellyfin removed. A message about it leaves at its next look.</summary>
-    /// <param name="title">The title removed.</param>
+    /// <summary>
+    /// Forgets a title Jellyfin removed. A message about it leaves at its next look, and one
+    /// waiting for a removed episode looks again: no update of it will come.
+    /// </summary>
+    /// <param name="title">The title or the episode removed.</param>
     public void Removed(Guid title)
     {
         lock (_gate)
         {
             _new.Remove(title);
+            Wake(title, message => message.Followed == title);
         }
     }
 
     /// <summary>
-    /// Wakes the timer for the messages about a title Jellyfin updated, or whose main movie it
-    /// is. Sends nothing: Jellyfin raises its updates on the thread that saves.
+    /// Wakes the timer for the messages about a title Jellyfin updated, or whose main movie or
+    /// awaited episode it is. Sends nothing: Jellyfin raises its updates on the thread that saves.
     /// </summary>
-    /// <param name="title">The title updated.</param>
+    /// <param name="title">The title or the episode updated.</param>
     public void Updated(Guid title)
     {
         lock (_gate)
         {
-            if (!_byTitle.TryGetValue(title, out var messages))
-            {
-                return;
-            }
-
-            var now = Now();
-            foreach (var message in messages)
-            {
-                // Being looked at, perhaps on what was there before this update: looked at again.
-                if (!_waiting.Remove(message))
-                {
-                    message.Woken = true;
-                    continue;
-                }
-
-                message.Due = message.Due < now ? message.Due : now;
-                _waiting.Add(message);
-            }
-
-            Arm();
+            Wake(title, _ => true);
         }
     }
 
     /// <summary>Takes a message whose minute is over. The timer looks at it at once.</summary>
     /// <param name="title">The movie, or the show of a batch of episodes.</param>
+    /// <param name="episodes">
+    /// The episodes of a batch, none for a movie. Each has a rating of its own, which can be above its
+    /// show's, so the accounts with parental control wait for theirs too (#362).
+    /// </param>
     /// <param name="metadataWait">How long everyone's message waits for the title's metadata.</param>
     /// <param name="ratingWait">
     /// How long the accounts with parental control wait for them, and everyone for the title's
@@ -154,7 +144,8 @@ internal sealed class HeldMessages : IDisposable
     /// </param>
     /// <param name="send">
     /// Sends the message, about the title as the database has it, followed by its main movie when
-    /// it is another version of one, to the people it is handed.
+    /// it is another version of one, to the people it is handed. The accounts with parental
+    /// control can be handed a batch with episodes not described yet, which it leaves out.
     /// </param>
     /// <param name="gone">
     /// Called when the message leaves with nothing sent: its title is gone, or its look failed.
@@ -162,12 +153,14 @@ internal sealed class HeldMessages : IDisposable
     /// <returns>A finished task, or, once the server stopped, the send of its one look.</returns>
     public Task Add(
         Guid title,
+        IReadOnlyCollection<Guid> episodes,
         TimeSpan metadataWait,
         TimeSpan ratingWait,
         Func<BaseItem, bool> mayLeaveSomebodyOut,
         Func<IReadOnlyList<BaseItem>, Recipients, Task> send,
         Action gone)
     {
+        ArgumentNullException.ThrowIfNull(episodes);
         ArgumentNullException.ThrowIfNull(mayLeaveSomebodyOut);
         ArgumentNullException.ThrowIfNull(send);
         ArgumentNullException.ThrowIfNull(gone);
@@ -176,7 +169,7 @@ internal sealed class HeldMessages : IDisposable
         lock (_gate)
         {
             var now = Now();
-            message = new Message(title, now, metadataWait, ratingWait, mayLeaveSomebodyOut, send, gone, ++_numbered);
+            message = new Message(title, episodes, now, metadataWait, ratingWait, mayLeaveSomebodyOut, send, gone, ++_numbered);
             Index(title, message);
 
             // In the queue before its first look, so an update between the two is not missed.
@@ -248,6 +241,31 @@ internal sealed class HeldMessages : IDisposable
         _stopped = true;
         _armedFor = null;
         _timer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+    }
+
+    // Under the gate.
+    private void Wake(Guid title, Func<Message, bool> which)
+    {
+        if (!_byTitle.TryGetValue(title, out var messages))
+        {
+            return;
+        }
+
+        var now = Now();
+        foreach (var message in messages.Where(which))
+        {
+            // Being looked at, perhaps on what was there before this update: looked at again.
+            if (!_waiting.Remove(message))
+            {
+                message.Woken = true;
+                continue;
+            }
+
+            message.Due = message.Due < now ? message.Due : now;
+            _waiting.Add(message);
+        }
+
+        Arm();
     }
 
     // Under the gate: the timer wakes when the next look is due.
@@ -340,6 +358,7 @@ internal sealed class HeldMessages : IDisposable
             {
                 Forget(message.Title, message);
                 Forget(message.Main, message);
+                Forget(message.Followed, message);
                 return;
             }
 
@@ -367,30 +386,22 @@ internal sealed class HeldMessages : IDisposable
         if (message.FirstWent)
         {
             // Only the copy of the accounts with parental control is left.
-            if (settled)
+            return LookAtTheirs(message, titles, settled, last, stopping || now >= last);
+        }
+
+        if (!settled)
+        {
+            // The id says who to leave out, so where somebody may be, everyone's message waits for it.
+            var waitsForId = message.RatingWait > TimeSpan.Zero && !TitleMetadata.HasId(title) && message.MayLeaveSomebodyOut(title);
+            var deadline = waitsForId ? last : message.Entered + message.MetadataWait;
+            if (!stopping && now < deadline)
             {
-                Send(message, titles, Recipients.WithParentalControl);
-                return null;
+                return deadline;
             }
-
-            return HoldBack(message, title, last, stopping || now >= last);
         }
 
-        if (settled)
-        {
-            Send(message, titles, Recipients.Everyone);
-            return null;
-        }
-
-        // The id says who to leave out, so where somebody may be, everyone's message waits for it.
-        var waitsForId = message.RatingWait > TimeSpan.Zero && !TitleMetadata.HasId(title) && message.MayLeaveSomebodyOut(title);
-        var deadline = waitsForId ? last : message.Entered + message.MetadataWait;
-        if (!stopping && now < deadline)
-        {
-            return deadline;
-        }
-
-        if (message.RatingWait == TimeSpan.Zero)
+        // Everyone else is told now: only the accounts with parental control wait for the episodes.
+        if (message.RatingWait == TimeSpan.Zero || (settled && EpisodesCame(message)))
         {
             Send(message, titles, Recipients.Everyone);
             return null;
@@ -409,17 +420,55 @@ internal sealed class HeldMessages : IDisposable
         {
             _logger.LogInformation(
                 "The metadata of {Title} has not come yet, so its message waits for it before it goes to {Accounts} account(s) with parental control",
-                title.Name.ForLog(),
+                settled ? $"the new episodes of {title.Name.ForLog()}" : title.Name.ForLog(),
                 message.Accounts);
         }
 
-        return HoldBack(message, title, last, over);
+        return LookAtTheirs(message, titles, settled, last, over);
     }
 
-    // The copy of the accounts with parental control waits on, or never goes: in doubt they are
-    // not told.
-    private TimeSpan? HoldBack(Message message, BaseItem title, TimeSpan last, bool over)
+    // Whether the metadata of every episode still there came. Only the one it stopped at wakes the
+    // message, so a season is not read again at each episode's update. From that one it goes all
+    // the way round: an episode described before can have been removed since, and added again
+    // under the same id without its rating.
+    private bool EpisodesCame(Message message)
     {
+        for (var looked = 0; looked < message.Episodes.Count; looked++)
+        {
+            Follow(message);
+            if (_read(message.Episode) is { } episode && !TitleMetadata.Came(episode))
+            {
+                return false;
+            }
+
+            message.Next();
+        }
+
+        return true;
+    }
+
+    // Before the episode is read: an update after that read has to wake the message.
+    private void Follow(Message message)
+    {
+        lock (_gate)
+        {
+            Forget(message.Followed, message);
+            message.Followed = message.Episode;
+            Index(message.Followed, message);
+        }
+    }
+
+    // The copy of the accounts with parental control goes, waits on, or never goes: in doubt they
+    // are not told. Once the wait is over, one episode never described does not keep the others
+    // from them: the message leaves it out.
+    private TimeSpan? LookAtTheirs(Message message, List<BaseItem> titles, bool settled, TimeSpan last, bool over)
+    {
+        if (settled && (over || EpisodesCame(message)))
+        {
+            Send(message, titles, Recipients.WithParentalControl);
+            return null;
+        }
+
         if (!over)
         {
             return last;
@@ -427,7 +476,7 @@ internal sealed class HeldMessages : IDisposable
 
         _logger.LogInformation(
             "The metadata of {Title} did not come in time, so its message was not sent to {Accounts} account(s) with parental control",
-            title.Name.ForLog(),
+            titles[0].Name.ForLog(),
             message.Accounts);
         return null;
     }
@@ -517,7 +566,8 @@ internal sealed class HeldMessages : IDisposable
             TaskScheduler.Default);
     }
 
-    // Under the gate. A movie that is no other version has no main movie to be found by.
+    // Under the gate. A movie that is no other version has no main movie to be found by, and one
+    // has no episode.
     private void Index(Guid title, Message message)
     {
         if (title == Guid.Empty)
@@ -545,6 +595,7 @@ internal sealed class HeldMessages : IDisposable
 
     private sealed class Message(
         Guid title,
+        IReadOnlyCollection<Guid> episodes,
         TimeSpan entered,
         TimeSpan metadataWait,
         TimeSpan ratingWait,
@@ -577,6 +628,16 @@ internal sealed class HeldMessages : IDisposable
         // The movie it is another version of, or an empty id.
         public Guid Main { get; set; }
 
+        // The episodes it counts, the last one first: Jellyfin describes them in order, so once that
+        // one is described the others usually are.
+        public IReadOnlyList<Guid> Episodes { get; } = [.. episodes.Reverse()];
+
+        // The episode to look at now.
+        public Guid Episode => Episodes[_at];
+
+        // The episode whose update wakes it, or an empty id.
+        public Guid Followed { get; set; }
+
         // Which of its title and its main movie were new at one of its looks.
         public HashSet<Guid> New { get; } = [];
 
@@ -591,5 +652,9 @@ internal sealed class HeldMessages : IDisposable
 
         // Its last send, which never fails.
         public Task Sending { get; set; } = Task.CompletedTask;
+
+        private int _at;
+
+        public void Next() => _at = (_at + 1) % Episodes.Count;
     }
 }

@@ -49,7 +49,8 @@ a batch, arrived, so it carries the name and the poster the library shows. When 
 or a metadata provider out of reach, the message of a title added in the last two hours waits for
 the metadata, a minute more at most: "Wait for the title's metadata" on the Item added card sets
 another wait, up to ten minutes, and 0 does not wait. A title that was already in the library
-never waits: a new batch of episodes of a show Jellyfin already has goes after its minute.
+never waits: a new batch of episodes of a show Jellyfin already has goes after its minute, except to
+the accounts below.
 
 A message that goes before the metadata keeps the folder's name. It leaves out the ids Jellyfin
 reads in a folder name, and gives a year the name carries in brackets once, in the year's place:
@@ -66,6 +67,11 @@ card sets another wait, up to an hour, and "Wait for the title's metadata" count
 is the longer of the two. If the metadata does not come in that time, they are not
 told about that title, and a line in the server's log says so. With 0 their message is not held
 back: it goes with everyone's, decided on what Jellyfin knows then.
+
+An episode can be rated above its show, and Jellyfin judges it by its show's rating until its own
+came. So the message about a batch of episodes, of a new show or of one already there, goes to these
+accounts once every episode it counts has its metadata, within the same wait. When the wait is over
+it leaves out the episodes still without, and nothing goes when none has it.
 
 In an import larger than Jellyfin can describe within that wait, such an account is told about
 the first titles only. A title a metadata provider failed on and no other provider rated counts
