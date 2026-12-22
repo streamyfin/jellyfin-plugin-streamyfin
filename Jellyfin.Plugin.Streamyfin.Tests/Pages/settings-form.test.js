@@ -302,33 +302,6 @@ describe("createForm", () => {
         expect(pressed(mount, "enableDoubleTapToSeek")).toBe("free");
     });
 
-    test("markSaved makes the current values the baseline", () => {
-        const { mount, form } = mountForm();
-
-        stateButton(mount, "forwardSkipTime", "locked").click();
-        form.markSaved();
-
-        expect(form.dirtyCount()).toBe(0);
-        stateButton(mount, "forwardSkipTime", "free").click();
-        expect(form.dirtyCount()).toBe(1);
-    });
-
-    // The page marks the form saved when the server answers, and a change made while the
-    // save was on its way was marked saved with it, though nothing had sent it.
-    test("markSaved with what was sent keeps a change made since unsaved", () => {
-        const { mount, form } = mountForm();
-
-        stateButton(mount, "forwardSkipTime", "locked").click();
-        const sent = form.saving();
-        change(control(mount, "enableDoubleTapToSeek"), (el) => { el.checked = true; });
-        form.markSaved(sent);
-
-        expect(form.dirtyCount()).toBe(1);
-        form.reset();
-        expect(pressed(mount, "forwardSkipTime")).toBe("locked");
-        expect(pressed(mount, "enableDoubleTapToSeek")).toBe("free");
-    });
-
     test("search keeps the rows whose title, key or description match, and hides empty cards", () => {
         const { mount, form } = mountForm();
 
@@ -769,6 +742,141 @@ describe("a list of values the app knows", () => {
         const { mount } = mountHero();
 
         expect(boxes(mount).map((box) => box.checked)).toEqual([false, false]);
+    });
+});
+
+// The page learns what the server holds after it was drawn: from the answer to a save, or by
+// reading it again when a save was refused (#284). The rows follow, the ones being edited stay.
+describe("rebase", () => {
+    const held = (value, locked = false) => ({ value, locked });
+
+    test("a row nobody touched takes what the server holds, and is not to save", () => {
+        const { mount, form } = mountForm({ forwardSkipTime: held(30), enableDoubleTapToSeek: held(true) });
+
+        expect(form.rebase({ forwardSkipTime: held(60, true) })).toEqual([]);
+
+        expect(control(mount, "forwardSkipTime").value).toBe("60");
+        expect(pressed(mount, "forwardSkipTime")).toBe("locked");
+        expect(pressed(mount, "enableDoubleTapToSeek")).toBe("free");
+        expect(form.dirtyCount()).toBe(0);
+    });
+
+    test("an edited row keeps its edit, and Discard brings what the server holds", () => {
+        const { mount, form } = mountForm({ forwardSkipTime: held(30) });
+        change(control(mount, "forwardSkipTime"), (el) => { el.value = "10"; });
+
+        expect(form.rebase({ forwardSkipTime: held(60) })).toEqual(["forwardSkipTime"]);
+
+        expect(control(mount, "forwardSkipTime").value).toBe("10");
+        expect(form.edited()).toEqual(["forwardSkipTime"]);
+        form.reset();
+        expect(control(mount, "forwardSkipTime").value).toBe("60");
+    });
+
+    test("an edit is changed elsewhere only when the server holds something new, and not the edit", () => {
+        const { mount, form } = mountForm({ forwardSkipTime: held(30), hiddenLibraries: held(["a"]) });
+        change(control(mount, "forwardSkipTime"), (el) => { el.value = "10"; });
+        change(control(mount, "hiddenLibraries"), (el) => { el.value = "a\nb"; });
+
+        expect(form.rebase({ forwardSkipTime: held(30), hiddenLibraries: held(["a", "b"]) })).toEqual([]);
+
+        expect(form.edited()).toEqual(["forwardSkipTime"]);
+    });
+
+    test("with what was sent, a row still as it was sent takes what the server made of it", () => {
+        const { mount, form } = mountForm({ forwardSkipTime: held(30), jellyseerrServerUrl: held("http://old") });
+        change(control(mount, "jellyseerrServerUrl"), (el) => { el.value = "http://seerr/"; });
+
+        expect(form.rebase({ forwardSkipTime: held(30), jellyseerrServerUrl: held("http://seerr") }, form.saving())).toEqual([]);
+
+        expect(control(mount, "jellyseerrServerUrl").value).toBe("http://seerr");
+        expect(form.dirtyCount()).toBe(0);
+    });
+
+    test("a filter follows the rows whose state changed on the server, and leaves the one being edited", () => {
+        const { mount, form } = mountForm({
+            forwardSkipTime: held(30), jellyseerrServerUrl: held("http://seerr", true), hiddenLibraries: held(["a"], true),
+        });
+        form.filter("locked");
+        stateButton(mount, "hiddenLibraries", "suggested").click();
+
+        form.rebase({ forwardSkipTime: held(30, true), jellyseerrServerUrl: held("http://seerr"), hiddenLibraries: held(["a"], true) });
+
+        expect(row(mount, "forwardSkipTime").hidden).toBe(false);
+        expect(row(mount, "jellyseerrServerUrl").hidden).toBe(true);
+        expect(row(mount, "hiddenLibraries").hidden).toBe(false);
+    });
+
+    // Put back while the save was on its way, a row reads as untouched, and the server now holds
+    // the value that was just taken back.
+    test("with what was sent, a row changed or put back since is still to save", () => {
+        const { mount, form } = mountForm({ forwardSkipTime: held(30), enableDoubleTapToSeek: held(true) });
+        change(control(mount, "forwardSkipTime"), (el) => { el.value = "10"; });
+        change(control(mount, "enableDoubleTapToSeek"), (el) => { el.checked = false; });
+        const sent = form.saving();
+        change(control(mount, "forwardSkipTime"), (el) => { el.value = "20"; });
+        change(control(mount, "enableDoubleTapToSeek"), (el) => { el.checked = true; });
+
+        expect(form.rebase({ forwardSkipTime: held(10), enableDoubleTapToSeek: held(false) }, sent)).toEqual([]);
+
+        expect(control(mount, "forwardSkipTime").value).toBe("20");
+        expect(control(mount, "enableDoubleTapToSeek").checked).toBe(true);
+        expect(form.edited()).toEqual(["forwardSkipTime", "enableDoubleTapToSeek"]);
+        form.reset();
+        expect(control(mount, "forwardSkipTime").value).toBe("10");
+        expect(control(mount, "enableDoubleTapToSeek").checked).toBe(false);
+    });
+
+    // The home layout is edited on its own tab: here only its state is, so saving it with the
+    // layout it was drawn with would undo the one stored since.
+    test("a setting without a control keeps its edited state and takes the server's value", () => {
+        const { mount, form } = mountForm({ home: held({ sections: ["mine"] }) });
+        stateButton(mount, "home", "locked").click();
+
+        expect(form.rebase({ home: held({ sections: ["theirs"] }) })).toEqual([]);
+
+        expect(form.toSettings().home).toEqual(held({ sections: ["theirs"] }, true));
+        expect(form.edited()).toEqual(["home"]);
+    });
+
+    test("a setting without a control, freed here and changed elsewhere, is changed on both sides", () => {
+        const { mount, form } = mountForm({ home: held({ sections: ["mine"] }) });
+        stateButton(mount, "home", "free").click();
+
+        expect(form.rebase({ home: held({ sections: ["theirs"] }) })).toEqual(["home"]);
+
+        expect(form.toSettings().home).toBeUndefined();
+        form.reset();
+        expect(form.toSettings().home).toEqual(held({ sections: ["theirs"] }));
+    });
+
+    test("a setting without a control that the server no longer has a value for is not an edit", () => {
+        const { mount, form } = mountForm({ home: held({ sections: ["mine"] }) });
+        stateButton(mount, "home", "locked").click();
+
+        expect(form.rebase({})).toEqual([]);
+
+        expect(form.dirtyCount()).toBe(0);
+        expect(pressed(mount, "home")).toBe("free");
+        expect(stateButton(mount, "home", "locked").disabled).toBe(true);
+    });
+
+    test("a setting the form does not draw follows the server too", () => {
+        const { form } = mountForm({ somethingNew: held(1), gone: held(1) });
+
+        form.rebase({ somethingNew: held(2) });
+
+        expect(form.toSettings()).toEqual({ somethingNew: held(2) });
+    });
+
+    test("the page is told, to draw its dock again", () => {
+        const { form } = mountForm({ forwardSkipTime: held(30) });
+        let told = 0;
+        form.onChange(() => { told += 1; });
+
+        form.rebase({ forwardSkipTime: held(60) });
+
+        expect(told).toBe(1);
     });
 });
 
