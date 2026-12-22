@@ -139,6 +139,12 @@ Keep both repositories and you are on the unstable channel, since its builds are
 > [!TIP]
 > Running Jellyfin 13 unstable? The 12 build is what installs there, and the same `manifest.json` serves it: `targetAbi` is the oldest server a build accepts rather than the only one. A build of its own comes when Jellyfin 13 needs one; [`Compat/README.md`](Jellyfin.Plugin.Streamyfin/Compat/README.md#jellyfin-13-as-of-2026-10-06) says where that stands.
 
+### Uninstall
+
+**Dashboard** → **Plugins** → **Streamyfin** → **Uninstall**, then restart Jellyfin. The app goes on working without the plugin.
+
+What the plugin stored stays, so installing it again finds the settings as they were. To remove that too, delete `streamyfin.db` from Jellyfin's `data` folder while the server is stopped. A server that ran a version before 0.70 also has `streamyfin_plugin.db` there, and `Jellyfin.Plugin.Streamyfin.xml` in `plugins/configurations`.
+
 ### Going back to 0.68.1.0
 
 <details>
@@ -308,9 +314,26 @@ Pull requests go to `develop`, with a [Conventional Commits](https://www.convent
 - Questions and help: [Discord](https://discord.streamyfin.app)
 - Bugs and ideas: [issues](https://github.com/streamyfin/jellyfin-plugin-streamyfin/issues). Say which Jellyfin version you run, which build of the plugin (`-jf11` or `-jf12`), and the app version.
 
-## Code signing
+## Privacy
+
+The plugin has no telemetry, and sends nothing to the Streamyfin project. What it stores stays on your server, in `data/streamyfin.db`: the settings, the groups, each person's notification choices and the titles they wait for, and for each device its account, its push token, its language and the address it reaches your server at.
+
+Two things leave the server:
+
+- **Notifications**, through [Expo's push service](https://docs.expo.dev/push-notifications/overview/), which hands them to Apple or Google. Expo receives the device's push token, the title and the text, the ids of the server, the account and the title it is about, and the address of the poster on your server. The text can name an account or a title, and an administrator's alert about a refused sign in gives the address it came from. The [Notifications](#notifications) tab turns each event off, for everyone, a group or one user. Expo's own policy is [here](https://expo.dev/privacy).
+- **A check that your integrations answer**, sent to the Seerr, Streamystats and Marlin addresses you typed. It carries no key and nothing about anybody.
+
+The Streamyfin app is a program of its own, and this section is only about the plugin.
+
+## Code signing policy
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Committers and reviewers**: the [Streamyfin team](https://github.com/orgs/streamyfin/people). A pull request from anybody else is reviewed by one of them before it is merged.
+- **Approvers**, who approve the signature of each release: [fredrikburmester](https://github.com/fredrikburmester) and [Gauvino](https://github.com/Gauvino).
+- **Privacy**: what the plugin sends, and to whom, is in [Privacy](#privacy).
+
+The signature starts with the first release made after SignPath accepts the project. The ones before it do not carry it.
 
 ## Licence
 
