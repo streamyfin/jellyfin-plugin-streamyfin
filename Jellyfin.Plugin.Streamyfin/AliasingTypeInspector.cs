@@ -65,6 +65,12 @@ public sealed class AliasingTypeInspector(ITypeInspector inner) : ITypeInspector
     /// <inheritdoc/>
     public string GetEnumValue(object enumValue) => _inner.GetEnumValue(enumValue);
 
+    /// <inheritdoc/>
+    public bool HasParseMethod(Type type) => _inner.HasParseMethod(type);
+
+    /// <inheritdoc/>
+    public object? Parse(string value, Type expectedType) => _inner.Parse(value, expectedType);
+
     private static string? CanonicalName(Type type, string name, bool caseInsensitive)
     {
         Dictionary<string, string> known;

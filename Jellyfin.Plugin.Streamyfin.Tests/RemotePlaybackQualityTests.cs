@@ -66,18 +66,38 @@ public class RemotePlaybackQualityTests
     /// </summary>
     /// <remarks>
     /// The Yaml reader takes any number for an enum, and the validation of numbers only reads a
-    /// setting's own value, not one inside its block: 4000000 was stored, served as a number,
+    /// setting's own value, not one inside its block: 3000000 was stored, served as a number,
     /// and the app, which reads a key, cast at Auto with no word to the administrator.
     /// </remarks>
     [Fact]
     public void ANumberThatNamesNoQualityIsRefusedOnSave()
     {
-        var problem = SettingsValidation.Check(Read("4000000").settings);
+        var problem = SettingsValidation.Check(Read("3000000").settings);
 
         Assert.NotNull(problem);
         Assert.Contains("Chromecast quality", problem);
-        Assert.Contains("4000000", problem);
+        Assert.Contains("3000000", problem);
         Assert.Contains("(Auto, Max, 8 Mb/s, 4 Mb/s, 2 Mb/s, 1 Mb/s, 500 Kb/s, 250 Kb/s)", problem);
         Assert.Null(SettingsValidation.Check(Read("\"4 Mb/s\"").settings));
+    }
+
+    /// <summary>
+    /// A bare number is never read as another quality than the one it says: 4 was the fifth of
+    /// the list, 2 Mb/s, and 1 was Max, no cap at all. A bitrate is the quality it is.
+    /// </summary>
+    [Theory]
+    [InlineData("0")]
+    [InlineData("1")]
+    [InlineData("2")]
+    [InlineData("4")]
+    [InlineData("7")]
+    public void ASmallNumberIsNotAPlaceInTheList(string number)
+    {
+        var problem = SettingsValidation.Check(Read(number).settings);
+
+        Assert.NotNull(problem);
+        Assert.Contains($"this is {number}.", problem);
+        Assert.Null(SettingsValidation.Check(Read("4000000").settings));
+        Assert.Equal(RemoteQuality._4MB, Read("4000000").settings?.remotePlaybackQuality?.value.byKind.cast);
     }
 }
