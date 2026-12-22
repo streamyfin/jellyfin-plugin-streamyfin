@@ -79,10 +79,10 @@ test("the build can be started by hand", () => {
 // job added without a condition shows up here to be decided on.
 describe("the jobs that run", () => {
     test.each([
-        ["started by hand", event("workflow_dispatch", "refs/heads/fix/something"), ["build", "pages"]],
-        ["on a push", event("push", "refs/heads/develop"), ["build", "pages"]],
-        ["for a pull request from a branch here", pullRequest(REPOSITORY), ["dependencies", "build", "comment-start", "comment", "pages"]],
-        ["for a pull request from a fork", pullRequest("someone/jellyfin-plugin-streamyfin"), ["dependencies", "build", "pages"]],
+        ["started by hand", event("workflow_dispatch", "refs/heads/fix/something"), ["build", "abi", "pages"]],
+        ["on a push", event("push", "refs/heads/develop"), ["build", "abi", "pages"]],
+        ["for a pull request from a branch here", pullRequest(REPOSITORY), ["dependencies", "build", "abi", "comment-start", "comment", "pages"]],
+        ["for a pull request from a fork", pullRequest("someone/jellyfin-plugin-streamyfin"), ["dependencies", "build", "abi", "pages"]],
     ])("%s", (_, context, jobs) => {
         expect(runs(context)).toEqual(jobs);
     });
