@@ -9,7 +9,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const MEDIA = ['Movies', 'Private', 'Shows', 'Music'];
+// Empty folders: a library with nothing in it is enough for every route, and there is no scan to wait for.
+const MEDIA = { Movies: 'movies', Private: 'movies', Shows: 'tvshows', Music: 'music' };
 
 async function docker(tools, args, limitMs) {
     const { code, stdout, stderr } = await tools.run('docker', args, limitMs);
@@ -29,7 +30,7 @@ async function container(tools, image, config, cache) {
     ]);
 
     const media = path.join(tools.temp(), 'media');
-    for (const name of MEDIA) {
+    for (const name of Object.keys(MEDIA)) {
         fs.mkdirSync(path.join(media, name), { recursive: true });
     }
     await docker(tools, ['cp', media, `${id}:/`]);
@@ -197,6 +198,48 @@ async function firstSetUp(tools, server) {
     return { ...await signIn(tools, server, 'admin', password), password };
 }
 
+// Who calls: an administrator, a user, one who sees two libraries out of four, one whose account is
+// disabled, and an API key.
+async function people(tools, server, admin) {
+    for (const [name, type] of Object.entries(MEDIA)) {
+        await need(tools, server, admin, 'POST', `/Library/VirtualFolders?name=${name}&collectionType=${type}&refreshLibrary=false`, {
+            LibraryOptions: { PathInfos: [{ Path: `/media/${name}` }], EnableInternetProviders: false },
+        });
+    }
+    await need(tools, server, admin, 'POST', '/Library/Refresh');
+
+    // A library only gets its id once it has been scanned.
+    let libraries;
+    await waitFor(tools, 'the four libraries', async () => {
+        const { json } = await call(tools, server, admin, 'GET', '/Library/VirtualFolders');
+        libraries = Object.fromEntries(json.filter((folder) => folder.ItemId).map((folder) => [folder.Name, folder.ItemId]));
+        return Object.keys(MEDIA).every((name) => libraries[name]);
+    });
+
+    const account = async (name) => {
+        const password = newPassword(tools);
+        await need(tools, server, admin, 'POST', '/Users/New', { Name: name, Password: password });
+        return signIn(tools, server, name, password);
+    };
+    const allow = async ({ id }, change) => {
+        const { Policy } = await need(tools, server, admin, 'GET', `/Users/${id}`);
+        await need(tools, server, admin, 'POST', `/Users/${id}/Policy`, { ...Policy, ...change });
+    };
+
+    const user = await account('alex');
+    const limited = await account('kid');
+    const disabled = await account('dana');
+    await allow(limited, { EnableAllFolders: false, EnabledFolders: [libraries.Movies, libraries.Shows] });
+    // Signed in first: what is tried is the token of an account disabled since.
+    await allow(disabled, { IsDisabled: true });
+
+    await need(tools, server, admin, 'POST', '/Auth/Keys?app=trial');
+    const token = (await need(tools, server, admin, 'GET', '/Auth/Keys')).Items.find((key) => key.AppName === 'trial').AccessToken;
+    tools.hide(token);
+
+    return { admin, user, limited, disabled, key: { name: 'key', token }, libraries };
+}
+
 async function afterRestart(tools, server, admin, limitMs = 120000) {
     await waitFor(tools, 'the list of plugins', async () => (await call(tools, server, admin, 'GET', '/Plugins')).status === 200, limitMs);
 }
@@ -213,5 +256,5 @@ async function jellyfinVersion(tools, server) {
 }
 
 module.exports = {
-    create, boot, stop, remove, logs, putPlugin, waitFor, call, need, firstSetUp, afterRestart, pluginState, jellyfinVersion,
+    create, boot, stop, remove, logs, putPlugin, waitFor, call, need, firstSetUp, people, afterRestart, pluginState, jellyfinVersion,
 };

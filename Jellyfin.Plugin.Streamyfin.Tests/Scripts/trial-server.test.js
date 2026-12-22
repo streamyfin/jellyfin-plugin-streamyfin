@@ -97,3 +97,19 @@ test("is removed whatever Docker answers", async () => {
 
     await expect(server.remove(tools, made)).resolves.toBeUndefined();
 });
+
+test("the six callers are made, the disabled one signed in before it is disabled", async () => {
+    const tools = bench({ answers: jellyfin() });
+    const made = { base: "http://127.0.0.1:1" };
+    const all = await server.people(tools, made, { name: "admin", id: "admin-id", token: "admin-token" });
+    const asked = tools.asked.map(({ method, path }) => `${method} ${path}`);
+
+    expect(asked.filter((one) => one.startsWith("POST /Library/VirtualFolders"))).toHaveLength(4);
+    expect(tools.asked.find(({ path }) => path.startsWith("/Library/VirtualFolders?name=Movies")).path).toContain("refreshLibrary=false");
+    expect(tools.asked.find(({ path }) => path === "/Users/kid-id/Policy").body).toMatchObject({ EnableAllFolders: false, EnabledFolders: ["movies-id", "shows-id"] });
+    expect(asked.lastIndexOf("POST /Users/AuthenticateByName")).toBeLessThan(asked.indexOf("POST /Users/dana-id/Policy"));
+    expect(tools.asked.find(({ path }) => path === "/Users/dana-id/Policy").body).toMatchObject({ IsDisabled: true });
+    expect(Object.keys(all)).toEqual(["admin", "user", "limited", "disabled", "key", "libraries"]);
+    expect(all.key).toEqual({ name: "key", token: "key-token" });
+    expect(tools.hidden).toEqual(expect.arrayContaining(["alex-token", "kid-token", "dana-token", "key-token"]));
+});

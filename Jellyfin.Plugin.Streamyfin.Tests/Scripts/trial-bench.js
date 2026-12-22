@@ -2,9 +2,9 @@
 // No Docker, no network and no waiting: commands and requests are answered from tables and kept,
 // and sleeping only moves a clock.
 
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const folders = [];
 
@@ -34,9 +34,13 @@ const answerTo = (table, line) => Object.keys(table)
     .filter((start) => line.startsWith(start))
     .sort((one, other) => other.length - one.length)[0];
 
+// The entry whose open parts, written {like this}, a request fits.
+const shaped = (table, request) => Object.keys(table)
+    .find((key) => key.includes("{") && new RegExp(`^${key.replace(/\{\w+\}/g, "[^/]+")}$`).test(request));
+
 /**
  * answers: "METHOD /path" to [status, json], or to a function of { who, body, path } that gives one.
- * A path with no answer refuses the connection. A string is sent as it is, anything else as JSON.
+ * A path can leave a part open, as {id}. A path with no answer refuses the connection. A string is sent as it is, anything else as JSON.
  * ports: what `docker port` prints, one for each start.
  * outputs: the start of a command line to { code, stdout, stderr }, or to a function of its arguments.
  */
@@ -84,7 +88,7 @@ export const bench = ({ answers = {}, ports = ["127.0.0.1:49201"], outputs = {} 
                 headers,
             };
             tools.asked.push(asked);
-            const answer = answers[`${method} ${pathname}${search}`] ?? answers[`${method} ${pathname}`];
+            const answer = answers[`${method} ${pathname}${search}`] ?? answers[`${method} ${pathname}`] ?? answers[shaped(answers, `${method} ${pathname}`)];
             if (answer === undefined) throw new TypeError(`connection refused: ${method} ${pathname}`);
             const [status, json] = typeof answer === "function" ? await answer(asked) : answer;
             const text = json === undefined ? "" : typeof json === "string" ? json : JSON.stringify(json);
@@ -123,8 +127,31 @@ export const SAMPLE = [
     "System.MissingMethodException: Method not found: 'Void X()'.",
     "   at Jellyfin.Plugin.Streamyfin.Compat.Dtos.Of(IDtoService dtoService)",
     "[21:14:06] [ERR] [9] Emby.Server.Implementations.Updates.InstallationManager: An error occurred while accessing the plugin manifest: https://repo.jellyfin.org/files/plugin/manifest.json",
-    "[21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f whose push token is 1048576 characters long",
+    "[21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f that carries no push token",
 ].join("\n");
+
+const TABLE = JSON.parse(readFileSync(resolve(import.meta.dir, "../../scripts/trial/routes.json"), "utf8"));
+const CALLER = { "null": "anonymous", "admin-token": "admin", "alex-token": "user", "kid-token": "limited", "dana-token": "disabled", "key-token": "key" };
+
+// The plugin as the table says it answers. The one group there is, the first made under its name,
+// is what tells the second try at that name apart.
+const plugin = () => {
+    let made = false;
+    const answers = {};
+    for (const { route } of TABLE) {
+        const rows = TABLE.filter((row) => row.route === route);
+        answers[`${route.replace(" ", " /streamyfin/")}`] = ({ who, body }) => {
+            if (route === "POST v1/groups" && body.name === "trial fixture" && !made) {
+                made = true;
+                return [200, { id: "group-id", name: body.name }];
+            }
+            const refused = body?.name === "trial fixture" || body?.token?.length > 1000;
+            const row = rows.find((one) => rows.length === 1 || (one.case !== undefined) === refused);
+            return [row.expect[CALLER[who]], route.endsWith("config/yaml") ? { value: "settings: {}\n" } : {}];
+        };
+    }
+    return answers;
+};
 
 /** The answers of a fresh server that is well, with the plugin active. */
 export const jellyfin = (overrides = {}) => ({
@@ -137,5 +164,14 @@ export const jellyfin = (overrides = {}) => ({
     "POST /Startup/Complete": [204],
     "POST /Users/AuthenticateByName": ({ body }) => [200, { AccessToken: `${body.Username}-token`, User: { Id: `${body.Username}-id` } }],
     "GET /Plugins": [200, [{ Name: "Streamyfin", Version: "0.71.0.0", Status: "Active" }]],
+    "POST /Library/VirtualFolders": [204],
+    "POST /Library/Refresh": [204],
+    "GET /Library/VirtualFolders": [200, ["Movies", "Private", "Shows", "Music"].map((Name) => ({ Name, ItemId: `${Name.toLowerCase()}-id` }))],
+    "POST /Users/New": ({ body }) => [200, { Id: `${body.Name}-id` }],
+    "GET /Users/{id}": [200, { Policy: { EnableAllFolders: true, EnabledFolders: [], IsDisabled: false } }],
+    "POST /Users/{id}/Policy": [204],
+    "POST /Auth/Keys": [204],
+    "GET /Auth/Keys": [200, { Items: [{ AppName: "other", AccessToken: "other-token" }, { AppName: "trial", AccessToken: "key-token" }] }],
+    ...plugin(),
     ...overrides,
 });

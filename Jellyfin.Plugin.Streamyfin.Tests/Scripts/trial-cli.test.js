@@ -68,7 +68,7 @@ test("an entry that names the plugin fails the trial, and Jellyfin's own are onl
 
     expect(result.problems).toEqual([
         "log: [21:14:05] [ERR] [9] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request. URL GET /Users/Me.",
-        "log: [21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f whose push token is 1048576 characters long",
+        "log: [21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f that carries no push token",
     ]);
     expect(tools.said).toContain("log: 3 entries name the plugin, 2 not expected");
     expect(tools.said.join("\n")).toContain("Jellyfin's own errors, shown only:");
@@ -86,4 +86,32 @@ test("a log Docker cannot give fails the trial, and the server still goes", asyn
 
     expect((await short(tools, options())).problems).toEqual(["docker logs failed: no such container"]);
     expect(removed(tools)).toBe(true);
+});
+
+test("the first sixteen reads leave together, before anything else is asked of the plugin", async () => {
+    let waiting = 0, most = 0;
+    const slow = async () => { most = Math.max(most, ++waiting); await Promise.resolve(); waiting--; return [200, { value: "" }]; };
+    const tools = bench({ answers: jellyfin({ "GET /streamyfin/config/yaml": slow, "GET /streamyfin/config/default": slow }) });
+    await short(tools, options());
+    const plugin = tools.asked.filter(({ path }) => path.startsWith("/streamyfin/"));
+
+    expect(most).toBe(16);
+    expect(plugin.slice(0, 16).map(({ path }) => path).sort()).toEqual([...Array(8).fill("/streamyfin/config/default"), ...Array(8).fill("/streamyfin/config/yaml")]);
+    expect(tools.asked.findIndex(({ path }) => path === "/Users/New")).toBeGreaterThan(tools.asked.indexOf(plugin[15]));
+    expect(tools.said).toContain("first reads: 16 of 16 answered 200");
+});
+
+test("one of them answering 500 fails the trial and says how many", async () => {
+    let asked = 0;
+    const tools = bench({ answers: jellyfin({ "GET /streamyfin/config/yaml": () => [++asked === 3 ? 500 : 200, {}] }) });
+
+    expect((await short(tools, options())).problems).toContain("first reads: 1 of 16 did not answer 200 (500)");
+});
+
+test("a row that differs fails the trial and is printed as the file would hold it", async () => {
+    const tools = bench({ answers: jellyfin({ "GET /streamyfin/v1/groups": [200, []] }) });
+    const result = await short(tools, options());
+
+    expect(result.problems).toContain("routes: 1 rows differ");
+    expect(tools.summarised.join("\n")).toContain('{"route":"GET v1/groups","expect":{"anonymous":200,"user":200,"limited":200,"disabled":200,"admin":200,"key":200}}');
 });

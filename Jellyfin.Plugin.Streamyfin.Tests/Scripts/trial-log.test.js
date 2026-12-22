@@ -17,12 +17,12 @@ test("an entry is a dated line with the lines under it, and what comes before th
 test("an error that names the plugin only in its trace fails the trial", () => {
     expect(verdict(SAMPLE, []).unexpected.map(first)).toEqual([
         "[21:14:05] [ERR] [9] Jellyfin.Api.Middleware.ExceptionMiddleware: Error processing request. URL GET /Users/Me.",
-        "[21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f whose push token is 1048576 characters long",
+        "[21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.Api.StreamyfinController: Refused a device registration for 1f that carries no push token",
     ]);
 });
 
 test("an entry the repository expects is let through", () => {
-    const known = [{ pattern: "whose push token is", why: "the table sends a push token of a megabyte" }];
+    const known = [{ pattern: "carries no push token", why: "a registration with no token is sent on purpose" }];
 
     expect(verdict(SAMPLE, known).unexpected).toHaveLength(1);
 });

@@ -11,6 +11,7 @@ const os = require('os');
 const path = require('path');
 const { parseArgs } = require('util');
 const log = require('./log');
+const routes = require('./routes');
 const server = require('./server');
 
 const KNOWN_LOG_ENTRIES = require('./known-log-entries.json');
@@ -115,8 +116,40 @@ async function checkState(tools, made, admin, version, problems) {
     return true;
 }
 
+// The first requests the plugin gets, all at once, as when the dashboard opens on it: what is only
+// made ready by the first of them is not ready for the others (#236).
+async function firstReads(tools, made, admin) {
+    const reads = Array.from({ length: 16 }, (_, i) => `/streamyfin/config/${i % 2 ? 'default' : 'yaml'}`);
+    const answered = await Promise.all(reads.map((path) =>
+        server.call(tools, made, admin, 'GET', path).then(({ status }) => status, () => 'no answer')));
+    const wrong = answered.filter((status) => status !== 200);
+    if (wrong.length > 0) {
+        return `first reads: ${wrong.length} of 16 did not answer 200 (${[...new Set(wrong)].join(', ')})`;
+    }
+    tools.say('first reads: 16 of 16 answered 200');
+
+    return null;
+}
+
+async function playTable(tools, made, people, title, problems) {
+    const rows = routes.load(fs.readFileSync(path.join(__dirname, 'routes.json'), 'utf8'));
+    const given = await routes.fixtures(tools, made, people);
+    const differing = routes.mismatches(await routes.play(tools, made, people, rows, given));
+    if (differing.length === 0) {
+        tools.say(`routes: ${rows.length} rows, none differs`);
+        return;
+    }
+
+    const problem = `routes: ${differing.length} rows differ`;
+    problems.push(problem);
+    tools.say(`${problem}. As this server answers them:`);
+    differing.forEach((row) => tools.say(row));
+    tools.summary(`### ${title}\n\n${problem}. As this server answers them:\n\n\`\`\`json\n${differing.join('\n')}\n\`\`\`\n`);
+}
+
 async function short(tools, { image, target, plugin, version, logs }) {
-    tools.say(`== ${target} on ${image}`);
+    const title = `${target} on ${image}`;
+    tools.say(`== ${title}`);
 
     return onServer(tools, { image, name: `${target}-on-${image}`, logs }, async (held, problems) => {
         await server.putPlugin(tools, held.server, { folder: plugin, version, abi: await abiOf(tools, target) });
@@ -126,7 +159,15 @@ async function short(tools, { image, target, plugin, version, logs }) {
         const admin = await server.firstSetUp(tools, held.server);
         tools.say(`ready in ${seconds(tools, started)} s`);
 
-        await checkState(tools, held.server, admin, version, problems);
+        // A plugin that does not run answers nothing, and 58 rows would only say it again.
+        if (!await checkState(tools, held.server, admin, version, problems)) {
+            return;
+        }
+        const late = await firstReads(tools, held.server, admin);
+        if (late) {
+            problems.push(late);
+        }
+        await playTable(tools, held.server, await server.people(tools, held.server, admin), title, problems);
     });
 }
 
@@ -229,7 +270,7 @@ function realTools() {
     };
 }
 
-module.exports = { short, abiOf, versionOf, main };
+module.exports = { short, firstReads, abiOf, versionOf, main };
 
 if (require.main === module) {
     main(process.argv.slice(2), realTools()).then(
