@@ -505,6 +505,14 @@ settings:
             enableResumable: true
             enableRewatching: false
 
+        # Upcoming Section (TV Shows): the episodes about to air
+        # Read by the app 0.56 and later; an older one leaves the row out.
+        - title: Upcoming
+          orientation: horizontal
+          upcoming:
+            limit: 25
+            # parentId: "a-tv-library-id"  # Only the shows of that library
+
         # Recently Added Section
         - title: Recently Added
           orientation: vertical
@@ -613,7 +621,7 @@ notifications:
     enabled: true
     enabledLibraries: []    # Notify when new content is added
     waitForTitleId: 600     # While somebody waits for a title: seconds a new item waits for its TMDB or TVDB id, 0 = does not wait for it
-    copiesWithin: 3600      # A copy of a title in another library leaves out who was told about it within these seconds, 0 = never
+    copiesWithin: 3600      # A copy of a title, or a movie added twice, leaves out who was told about it within these seconds, 0 = never
     # Episodes are automatically grouped by season to reduce spam
 
   awaitedTitle:

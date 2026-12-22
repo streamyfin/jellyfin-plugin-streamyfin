@@ -957,25 +957,11 @@ public class StreamyfinController : ControllerBase
         }
 
         // A disabled or deleted account is told nothing, as on every other path. A
-        // notification relayed for an event, Seerr's, skips who turned that event off. One
-        // message per kind of device, so a channel only goes to a device that created it.
+        // notification relayed for an event, Seerr's, skips who turned that event off.
         var reachable = NotificationHelper.Reachable(tokens, id => _userManager.GetUserById(id));
         var kept = NotificationHelper.KeptBy(reachable, notification.EventKey, preferences, now);
-        var subject = notification.EventKey is { } key ? new NotificationSubject(key) : null;
 
-        return kept
-          .GroupBy(device => (Channels: device.Capabilities?.HasChannels == true, Categories: device.Capabilities?.HasCategories == true))
-          .Select(group =>
-          {
-            var message = notification.ToExpoNotification();
-            message.To = [.. group.Select(device => device.Token).Distinct()];
-            if (subject is not null)
-            {
-              MessageMarks.Apply(subject, message, new Audience(null, null, group.Key.Channels, group.Key.Categories));
-            }
-
-            return message;
-          });
+        return NotificationHelper.PostedTo(kept, notification, _notificationHelper.ServerId);
       })
       .Where(n => n.To.Count > 0)
       .ToArray();

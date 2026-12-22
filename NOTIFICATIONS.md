@@ -63,6 +63,15 @@ goes a minute after the movie arrives, as a batch of episodes already did.
 - On Jellyfin 10.11, a season or a show removed whole and added again is announced as added: Jellyfin
   reports the folder it removed, not the episodes that were in it.
 
+## Buttons
+
+The app acts on a button with the server and the account it is signed in to when the button is
+pressed, which may not be the ones the notification came from. A notification that offers buttons
+names both in its data, as Jellyfin gives them to the app: `serverId` and `userId`. An app can
+compare them with its own session before it carries a button out; Streamyfin does not do it yet, see
+[streamyfin#2277](https://github.com/streamyfin/streamyfin/issues/2277). What the plugin relays from
+Seerr names them too; a notification an administrator posts has no buttons, and its data stays empty.
+
 ## Languages
 
 A notification is written in the language of the device it goes to. The app says which one
@@ -228,6 +237,12 @@ copy of the title in another library, a 4K one beside the main one, within the h
 were told: "Copies of a title within" on the Item added card sets another window, up to a day,
 and 0 never leaves them out of a copy's message. Everyone else gets it as before, and a later
 batch of episodes reaches them like anyone.
+
+The same window holds for a movie nobody waited for: whoever got its new item message does not get
+another one for a copy, or for the same file when Jellyfin adds it twice, as it can when its monitor
+sees a folder and its next scan reads it again. A copy is known by the movie's TMDB or TVDB id, so
+one that has none yet when its message goes is announced as before. A file that replaces another
+still gets its updated message. The plugin keeps who was told in memory, until the server restarts.
 
 While the message may leave somebody out, a person waiting for a title of its kind, one a pause
 holds back, or one told about such a title within that window, a new movie's message waits until

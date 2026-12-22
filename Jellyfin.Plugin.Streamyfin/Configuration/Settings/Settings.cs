@@ -116,7 +116,7 @@ public class Section
   /// it in on the way out, so the app is always told what a section is instead of
   /// testing four fields in an order nothing declared.
   /// </remarks>
-  [Display(Name = "Kind", Description = "Which query fills this section: items, nextUp, latest or custom")]
+  [Display(Name = "Kind", Description = "Which query fills this section: items, nextUp, latest, upcoming or custom")]
   public SectionKind? kind { get; set; }
 
   /// <summary>
@@ -144,7 +144,11 @@ public class Section
   [NotNull]
   [Display(Name = "Latest", Description = "Customize the Latest API query")]
   public Latest? latest { get; set; }
-  
+
+  [NotNull]
+  [Display(Name = "Upcoming", Description = "Customize the TV shows Upcoming API query. Read by the app 0.56 and later")]
+  public Upcoming? upcoming { get; set; }
+
   [Display(Name = "Custom endpoint", Description = "Customize the Custom API query")]
   public CustomEndpoint? custom { get; set; }
 }
@@ -180,6 +184,9 @@ public enum SectionKind
 
   /// <summary>What arrived most recently.</summary>
   latest,
+
+  /// <summary>The episodes about to air, by the day they air.</summary>
+  upcoming,
 
   /// <summary>An endpoint the administrator names.</summary>
   custom,
@@ -241,6 +248,15 @@ public class Latest
   [Display(Name = "Include item types")]
   public BaseItemKind[]? includeItemTypes { get; set; }
   
+}
+
+public class Upcoming
+{
+  [Display(Name = "Parent id")]
+  public string? parentId { get; set; }
+
+  [Display(Name = "Page limit")]
+  public int? limit { get; set; }
 }
 
 public class CustomEndpoint
@@ -614,8 +630,9 @@ public class Settings
     // The app applies it only when locked (streamyfin#2580): unlocked, it would be written over
     // the receivers this device met and their own qualities, so the app ignores it. No default.
     [NotNull]
-    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Set on the Yaml tab, under byKind.cast. Read by the app 0.56 and later")]
+    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Read by the app 0.56 and later")]
     [SettingScope("Playback controls", Group = "Quality")]
+    [LockedOnly]
     public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]
