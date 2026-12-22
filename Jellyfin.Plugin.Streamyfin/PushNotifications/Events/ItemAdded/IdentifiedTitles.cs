@@ -202,7 +202,7 @@ internal sealed class IdentifiedTitles : IDisposable
     /// </summary>
     /// <param name="title">The movie or the show.</param>
     /// <returns><c>true</c> when it has one.</returns>
-    internal static bool HasId(BaseItem title) => AwaitedTitleAnnouncer.IdsOf(title) is not (null, null);
+    internal static bool HasId(BaseItem title) => TitleMetadata.HasId(title);
 
     /// <summary>
     /// Whether waiting for a title's id has come to an end: it has one, or its metadata came

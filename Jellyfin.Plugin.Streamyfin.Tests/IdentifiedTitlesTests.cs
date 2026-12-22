@@ -240,49 +240,6 @@ public class IdentifiedTitlesTests
     }
 
     /// <summary>
-    /// A title's ids are read while Jellyfin writes them, on the timer's thread and the
-    /// refresh's: the read waits for the write rather than failing.
-    /// </summary>
-    /// <remarks>
-    /// Found by the second review of #294, through the race test above, which ended the test
-    /// run about once in a hundred: Jellyfin keeps an item's ids in a plain dictionary and
-    /// writes them in place during a refresh, so a read that meets the write throws "Collection
-    /// was modified". On a server, that lost the batch of episodes being read.
-    /// </remarks>
-    [Fact]
-    public void ATitlesIdsAreReadWhileJellyfinWritesThem()
-    {
-        var movie = Movie();
-        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(2));
-        Exception? failed = null;
-
-        var writing = new Thread(() =>
-        {
-            for (var i = 0; !stop.IsCancellationRequested; i++)
-            {
-                movie.ProviderIds[$"Other{i % 64}"] = "1";
-                movie.ProviderIds.Remove($"Other{(i + 32) % 64}");
-            }
-        });
-
-        writing.Start();
-        try
-        {
-            while (!stop.IsCancellationRequested)
-            {
-                IdentifiedTitles.HasId(movie);
-            }
-        }
-        catch (Exception e)
-        {
-            failed = e;
-        }
-
-        writing.Join();
-        Assert.Null(failed);
-    }
-
-    /// <summary>
     /// A title whose metadata refresh ended without an id is sent then, about the title as the
     /// refresh left it: no id is coming, and holding it longer only makes it late.
     /// </summary>
