@@ -1232,11 +1232,15 @@ public class PluginDatabase
     /// </remarks>
     public HashSet<Guid> WhoWaitedFor(string mediaType, int? tmdbId, int? tvdbId, Guid itemId, DateTime since, DateTime copiesSince)
     {
-        // With an id, that says which title it is: the item may have been identified again since.
-        var arrived = tmdbId is null && tvdbId is null ? itemId : Guid.Empty;
-
         using var context = CreateContext();
-        return [.. OfTitle(context.AwaitedTitles.AsNoTracking(), mediaType, tmdbId, tvdbId, arrived)
+        var rows = context.AwaitedTitles.AsNoTracking();
+
+        // With an id, that says which title it is: the item may have been identified again since.
+        var about = tmdbId is null && tvdbId is null
+            ? rows.Where(a => a.MediaType == mediaType && a.ArrivedItemId == itemId)
+            : OfTitle(rows, mediaType, tmdbId, tvdbId);
+
+        return [.. about
             .Where(a => a.ArrivedItemId != null
                 && (a.AnnouncedAt == null
                     || (a.ArrivedItemId == itemId && a.AnnouncedAt >= since)
@@ -1261,15 +1265,15 @@ public class PluginDatabase
             && (a.AnnouncedAt == null || a.AnnouncedAt >= toldSince));
     }
 
-    // The rows about a title, by its kind and either of its ids, or the item it arrived as. One place, so the arrival a
+    // The rows about a title, by its kind and either of its ids. One place, so the arrival a
     // person is told about and the new item message that leaves them out match the same rows.
-    private static IQueryable<AwaitedTitle> OfTitle(IQueryable<AwaitedTitle> rows, string mediaType, int? tmdbId, int? tvdbId, Guid arrived = default)
+    private static IQueryable<AwaitedTitle> OfTitle(IQueryable<AwaitedTitle> rows, string mediaType, int? tmdbId, int? tvdbId)
     {
-        // Ids are positive, so -1 matches nothing, and neither does the empty item id.
+        // Ids are positive, so -1 matches nothing.
         var tmdb = tmdbId ?? -1;
         var tvdb = tvdbId ?? -1;
 
-        return rows.Where(a => a.MediaType == mediaType && (a.TmdbId == tmdb || a.TvdbId == tvdb || a.ArrivedItemId == arrived));
+        return rows.Where(a => a.MediaType == mediaType && (a.TmdbId == tmdb || a.TvdbId == tvdb));
     }
 
     /// <summary>

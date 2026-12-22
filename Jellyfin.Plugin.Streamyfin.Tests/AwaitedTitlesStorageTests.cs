@@ -351,6 +351,20 @@ public class AwaitedTitlesStorageTests : IDisposable
     }
 
     /// <summary>
+    /// A held arrival restored from a file that names no item leaves nobody out of the message
+    /// about another show.
+    /// </summary>
+    [Fact]
+    public void AnArrivalWithoutItsItemMatchesNoOtherShow()
+    {
+        var held = Thrones(_alice);
+        held.ArrivedItemId = Guid.Empty;
+        _db.ReplaceAwaitedTitles([held]);
+
+        Assert.Empty(_db.WhoWaitedFor(AwaitedTitles.Tv, 1400, null, Guid.NewGuid(), DateTime.UtcNow.AddMinutes(-1), DateTime.MaxValue));
+    }
+
+    /// <summary>
     /// Whether a new item message of a kind may have somebody to leave out: a person who waits
     /// for a title of that kind, one a pause holds back, or one told about one since a moment,
     /// who a copy of that title would leave out.
