@@ -151,11 +151,11 @@ public class AwaitedTitleAnnouncer
     /// <param name="nowUtc">Now.</param>
     /// <returns>The title, or <c>null</c>.</returns>
     /// <remarks>
-    /// A show counts as arrived with its first episode, as when it is added. Asked here rather than
-    /// for each show when the server starts, which would wait for the answers.
+    /// A show counts as arrived with its first episode, as when it is added. Asked once its id is
+    /// there, rather than for each show when the server starts, which would wait for the answers.
     /// </remarks>
     public BaseItem? SettledBy(BaseItem updated, DateTime nowUtc) =>
-        SettledBy(_pending, updated, nowUtc) is { } title && (updated is not Series || HasEpisode(updated.Id)) ? title : null;
+        SettledBy(_pending, updated, nowUtc) is { } title && (updated is not Series || HasArrived(updated)) ? title : null;
 
     /// <summary>
     /// Watches the titles the library still has without an id, when the server starts: one added
@@ -195,14 +195,32 @@ public class AwaitedTitleAnnouncer
         });
     }
 
-    private bool HasEpisode(Guid show) => _libraryManager.GetItemIds(new InternalItemsQuery
+    // Whether a show watched for its id has both that and an episode. Called from the library's own
+    // events, so it never throws: a show whose episodes cannot be read is taken as arrived.
+    private bool HasArrived(BaseItem show)
     {
-        IncludeItemTypes = [BaseItemKind.Episode],
-        AncestorIds = [show],
-        IsVirtualItem = false,
-        Recursive = true,
-        Limit = 1
-    }).Count > 0;
+        if (IdsOf(show) is (null, null))
+        {
+            return false;
+        }
+
+        try
+        {
+            return _libraryManager.GetItemIds(new InternalItemsQuery
+            {
+                IncludeItemTypes = [BaseItemKind.Episode],
+                AncestorIds = [show.Id],
+                IsVirtualItem = false,
+                Recursive = true,
+                Limit = 1
+            }).Count > 0;
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Could not read whether {Title} has an episode, so it is taken as arrived", show.Name.ForLog());
+            return true;
+        }
+    }
 
     /// <summary>
     /// Forgets the titles watched for their ids, when the server stops.

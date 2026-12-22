@@ -87,8 +87,8 @@ public class AwaitedTitlesServiceTests
     [Fact]
     public async Task AShowWithoutAnEpisodeIsNotWatchedAfterARestart()
     {
-        var show = new Series { Id = Guid.NewGuid() };
-        var empty = new Series { Id = Guid.NewGuid() };
+        var show = Identified();
+        var empty = Identified();
         var announcer = await Started(() => [], () => [show.Id, empty.Id], show.Id);
 
         Assert.Same(show, announcer.SettledBy(show, DateTime.UtcNow));
@@ -113,6 +113,32 @@ public class AwaitedTitlesServiceTests
         var episode = new Episode { Id = Guid.NewGuid(), SeriesId = show.Id };
         Assert.Same(show, MediaNotificationTests.WithLibrary([show], () => announcer.SettledBy(episode, DateTime.UtcNow)));
         Assert.Equal(2, asked);
+
+        // Nor is it asked while the id has not come: a refresh updates every show.
+        Assert.Null(announcer.SettledBy(show, DateTime.UtcNow));
+        Assert.Equal(2, asked);
+    }
+
+    /// <summary>
+    /// A show whose episodes cannot be read when its id comes is still settled: nothing else
+    /// would tell the people waiting for it.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task AShowWhoseEpisodesCannotBeReadIsStillSettled()
+    {
+        var show = Identified();
+        var reading = false;
+        var announcer = await Started(() => [], () => [show.Id], asked: () =>
+        {
+            if (reading)
+            {
+                throw new InvalidOperationException("database is locked");
+            }
+        });
+        reading = true;
+
+        Assert.Same(show, announcer.SettledBy(show, DateTime.UtcNow));
     }
 
     /// <summary>
@@ -139,6 +165,9 @@ public class AwaitedTitlesServiceTests
 
         Assert.Null(announcer.SettledBy(new Movie { Id = Guid.NewGuid() }, DateTime.UtcNow));
     }
+
+    // A show whose id has just come.
+    private static Series Identified() => new() { Id = Guid.NewGuid(), ProviderIds = new() { ["Tmdb"] = "1399" } };
 
     // The announcer of a service just started on a library, which answers which titles have no id.
     private static async Task<AwaitedTitleAnnouncer> Started(Func<Guid[]> movies, Func<Guid[]>? shows = null, Guid withEpisode = default, Action? asked = null)
