@@ -709,19 +709,23 @@ if (!window.Streamyfin?.shared) {
 
         // fetch schema
         // We want to define any pages first before setting any values
+        // Its failure stops nothing: the Home tab asks for it again and the Yaml editor reads
+        // its own. It stopped every tab, the ones that never read it included (#322).
         await fetch(SCHEMA_URL)
-            .then(async (response) => setSchema(await response.json()))
-            .then(async () => {
+            .then(async (response) => {
+                if (!response.ok) throw new Error(`${SCHEMA_URL} answered ${response.status}`);
+                setSchema(await response.json());
+            })
+            .catch((error) => console.error(error));
 
-                // fetch configuration
-                await window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
-                    .then(async function (response) {
-                        console.log("Getting actual config")
-                        const {Value} = await response.json();
-                        setYamlConfig(Value)
-                    })
-                    .catch((error) => console.error(error))
-            });
+        // fetch configuration
+        await window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
+            .then(async function (response) {
+                console.log("Getting actual config")
+                const {Value} = await response.json();
+                setYamlConfig(Value)
+            })
+            .catch((error) => console.error(error));
     })
     
     // For developers when reviewing in console
