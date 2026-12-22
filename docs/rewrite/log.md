@@ -8,6 +8,21 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-22, 0.71.0.0 released
+
+develop's head, 5f74783, went to main as a fast-forward, so main's tree was develop's. Create release
+published both builds, 29 pull requests on top of 0.70.1.0, with the number it computed. The manifest's two
+entries carry the zips' checksums, `targetAbi` 10.11.9.0 and 12.0.0.0, and a fresh Jellyfin 10.11.11 and 12.4
+each installed its own build from the catalogue and loaded it. The release commits came back to develop as a
+fast-forward too. `release-notes-0.71.0.md` holds the text as published, with three screenshots and the advice
+to back up first, which was added five minutes after the notes.
+
+## 2026-12-22, the five settings the app dropped are gone from the manifest
+
+#330, the plugin's half of streamyfin/streamyfin#2589. `downloadQuality`, `deviceProfile`, `mediaListCollectionIds`,
+`showHomeTitles` and `usePopularPlugin` had no reader left in the app. The plugin never declared them, so what it
+serves does not change: the manifest and the reasons `SettingsParityTests` held for leaving them out are what goes.
+
 ## 2026-12-22, a test can set the time
 
 #354, for #253. The plugin read the clock directly in 9 files, so what depends on a duration was tested at
