@@ -11,14 +11,17 @@ Events:
 - Playback started (admins)
 - Scheduled task failed (admins), with the reason the task gave
 - Plugin changed (admins), when one is installed, updated or uninstalled
-- Failed sign in (admins), with the name that was tried and where it came from
+- Failed sign in (admins), for a wrong password or a name no account has, with the name that
+  was tried and where it came from. A name no account has is given only when it is one short
+  word, or two joined by a dash, an underscore or an apostrophe, since anybody can type it
 
 These can be enabled or disabled inside the plugin settings page. Five of them wait between
 two of the same event, so a server that keeps failing does not keep notifying: a session
 started, a playback started, a failed task and a changed plugin wait five seconds unless you
 set another wait, and failed sign ins wait five minutes per address, since a server anyone can
-reach is tried by machines that never stop. The wait is set for the whole server, on the
-Notifications tab, which offers it only on those five. A new item, an awaited title and a
+reach is tried by machines that never stop. Wrong passwords and names no account has wait
+apart, and an IPv6 address counts as its /64 network. The wait is set for the whole server, on
+the Notifications tab, which offers it only on those five. A new item, an awaited title and a
 locked account never wait, and a wait set on a group or a user is not read.
 
 A server that was already running when the last three events of the list arrived has them
