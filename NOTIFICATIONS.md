@@ -44,8 +44,8 @@ app, so it shows there once the app carries one.
 
 Until its metadata names it, Jellyfin names a new movie or show after its folder, with the year
 and the ids Radarr or Sonarr write there: "Nosferatu (1922) [tmdbid-653]". The metadata usually
-comes within seconds, and a new item message goes a minute after its title arrived, so it carries
-the name and the poster the library shows. When Jellyfin is late, with many titles added at once
+comes within seconds, and a new item message goes a minute after its movie, or the last episode of
+a batch, arrived, so it carries the name and the poster the library shows. When Jellyfin is late, with many titles added at once
 or a metadata provider out of reach, the message of a title added in the last two hours waits for
 the metadata, a minute more at most: "Wait for the title's metadata" on the Item added card sets
 another wait, up to ten minutes, and 0 does not wait. A title that was already in the library
@@ -62,7 +62,8 @@ blocked, only gets the new item message of a title it may open, and Jellyfin can
 the title's metadata brings its rating and its tags. So when a new title's message goes before the metadata,
 it goes to everyone else, and those accounts are told once the metadata came, if they may open
 the title. They wait ten minutes at most: "Wait for the title's id or rating" on the Item added
-card sets another wait, up to an hour. If the metadata does not come in that time, they are not
+card sets another wait, up to an hour, and "Wait for the title's metadata" counts instead when it
+is the longer of the two. If the metadata does not come in that time, they are not
 told about that title, and a line in the server's log says so. With 0 their message is not held
 back: it goes with everyone's, decided on what Jellyfin knows then.
 
@@ -279,8 +280,9 @@ has its id, the message waits no longer than "Wait for the title's metadata" say
 brings the metadata of new titles a few at a time, one at a time on a small server, so the last
 titles of a large import can wait minutes for theirs, and a title a metadata provider failed on,
 left without a rating, waits the whole wait. Everywhere else the message does not wait for an
-id. A message still waiting, and a batch of episodes still gathering, go out as the server stops,
-to everyone but the accounts with parental control when the metadata has not come. A batch counts
+id. A message still waiting, and a batch of episodes still gathering, go out as the server stops.
+When the metadata has not come, the accounts with parental control are left out, unless the wait
+for the id or rating is 0. A batch counts
 the episodes still in the library when it goes. A message that goes without the id cannot tell
 who waited for the title, so it reaches them too, and their own still comes with the id, also
 after a restart.

@@ -69,7 +69,7 @@ public class ItemAddedNotificationConfiguration: NotificationConfiguration
     [JsonPropertyName(name: "waitForTitleMetadata")]
     public double? WaitForTitleMetadata { get; set; }
 
-    [Display(Name = "Wait for the title's id or rating", Description = "How long, in seconds, a new title's message waits for two things. While somebody waits for a title, it waits for Jellyfin's metadata to find its TMDB or TVDB id, so the people who waited for that title get only the awaited title message. And an account with parental control is told about a new title only once Jellyfin knows its rating, so it is only told about a title it may open: if the rating does not come, it is not told. 0 waits for neither. Ten minutes when left empty, an hour at most.")]
+    [Display(Name = "Wait for the title's id or rating", Description = "How long, in seconds, a new title's message waits for two things. While somebody waits for a title, it waits for Jellyfin's metadata to find its TMDB or TVDB id, so the people who waited for that title get only the awaited title message. And an account with parental control is told about a new title only once its metadata came, which says whether it may open it: if the metadata does not come in time, it is not told. 0 waits for neither. Ten minutes when left empty, an hour at most.")]
     [Bounds(0, LongestWaitForTitleId)]
     [JsonPropertyName(name: "waitForTitleId")]
     public double? WaitForTitleId { get; set; }
