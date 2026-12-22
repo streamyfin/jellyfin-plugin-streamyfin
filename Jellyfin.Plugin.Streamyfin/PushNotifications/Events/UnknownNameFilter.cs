@@ -4,9 +4,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using MediaBrowser.Common.Extensions;
 using MediaBrowser.Controller.Authentication;
-using MediaBrowser.Controller.Events.Authentication;
 using MediaBrowser.Controller.Library;
-using MediaBrowser.Controller.Session;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.DependencyInjection;
@@ -64,11 +62,9 @@ public sealed partial class UnknownNameFilter : IAsyncActionFilter, IActionModel
                 return;
             }
 
-            await services.GetRequiredService<SignInFailedEvent>().OnEvent(new AuthenticationRequestEventArgs(new AuthenticationRequest
-            {
-                Username = Told(name),
-                RemoteEndPoint = context.HttpContext.GetNormalizedRemoteIP().ToString()
-            })).ConfigureAwait(false);
+            await services.GetRequiredService<SignInFailedEvent>()
+                .Tell(Told(name), context.HttpContext.GetNormalizedRemoteIP().ToString(), known: false)
+                .ConfigureAwait(false);
         }
         catch (Exception e)
         {
@@ -78,19 +74,19 @@ public sealed partial class UnknownNameFilter : IAsyncActionFilter, IActionModel
     }
 
     /// <summary>
-    /// The name as the message may carry it: nothing, unless it is one word a Jellyfin account
-    /// could have.
+    /// The name as the message may carry it: nothing, unless it is a short word, or two joined
+    /// by a dash, an underscore or an apostrophe.
     /// </summary>
     /// <param name="name">What was typed.</param>
     /// <returns>The name, or <c>null</c> for a message that gives the address only.</returns>
     /// <remarks>
     /// Anybody who reaches the server writes it, without an account, and it lands on the
-    /// administrators' phones: a sentence there would read as the server's own.
+    /// administrators' phones: a sentence there would read as the server's own, and a dot is
+    /// enough for the address of a site.
     /// </remarks>
     internal static string? Told(string name) => OneWord().IsMatch(name) ? name : null;
 
-    // Jellyfin's own rule for a name, without its spaces.
-    [GeneratedRegex(@"\A[\w\-'._@+]{1,40}\z")]
+    [GeneratedRegex(@"\A(?=.{1,20}\z)[\p{L}\p{M}\p{Nd}]+(?:[-_'][\p{L}\p{M}\p{Nd}]+)?\z")]
     private static partial Regex OneWord();
 
     // The body's type is in Jellyfin.Api, which no package carries.

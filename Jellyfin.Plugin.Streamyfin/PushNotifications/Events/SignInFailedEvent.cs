@@ -28,13 +28,19 @@ public class SignInFailedEvent(
 ) : BaseEvent(loggerFactory, localization, applicationHost, notificationHelper), IEventConsumer<AuthenticationRequestEventArgs>
 {
     /// <inheritdoc />
-    public Task OnEvent(AuthenticationRequestEventArgs? eventArgs)
-    {
-        if (eventArgs is null)
-        {
-            return Task.CompletedTask;
-        }
+    public Task OnEvent(AuthenticationRequestEventArgs? eventArgs) =>
+        eventArgs is null ? Task.CompletedTask : Tell(eventArgs.Username, eventArgs.RemoteEndPoint, known: true);
 
+    /// <summary>
+    /// Tells about a sign in refused for a name, or about one from an address, unless somebody
+    /// was told lately.
+    /// </summary>
+    /// <param name="name">The name to give, or <c>null</c> for the address only.</param>
+    /// <param name="address">Where it came from.</param>
+    /// <param name="known">Whether an account has that name.</param>
+    /// <returns>A task that is done once the message is on its way.</returns>
+    internal Task Tell(string? name, string? address, bool known)
+    {
         if (Config?.notifications?.SignInFailed is not { Enabled: true })
         {
             _logger.LogInformation("A sign in was refused, and notifications about that are off");
@@ -43,14 +49,7 @@ public class SignInFailedEvent(
 
         CleanupOldEntriesNowAndThen();
 
-        // Per address rather than per name: a machine working through a list of names is
-        // one thing happening, and telling an administrator fifty times says no more than
-        // telling them once.
-        var key = string.IsNullOrWhiteSpace(eventArgs.RemoteEndPoint)
-            ? $"sign-in-failed:{eventArgs.Username}"
-            : $"sign-in-failed:{NetworkOf(eventArgs.RemoteEndPoint)}";
-
-        if (HasRecentlyProcessed(key))
+        if (HasRecentlyProcessed(KeyOf(name, address, known)))
         {
             return Task.CompletedTask;
         }
@@ -63,7 +62,7 @@ public class SignInFailedEvent(
                 Config?.notifications?.SignInFailed,
                 byDefault: user => user.IsAdministrator(),
                 andAlso: null,
-                write: audience => [AdminEvents.SignInFailed(_localization, eventArgs.Username, eventArgs.RemoteEndPoint, audience.Culture)]),
+                write: audience => [AdminEvents.SignInFailed(_localization, name, address, audience.Culture)]),
             "sign in failed");
 
         return Task.CompletedTask;
@@ -71,6 +70,19 @@ public class SignInFailedEvent(
 
     /// <inheritdoc />
     protected override TimeSpan GetRecentEventThreshold() => WaitIn(Config?.notifications);
+
+    /// <summary>
+    /// What waits as one. Per address rather than per name: a machine working through a list of
+    /// names is one thing happening, and telling an administrator fifty times says no more than
+    /// telling them once. A name no account has waits apart, or making one up would hide the
+    /// wrong passwords tried on a real account right after.
+    /// </summary>
+    /// <param name="name">The name tried.</param>
+    /// <param name="address">Where it came from.</param>
+    /// <param name="known">Whether an account has that name.</param>
+    /// <returns>The key of the wait.</returns>
+    internal static string KeyOf(string? name, string? address, bool known) =>
+        $"{(known ? "sign-in-failed" : "sign-in-unknown")}:{(string.IsNullOrWhiteSpace(address) ? name : NetworkOf(address))}";
 
     /// <summary>
     /// Where a sign in came from, as one place: an IPv6 address by its /64, which is what one

@@ -59,20 +59,39 @@ public class UnknownNameFilterTests
 
     /// <summary>
     /// Whoever types the name writes on the administrators' phones, so only what looks like a
-    /// name is carried: no sentence, no control or direction mark, nothing long.
+    /// name is carried: no sentence, no address of a site, no control or direction mark,
+    /// nothing long.
     /// </summary>
     /// <param name="typed">What was typed.</param>
     /// <param name="told">What the message carries.</param>
     [Theory]
-    [InlineData("jhon.doe+tv@example.org", "jhon.doe+tv@example.org")]
+    [InlineData("jhon", "jhon")]
     [InlineData("Zoé", "Zoé")]
+    [InlineData("o'brien2", "o'brien2")]
+    [InlineData("living-room", "living-room")]
+    [InlineData("jhon@example.org", null)]
+    [InlineData("evil-help.com", null)]
+    [InlineData("Server-hacked_go-to_www.evil-help.com", null)]
+    [InlineData("call-us-now", null)]
     [InlineData("Your server was hacked, call us", null)]
     [InlineData("root\n", null)]
     [InlineData("\u202Etoor", null)]
     [InlineData("https://example.org/fix", null)]
-    [InlineData("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", null)]
+    [InlineData("aaaaaaaaaaaaaaaaaaaaa", null)]
     public void OnlyWhatLooksLikeANameIsCarried(string typed, string? told) =>
         Assert.Equal(told, UnknownNameFilter.Told(typed));
+
+    /// <summary>
+    /// A name anybody can make up does not use the wait of a wrong password: tried first, it
+    /// would hide the attempts on a real account from the same address.
+    /// </summary>
+    [Fact]
+    public void AnUnknownNameDoesNotHideAWrongPassword()
+    {
+        Assert.NotEqual(SignInFailedEvent.KeyOf("zzz", "10.0.0.5", known: false), SignInFailedEvent.KeyOf("admin", "10.0.0.5", known: true));
+        Assert.Equal(SignInFailedEvent.KeyOf("zzz", "10.0.0.5", known: false), SignInFailedEvent.KeyOf("yyy", "10.0.0.5", known: false));
+        Assert.Equal(SignInFailedEvent.KeyOf("alex", "10.0.0.5", known: true), SignInFailedEvent.KeyOf("admin", "10.0.0.5", known: true));
+    }
 
     /// <summary>One connection picks any IPv6 address of its network, and waits as one.</summary>
     [Fact]
