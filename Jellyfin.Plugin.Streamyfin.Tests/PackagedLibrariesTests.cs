@@ -41,8 +41,9 @@ public class PackagedLibrariesTests
     public void TheZipShipsTheLibrariesThePluginUsesAndNoOther()
     {
         var plugin = Path.Combine(_built, "Jellyfin.Plugin.Streamyfin.dll");
-        var shipped = Directory.EnumerateFiles(_built, "*.dll")
-            .Where(dll => dll != plugin)
+        // In the folders too, as the zip takes them, where only the translations belong.
+        var shipped = Directory.EnumerateFiles(_built, "*.dll", SearchOption.AllDirectories)
+            .Where(dll => dll != plugin && !dll.EndsWith(".resources.dll", StringComparison.Ordinal))
             .ToDictionary(dll => Path.GetFileNameWithoutExtension(dll), StringComparer.OrdinalIgnoreCase);
 
         var used = new SortedSet<string>(StringComparer.Ordinal);

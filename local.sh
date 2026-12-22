@@ -54,6 +54,7 @@ find $BUILT -mindepth 1 -type d -exec cp -R {} ./dist/ \;
 if [ "$REMOTE" = "true" ]; then
   scp -r ./dist/* $USER@$HOST:$PLUGIN_PATH/Streamyfin_$PLUGIN_VERSION
 else
-  mkdir -p $PLUGIN_PATH
-  cp -R ./dist/ $PLUGIN_PATH/Streamyfin_$PLUGIN_VERSION
+  # What dist holds, not dist itself: GNU cp puts a folder inside one that is already there.
+  mkdir -p $PLUGIN_PATH/Streamyfin_$PLUGIN_VERSION
+  cp -R ./dist/. $PLUGIN_PATH/Streamyfin_$PLUGIN_VERSION
 fi;
