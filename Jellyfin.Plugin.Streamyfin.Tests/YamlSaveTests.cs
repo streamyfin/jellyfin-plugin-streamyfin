@@ -79,6 +79,59 @@ public class YamlSaveTests : IDisposable
         Assert.Null(stored.notifications?.ItemAdded);
     }
 
+    /// <summary>
+    /// A document made from a configuration somebody replaced since is refused, and what they
+    /// stored stays (#284). Its answer to a save is the version to make the next one from.
+    /// </summary>
+    [Fact]
+    public void ADocumentMadeFromAnOlderConfigurationIsRefused()
+    {
+        var read = _store.Version;
+        var first = StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 10\n", _store, read);
+        var stored = Stored();
+
+        var second = StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 20\n", _store, read);
+
+        Assert.False(first.Error);
+        Assert.True(second.Error);
+        Assert.Equal(StreamyfinController.OlderYaml, second.Message);
+        Assert.Equal(stored, Stored());
+
+        Assert.False(StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 20\n", _store, first.Version).Error);
+        Assert.Equal(20, _store.Current.settings?.forwardSkipTime?.value);
+    }
+
+    /// <summary>
+    /// A caller that names no version, a script or a page opened before the update, is stored as
+    /// it always was.
+    /// </summary>
+    [Fact]
+    public void ADocumentThatNamesNoVersionIsStored()
+    {
+        _store.Save(new Config { settings = new Settings { forwardSkipTime = new Lockable<int> { value = 40 } } });
+
+        Assert.False(StreamyfinController.SaveYaml(_serialization, "settings:\n  forwardSkipTime:\n    value: 10\n", _store).Error);
+        Assert.Equal(10, _store.Current.settings?.forwardSkipTime?.value);
+    }
+
+    /// <summary>
+    /// The version is the stored configuration's: a restart keeps it, reading does not change
+    /// it, though the first read fills in what a home section leaves out, and a save does.
+    /// </summary>
+    [Fact]
+    public void TheVersionIsThatOfWhatIsStored()
+    {
+        _store.Save(new Config { settings = new Settings { home = new Lockable<Home> { value = new Home { sections = [new Section { title = "Movies", items = new Items() }] } } } });
+        var version = _store.Version;
+
+        new SettingsResolutionService(_serialization).ForCaller(_store.Current, null, null, isElevated: true);
+        Assert.Equal(version, _store.Version);
+        Assert.Equal(version, new GlobalConfigurationStore(_db, _serialization).Version);
+
+        _store.Save(new Config());
+        Assert.NotEqual(version, _store.Version);
+    }
+
     /// <inheritdoc />
     public void Dispose()
     {

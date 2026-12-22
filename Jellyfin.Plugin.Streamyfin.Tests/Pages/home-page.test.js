@@ -430,6 +430,22 @@ describe("saving the layout", () => {
         expect(view.querySelector("#sf-save").disabled).toBe(true);
     });
 
+    // The tab is drawn once and kept: a layout stored from the Yaml tab never showed here, and
+    // the next save put the old one back.
+    test("a layout changed elsewhere is drawn, unless this one is being edited", async () => {
+        read(layout(structuredClone(three)));
+        const view = await open(structuredClone(three));
+
+        shared.setYamlConfig(jsYaml.dump(layout(three.slice(0, 1))));
+        expect(titles(view)).toEqual(["A"]);
+        expect(view.querySelector("#sf-save").disabled).toBe(true);
+
+        view.querySelector("#sf-add").click();
+        shared.setYamlConfig(jsYaml.dump(layout(structuredClone(three))));
+        expect(cards(view)).toHaveLength(2);
+        expect(view.querySelector("#sf-save").disabled).toBe(false);
+    });
+
     // Drawn without the configuration, the tab starts from an empty layout, and its save posted
     // a document holding only that layout, which the server stored over every other setting.
     test("with no configuration read from the server, Save sends nothing and says why", async () => {

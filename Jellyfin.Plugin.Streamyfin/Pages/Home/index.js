@@ -506,6 +506,18 @@ export default function (view, params) {
             settled();
             redraw();
             drawn = true;
+
+            // Drawn once and kept, so a layout changed on another tab or in another browser comes
+            // here as the configuration is read again, unless this one is being edited.
+            shared.setOnConfigUpdatedListener("home", () => {
+                if (dirty) return;
+                const now = asDrawn();
+                if (shared.same(now, baseline)) return;
+                baseline = now;
+                sections = structuredClone(now);
+                settled();
+                redraw();
+            });
             shared.warmKept();
             loading = false;
         });

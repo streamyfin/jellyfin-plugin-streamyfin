@@ -54,12 +54,21 @@ public class JsonStringResult : ContentResult
 public class ConfigYamlRes
 {
   public string Value { get; set; } = default!;
+
+  /// <summary>
+  /// Gets or sets the version of the stored configuration this document shows or was made from:
+  /// given to an administrator with it, and sent back to save over that version only.
+  /// </summary>
+  public string? Version { get; set; }
 }
 
 public class ConfigSaveResponse
 {
   public bool Error { get; set; }
   public string Message { get; set; } = default!;
+
+  /// <summary>Gets or sets the version of what is stored now, once the document is.</summary>
+  public string? Version { get; set; }
 }
 
 //public class ConfigYamlReq {
@@ -162,9 +171,14 @@ public class StreamyfinController : ControllerBase
   [HttpPost("config/yaml")]
   [Authorize(Policy = Policies.RequiresElevation)]
   [ProducesResponseType(StatusCodes.Status200OK)]
+  [ProducesResponseType(StatusCodes.Status409Conflict)]
   public ActionResult<ConfigSaveResponse> saveConfig(
     [FromBody, Required] ConfigYamlRes config
-  ) => SaveYaml(_serializationHelperService, config.Value, StreamyfinPlugin.Instance!.Settings);
+  )
+  {
+    var answer = SaveYaml(_serializationHelperService, config.Value, StreamyfinPlugin.Instance!.Settings, config.Version);
+    return answer.Message == OlderYaml ? Conflict(answer) : answer;
+  }
 
   /// <summary>
   /// What <see cref="saveConfig"/> does with a document: stores it, or answers why not and
@@ -173,8 +187,9 @@ public class StreamyfinController : ControllerBase
   /// <param name="serialization">The plugin's serializers.</param>
   /// <param name="yaml">The document the editor sent.</param>
   /// <param name="store">Where the configuration is kept.</param>
+  /// <param name="version">The version the document was made from, when the caller says.</param>
   /// <returns>The answer the editor shows.</returns>
-  internal static ConfigSaveResponse SaveYaml(SerializationHelper serialization, string yaml, GlobalConfigurationStore store)
+  internal static ConfigSaveResponse SaveYaml(SerializationHelper serialization, string yaml, GlobalConfigurationStore store, string? version = null)
   {
     var (p, problem) = ToSave(serialization, yaml, store.Current.settings);
     if (p is null)
@@ -182,10 +197,16 @@ public class StreamyfinController : ControllerBase
       return new ConfigSaveResponse { Error = true, Message = problem! };
     }
 
-    store.Save(p);
-
-    return new ConfigSaveResponse { Error = false };
+    return store.SaveOver(p, version)
+      ? new ConfigSaveResponse { Error = false, Version = store.Version }
+      : new ConfigSaveResponse { Error = true, Message = OlderYaml };
   }
+
+  /// <summary>
+  /// What <see cref="saveConfig"/> answers, with a 409, for a document made from a configuration
+  /// that is no longer the stored one: storing it would undo what was saved since (#284).
+  /// </summary>
+  internal const string OlderYaml = "Nothing was saved: the configuration was changed since this page read it.";
 
   /// <summary>
   /// What <see cref="saveConfig"/> answers for a document with nothing in it.
@@ -772,9 +793,14 @@ public class StreamyfinController : ControllerBase
   [ProducesResponseType(StatusCodes.Status200OK)]
   public ActionResult<ConfigYamlRes> getConfigYaml()
   {
+    // Read before the document: a save in between makes the version the older of the two, and
+    // the next save is refused for nothing rather than stored over that one.
+    var version = CallerIsApiKey || _userManager.IsAdministrator(CallerId) ? StreamyfinPlugin.Instance!.Settings.Version : null;
+
     return new ConfigYamlRes
     {
-      Value = _serializationHelperService.SerializeToYaml(ConfigForCaller())
+      Value = _serializationHelperService.SerializeToYaml(ConfigForCaller()),
+      Version = version
     };
   }
   

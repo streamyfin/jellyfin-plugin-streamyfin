@@ -1089,6 +1089,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             return true;
         },
         dirtyCount: () => [...rows.values()].filter((row) => snapshot(row) !== row.baseline).length,
+        // The keys of the rows changed since the form was drawn or last saved.
+        edited: () => [...rows].filter(([, row]) => snapshot(row) !== row.baseline).map(([key]) => key),
         reset: () => {
             for (const row of rows.values()) {
                 const parsed = JSON.parse(row.baseline);

@@ -167,6 +167,20 @@ describe("saving the Application tab", () => {
         expect(stored.settings.forwardSkipTime.locked).toBe(true);
     });
 
+    // The form sent every setting it draws, those nobody touched as they were when it was drawn.
+    test("a setting changed elsewhere since the form was drawn is not put back", async () => {
+        const view = await open();
+        shared.setYamlConfig(jsYaml.dump({ settings: { forwardSkipTime: { locked: true, value: 10 } } }));
+
+        state(view, "enableDoubleTapToSeek", "locked");
+        view.querySelector("#sf-save").click();
+        await settle();
+
+        const { settings } = jsYaml.load(saved[0]);
+        expect(settings.forwardSkipTime).toEqual({ locked: true, value: 10 });
+        expect(settings.enableDoubleTapToSeek.locked).toBe(true);
+    });
+
     // A proxy that answers 504 once the server stored the save: the tab kept the change to save,
     // and Discard then showed the old value while the server held the new one.
     test("a save whose answer is lost, which the server stored, is marked saved", async () => {

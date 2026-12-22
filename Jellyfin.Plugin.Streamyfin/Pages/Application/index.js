@@ -252,11 +252,7 @@ export default function (view) {
         });
     };
 
-    const wireDock = (shared, fields) => {
-        // The settings this tab draws. The form sends the others as they were when it was drawn,
-        // and one another tab changed since, its save then refused and put back, went out again:
-        // they are sent as the tabs hold them when Save is clicked.
-        const drawn = new Set(fields.map((field) => field.key));
+    const wireDock = (shared) => {
         const only = (settings, keep) => Object.fromEntries(Object.entries(settings).filter(([key]) => keep(key)));
 
         listen("sf-discard", "click", () => form.reset());
@@ -267,14 +263,18 @@ export default function (view) {
             // comes, and only what was sent is saved.
             const shown = form;
             const sent = shown.saving();
-            const settings = only(shown.toSettings(), (key) => drawn.has(key));
+            // Only what was changed here. The form holds every other setting as it was when it was
+            // drawn, and one changed elsewhere since went back to that: they are sent as the tabs
+            // hold them when Save is clicked.
+            const edited = new Set(shown.edited());
+            const settings = only(shown.toSettings(), (key) => edited.has(key));
 
             onItsWay = true;
             el("sf-save").disabled = true;
             try {
                 const stored = await shared.saveConfigWith((current) => ({
                     ...current,
-                    settings: { ...only(current.settings ?? {}, (key) => !drawn.has(key)), ...settings },
+                    settings: { ...only(current.settings ?? {}, (key) => !edited.has(key)), ...settings },
                 }));
                 if (stored) shown.markSaved(sent);
             } finally {
@@ -325,7 +325,7 @@ export default function (view) {
             form?.setTerse(!descriptions);
             form?.setKeys(keys);
         });
-        wireDock(shared, fields);
+        wireDock(shared);
         shared.wireFindProblem(el("sf-find-problem"), () => form, showing.signal, (found) => {
             goTo?.(found.category);
             form.reveal(found.key);

@@ -1074,6 +1074,169 @@ describe("saving a tab's edit to the settings", () => {
     });
 });
 
+// Every tab saves the whole configuration, made from what the page read. One saved elsewhere in
+// between, in another browser or by another tab whose answer is still on its way, was replaced by
+// it although its own save had been answered as stored (#284).
+describe("saving a configuration changed elsewhere since the page read it", () => {
+    const FULL = {
+        settings: { forwardSkipTime: { locked: false, value: 30 }, rewindSkipTime: { locked: false, value: 15 } },
+        notifications: { itemAdded: { enabled: true } },
+        other: { homePage: "Application" },
+    };
+    const REFUSAL = "Nothing was saved: the configuration was changed since this page read it.";
+    let server;
+    let alerts;
+    let heard;
+    let before;
+
+    // A server as the plugin is one: a document made from another version than the stored one is
+    // answered 409, which ApiClient hands over as a rejection with the response.
+    const put = (yaml) => {
+        server.holds = yaml;
+        server.version += 1;
+    };
+    const stored = () => jsYaml.load(server.holds);
+    // Somebody else's save.
+    const elsewhere = (change) => {
+        const now = stored();
+        change(now);
+        put(jsYaml.dump(now));
+    };
+    const skip = (key, value) => (current) => ({ ...current, settings: { ...current.settings, [key]: { locked: false, value } } });
+
+    beforeEach(() => {
+        before = { jsYaml: tools.jsYaml, config: getConfig() };
+        alerts = [];
+        heard = [];
+        tools.jsYaml = jsYaml;
+        window.Dashboard = {
+            showLoadingMsg() {},
+            hideLoadingMsg() {},
+            processPluginConfigurationUpdateResult() {},
+            alert: (message) => alerts.push(message),
+        };
+        server = { holds: jsYaml.dump(FULL), version: 1, posts: 0, gate: null };
+        window.ApiClient.ajax = async ({ type = "GET", data }) => {
+            if (type === "GET") {
+                const answer = { Value: server.holds, Version: `v${server.version}` };
+                return { json: async () => answer };
+            }
+            server.posts += 1;
+            const { Value, Version } = JSON.parse(data);
+            if (Version !== `v${server.version}`) {
+                throw { status: 409, json: async () => ({ Error: true, Message: REFUSAL }) };
+            }
+            put(Value);
+            const answer = { Error: false, Version: `v${server.version}` };
+            await server.gate;
+            return { json: async () => answer };
+        };
+        setYamlConfig(server.holds, "v1");
+        setOnConfigUpdatedListener("older-save-test", (config, raw, cause) => heard.push(cause));
+    });
+
+    afterEach(() => {
+        setOnConfigUpdatedListener("older-save-test", undefined);
+        delete window.ApiClient.ajax;
+        tools.jsYaml = before.jsYaml;
+        setConfig(before.config);
+    });
+
+    test("one save after the other is each made from the version before it", async () => {
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+        expect(await saveConfigWith(skip("forwardSkipTime", 20))).toBe(true);
+
+        expect(server.posts).toBe(2);
+        expect(stored().settings.forwardSkipTime.value).toBe(20);
+    });
+
+    test("what was saved elsewhere stays beside the edit", async () => {
+        elsewhere((config) => {
+            config.settings.rewindSkipTime.value = 5;
+            config.settings.showHomeTitles = { locked: true, value: true };
+            config.notifications.itemAdded.enabled = false;
+        });
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+
+        expect(stored()).toEqual({
+            settings: {
+                forwardSkipTime: { locked: false, value: 10 },
+                rewindSkipTime: { locked: false, value: 5 },
+                showHomeTitles: { locked: true, value: true },
+            },
+            notifications: { itemAdded: { enabled: false } },
+            other: { homePage: "Application" },
+        });
+        expect(getConfig()).toEqual(stored());
+        expect(alerts).toEqual([]);
+    });
+
+    test("a setting taken out elsewhere stays out", async () => {
+        elsewhere((config) => { delete config.settings.rewindSkipTime; });
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+
+        expect(Object.keys(stored().settings)).toEqual(["forwardSkipTime"]);
+    });
+
+    test("the same setting changed on both sides is not saved over, until Save is clicked again", async () => {
+        elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(false);
+
+        expect(stored().settings.forwardSkipTime.value).toBe(60);
+        expect(getConfig().settings.forwardSkipTime.value).toBe(60);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("also changed and saved elsewhere");
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+        expect(stored().settings.forwardSkipTime.value).toBe(10);
+    });
+
+    // These tabs keep their edits in the shared configuration, so there they stay.
+    test("the notifications changed on both sides stay as edited, for the next Save", async () => {
+        elsewhere((config) => { config.notifications.itemAdded = { enabled: true, recentEventThreshold: 9 }; });
+        setConfig({ ...getConfig(), notifications: { itemAdded: { enabled: false } } });
+
+        expect(await saveConfig()).toBe(false);
+
+        expect(stored().notifications.itemAdded.recentEventThreshold).toBe(9);
+        expect(getConfig().notifications.itemAdded).toEqual({ enabled: false });
+
+        expect(await saveConfig()).toBe(true);
+        expect(stored().notifications.itemAdded).toEqual({ enabled: false });
+    });
+
+    test("two saves of one page on their way at once are both stored", async () => {
+        let release;
+        server.gate = new Promise((resolve) => { release = resolve; });
+        const first = saveConfigWith(skip("forwardSkipTime", 10));
+        const second = saveConfigWith(skip("rewindSkipTime", 5));
+        release();
+
+        expect(await Promise.all([first, second])).toEqual([true, true]);
+        expect(stored().settings).toEqual({ forwardSkipTime: { locked: false, value: 10 }, rewindSkipTime: { locked: false, value: 5 } });
+        expect(alerts).toEqual([]);
+    });
+
+    test("a Yaml document made from an older configuration is not stored, and its text stays", async () => {
+        elsewhere((config) => { config.settings.forwardSkipTime.value = 60; });
+        const text = jsYaml.dump({ settings: { rewindSkipTime: { locked: false, value: 5 } } });
+
+        expect(await saveYamlConfig(text)).toBe(false);
+
+        expect(stored().settings.forwardSkipTime.value).toBe(60);
+        expect(getConfig().settings.forwardSkipTime.value).toBe(60);
+        expect(heard).toEqual([REREAD]);
+        expect(alerts).toHaveLength(1);
+        expect(alerts[0]).toContain("Your text is still here");
+
+        expect(await saveYamlConfig(text)).toBe(true);
+        expect(stored()).toEqual({ settings: { rewindSkipTime: { locked: false, value: 5 } } });
+    });
+});
+
 // A tab wires its controls every time it is shown, through keyedEventListener, which kept one
 // listener per id for as long as the dashboard ran. Jellyfin keeps a view while the person moves
 // between the plugin's tabs, but draws it again, as new elements under the same ids, after they
