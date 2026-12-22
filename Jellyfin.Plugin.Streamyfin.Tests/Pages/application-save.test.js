@@ -251,22 +251,28 @@ describe("saving the Application tab", () => {
 
     // A proxy that answers 504 once the server stored the save: the tab kept the change to save,
     // and Discard then showed the old value while the server held the new one.
-    test("a save whose answer is lost, which the server stored, is no longer to save", async () => {
+    test("a save whose answer is lost, which the server stored, leaves only what was put back since to save", async () => {
         const view = await open();
+        const release = server.hold();
         server.lost = true;
         const logged = spyOn(console, "error").mockImplementation(() => {});
+        const { value } = box(view, "forwardSkipTime");
 
         try {
-            state(view, "forwardSkipTime", "locked");
-            await save(view);
+            type(view, "forwardSkipTime", "10");
+            state(view, "enableDoubleTapToSeek", "locked");
+            view.querySelector("#sf-save").click();
+            type(view, "forwardSkipTime", value);
+            release();
+            await settle();
         } finally {
             logged.mockRestore();
         }
 
-        expect(server.stored().settings.forwardSkipTime.locked).toBe(true);
-        expect(alerts).toHaveLength(1);
-        expect(alerts[0]).toContain("cannot tell whether that was saved");
-        expect(summary(view)).toBe("Nothing to save");
+        expect(server.stored().settings.forwardSkipTime.value).toBe(10);
+        expect(box(view, "forwardSkipTime").value).toBe(value);
+        expect(summary(view)).toBe("1 unsaved");
+        expect(alerts).toEqual([]);
     });
 
     // Save stayed enabled while the save was on its way, and a second click sent the same edit

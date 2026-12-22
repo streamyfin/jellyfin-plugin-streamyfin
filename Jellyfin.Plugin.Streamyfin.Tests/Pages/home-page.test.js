@@ -486,7 +486,7 @@ describe("saving the layout", () => {
         expect(server.stored().settings.forwardSkipTime.value).toBe(60);
     });
 
-    test("a layout stored whose answer was lost is no longer to save", async () => {
+    test("a layout stored whose answer was lost is no longer to save, unless it was discarded since", async () => {
         const quiet = console.error;
         console.error = () => {};
         const view = await open(structuredClone(three));
@@ -494,11 +494,21 @@ describe("saving the layout", () => {
 
         click(view, "sf-add");
         await save(view);
-        console.error = quiet;
-
-        expect(alerts).toHaveLength(1);
         expect(cards(view)).toHaveLength(4);
         expect(toSave(view)).toBe(false);
+
+        const release = server.hold();
+        click(view, "sf-add");
+        click(view, "sf-save");
+        click(view, "sf-discard");
+        release();
+        await settle();
+        console.error = quiet;
+
+        expect(storedTitles()).toHaveLength(5);
+        expect(cards(view)).toHaveLength(4);
+        expect(toSave(view)).toBe(true);
+        expect(alerts).toEqual([]);
     });
 
     // Drawn without the configuration, the tab starts from an empty layout, and its save posted

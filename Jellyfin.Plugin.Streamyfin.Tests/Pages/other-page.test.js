@@ -233,16 +233,24 @@ describe("saving the start page", () => {
         expect(summary(view)).toBe("Nothing to save");
     });
 
-    test("one stored whose answer was lost is no longer to save", async () => {
+    // The one found there by reading again read as somebody else's, and the next Save only said so.
+    test("one stored whose answer was lost is this tab's own, and the one chosen since is saved", async () => {
         const logged = spyOn(console, "error").mockImplementation(() => {});
         const view = await open(HELD);
+        const release = server.hold();
         server.lost = true;
 
         choose(view, "Home");
+        view.querySelector("#save-other-btn").click();
+        choose(view, "Notifications");
+        release();
+        await settle();
+        expect(summary(view)).toBe("Start page changed");
+
         await save(view);
         logged.mockRestore();
-
-        expect(alerts).toHaveLength(1);
+        expect(server.stored().other.homePage).toBe("Notifications");
         expect(summary(view)).toBe("Nothing to save");
+        expect(alerts).toEqual([]);
     });
 });

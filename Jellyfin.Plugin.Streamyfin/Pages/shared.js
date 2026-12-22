@@ -352,7 +352,7 @@ const triggerConfigListeners = (raw, cause) => {
 }
 
 // What a listener is told as the cause when the configuration was read again after a save that
-// was not stored, or whose answer never came. After one that was, it is the flag of its tab.
+// was not stored, as far as the page can tell. After one that was, it is the flag of its tab.
 export const REREAD = "reread";
 
 // A tab raises its own when it is told of a configuration that changed something it is changing
@@ -470,7 +470,7 @@ const save = async (document, under, both, elsewhere) => {
 
     const answer = await send(document, held.version);
     if (answer.stored) {
-        took(answer.stored, under);
+        stored(answer.stored, under);
         return true;
     }
     if (answer.refused !== undefined) {
@@ -480,11 +480,18 @@ const save = async (document, under, both, elsewhere) => {
 
     // Made from an older configuration, or never answered: the page no longer knows what the
     // server holds.
-    const read = await readAgain();
-    if (!read) Dashboard.alert(UNREACHABLE);
-    else if (!answer.older) Dashboard.alert(UNANSWERED);
-    else Dashboard.alert(under.taken() ? both : elsewhere);
-    return false;
+    const found = await readAgain(answer.older ? undefined : document, under);
+    if (found === undefined) Dashboard.alert(UNREACHABLE);
+    else if (answer.older) Dashboard.alert(under.taken() ? both : elsewhere);
+    else if (!found) Dashboard.alert(UNANSWERED);
+    return found === true;
+};
+
+// The server stored what the tab of this flag sent.
+const stored = (answer, under) => {
+    Dashboard.processPluginConfigurationUpdateResult();
+    forgetKept();
+    took(answer, under);
 };
 
 // The save of every tab but Yaml: `edit` is given what the server holds and gives it back with
@@ -508,15 +515,20 @@ export const saveYamlConfig = (text, under = flag()) => {
     return save(document, under, YAML_CHANGED, YAML_CHANGED);
 };
 
-// Reads the configuration again, and resolves to whether the server could be asked.
-const readAgain = () => window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
+// Reads the configuration again, and resolves to whether it is `document`, the one that was sent
+// and not answered for, or to undefined when the server cannot be asked. When it is, that save was
+// stored, and the tabs hear of it as of any other.
+const readAgain = (document, under) => window.ApiClient.ajax({type: 'GET', url: YAML_URL, contentType: 'application/json'})
     .then(async (response) => {
-        took(await response.json(), REREAD);
-        return true;
+        const answer = await response.json();
+        const found = document !== undefined && same(tools.jsYaml.load(answer.Value), document);
+        if (found) stored(answer, under);
+        else took(answer, REREAD);
+        return found;
     })
     .catch((error) => {
         console.error(error);
-        return false;
+        return undefined;
     });
 
 // js-yaml says where it stopped as a line and a column counted from 0.
@@ -531,7 +543,8 @@ const withoutPlace = (message) => String(message ?? "").replace(/^Line \d+, colu
 
 // Sends a document made from the configuration at `version`, and resolves to what became of it:
 // `stored`, the server's answer; `refused`, the sentence to show; `older`, when that version is no
-// longer the one it holds; or none of them, when no answer came.
+// longer the one it holds; or none of them, when no answer came, or one without the document, from
+// a plugin that went back to a version before this page's.
 const send = (document, version) => {
     Dashboard.showLoadingMsg();
 
@@ -546,10 +559,7 @@ const send = (document, version) => {
         .then(async (response) => {
             const answer = await response.json();
             if (answer.Error) return { refused: withoutPlace(answer.Message) };
-
-            Dashboard.processPluginConfigurationUpdateResult();
-            forgetKept();
-            return { stored: answer };
+            return answer.Value === undefined ? {} : { stored: answer };
         })
         .catch((error) => {
             // ApiClient rejects with the Response itself.
@@ -695,7 +705,6 @@ if (!window.Streamyfin?.shared) {
             setPage,
             saveConfigWith,
             saveYamlConfig,
-            REREAD,
             flag,
             getJsonSchema,
             getDefaultConfig,

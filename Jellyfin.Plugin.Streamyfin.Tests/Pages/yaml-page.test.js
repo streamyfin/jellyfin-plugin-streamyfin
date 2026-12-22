@@ -289,12 +289,11 @@ describe("the Yaml tab", () => {
         logged.mockRestore();
         server.lost = false;
 
-        expect(alerts).toHaveLength(1);
         expect(summary(view)).toBe("Nothing to save");
 
         model().setValue("other:\n  homePage: Home\n");
         await save(view);
-        expect(alerts).toHaveLength(1);
+        expect(alerts).toEqual([]);
         expect(server.stored()).toEqual({ other: { homePage: "Home" } });
     });
 

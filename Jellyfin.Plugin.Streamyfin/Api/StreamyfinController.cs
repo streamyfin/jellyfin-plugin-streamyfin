@@ -197,15 +197,16 @@ public class StreamyfinController : ControllerBase
   /// <returns>The answer the editor shows.</returns>
   internal static ConfigSaveResponse SaveYaml(SerializationHelper serialization, string yaml, GlobalConfigurationStore store, string? version = null)
   {
-    // Before the check, which lets a number out of its bounds through while it is the stored one:
-    // from an older configuration it would be refused for that, and the page would not read again.
-    // SaveOver looks once more, as somebody may save in between.
+    var (p, problem) = ToSave(serialization, yaml, store.Current.settings);
+
+    // Before what the check found, which lets a number out of its bounds through while it is the
+    // stored one: from an older configuration it would be refused for that, and the page would not
+    // read again. SaveOver looks once more, as somebody may save in between.
     if (version is not null && version != store.Version)
     {
       return new ConfigSaveResponse { Error = true, Message = OlderYaml };
     }
 
-    var (p, problem) = ToSave(serialization, yaml, store.Current.settings);
     if (p is null)
     {
       return new ConfigSaveResponse { Error = true, Message = problem! };

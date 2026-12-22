@@ -846,6 +846,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             if (!sent && changedThere && theirs !== snapshot(row)) both.push(key);
         }
 
+        applyVisibility();
         notify();
         return both;
     };

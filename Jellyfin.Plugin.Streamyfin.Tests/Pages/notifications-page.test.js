@@ -266,17 +266,24 @@ describe("saving the Notifications tab", () => {
         expect(summary(view)).toBe("Nothing to save");
     });
 
-    test("one stored whose answer was lost is no longer to save", async () => {
+    test("one stored whose answer was lost is this tab's own, and the one typed since is saved", async () => {
         const logged = spyOn(console, "error").mockImplementation(() => {});
         const view = await open();
+        const release = server.hold();
         server.lost = true;
 
-        tick(view, "itemAdded.enabled", false);
+        type(view, "itemAdded.recentEventThreshold", "9");
+        view.querySelector("#save-notification-btn").click();
+        type(view, "itemAdded.recentEventThreshold", "10");
+        release();
+        await settle();
+        expect(summary(view)).toBe("1 change to save");
+
         await save(view);
         logged.mockRestore();
-
-        expect(alerts).toHaveLength(1);
+        expect(server.stored().notifications.itemAdded.recentEventThreshold).toBe(10);
         expect(summary(view)).toBe("Nothing to save");
+        expect(alerts).toEqual([]);
     });
 
     describe("the wording", () => {

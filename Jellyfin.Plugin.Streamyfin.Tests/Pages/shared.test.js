@@ -544,18 +544,48 @@ describe("saving", () => {
         expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(true);
     });
 
-    // A proxy that gives up once the server stored it.
-    test("an answer that never came is said as such, once the configuration is read again", async () => {
+    // A proxy that gives up once the server stored it: read again, it is this tab's own save.
+    test("an answer that never came is a save all the same when the server holds what was sent", async () => {
         const under = flag();
-        setOnConfigUpdatedListener("save-test", () => under.raise());
+        server.lost = true;
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(true);
+
+        expect(heard).toEqual([{ config: skip("forwardSkipTime", 10)(FULL), raw: server.holds, cause: under }]);
+        expect(alerts).toEqual([]);
+    });
+
+    test("an answer that never came is said as such when the server holds something else", async () => {
+        const under = flag();
+        setOnConfigUpdatedListener("save-test", (config, raw, cause) => {
+            heard.push(cause);
+            under.raise();
+        });
+        server.keep = () => jsYaml.dump(skip("forwardSkipTime", 60)(FULL));
         server.lost = true;
 
         expect(await saveConfigWith(skip("forwardSkipTime", 10), under)).toBe(false);
 
-        expect(getConfig()).toEqual(skip("forwardSkipTime", 10)(FULL));
+        expect(heard).toEqual([REREAD]);
         expect(alerts).toHaveLength(1);
         expect(alerts[0]).toContain("cannot tell whether that was saved");
         expect(under.taken()).toBe(true);
+    });
+
+    // A page left open while the plugin went back to a version before this one, which answers a
+    // save without the document.
+    test("a server that does not say what it stored is asked, and the next save still sends everything", async () => {
+        const { ajax } = server;
+        window.ApiClient.ajax = async (request) => {
+            const { Value } = await (await ajax(request)).json();
+            return { json: async () => (request.type === "POST" ? { Error: false } : { Value }) };
+        };
+
+        expect(await saveConfigWith(skip("forwardSkipTime", 10))).toBe(true);
+        expect(await saveConfigWith(skip("rewindSkipTime", 5))).toBe(true);
+
+        expect(server.stored()).toEqual(skip("rewindSkipTime", 5)(skip("forwardSkipTime", 10)(FULL)));
+        expect(alerts).toEqual([]);
     });
 
     test("a server that cannot be reached leaves the page as it is, and says so", async () => {

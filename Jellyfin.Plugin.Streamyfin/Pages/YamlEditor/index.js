@@ -288,11 +288,8 @@ export default function (view, params) {
                         drawnText = shared.tools.jsYaml.dump(config);
 
                         // A text edited here stays, whatever the configuration became: only the
-                        // one that was just stored gives way to what the server made of it, also
-                        // when its answer was lost and it is found there by reading again.
-                        const stored = sending !== undefined && text === sending
-                            && (own || (cause === shared.REREAD && shared.same(shared.tools.jsYaml.load(text), config)));
-                        if (text !== before && !stored) {
+                        // one that was just stored gives way to what the server made of it.
+                        if (text !== before && !(own && text === sending)) {
                             if (!own && drawnText !== before && drawnText !== text) under.raise();
                         } else if (text !== drawnText) {
                             model.setValue(drawnText);

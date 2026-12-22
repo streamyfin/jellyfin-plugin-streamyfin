@@ -793,6 +793,16 @@ describe("rebase", () => {
         expect(form.dirtyCount()).toBe(0);
     });
 
+    test("a filter shows the rows whose state changed on the server", () => {
+        const { mount, form } = mountForm({ forwardSkipTime: held(30), jellyseerrServerUrl: held("http://seerr", true) });
+        form.filter("locked");
+
+        form.rebase({ forwardSkipTime: held(30, true), jellyseerrServerUrl: held("http://seerr") });
+
+        expect(row(mount, "forwardSkipTime").hidden).toBe(false);
+        expect(row(mount, "jellyseerrServerUrl").hidden).toBe(true);
+    });
+
     // Put back while the save was on its way, a row reads as untouched, and the server now holds
     // the value that was just taken back.
     test("with what was sent, a row changed or put back since is still to save", () => {
