@@ -8,6 +8,14 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-22, YamlDotNet 18.1.2
+
+#338. GHSA-r5w3-c3gf-w53h covers every version before 18.1.2, and the build turns the audit's warning
+into an error, so every pull request and develop itself went red the day it was published. The plugin
+does not call `YamlStream.Load`, which the advisory is about. The dll in `packages/`, which the zips
+ship, moves with the reference: a test refuses one without the other. On Jellyfin 12.4.0 and
+10.11.11 the configuration reads, saves and refuses as it did with 16.0.0, line for line.
+
 ## 2026-12-22, a file that replaces another is announced as updated
 
 #321, by @swiizyy, finished here. Jellyfin reports a replacement file as an added item, so an upgrade
