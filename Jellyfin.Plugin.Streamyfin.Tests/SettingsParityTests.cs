@@ -80,31 +80,24 @@ public class SettingsParityTests
     // How the dashboard tells an administrator that a setting does nothing yet.
     private const string NotReadYet = ". No released app reads it yet";
 
+    // And that only the apps before one version read it.
+    private const string ForOlderApps = "For the app before ";
+
     /// <summary>
     /// Keys the plugin still declares for the copies of the app in the field, which the
-    /// app's own branch no longer reads, and why.
+    /// app's own branch no longer reads: the ones the app lists as retired, with their reasons,
+    /// in <c>AppRetiredSettings.json</c>.
     /// </summary>
     /// <remarks>
     /// The other side of <see cref="DeclaredAheadOfTheApp"/>. The jellyseerr keys are in
     /// the manifest only while the app keeps its fallback for plugins older than the
     /// seerr block, and apps older than the block read nothing else. Those are two events:
     /// the day the app drops its fallback, the plugin still owes the keys to the apps
-    /// people have installed, and the answer to the failing test is an entry here rather
-    /// than deleting them. An entry dies when the plugin stops declaring the key, or when
-    /// the app reads it again.
+    /// people have installed, and the answer to the failing test is an entry in the app's
+    /// <c>RETIRED_SETTINGS</c> rather than deleting them. An entry dies when the plugin
+    /// stops declaring the key, or when the app reads it again.
     /// </remarks>
-    private static readonly Dictionary<string, string> KeptForAppsInTheField = new(StringComparer.Ordinal)
-    {
-        ["maxAutoPlayEpisodeCount"] =
-            "The app 0.56 replaced it with stillWatchingPreset (streamyfin#2192) and reads it "
-            + "only to carry it over: migrateStillWatchingSetting turns the plugin's count "
-            + "into the first preset with at least as many episodes, and an administrator's lock on it beats an unlocked "
-            + "preset. The 0.55 apps in the field read nothing else to cap auto play.",
-        ["enableH265ForChromecast"] =
-            "The app 0.56 casts through Jellyfin's own receiver (streamyfin#2075), which runs the "
-            + "playback negotiation itself, and dropped the switch with its two Chromecast device "
-            + "profiles. The 0.55 apps in the field still build the profile from it.",
-    };
+    private static readonly HashSet<string> KeptForAppsInTheField = [.. AppDefaults.KeptForOlderApps];
 
     /// <summary>
     /// One setting the app reads, as <c>scripts/app-settings-manifest.js</c> writes it.
@@ -318,14 +311,14 @@ public class SettingsParityTests
         var unknown = Declared
             .Where(key => !known.Contains(key)
                 && !DeclaredAheadOfTheApp.ContainsKey(key)
-                && !KeptForAppsInTheField.ContainsKey(key))
+                && !KeptForAppsInTheField.Contains(key))
             .Order(StringComparer.Ordinal)
             .ToArray();
 
         Assert.True(
             unknown.Length == 0,
             "Declared, but the app reads no such key. One the apps in the field still read "
-            + "belongs in KeptForAppsInTheField:\n  " + string.Join("\n  ", unknown));
+            + "belongs in the app's RETIRED_SETTINGS:\n  " + string.Join("\n  ", unknown));
     }
 
     /// <summary>
@@ -566,7 +559,7 @@ public class SettingsParityTests
             NotDeclared.Keys,
             KnownDisagreements.Keys,
             DeclaredAheadOfTheApp.Keys,
-            KeptForAppsInTheField.Keys);
+            KeptForAppsInTheField);
 
         Assert.True(
             stale.Length == 0,
@@ -696,15 +689,27 @@ public class SettingsParityTests
     }
 
     /// <summary>
-    /// A key kept for the apps in the field keeps their default, so Reset stays beside it. The
-    /// manifest is written from the app's develop, which no longer declares the key.
+    /// A key kept for the apps in the field says which apps read it, on the dashboard, and only
+    /// such a key does.
     /// </summary>
+    /// <remarks>
+    /// Locked, it changes nothing in the app's next release, as a setting declared ahead of the
+    /// app changes nothing in the last one.
+    /// </remarks>
     [Fact]
-    public void AKeyKeptForTheAppsInTheFieldKeepsTheirDefault()
+    public void AKeyKeptForTheAppsInTheFieldSaysSo()
     {
-        var without = KeptForAppsInTheField.Keys.Where(key => AppDefaults.For(key) is null).ToArray();
+        var wrong = typeof(Settings)
+            .GetProperties(BindingFlags.Public | BindingFlags.Instance)
+            .Where(property => KeptForAppsInTheField.Contains(property.Name)
+                != (property.GetCustomAttribute<DisplayAttribute>()?.Description?.StartsWith(ForOlderApps, StringComparison.Ordinal) ?? false))
+            .Select(property => property.Name)
+            .ToArray();
 
-        Assert.True(without.Length == 0, "Kept for the apps in the field, with no default to reset to:\n  " + string.Join("\n  ", without));
+        Assert.True(
+            wrong.Length == 0,
+            "Kept for the apps in the field without saying so, or saying so for a key the app reads:\n  "
+            + string.Join("\n  ", wrong));
     }
 
     /// <summary>
@@ -720,8 +725,7 @@ public class SettingsParityTests
     {
         var settings = PluginConfiguration.DefaultSettings();
 
-        var disagreements = KeptForAppsInTheField.Keys
-            .Where(key => AppDefaults.For(key) is not null)
+        var disagreements = KeptForAppsInTheField
             .Select(key => Disagreement(
                 new ManifestEntry(key, "kept", AppDefaults.For(key)!.Value, true, null, default, null),
                 key,
@@ -939,7 +943,7 @@ public class SettingsParityTests
             .Where(entry => entry.Values is not null)
             .SelectMany(NamesOf)
             .Concat(DeclaredAheadOfTheApp.Keys)
-            .Concat(KeptForAppsInTheField.Keys)
+            .Concat(KeptForAppsInTheField)
             .ToHashSet(StringComparer.Ordinal);
 
         var missed = typeof(Settings)

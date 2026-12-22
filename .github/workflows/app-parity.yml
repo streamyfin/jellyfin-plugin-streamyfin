@@ -18,6 +18,7 @@ on:
     paths:
       - scripts/app-settings-manifest.js
       - Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json
+      - Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json
       - .github/workflows/app-parity.yml
 
 permissions:
@@ -55,7 +56,7 @@ jobs:
 
       - name: Compare
         run: |
-          if ! git diff --exit-code -- Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json; then
-            echo "::error title=The app moved::AppSettingsManifest.json no longer matches the app's develop. Regenerate it with scripts/app-settings-manifest.js and follow SettingsParityTests."
+          if ! git diff --exit-code -- Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json; then
+            echo "::error title=The app moved::AppSettingsManifest.json or AppRetiredSettings.json no longer matches the app's develop. Regenerate them with scripts/app-settings-manifest.js and follow SettingsParityTests."
             exit 1
           fi

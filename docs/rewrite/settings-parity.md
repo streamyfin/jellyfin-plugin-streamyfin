@@ -174,7 +174,7 @@ SyncPlay in the native players (streamyfin#2201). All four are declared without 
 so the app keeps its own until an administrator sets one. `stillWatchingPreset` replaces
 `maxAutoPlayEpisodeCount`, which the app now reads only to carry it over to the first preset
 that allows at least as many episodes, so the plugin keeps declaring it for the 0.55 apps
-in the field, in `KeptForAppsInTheField`, with their default of 3 for Reset. 0 or -1 sets no
+in the field, among the app's retired settings, with their default of 3 for Reset. 0 or -1 sets no
 limit there and reads as Disabled in 0.56, and a lock on the count wins over a preset left
 unlocked, which both descriptions say. `autoPlayEpisodeCount` left the app at the same time,
 and its entry in `NotDeclared` went with it, leaving five.
@@ -185,9 +185,9 @@ Two more changes reached the app's develop before 0.56 shipped, and the weekly A
 and Android TV; the apps before it always ask. It is declared without a default, like the four
 above. `enableH265ForChromecast` left the app with its two Chromecast device profiles when casting
 moved to Jellyfin's own receiver (streamyfin#2075), which runs the playback negotiation itself. The
-0.55 apps in the field still pick their profile from it, so it joins `maxAutoPlayEpisodeCount` in
-`KeptForAppsInTheField`. Unlike that one it has a declared default, their `false`, which the manifest
-no longer checks, so a test holds it to the one `AppDefaults` keeps for them.
+0.55 apps in the field still pick their profile from it, so it joins `maxAutoPlayEpisodeCount` among
+the retired settings. Unlike that one it has a declared default, their `false`, which the manifest
+no longer checks, so a test holds it to the one the app gives for them.
 
 **Auto's rows and the refresh rate, app 0.56.** `autoBitrateRatio`, `autoBitrateTtlMinutes`,
 `autoBitrateInNetworkMin` and `autoBitrateAdapt` came with Auto (streamyfin#2388, #2482), the four
@@ -337,8 +337,15 @@ written under another name is reported as stale.
 The day the app stops reading the jellyseerr keys, they leave the manifest and a
 plugin still declaring them fails the third rule below. That is not the day they can
 go: copies of the app from before the block read nothing else. The answer then is an
-entry in `KeptForAppsInTheField`, which dies once the plugin stops declaring the key
+entry in the app's `RETIRED_SETTINGS`, which dies once the plugin stops declaring the key
 or the app reads it again.
+
+**A setting only older apps read.** The app lists the ones it retired, each with the
+default those apps use and why it was dropped, and the script writes them to
+`AppRetiredSettings.json`, next to the manifest. The plugin takes Reset's value for them
+from there, and has no list of its own. The tests refuse one the plugin no longer declares,
+one declared with another default, and one whose description does not start with "For the
+app before", which is how the dashboard says that a lock on it does nothing in newer apps.
 
 **A setting the app picks from a list of its own.** The app language is a string the
 app's pickers choose from `APP_LANGUAGES` in `i18n.ts`, and the Application tab offers

@@ -10,7 +10,7 @@ const os = require("os");
 const path = require("path");
 
 const {
-    buildManifest, Disagreement, readApp, readSettings, readWireNames, report, serialize, Unreadable,
+    buildManifest, Disagreement, readApp, readRetired, readSettings, readWireNames, report, serialize, Unreadable,
 } = require("../../scripts/app-settings-manifest");
 
 const made = [];
@@ -730,6 +730,19 @@ describe("the app's manifest", () => {
             expect(() => written({ value: { ...value, members } })).toThrow(/autoLoginSeerr\.value\.members/);
         }
         expect(() => written({ value, control: { unoffered: { values: [2] } } })).toThrow(/autoLoginSeerr\.control\.unoffered/);
+    });
+
+    test("gives the settings the app retired, sorted, with the default of the apps that read them", () => {
+        const retired = (list, settings = []) => readRetired(manifestOnly(JSON.stringify({ schema: 1, settings, retired: list })));
+        const one = { key: "b", default: 3, reason: "replaced" };
+
+        expect(retired([one, { reason: "gone", key: "a", default: null, since: "0.56" }]))
+            .toEqual([{ key: "a", default: null, reason: "gone" }, one]);
+        expect(readRetired(checkout(typescript()))).toBeNull();
+        for (const list of [undefined, [one, one], [{ ...one, key: "" }], [{ ...one, reason: "" }], [{ key: "b", reason: "r" }]]) {
+            expect(() => retired(list)).toThrow(/settings-manifest\.json.*retired/);
+        }
+        expect(() => retired([one], [{ key: "b" }])).toThrow(/b is retired and still a setting/);
     });
 
     test("neither it nor settings.ts in the checkout stops the run, naming both", () => {
