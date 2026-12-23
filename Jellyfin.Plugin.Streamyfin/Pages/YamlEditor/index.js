@@ -156,9 +156,10 @@ export default function (view, params) {
                             try {
                                 const line = model.getLineContent(position.lineNumber);
                                 const beforeCursor = line.substring(0, position.column - 1);
-                                // The line up to the value of its last parentId or id key, optional
-                                // quote included. A name being typed may hold a colon of its own.
-                                const upToValue = /^(?:.*[\s-])?(?:parentId|id)\s*:\s*["']?(?=[^#]*$)/i.exec(beforeCursor);
+                                // The line up to the value of a parentId or id key, optional quote
+                                // included. A key opens the line or follows a brace or a comma: a
+                                // name being typed may hold a colon of its own.
+                                const upToValue = /^(?:\s*(?:-\s+)*|.*[{,]\s*)(?:parentId|id)\s*:\s*(["']?)(?=[^#]*$)/i.exec(beforeCursor);
                                 if (!upToValue) {
                                     return { suggestions: [] };
                                 }
@@ -167,12 +168,17 @@ export default function (view, params) {
                                     await Page.loadParentIdSuggestions();
                                 }
 
-                                // Replace all that was typed for the value. Monaco columns are 1-based.
+                                // Replace the whole value, what follows the cursor included, up to its
+                                // quote, a comment or the next key. Monaco columns are 1-based.
+                                const afterCursor = line.substring(position.column - 1);
+                                const [restOfValue] = upToValue[1]
+                                    ? afterCursor.split(upToValue[1], 1)
+                                    : /^.*?(?=\s*(?:[#,}]|$))/.exec(afterCursor);
                                 const range = new monaco.Range(
                                     position.lineNumber,
                                     upToValue[0].length + 1,
                                     position.lineNumber,
-                                    position.column
+                                    position.column + restOfValue.length
                                 );
 
                                 // Typing the colon opens the list, and YAML wants a space after it.

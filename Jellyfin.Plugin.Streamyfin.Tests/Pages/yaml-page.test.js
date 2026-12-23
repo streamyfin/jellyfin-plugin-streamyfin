@@ -169,7 +169,8 @@ describe("the Yaml tab", () => {
         expect(summary(view)).toBe("Nothing to save");
     });
 
-    const offered = async (line) => {
+    // What is offered with the cursor between these two parts of a line.
+    const offered = async (before, after = "") => {
         const libraries = [{ Id: "f1", Name: "Movies" }];
         const collections = [{ Id: "c1", Name: "Trilogy" }];
         window.ApiClient.getCurrentUserId = () => "u1";
@@ -180,8 +181,8 @@ describe("the Yaml tab", () => {
         };
 
         const { suggestions } = await monaco.completion.provideCompletionItems(
-            { getLineContent: () => line },
-            { lineNumber: 1, column: line.length + 1 },
+            { getLineContent: () => before + after },
+            { lineNumber: 1, column: before.length + 1 },
         );
         delete window.ApiClient.getCurrentUserId;
         return suggestions;
@@ -199,20 +200,27 @@ describe("the Yaml tab", () => {
         ]);
     });
 
-    // A name may hold a colon of its own: what is replaced starts after the key's.
+    // The value is what stands between the key, with its quote, and the end of the value. The
+    // cursor is at the bar, and a name may hold a colon, or even a key, of its own.
     test.each([
-        ["nothing yet", "  parentId: ", ""],
-        ["an opened quote", '  parentId: "', ""],
-        ["a name", "  - id: ", "Tri"],
-        ["a name with a colon", "  parentId: ", "Sci-Fi: Mov"],
-        ["a quoted name with a colon", '  parentId: "', "Sci-Fi: "],
-        ["the last key of a line", "  - { id: a, parentId: ", "Tri"],
-    ])("picking one replaces all that was typed: %s", async (_what, before, typed) => {
+        ["nothing yet", "  parentId: ", "|", ""],
+        ["an opened quote", '  parentId: "', "|", '"'],
+        ["a name", "  - id: ", "Tri|", ""],
+        ["a name with a colon", "  parentId: ", "Sci-Fi: Mov|", ""],
+        ["a quoted name with a colon", '  parentId: "', "Sci-Fi: |", '"'],
+        ["a name that reads as a key", "  parentId: ", "My id: Fi|", ""],
+        ["an id, from its start", "  parentId: ", "|0123abcd", ""],
+        ["an id, from its middle", "  parentId: ", "0123|abcd", "  # Movies"],
+        ["a quoted id, from its middle", "  parentId: '", "0123|abcd", "' # Movies"],
+        ["the last key of a line", "  - { id: a, parentId: ", "01|23", " }"],
+        ["the first key of a line", "  - { parentId: ", "01|23", ", limit: 5 }"],
+    ])("picking one replaces the whole value: %s", async (_what, key, value, rest) => {
+        const [typed, left] = value.split("|");
         await open();
-        const suggestions = await offered(before + typed);
+        const suggestions = await offered(key + typed, left + rest);
 
         expect(suggestions.map(({ range }) => range.at)).toEqual(
-            Array(2).fill([1, before.length + 1, 1, before.length + typed.length + 1]),
+            Array(2).fill([1, key.length + 1, 1, key.length + typed.length + left.length + 1]),
         );
     });
 
