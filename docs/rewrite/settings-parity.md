@@ -287,6 +287,9 @@ file byte for byte, so a change to the other fields leaves it as it is.
    them against the app's TypeScript, read as described below. Where the two disagree,
    the run stops with one line per setting and field, such as
    `rewindSkipTime.default: 10 in the manifest, 15 in the TypeScript`, and writes nothing.
+   The lists the app picks a setting from are compared too, but not the screens that offer
+   them: the app can replace a settings screen without stopping the run. A list written in
+   the screen itself, as the Cast receiver's is, goes with it, and the manifest's is taken.
 2. **The manifest, and a `utils/atoms/settings.ts` that no longer holds the settings**
    (no `type Settings = { ... }`, or no `defaultValues` object), or none at all: the
    manifest alone. The app moves both into its registry before this script drops the

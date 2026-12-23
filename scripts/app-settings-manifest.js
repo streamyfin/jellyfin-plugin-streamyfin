@@ -68,9 +68,11 @@ const RESHAPED = {
 
 // The settings whose value the app picks from a list of its own, where that list is, and
 // the screens that offer it for the setting. The plugin offers the same list, which
-// SettingsParityTests holds equal to this. Each screen is checked on every run: one that
-// stops importing the list, or stops writing the setting, stops the run rather than leave
-// the manifest describing a list nothing offers any more.
+// SettingsParityTests holds equal to this. Without a manifest in the app, each screen is
+// checked on every run: one that stops importing the list, or stops writing the setting,
+// stops the run rather than leave this file describing a list nothing offers any more. The
+// app's manifest says itself what each setting offers, so with one only the list is read,
+// and not even that once a screen is gone with the list it held.
 //
 // A list is either { label, value } pairs, or, with `translated`, a record from each value
 // to the translation key its label is shown under, read from the app's English strings.
@@ -792,9 +794,11 @@ function readWireNames(overrides, before = []) {
  * @param {string} appRoot The checkout.
  * @param {Set<string>} keys The settings the app has. One in CHOICES the app no longer
  *     has is skipped: the plugin still declares it, and SettingsParityTests fails on that.
+ * @param {Array<object>|null} manifest The entries of the app's manifest. With them the
+ *     screens are not checked, and a screen gone with its own list leaves nothing to read.
  * @returns {Map<string, Array<{value: string, label: string}>>} Setting key to its values.
  */
-function readChoices(appRoot, keys) {
+function readChoices(appRoot, keys, manifest) {
     const choices = new Map();
 
     for (const [key, { file, name, offeredBy, translated }] of Object.entries(CHOICES)) {
@@ -803,7 +807,7 @@ function readChoices(appRoot, keys) {
         }
 
         const specifier = `@/${file.replace(/\.tsx?$/, '')}`;
-        for (const screen of offeredBy) {
+        for (const screen of manifest ? [] : offeredBy) {
             const where = path.join(appRoot, screen);
             if (!fs.existsSync(where)) {
                 throw new Unreadable(`${screen}, which CHOICES says offers ${name} for ${key}, is not in the checkout`);
@@ -820,6 +824,11 @@ function readChoices(appRoot, keys) {
         }
 
         const where = path.join(appRoot, file);
+        if (manifest && offeredBy.includes(file) && !fs.existsSync(where)) {
+            const said = manifest.find((one) => one.key === key)?.options;
+            if (said) choices.set(key, said);
+            continue;
+        }
         const module = readModule(where, fs.readFileSync(where, 'utf8'));
         if (!module.consts.has(name)) {
             throw new Unreadable(`${file} has no "${name}" to read the values of ${key} from`);
@@ -870,9 +879,10 @@ function choiceList(list, where) {
  *
  * @param {string} appRoot The checkout.
  * @param {object} [options] `before`: the manifest until now, whose old names are tried.
+ *     `manifest`: the entries of the app's manifest, when it has one.
  * @returns {Array<object>} The entries, in the order they are written.
  */
-function readTypeScript(appRoot, { before = [] } = {}) {
+function readTypeScript(appRoot, { before = [], manifest = null } = {}) {
     const entries = readSettings(fs.readFileSync(path.join(appRoot, SETTINGS), 'utf8'), appRoot);
     const oldNames = before.flatMap((one) => one.wireNames ?? []).filter((name) => !name.includes('.'));
     const wireNames = readWireNames(require(path.join(appRoot, OVERRIDES)), oldNames);
@@ -883,7 +893,7 @@ function readTypeScript(appRoot, { before = [] } = {}) {
             throw new Unreadable(`readIntegrationBlocks fills ${key}, which Settings does not have`);
         }
     }
-    const choices = readChoices(appRoot, keys);
+    const choices = readChoices(appRoot, keys, manifest);
 
     return entries.map((one) => ({
         ...one,
@@ -1044,7 +1054,7 @@ function readApp(appRoot, { before = [] } = {}) {
     }
     let fromTypeScript;
     try {
-        fromTypeScript = readTypeScript(appRoot, { before });
+        fromTypeScript = readTypeScript(appRoot, { before, manifest: fromManifest });
     } catch (error) {
         // The app moves its settings into the registry before this script drops the
         // TypeScript reading. That move ends the reading; anything else that stops it is a
