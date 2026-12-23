@@ -46,6 +46,13 @@ describe("a setting's row on a phone", () => {
     });
 });
 
+describe("the save dock on a phone", () => {
+    // With a value to fix it holds three buttons, and Save changes was half off the screen.
+    test("goes to a second line rather than past its edge", () => {
+        expect(rule(".sf-page .sf-dock")?.style.getPropertyValue("flex-wrap")).toBe("wrap");
+    });
+});
+
 describe("the help text switched off", () => {
     // Problems are written with the help text's class, so hiding every description hid
     // what was wrong with a value, and the save stayed refused for no visible reason.

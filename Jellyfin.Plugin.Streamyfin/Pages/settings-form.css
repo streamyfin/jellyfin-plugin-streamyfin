@@ -257,11 +257,11 @@
 /* The save dock stays in view at the bottom from the first edit on. */
 .sf-page .sf-dock {
     position: sticky; bottom: 1.4rem; z-index: 5; width: max-content; max-width: 100%; margin: 1.6rem auto 0;
-    display: flex; align-items: center; gap: 0.9rem; background: var(--sf-dock);
+    display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0.5rem 0.9rem; background: var(--sf-dock);
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    border: 1px solid var(--sf-line); border-radius: 999px; padding: 0.55rem 0.6rem 0.55rem 1.3rem; box-shadow: var(--sf-shadow);
+    border: 1px solid var(--sf-line); border-radius: 2rem; padding: 0.55rem 0.6rem 0.55rem 1.3rem; box-shadow: var(--sf-shadow);
 }
-.sf-page .sf-dock-text { font-size: 0.95rem; color: var(--sf-ink-2); font-variant-numeric: tabular-nums; }
+.sf-page .sf-dock-text { margin-right: auto; font-size: 0.95rem; color: var(--sf-ink-2); font-variant-numeric: tabular-nums; }
 .sf-page .sf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sf-pin); display: inline-block; margin-right: 0.5rem; }
 .sf-page .sf-btn {
     cursor: pointer; border: 0; background: var(--sf-raised); color: var(--sf-ink);
