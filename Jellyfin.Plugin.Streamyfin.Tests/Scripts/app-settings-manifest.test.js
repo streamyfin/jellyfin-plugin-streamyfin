@@ -665,7 +665,13 @@ describe("the app's manifest", () => {
             const committed = { ...en, [APP_MANIFEST]: appManifest(before) };
 
             expect(before.find((entry) => entry.key === "castReceiverChannel").options).toHaveLength(2);
-            expect(readApp(checkout(channel, committed))).toMatchObject({ from: "manifest", checked: true, entries: before });
+            const reading = readApp(checkout(channel, committed));
+            expect(reading).toMatchObject({ from: "manifest", checked: true, entries: before });
+            // Nothing was left to compare that list with, and the run says so.
+            expect(reading.note).toMatch(/castReceiverChannel/);
+            const without = before.map(({ options, ...entry }) => entry);
+            expect(() => buildManifest(checkout(channel, { ...committed, [APP_MANIFEST]: appManifest(without) })))
+                .toThrow(/castReceiverChannel has no options/);
             // The list gone from a screen that stays is a break to see.
             expect(() => buildManifest(checkout(channel, { ...committed, ...screen("") })))
                 .toThrow(/CastReceiverSettings\.tsx has no "CHANNEL_LABEL_KEYS"/);
@@ -790,6 +796,8 @@ describe("what a run says it read", () => {
         expect(report({ from: "typescript", checked: false, note: null }))
             .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json/)]);
         expect(report({ from: "manifest", checked: true, note: null })).toEqual([expect.stringMatching(/the TypeScript agrees/)]);
+        expect(report({ from: "manifest", checked: true, note: "castReceiverChannel was not compared" }))
+            .toEqual([expect.stringMatching(/the TypeScript agrees; castReceiverChannel was not compared$/)]);
         expect(report(alone)).toEqual([expect.stringMatching(/alone: settings\.ts has no "defaultValues"/)]);
     });
 

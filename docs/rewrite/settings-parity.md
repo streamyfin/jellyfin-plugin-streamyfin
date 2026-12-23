@@ -289,7 +289,8 @@ file byte for byte, so a change to the other fields leaves it as it is.
    `rewindSkipTime.default: 10 in the manifest, 15 in the TypeScript`, and writes nothing.
    The lists the app picks a setting from are compared too, but not the screens that offer
    them: the app can replace a settings screen without stopping the run. A list written in
-   the screen itself, as the Cast receiver's is, goes with it, and the manifest's is taken.
+   the screen itself, as the Cast receiver's is, goes with it: the manifest's is taken, and
+   the run says which list it could not compare.
 2. **The manifest, and a `utils/atoms/settings.ts` that no longer holds the settings**
    (no `type Settings = { ... }`, or no `defaultValues` object), or none at all: the
    manifest alone. The app moves both into its registry before this script drops the
@@ -356,18 +357,19 @@ or the app reads it again.
 app's pickers choose from `APP_LANGUAGES` in `i18n.ts`, and the Application tab offers
 the same list rather than free text, so the plugin keeps a copy of it, `AppLanguages`.
 The manifest records the app's list as the setting's `options`, read from `i18n.ts` the
-way a default is, and the run stops if either picker no longer imports the list or no
-longer writes the setting. It is sorted by value, because the app sorts by label in each
-device's own collation, which is no one order. Two tests read it beside the rules below:
-the plugin offers the app's list value for value and label for label, and offers no list
-the manifest does not record.
+way a default is, and where the app has no manifest of its own, the run stops if either
+picker no longer imports the list or no longer writes the setting. It is sorted by
+value, because the app sorts by label in each device's own collation, which is no one
+order. Two tests read it beside the rules below: the plugin offers the app's list value
+for value and label for label, and offers no list the manifest does not record.
 
-The hero carousel's two filters, `hiddenHomeHeroSections` and `hiddenHomeHeroMediaTypes`,
-come the same way from another kind of list: a record in `HomeHeroCarousel.tsx`
-(`SECTION_LABEL_KEYS`, `MEDIA_LABEL_KEYS`) from each value to the translation key of its
-label, which the generator reads with `translated` and labels with the app's English from
-`translations/en.json`. A run stops when that file has no string for a key, or when the
-carousel no longer writes the setting. The plugin's copies are `HomeHeroSections` and
+The hero carousel's two filters, `hiddenHomeHeroSections` and
+`hiddenHomeHeroMediaTypes`, come the same way from another kind of list: a record in
+`HomeHeroCarousel.tsx` (`SECTION_LABEL_KEYS`, `MEDIA_LABEL_KEYS`) from each value to the
+translation key of its label, which the generator reads with `translated` and labels
+with the app's English from `translations/en.json`. A run stops when that file has no
+string for a key and, where the app has no manifest of its own, when the carousel no
+longer writes the setting. The plugin's copies are `HomeHeroSections` and
 `HomeHeroMediaTypes`, and the schema the Yaml tab reads names their values, which the
 form shows as boxes under the labels.
 

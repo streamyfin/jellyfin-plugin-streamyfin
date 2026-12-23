@@ -92,6 +92,9 @@ const CHOICES = {
     castReceiverChannel: { file: CAST_RECEIVER, name: 'CHANNEL_LABEL_KEYS', translated: true, offeredBy: [CAST_RECEIVER] },
 };
 
+/** Whether a screen that held its own list is gone, and the list with it. */
+const goneWithItsScreen = (appRoot, { file, offeredBy }) => offeredBy.includes(file) && !fs.existsSync(path.join(appRoot, file));
+
 /** The app's English string for a translation key such as "home.next_up". */
 const englishStrings = new Map();
 function english(appRoot, key) {
@@ -801,7 +804,8 @@ function readWireNames(overrides, before = []) {
 function readChoices(appRoot, keys, manifest) {
     const choices = new Map();
 
-    for (const [key, { file, name, offeredBy, translated }] of Object.entries(CHOICES)) {
+    for (const [key, choice] of Object.entries(CHOICES)) {
+        const { file, name, offeredBy, translated } = choice;
         if (!keys.has(key)) {
             continue;
         }
@@ -824,9 +828,12 @@ function readChoices(appRoot, keys, manifest) {
         }
 
         const where = path.join(appRoot, file);
-        if (manifest && offeredBy.includes(file) && !fs.existsSync(where)) {
+        if (manifest && goneWithItsScreen(appRoot, choice)) {
             const said = manifest.find((one) => one.key === key)?.options;
-            if (said) choices.set(key, said);
+            if (!said) {
+                throw new Unreadable(`${APP_MANIFEST}: ${key} has no options, and ${file}, which held its list, is gone`);
+            }
+            choices.set(key, said);
             continue;
         }
         const module = readModule(where, fs.readFileSync(where, 'utf8'));
@@ -1035,7 +1042,8 @@ function disagreements(fromManifest, fromTypeScript) {
  * @param {string} appRoot The checkout.
  * @param {object} [options] `before`: the manifest until now, whose old names are tried.
  * @returns {{entries: Array<object>, from: 'manifest'|'typescript', checked: boolean, note: string|null}}
- *     `checked` when both were read and agree; `note` says why the TypeScript was not read.
+ *     `checked` when both were read and agree; `note` says why the TypeScript was not read, or
+ *     which lists it no longer has.
  */
 function readApp(appRoot, { before = [] } = {}) {
     const fromManifest = readAppManifest(appRoot);
@@ -1069,7 +1077,10 @@ function readApp(appRoot, { before = [] } = {}) {
             `${APP_MANIFEST} and the app's TypeScript disagree, so neither is taken:\n`
             + parted.map((line) => `  ${line}`).join('\n'));
     }
-    return { entries: fromManifest, from: 'manifest', checked: true, note: null };
+    const gone = Object.keys(CHOICES)
+        .filter((key) => fromManifest.some((one) => one.key === key) && goneWithItsScreen(appRoot, CHOICES[key]));
+    const note = gone.length > 0 ? `the list of ${gone.join(', ')} was not compared, its screen is gone` : null;
+    return { entries: fromManifest, from: 'manifest', checked: true, note };
 }
 
 /**
@@ -1093,7 +1104,7 @@ function report({ from, checked, note }, { githubActions = false } = {}) {
         return [`Read from the app's TypeScript: the checkout has no ${APP_MANIFEST}`];
     }
     if (checked) {
-        return [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, and the TypeScript agrees`];
+        return [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, and the TypeScript agrees${note ? `; ${note}` : ''}`];
     }
     const lines = [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, alone: ${note}`];
     if (githubActions) {
