@@ -41,9 +41,10 @@ and 10.11, and against js-yaml with the cursor at 480,012 places.
 
 #371, part of #249. CI checked that a build finds in each Jellyfin what it calls, and never started a server. Each of the
 five jobs now starts one with the build in it and calls every route as nobody, a user, a user who sees two libraries out
-of four, a disabled account, an administrator and an API key. The answers are compared to `scripts/trial/routes.json`,
-and a warning of the plugin in the log fails the job. A push to `develop` also updates a server from the latest release,
-from 0.68.1.0 and from Jellyfin 10.11 to 12, and what was written before has to be served the same. 160 servers started
+of four, a disabled account, an administrator and an API key. The status codes, not the bodies, are compared to
+`scripts/trial/routes.json`, and a warning or an error of the plugin in the log fails the job, unless
+`scripts/trial/known-log-entries.json` lists it. A push to `develop` also updates a server from the latest release, from
+0.68.1.0 and from Jellyfin 10.11 to 12, and what was written before has to be served the same. 160 servers started
 without one false failure, and five faults put in on purpose were all caught. Stopping a release on it comes in a second
 pull request, once it has been green for seven days.
 
