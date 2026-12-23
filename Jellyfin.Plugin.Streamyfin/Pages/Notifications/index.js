@@ -374,10 +374,12 @@ export default function (view, params) {
                 row.dataset.key = field.key;
 
                 const head = el("div", "sf-head");
-                if (field.control === "Toggle") head.appendChild(node);
+                const lead = el("div", "sf-lead");
+                if (field.control === "Toggle") lead.appendChild(node);
                 const name = el("span", "sf-name", field.title ?? field.key);
                 name.appendChild(el("i", "sf-key", field.key));
-                head.appendChild(name);
+                lead.appendChild(name);
+                head.appendChild(lead);
                 if (field.control === "Number" || field.control === "Text") head.appendChild(node);
                 row.appendChild(head);
 
