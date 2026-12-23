@@ -29,11 +29,17 @@ async function container(tools, image, config, cache) {
         '-v', `${config}:/config`, '-v', `${cache}:/cache`, image,
     ]);
 
-    const media = path.join(tools.temp(), 'media');
-    for (const name of Object.keys(MEDIA)) {
-        fs.mkdirSync(path.join(media, name), { recursive: true });
+    try {
+        const media = path.join(tools.temp(), 'media');
+        for (const name of Object.keys(MEDIA)) {
+            fs.mkdirSync(path.join(media, name), { recursive: true });
+        }
+        await docker(tools, ['cp', media, `${id}:/`]);
+    } catch (error) {
+        // Nobody else knows its id. Its volumes can be another server's, so they are not its to remove.
+        await tools.run('docker', ['rm', '-f', id]);
+        throw error;
     }
-    await docker(tools, ['cp', media, `${id}:/`]);
 
     return { id, image, config, cache, base: null };
 }
@@ -50,10 +56,18 @@ async function pull(tools, image) {
 
 async function create(tools, image) {
     await pull(tools, image);
-    const config = await docker(tools, ['volume', 'create']);
-    const cache = await docker(tools, ['volume', 'create']);
+    const volumes = [];
+    try {
+        volumes.push(await docker(tools, ['volume', 'create']));
+        volumes.push(await docker(tools, ['volume', 'create']));
 
-    return container(tools, image, config, cache);
+        return await container(tools, image, ...volumes);
+    } catch (error) {
+        if (volumes.length > 0) {
+            await tools.run('docker', ['volume', 'rm', ...volumes]);
+        }
+        throw error;
+    }
 }
 
 // The same server under another Jellyfin, as when its image is updated: the data stays, the

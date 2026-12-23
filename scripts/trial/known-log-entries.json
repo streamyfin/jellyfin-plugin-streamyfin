@@ -1,4 +1,4 @@
 [
-    { "pattern": "whose push token is", "why": "the table sends a push token of a megabyte, which the route refuses and says so" },
+    { "pattern": "whose push token is 1048576 characters long", "why": "the table sends a push token of a megabyte, which the route refuses and says so" },
     { "pattern": "another group has that name", "why": "the table creates a group under a name that is taken, which the route refuses and says so" }
 ]

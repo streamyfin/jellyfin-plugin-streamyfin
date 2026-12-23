@@ -98,6 +98,33 @@ test("is removed whatever Docker answers", async () => {
     await expect(server.remove(tools, made)).resolves.toBeUndefined();
 });
 
+test("that cannot be made leaves nothing behind it, and says what failed", async () => {
+    const removed = (tools) => tools.ran
+        .filter(([, verb, action]) => verb === "rm" || (verb === "volume" && action === "rm"))
+        .map((line) => line.slice(1).join(" "));
+    // The rollback failing too must not hide the first error.
+    const refused = { code: 1, stderr: "in use" };
+
+    const noCopy = bench({ outputs: { "docker cp": { code: 1, stderr: "no space left" }, "docker rm": refused, "docker volume rm": refused } });
+    await expect(server.create(noCopy, "jellyfin/jellyfin:12")).rejects.toThrow("docker cp failed: no space left");
+    expect(removed(noCopy)).toEqual(["rm -f container-3", "volume rm volume-1 volume-2"]);
+
+    let volumes = 0;
+    const oneVolume = bench({ outputs: { "docker volume create": () => (++volumes === 1 ? { stdout: "volume-1\n" } : { code: 1, stderr: "no space left" }) } });
+    await expect(server.create(oneVolume, "jellyfin/jellyfin:12")).rejects.toThrow("docker volume failed: no space left");
+    expect(removed(oneVolume)).toEqual(["volume rm volume-1"]);
+});
+
+test("another image that cannot be started from leaves the server and its volumes as they were", async () => {
+    let copies = 0;
+    const tools = bench({ outputs: { "docker cp": () => (++copies === 1 ? {} : { code: 1, stderr: "no space left" }) } });
+    const made = await server.create(tools, "jellyfin/jellyfin:10.11");
+
+    await expect(server.onVolumesOf(tools, made, "jellyfin/jellyfin:12")).rejects.toThrow("no space left");
+    expect(tools.ran.filter(([, verb]) => verb === "rm").map(([, , , id]) => id)).toEqual(["container-4"]);
+    expect(tools.ran.some(([, verb, action]) => verb === "volume" && action === "rm")).toBe(false);
+});
+
 test("the six callers are made, the disabled one signed in before it is disabled", async () => {
     const tools = bench({ answers: jellyfin() });
     const made = { base: "http://127.0.0.1:1" };

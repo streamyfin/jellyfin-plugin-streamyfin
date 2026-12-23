@@ -45,6 +45,16 @@ test("every entry the repository expects says why", () => {
     }
 });
 
+test("what the repository expects of a push token is the refusal the table asks for, and nothing of the migration", () => {
+    const known = require("../../scripts/trial/known-log-entries.json");
+    const said = (from, message) => `[21:14:07] [WRN] [9] Jellyfin.Plugin.Streamyfin.${from}: ${message}`;
+    const refused = said("Api.StreamyfinController", "Refused a device registration for 1f whose push token is 1048576 characters long");
+    const failed = said("Db.PluginDatabase", "Could not remove the registrations whose push token is too long. This is tried again on the next start");
+    const removed = said("Db.PluginDatabase", "Removed 2 device registration(s) whose push token is longer than 4096 characters");
+
+    expect(verdict([refused, failed, removed].join("\n"), known).unexpected.map(first)).toEqual([failed, removed]);
+});
+
 test("Jellyfin 12 dates its entries to the millisecond, and they are read all the same", () => {
     const twelve = SAMPLE.replace(/^\[(\d\d:\d\d:\d\d)\]/gm, "[$1.114]");
 
