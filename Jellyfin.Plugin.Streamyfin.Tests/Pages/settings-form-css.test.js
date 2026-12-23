@@ -35,6 +35,33 @@ describe("a number field left empty", () => {
     });
 });
 
+describe("a setting's row on a phone", () => {
+    // The name could shrink below its longest word, which then ran under Free, Suggested and Locked.
+    test("moves what follows the name to a second line rather than over it", () => {
+        expect(rule(".sf-page .sf-row[data-key] > .sf-head")?.style.getPropertyValue("flex-wrap")).toBe("wrap");
+        const lead = rule(".sf-page .sf-lead")?.style;
+        // Counted as its longest word, not as the whole name: a name that can break over two lines keeps the buttons beside it.
+        expect(lead?.getPropertyValue("width")).toBe("min-content");
+        // A key longer than the page breaks rather than leave the row.
+        expect(lead?.getPropertyValue("min-width")).toStartWith("0");
+        expect(rule(".sf-page .sf-lead > .sf-name")?.style.getPropertyValue("overflow-wrap")).toBe("break-word");
+    });
+});
+
+describe("the save dock on a phone", () => {
+    // With a value to fix it holds three buttons, and Save changes was half off the screen.
+    test("goes to a second line rather than past its edge", () => {
+        expect(rule(".sf-page .sf-dock")?.style.getPropertyValue("flex-wrap")).toBe("wrap");
+    });
+});
+
+describe("the server's address in a banner", () => {
+    // It has nowhere to break, and made the whole Notifications page scroll sideways on a phone.
+    test("breaks rather than widen the page", () => {
+        expect(rule(".sf-page .sf-banner .sf-key")?.style.getPropertyValue("overflow-wrap")).toBe("anywhere");
+    });
+});
+
 describe("the help text switched off", () => {
     // Problems are written with the help text's class, so hiding every description hid
     // what was wrong with a value, and the save stayed refused for no visible reason.

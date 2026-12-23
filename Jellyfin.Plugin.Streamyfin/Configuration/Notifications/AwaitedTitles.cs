@@ -13,7 +13,10 @@ public enum AwaitedOutcome
     /// <summary>Tell them now, and stop waiting.</summary>
     Announce,
 
-    /// <summary>They paused their notifications: keep it as arrived, and tell them once the pause is over.</summary>
+    /// <summary>
+    /// It is too early to tell them, they paused their notifications or Jellyfin does not know yet
+    /// whether they may open it: keep it as arrived, and decide again later.
+    /// </summary>
     Hold,
 
     /// <summary>They cannot open what arrived: keep waiting for a copy they can.</summary>
@@ -42,7 +45,7 @@ public enum AwaitResult
 /// The rules of the titles people wait for (#225).
 /// </summary>
 /// <remarks>
-/// Kept apart from Jellyfin's types, so what an arrival comes to is decided by four answers
+/// Kept apart from Jellyfin's types, so what an arrival comes to is decided by five answers
 /// a test can give.
 /// </remarks>
 public static class AwaitedTitles
@@ -112,15 +115,19 @@ public static class AwaitedTitles
     /// <summary>What an arrival comes to for one person who waited for it.</summary>
     /// <param name="personExists">Whether the account is there and not disabled.</param>
     /// <param name="reaches">Whether the event reaches them, by the levels and by their own choice.</param>
-    /// <param name="canOpen">Whether they may open what arrived.</param>
+    /// <param name="known">Whether Jellyfin knows enough of what arrived to say who may open it.</param>
+    /// <param name="canOpen">Whether they may open what arrived, as far as Jellyfin knows.</param>
     /// <param name="paused">Whether they paused their notifications.</param>
     /// <returns>The outcome.</returns>
     /// <remarks>
     /// New items, a library or a show turned off do not count: this is a title the person asked
-    /// for by name. A pause does, and holds the news back rather than losing it.
+    /// for by name. A pause does, and holds the news back rather than losing it. So does a title
+    /// not rated yet, whichever way it would be answered now: a limit on ratings lets it through,
+    /// and unrated items blocked keep it out (#361).
     /// </remarks>
-    public static AwaitedOutcome Decide(bool personExists, bool reaches, bool canOpen, bool paused) =>
+    public static AwaitedOutcome Decide(bool personExists, bool reaches, bool known, bool canOpen, bool paused) =>
         !personExists || !reaches ? AwaitedOutcome.Drop
+        : !known ? AwaitedOutcome.Hold
         : !canOpen ? AwaitedOutcome.KeepWaiting
         : paused ? AwaitedOutcome.Hold
         : AwaitedOutcome.Announce;

@@ -53,9 +53,15 @@ const fakeMonaco = () => {
                 };
             },
         },
-        languages: { registerCompletionItemProvider: () => ({ dispose() {} }), CompletionItemKind: {} },
+        languages: {
+            registerCompletionItemProvider: (language, provider) => {
+                fake.completion = provider;
+                return { dispose() {} };
+            },
+            CompletionItemKind: {},
+        },
         Uri: { parse: (uri) => uri },
-        Range: class {},
+        Range: class { constructor(...at) { this.at = at; } },
     };
     return fake;
 };
@@ -161,6 +167,109 @@ describe("the Yaml tab", () => {
 
         expect(jsYaml.load(model().getValue()).settings.forwardSkipTime.value).toBe(60);
         expect(summary(view)).toBe("Nothing to save");
+    });
+
+    // What is offered with the cursor between these two parts of a line.
+    const offered = async (before, after = "", { collectionsFail = false } = {}) => {
+        const libraries = [{ Id: "f1", Name: "Movies" }];
+        const collections = [{ Id: "c1", Name: "Trilogy" }];
+        window.ApiClient.getCurrentUserId = () => "u1";
+        // As the dashboard's: the raw response, unless the request says it wants JSON.
+        window.ApiClient.ajax = async ({ url, dataType }) => {
+            if (collectionsFail && !url.endsWith("/Views")) throw new Error("offline");
+            const answer = { Items: url.endsWith("/Views") ? libraries : collections };
+            return dataType === "json" ? answer : { json: async () => answer };
+        };
+
+        const { suggestions } = await monaco.completion.provideCompletionItems(
+            { getLineContent: () => before + after },
+            { lineNumber: 1, column: before.length + 1 },
+        );
+        delete window.ApiClient.getCurrentUserId;
+        return suggestions;
+    };
+
+    // Jellyfin reads a collection as a parentId for the items route only. The others answer with
+    // nothing, or with every library's titles.
+    test("a parentId is offered the libraries, and the collections for an items section", async () => {
+        await open();
+        const suggestions = await offered("  parentId: ");
+
+        expect(suggestions.map(({ insertText, label }) => [insertText, label.label, label.description])).toEqual([
+            ["f1", "Movies", "Library"],
+            ["c1", "Trilogy", "Collection, for an items section only"],
+        ]);
+    });
+
+    // The value is what stands between the key, with its quote, and the end of the value. The
+    // cursor is at the bar, and a name may hold a colon, or even a key, of its own.
+    test.each([
+        ["nothing yet", "  parentId: ", "|", ""],
+        ["an opened quote", '  parentId: "', "|", '"'],
+        ["a name", "  - id: ", "Tri|", ""],
+        ["a name with a colon", "  parentId: ", "Sci-Fi: Mov|", ""],
+        ["a quoted name with a colon", '  parentId: "', "Sci-Fi: |", '"'],
+        ["a name that reads as a key", "  parentId: ", "My id: Fi|", ""],
+        ["an id, from its start", "  parentId: ", "|0123abcd", ""],
+        ["an id, from its middle", "  parentId: ", "0123|abcd", "  # Movies"],
+        ["a quoted id, from its middle", "  parentId: '", "0123|abcd", "' # Movies"],
+        ["a quoted name with a quote of its own", "  parentId: '", "|Kid''s Movies", "' # Movies"],
+        ["a name with an escaped quote", '  parentId: "', 'The |\\"Best\\" Of', '"'],
+        ["a name with a comma", "  parentId: ", "|Movies, TV", ""],
+        ["a name with a hash", "  parentId: ", "|Movies#1", " # Movies"],
+        ["a quoted name with a hash", '  parentId: "', "Films #1|", '"'],
+        ["a quoted name, from inside its doubled quote", "  parentId: '", "L'|'Été", "'"],
+        ["a name, from the space after it", "  parentId: ", "Dune |", "# Movies"],
+        ["a quoted name that reads as a key, between braces", '  - { parentId: "', "Movies, id: Fi|", '" }'],
+        ["nothing, before a comment", "  parentId: ", "|", "# Movies"],
+        ["a key after a quoted one", '  - { title: "A, B", parentId: ', "Tri|", ", limit: 5 }"],
+        ["a key between braces after another", "  items: { parentId: ", "Tri|", " }"],
+        ["a key in a list between brackets", "  sections: [{ parentId: ", "Tri|", " }]"],
+        ["a key after lists and braces", "  - { filters: [IsPlayed, IsFavorite], items: { limit: 5 }, parentId: ", "Tri|", " }"],
+        ["a key of braces opened on a line above", "    parentId: ", "01|23", ","],
+        ["the last key of braces opened above", "    parentId: ", "01|23", " }, # Movies"],
+        ["a name that ends with a bracket", "  parentId: ", "|Movies [4K]", ""],
+        ["the last key of a line", "  - { id: a, parentId: ", "01|23", " }"],
+        ["the first key of a line", "  - { parentId: ", "01|23", ", limit: 5 }"],
+    ])("picking one replaces the whole value: %s", async (_what, key, value, rest) => {
+        const [typed, left] = value.split("|");
+        await open();
+        const suggestions = await offered(key + typed, left + rest);
+
+        expect(suggestions.map(({ range }) => range.at)).toEqual(
+            Array(2).fill([1, key.length + 1, 1, key.length + typed.length + left.length + 1]),
+        );
+    });
+
+    test.each([
+        ["after its closing quote", '  parentId: "Movies"', " # Movies"],
+        ["in a comment", "  parentId: f1 # Mov", ""],
+        ["in the next key's value", "  - { parentId: f1, limit: 5", " }"],
+        ["in another key's value", "  title: Mov", ""],
+        ["in a name that reads as a key", '  title: "Movies, id: Fi', '"'],
+    ])("nothing is offered with the cursor out of the value: %s", async (_what, before, after) => {
+        await open();
+
+        expect(await offered(before, after)).toEqual([]);
+    });
+
+    test("the libraries are offered when the collections cannot be read", async () => {
+        const warned = spyOn(console, "warn").mockImplementation(() => {});
+        await open();
+        const suggestions = await offered("  parentId: ", "", { collectionsFail: true });
+        warned.mockRestore();
+
+        expect(suggestions.map(({ insertText }) => insertText)).toEqual(["f1"]);
+    });
+
+    // The list opens on the colon, and YAML reads no value without a space after it, nor a comment
+    // without one before.
+    test("picking one adds the space YAML wants on either side", async () => {
+        await open();
+
+        expect((await offered("  parentId:")).map(({ insertText }) => insertText)).toEqual([" f1", " c1"]);
+        expect((await offered("  parentId: ")).map(({ insertText }) => insertText)).toEqual(["f1", "c1"]);
+        expect((await offered("  parentId: ", "# Movies")).map(({ insertText }) => insertText)).toEqual(["f1 ", "c1 "]);
     });
 
     // Another tab's save, answered while a text was being typed here, replaced the text: only a

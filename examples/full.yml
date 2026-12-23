@@ -22,6 +22,11 @@ settings:
     locked: false
     value: null  # null = the app's default, Auto (Max in the apps before Auto); Max, or a bitrate (e.g., 250000, 500000, 1000000, 2000000)
 
+  # Only Max reads it, app 0.56.
+  neverTranscodeAtMax:
+    locked: false
+    value: false  # true plays the original file at Max, never a transcode; some files may not play
+
   # How Auto measures, app 0.56. Only Auto reads these four.
   autoBitrateRatio:
     locked: false

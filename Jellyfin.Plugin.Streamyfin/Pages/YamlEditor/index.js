@@ -10,6 +10,52 @@ const WORKERS = {
     yaml: "yaml.worker.js",
 };
 
+// Where the value of a parentId or id key stands on a line, from its first character to its
+// last, when the cursor is in it; null when it is not. The line is read key by key from its
+// start, since a name may hold a colon, a comma, a hash or a whole key of its own.
+const idValueAt = (line, cursor) => {
+    let at = 0;
+    const read = (pattern) => {
+        const sticky = new RegExp(pattern, "iy");
+        sticky.lastIndex = at;
+        const found = sticky.exec(line);
+        if (found) at = sticky.lastIndex;
+        return found;
+    };
+
+    read(/\s*(?:-\s+)*/);
+    let inBraces = false;
+    for (;;) {
+        if (read(/\s*[{[][\s{[]*/)) inBraces = true;
+        const key = read(/\s*([\w-]+)\s*:/)?.[1];
+        const colon = at;
+        read(/\s*/);
+        if (key && /[{[]/.test(line[at] ?? "")) continue;
+        // An entry of a list, between brackets, has no key.
+        if (!key && !inBraces) return null;
+
+        const quote = read(/["']/)?.[0];
+        let start = at;
+        let end;
+        if (quote) {
+            // YAML doubles a single quote, and escapes a double one.
+            read(quote === "'" ? /(?:''|[^'])*/ : /(?:\\.|[^"\\])*/);
+            end = at;
+            read(/["']/);
+        } else {
+            // A # opens a comment after a space. A comma, a brace or a bracket ends a value between
+            // braces, and at the end of a line it is taken for that of braces opened above.
+            if (line[at] !== "#") read(inBraces ? /(?:(?!\s#)[^,{}[\]])*\s?/ : /(?:(?!\s#).)*\s?/);
+            const value = line.slice(start, at).replace(inBraces ? /\s+$/ : /(?:\s+[}\]]+)?,?\s*$/, "");
+            // The space after a value may be the middle of a name being typed.
+            end = Math.max(start + value.length, Math.min(cursor, at));
+            if (cursor >= colon) start = Math.min(start, cursor);
+        }
+        if (/^(?:parentId|id)$/i.test(key) && cursor >= start && cursor <= end) return { start, end };
+        if (!inBraces || !read(/(?:\s*[}\]])*\s*,/)) return null;
+    }
+};
+
 const yamlEditor = () => page.querySelector('#yaml-editor');
 const exampleBtn = () => page.querySelector('#example-btn');
 const saveBtn = () => page.querySelector('#save-btn');
@@ -104,13 +150,14 @@ export default function (view, params) {
                               })
                             : null;
 
-                        // Fetch in parallel using ApiClient.ajax to include auth
-                        const [libsRes, colRes] = await Promise.all([
-                            window.ApiClient.ajax({ type: 'GET', url: libsUrl, contentType: 'application/json' }),
-                            collectionsUrl
-                                ? window.ApiClient.ajax({ type: 'GET', url: collectionsUrl, contentType: 'application/json' })
-                                : Promise.resolve(null)
-                        ]);
+                        // Fetch in parallel using ApiClient.ajax to include auth. It gives the raw
+                        // response, with no Items, unless the request says it wants JSON. One that
+                        // fails leaves the other's answer to be offered.
+                        const [libsRes, colRes] = await Promise.all([libsUrl, collectionsUrl].map((url) => url
+                            && window.ApiClient.ajax({ type: 'GET', url, dataType: 'json' }).catch((e) => {
+                                console.warn('Failed to load parentId suggestions', e);
+                                return null;
+                            })));
 
                         const libsJson = libsRes ? libsRes : { Items: [] };
                         const colsJson = colRes ? colRes : { Items: [] };
@@ -122,20 +169,20 @@ export default function (view, params) {
                         const libSuggestions = libraries
                             .filter(i => i?.Id && i?.Name)
                             .map(i => ({
-                                label: `${i.Name} (${i.Id})`,
+                                label: { label: i.Name, description: 'Library' },
+                                filterText: `${i.Name} ${i.Id}`,
                                 kind: monaco.languages.CompletionItemKind.Value,
                                 insertText: i.Id,
-                                detail: 'Library folder',
                                 documentation: i.Path ? `Path: ${i.Path}` : undefined
                             }));
 
                         const colSuggestions = collections
                             .filter(i => i?.Id && i?.Name)
                             .map(i => ({
-                                label: `${i.Name} (${i.Id})`,
+                                label: { label: i.Name, description: 'Collection, for an items section only' },
+                                filterText: `${i.Name} ${i.Id}`,
                                 kind: monaco.languages.CompletionItemKind.Value,
                                 insertText: i.Id,
-                                detail: 'Collection',
                                 documentation: i.Overview || undefined
                             }));
 
@@ -154,11 +201,8 @@ export default function (view, params) {
                         provideCompletionItems: async (model, position) => {
                             try {
                                 const line = model.getLineContent(position.lineNumber);
-                                const beforeCursor = line.substring(0, position.column - 1);
-                                // Heuristic: we're in a value position for a key named 'parentId'
-                                // Match lines like: "parentId: |" or "id: |" with optional indent or list dash
-                                const isTargetLine = /(^|\s|-)\b(parentId|id)\b\s*:\s*[^#]*$/i.test(beforeCursor);
-                                if (!isTargetLine) {
+                                const value = idValueAt(line, position.column - 1);
+                                if (!value) {
                                     return { suggestions: [] };
                                 }
 
@@ -166,27 +210,20 @@ export default function (view, params) {
                                     await Page.loadParentIdSuggestions();
                                 }
 
-                                // Compute replacement range: from word start to cursor
-                                const word = model.getWordUntilPosition(position);
-                                const startColFromColon = (() => {
-                                    const idx = beforeCursor.lastIndexOf(':');
-                                    if (idx === -1) return word.startColumn;
-                                    let start = idx + 1; // first char after colon
-                                    // skip spaces
-                                    while (start < beforeCursor.length && beforeCursor.charAt(start) === ' ') start++;
-                                    // skip optional opening quotes
-                                    while (start < beforeCursor.length && (beforeCursor.charAt(start) === '"' || beforeCursor.charAt(start) === "'")) start++;
-                                    // Monaco columns are 1-based
-                                    return start + 1;
-                                })();
+                                // Replace the whole value, what follows the cursor included. Monaco
+                                // columns are 1-based.
                                 const range = new monaco.Range(
                                     position.lineNumber,
-                                    Math.max(1, startColFromColon),
+                                    value.start + 1,
                                     position.lineNumber,
-                                    position.column
+                                    value.end + 1
                                 );
 
-                                const suggestions = Page.parentIdSuggestions.map(s => ({ ...s, range }));
+                                // Typing the colon opens the list, and YAML wants a space after it, as
+                                // it does before a comment.
+                                const lead = line[value.start - 1] === ':' ? ' ' : '';
+                                const trail = line[value.end] === '#' ? ' ' : '';
+                                const suggestions = Page.parentIdSuggestions.map(s => ({ ...s, insertText: lead + s.insertText + trail, range }));
                                 return { suggestions };
                             } catch (err) {
                                 console.warn('parentId provider error', err);

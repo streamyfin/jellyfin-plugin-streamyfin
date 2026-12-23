@@ -1,12 +1,32 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+# This file is the whole configuration. It does not set `inheritance: true`, so
+# nothing comes from the CodeRabbit web settings, and a key left out has its
+# factory default. Only what differs from that default is written here.
+
+early_access: true
+
 reviews:
+  profile: assertive
+
+  # Approve once the latest commit is reviewed and every thread is resolved.
+  # Do not add request_changes_workflow: it is the old name of this setting, and
+  # two different values turn approvals off.
+  auto_approvals:
+    enabled: true
+
   auto_review:
+    # Pull requests open as drafts here, so the findings come before they are ready.
+    drafts: true
+    # Keep reviewing however many pushes a pull request gets.
+    auto_pause_after_reviewed_commits: 0
     # The default branch is always included. The rewrite lands on develop, and
     # stacked pull requests target the branch below them, so both need to be
     # listed or CodeRabbit skips every pull request in the stack.
     base_branches:
       - "develop"
       - "refonte/.*"
+
   path_instructions:
     - path: "Jellyfin.Plugin.Streamyfin/Configuration/Settings/Settings.cs"
       instructions: |
@@ -35,3 +55,37 @@ reviews:
         regenerated with scripts/app-settings-manifest.js from a checkout of the
         app, never edited by hand. A property holding a credential needs
         [Secret], and the pinned set in SettingsSchemaTests updated with it.
+
+  auto_title_instructions: Lowercase title that follows https://www.conventionalcommits.org/en/v1.0.0/
+
+  # Keep the comments to what helps a review.
+  review_details: true
+  collapse_walkthrough: false
+  sequence_diagrams: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  enable_prompt_for_ai_agents: false
+  finishing_touches:
+    unit_tests:
+      enabled: false
+  tools:
+    presidio:
+      enabled: false
+
+  # CodeRabbit applies the labels it suggests, and applying one that does not
+  # exist creates it. List only labels this repository already has.
+  auto_apply_labels: true
+  labeling_instructions:
+    - label: bug
+      instructions: Fixes something that does not work as intended.
+    - label: enhancement
+      instructions: Adds a feature or improves an existing one.
+    - label: documentation
+      instructions: Changes docs, READMEs or other written guidance.
+
+chat:
+  art: false
+
+issue_enrichment:
+  auto_enrich:
+    enabled: true

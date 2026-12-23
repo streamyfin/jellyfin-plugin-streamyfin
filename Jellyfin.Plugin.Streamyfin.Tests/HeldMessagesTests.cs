@@ -46,6 +46,9 @@ public sealed class HeldMessagesTests : IDisposable
     // Runs once, right after the next read: what Jellyfin does while the queue looks.
     private Action? _afterRead;
 
+    // How many times the queue asked the database for an item.
+    private int _reads;
+
     // A title the database fails to read.
     private Guid _broken;
 
@@ -62,6 +65,7 @@ public sealed class HeldMessagesTests : IDisposable
             throw new InvalidOperationException("the database is closing");
         }
 
+        _reads++;
         var found = _database.GetValueOrDefault(id);
         var then = _afterRead;
         _afterRead = null;
@@ -90,9 +94,11 @@ public sealed class HeldMessagesTests : IDisposable
         BaseItem title,
         TimeSpan? metadataWait = null,
         TimeSpan? ratingWait = null,
-        Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null) =>
+        Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null,
+        IEnumerable<BaseItem>? episodes = null) =>
         _held.Add(
             title.Id,
+            [.. (episodes ?? []).Select(episode => episode.Id)],
             metadataWait ?? Minute,
             ratingWait ?? TenMinutes,
             mayLeaveSomebodyOut: _ => _mayLeaveOut,
@@ -109,9 +115,10 @@ public sealed class HeldMessagesTests : IDisposable
         BaseItem title,
         TimeSpan? metadataWait = null,
         TimeSpan? ratingWait = null,
-        Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null)
+        Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null,
+        IEnumerable<BaseItem>? episodes = null)
     {
-        _ = Enter(title, metadataWait, ratingWait, send);
+        _ = Enter(title, metadataWait, ratingWait, send, episodes);
         _clock.Advance(TimeSpan.Zero);
     }
 
@@ -868,6 +875,7 @@ public sealed class HeldMessagesTests : IDisposable
             Task? stopping = null;
             _ = held.Add(
                 movie.Id,
+                episodes: [],
                 Minute,
                 TenMinutes,
                 mayLeaveSomebodyOut: _ => false,
@@ -919,5 +927,241 @@ public sealed class HeldMessagesTests : IDisposable
         _clock.Advance(TenMinutes * 2);
 
         Assert.Empty(_sent);
+    }
+
+    // A show the library already had, and the episodes Jellyfin just added to it.
+    private (Series Show, List<Episode> Episodes) Batch(int count, string? rating = null)
+    {
+        var show = new Series { Id = Guid.NewGuid(), OfficialRating = "TV-PG" };
+        _database[show.Id] = show;
+        var episodes = Enumerable.Range(1, count).Select(_ => new Episode { Id = Guid.NewGuid(), OfficialRating = rating }).ToList();
+        episodes.ForEach(episode => _database[episode.Id] = episode);
+        return (show, episodes);
+    }
+
+    /// <summary>
+    /// An episode can be rated above its show, and until its own rating came Jellyfin judges it by
+    /// its show's: the accounts with parental control wait for the rating of every episode the
+    /// message counts, and nobody else does (#362).
+    /// </summary>
+    [Fact]
+    public void AccountsWithParentalControlWaitForTheRatingOfEveryEpisode()
+    {
+        var (show, episodes) = Batch(2);
+        Add(show, episodes: episodes);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+        Assert.True(Logged(HeldBack));
+
+        _clock.Advance(TimeSpan.FromSeconds(100));
+        Rate(episodes[1], "TV-PG");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Single(_sent);
+
+        Rate(episodes[0], "TV-MA");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl), (show.Id, Recipients.WithParentalControl)], _sent);
+        Assert.False(Logged(NotSent));
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>Episodes Jellyfin described within their minute, the usual case, go to everyone at once.</summary>
+    [Fact]
+    public void ABatchWithItsMetadataGoesToEveryoneAtOnce()
+    {
+        var (show, episodes) = Batch(3, "TV-PG");
+        episodes[1].OfficialRating = null;
+        episodes[1].DateLastRefreshed = _clock.GetUtcNow().UtcDateTime;
+
+        Add(show, episodes: episodes);
+
+        Assert.Equal([(show.Id, Recipients.Everyone)], _sent);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// An episode never described, one image that failed is enough, does not keep the others from
+    /// the accounts with parental control: their message goes when the wait is over, and counts
+    /// the episodes described.
+    /// </summary>
+    [Fact]
+    public void AnEpisodeNeverDescribedOnlyHoldsTheBatchUntilTheWaitIsOver()
+    {
+        var (show, episodes) = Batch(2);
+        Add(show, episodes: episodes);
+        Rate(episodes[0], "TV-PG");
+
+        _clock.Advance(TenMinutes - Second);
+
+        Assert.Single(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl), (show.Id, Recipients.WithParentalControl)], _sent);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// Nothing says who may open a show never described, whatever came of its episodes: the
+    /// accounts with parental control are not told.
+    /// </summary>
+    [Fact]
+    public void AShowNeverDescribedKeepsTheBatchFromAccountsWithParentalControl()
+    {
+        var (show, episodes) = Batch(1, "TV-PG");
+        show.OfficialRating = null;
+        _held.Arrived(show.Id);
+        Add(show, episodes: episodes);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+        Assert.True(Logged(NotSent));
+    }
+
+    /// <summary>
+    /// The show of a new batch is waited for by everyone, then its episodes by the accounts with
+    /// parental control: a large import brings the show's rating minutes before the last episodes'.
+    /// </summary>
+    [Fact]
+    public void ANewShowIsWaitedForByEveryoneAndItsEpisodesByAccountsWithParentalControl()
+    {
+        var (show, episodes) = Batch(1);
+        show.OfficialRating = null;
+        _held.Arrived(show.Id);
+        Add(show, episodes: episodes);
+
+        Assert.Empty(_sent);
+
+        Rate(show, "TV-PG");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+
+        Rate(episodes[0], "TV-14");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal((show.Id, Recipients.WithParentalControl), _sent[1]);
+    }
+
+    /// <summary>An episode removed during the wait is not waited for: the message does not count it.</summary>
+    [Fact]
+    public void AnEpisodeRemovedIsNotWaitedFor()
+    {
+        var (show, episodes) = Batch(2);
+        Add(show, episodes: episodes);
+        Rate(episodes[0], "TV-PG");
+        _clock.Advance(TimeSpan.Zero);
+
+        _database.Remove(episodes[1].Id);
+        _held.Removed(episodes[1].Id);
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal((show.Id, Recipients.WithParentalControl), _sent[1]);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// An episode removed and added again under the same id is waited for: the message will count it.
+    /// </summary>
+    [Fact]
+    public void AnEpisodeAddedAgainIsWaitedFor()
+    {
+        var (show, episodes) = Batch(2);
+        Add(show, episodes: episodes);
+
+        _database.Remove(episodes[1].Id);
+        _held.Removed(episodes[1].Id);
+        _clock.Advance(TimeSpan.Zero);
+        _database[episodes[1].Id] = new Episode { Id = episodes[1].Id };
+        Rate(episodes[0], "TV-PG");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+    }
+
+    /// <summary>
+    /// An episode described already, then removed and added again under the same id without its
+    /// rating, is waited for again: every episode is looked at once more before the message goes.
+    /// </summary>
+    [Fact]
+    public void AnEpisodeDescribedThenAddedAgainWithoutItsRatingIsWaitedForAgain()
+    {
+        var (show, episodes) = Batch(2);
+        episodes[1].OfficialRating = "TV-PG";
+        Add(show, episodes: episodes);
+
+        _held.Removed(episodes[1].Id);
+        _database[episodes[1].Id] = new Episode { Id = episodes[1].Id };
+        Rate(episodes[0], "TV-PG");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+
+        Rate(_database[episodes[1].Id], "TV-MA");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal((show.Id, Recipients.WithParentalControl), _sent[1]);
+    }
+
+    /// <summary>An episode's update that comes while it is read is not lost.</summary>
+    [Fact]
+    public void AnEpisodeRatedDuringALookIsNotLost()
+    {
+        var (show, episodes) = Batch(1);
+        _afterRead = () => _afterRead = () =>
+        {
+            _database[episodes[0].Id] = new Episode { Id = episodes[0].Id, OfficialRating = "TV-PG" };
+            _held.Updated(episodes[0].Id);
+        };
+
+        Add(show, episodes: episodes);
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl), (show.Id, Recipients.WithParentalControl)], _sent);
+    }
+
+    /// <summary>With no wait for the rating, or nobody to wait for it, a batch holds nothing.</summary>
+    /// <param name="wait">The wait for the rating, in seconds.</param>
+    /// <param name="parental">How many accounts with parental control have a device.</param>
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(600, 0)]
+    public void WithNothingToWaitForABatchHoldsNothing(int wait, int parental)
+    {
+        _parental = parental;
+        var (show, episodes) = Batch(2);
+
+        Add(show, ratingWait: TimeSpan.FromSeconds(wait), episodes: episodes);
+
+        Assert.Equal([(show.Id, wait == 0 ? Recipients.Everyone : Recipients.WithoutParentalControl)], _sent);
+        Assert.Empty(_log.Messages);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A season described one episode after the other does not have each of them read again at
+    /// each update: the queue only follows the one it waits for.
+    /// </summary>
+    /// <param name="lastFirst">Whether the last episode is described first.</param>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ALargeBatchIsNotReadAgainAtEachUpdate(bool lastFirst)
+    {
+        var (show, episodes) = Batch(200);
+        Add(show, episodes: episodes);
+        _reads = 0;
+
+        foreach (var episode in lastFirst ? episodes.AsEnumerable().Reverse() : episodes)
+        {
+            Rate(episode, "TV-PG");
+            _clock.Advance(TimeSpan.Zero);
+        }
+
+        Assert.Equal((show.Id, Recipients.WithParentalControl), _sent[^1]);
+        Assert.InRange(_reads, 200, 800);
     }
 }
