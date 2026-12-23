@@ -216,6 +216,14 @@ describe("the Yaml tab", () => {
         );
     });
 
+    // The list opens on the colon, and YAML reads no value without a space after it.
+    test("picking one right after the colon adds the space", async () => {
+        await open();
+
+        expect((await offered("  parentId:")).map(({ insertText }) => insertText)).toEqual([" f1", " c1"]);
+        expect((await offered("  parentId: ")).map(({ insertText }) => insertText)).toEqual(["f1", "c1"]);
+    });
+
     // Another tab's save, answered while a text was being typed here, replaced the text: only a
     // configuration read again after an answer that never came left it alone (#284).
     test("a text being typed stays when the configuration changes, and that is said before it is sent", async () => {

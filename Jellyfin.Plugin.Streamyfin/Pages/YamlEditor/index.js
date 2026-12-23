@@ -175,7 +175,9 @@ export default function (view, params) {
                                     position.column
                                 );
 
-                                const suggestions = Page.parentIdSuggestions.map(s => ({ ...s, range }));
+                                // Typing the colon opens the list, and YAML wants a space after it.
+                                const space = upToValue[0].endsWith(':') ? ' ' : '';
+                                const suggestions = Page.parentIdSuggestions.map(s => ({ ...s, insertText: space + s.insertText, range }));
                                 return { suggestions };
                             } catch (err) {
                                 console.warn('parentId provider error', err);
