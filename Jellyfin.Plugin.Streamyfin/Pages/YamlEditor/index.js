@@ -11,25 +11,49 @@ const WORKERS = {
 };
 
 // Where the value of a parentId or id key stands on a line, from its first character to its
-// last, for a cursor inside it; null when the cursor is not in one. A key opens the line or
-// follows a brace or a comma, since a name being typed may hold a colon of its own.
+// last, when the cursor is in it; null when it is not. The line is read key by key from its
+// start, since a name may hold a colon, a comma, a hash or a whole key of its own.
 const idValueAt = (line, cursor) => {
-    const before = line.slice(0, cursor);
-    const after = line.slice(cursor);
-    const key = /^(?:\s*(?:-\s+)*|(.*[{,]\s*))(?:parentId|id)\s*:\s*(["']?)(?=[^#]*$)/i.exec(before);
-    if (!key) return null;
+    let at = 0;
+    const read = (pattern) => {
+        const sticky = new RegExp(pattern, "iy");
+        sticky.lastIndex = at;
+        const found = sticky.exec(line);
+        if (found) at = sticky.lastIndex;
+        return found;
+    };
 
-    const [upToValue, inBraces, quote] = key;
-    const start = upToValue.length;
-    if (quote) {
-        // YAML doubles a single quote, and escapes a double one.
-        const rest = quote === "'" ? /^(?:''|[^'])*/ : /^(?:\\.|[^"\\])*/;
-        return { start, end: cursor + rest.exec(after)[0].length };
+    read(/\s*(?:-\s+)*/);
+    let inBraces = false;
+    for (;;) {
+        if (read(/\s*[{[][\s{[]*/)) inBraces = true;
+        const key = read(/\s*([\w-]+)\s*:/)?.[1];
+        const colon = at;
+        read(/\s*/);
+        if (key && /[{[]/.test(line[at] ?? "")) continue;
+        // An entry of a list, between brackets, has no key.
+        if (!key && !inBraces) return null;
+
+        const quote = read(/["']/)?.[0];
+        let start = at;
+        let end;
+        if (quote) {
+            // YAML doubles a single quote, and escapes a double one.
+            read(quote === "'" ? /(?:''|[^'])*/ : /(?:\\.|[^"\\])*/);
+            end = at;
+            read(/["']/);
+        } else {
+            // A # opens a comment after a space. A comma, a brace or a bracket ends a value between
+            // braces, and at the end of a line it is taken for that of braces opened above.
+            if (line[at] !== "#") read(inBraces ? /(?:(?!\s#)[^,{}[\]])*\s?/ : /(?:(?!\s#).)*\s?/);
+            const value = line.slice(start, at).replace(inBraces ? /\s+$/ : /(?:\s+[}\]]+)?,?\s*$/, "");
+            // The space after a value may be the middle of a name being typed.
+            end = Math.max(start + value.length, Math.min(cursor, at));
+            if (cursor >= colon) start = Math.min(start, cursor);
+        }
+        if (/^(?:parentId|id)$/i.test(key) && cursor >= start && cursor <= end) return { start, end };
+        if (!inBraces || !read(/(?:\s*[}\]])*\s*,/)) return null;
     }
-    // Read from the character before the cursor: a # opens a comment only after a space. A comma
-    // or a brace ends the value between braces, and belongs to a name anywhere else.
-    const rest = inBraces ? /^.*?(?=\s*(?:[,{}]|$)|\s+#)/ : /^.*?(?=\s*$|\s+#)/;
-    return { start, end: cursor + Math.max(0, rest.exec(before.slice(-1) + after)[0].length - 1) };
 };
 
 const yamlEditor = () => page.querySelector('#yaml-editor');

@@ -217,7 +217,18 @@ describe("the Yaml tab", () => {
         ["a name with an escaped quote", '  parentId: "', 'The |\\"Best\\" Of', '"'],
         ["a name with a comma", "  parentId: ", "|Movies, TV", ""],
         ["a name with a hash", "  parentId: ", "|Movies#1", " # Movies"],
+        ["a quoted name with a hash", '  parentId: "', "Films #1|", '"'],
+        ["a quoted name, from inside its doubled quote", "  parentId: '", "L'|'Été", "'"],
+        ["a name, from the space after it", "  parentId: ", "Dune |", "# Movies"],
+        ["a quoted name that reads as a key, between braces", '  - { parentId: "', "Movies, id: Fi|", '" }'],
         ["nothing, before a comment", "  parentId: ", "|", "# Movies"],
+        ["a key after a quoted one", '  - { title: "A, B", parentId: ', "Tri|", ", limit: 5 }"],
+        ["a key between braces after another", "  items: { parentId: ", "Tri|", " }"],
+        ["a key in a list between brackets", "  sections: [{ parentId: ", "Tri|", " }]"],
+        ["a key after lists and braces", "  - { filters: [IsPlayed, IsFavorite], items: { limit: 5 }, parentId: ", "Tri|", " }"],
+        ["a key of braces opened on a line above", "    parentId: ", "01|23", ","],
+        ["the last key of braces opened above", "    parentId: ", "01|23", " }, # Movies"],
+        ["a name that ends with a bracket", "  parentId: ", "|Movies [4K]", ""],
         ["the last key of a line", "  - { id: a, parentId: ", "01|23", " }"],
         ["the first key of a line", "  - { parentId: ", "01|23", ", limit: 5 }"],
     ])("picking one replaces the whole value: %s", async (_what, key, value, rest) => {
@@ -228,6 +239,18 @@ describe("the Yaml tab", () => {
         expect(suggestions.map(({ range }) => range.at)).toEqual(
             Array(2).fill([1, key.length + 1, 1, key.length + typed.length + left.length + 1]),
         );
+    });
+
+    test.each([
+        ["after its closing quote", '  parentId: "Movies"', " # Movies"],
+        ["in a comment", "  parentId: f1 # Mov", ""],
+        ["in the next key's value", "  - { parentId: f1, limit: 5", " }"],
+        ["in another key's value", "  title: Mov", ""],
+        ["in a name that reads as a key", '  title: "Movies, id: Fi', '"'],
+    ])("nothing is offered with the cursor out of the value: %s", async (_what, before, after) => {
+        await open();
+
+        expect(await offered(before, after)).toEqual([]);
     });
 
     test("the libraries are offered when the collections cannot be read", async () => {
