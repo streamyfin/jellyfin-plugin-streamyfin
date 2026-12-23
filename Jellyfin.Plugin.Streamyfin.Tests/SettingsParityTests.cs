@@ -69,6 +69,8 @@ public class SettingsParityTests
     {
         ["enablePlayerGestures"] =
             "streamyfin/streamyfin#2440 adds the master switch over the player's gestures and reads it.",
+        ["neverTranscodeAtMax"] =
+            "streamyfin/streamyfin#2744 adds the switch under the default quality and reads it when a stream is asked for at Max.",
         ["nextEpisodesDeleteAnyDownload"] = NextEpisodes,
         ["nextEpisodesDownloadCount"] = NextEpisodes,
         ["nextEpisodesNetwork"] = NextEpisodes,
