@@ -1243,6 +1243,10 @@ describe("overrides mode", () => {
         const states = [...row(mount, "forwardSkipTime").querySelectorAll(".sf-state button")].map((b) => b.dataset.state);
         expect(states).toEqual(["suggested", "locked"]);
 
+        // On a narrow page the two go to a second line together, never the button alone.
+        expect(row(mount, "forwardSkipTime").querySelector(".sf-drop").parentElement).toBe(row(mount, "forwardSkipTime").querySelector(".sf-state").parentElement);
+        expect(row(mount, "forwardSkipTime").querySelector(".sf-ends > .sf-state")).not.toBeNull();
+
         row(mount, "forwardSkipTime").querySelector(".sf-drop").click();
 
         expect(row(mount, "forwardSkipTime").hidden).toBe(true);

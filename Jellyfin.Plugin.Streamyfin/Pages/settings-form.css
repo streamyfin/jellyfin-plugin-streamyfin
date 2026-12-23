@@ -162,6 +162,10 @@
 .sf-page .sf-row.is-free [data-control] { opacity: 0.75; }
 .sf-page .sf-head { display: flex; align-items: center; gap: 0.8rem; }
 .sf-page .sf-name { flex: 1 1 auto; min-width: 0; font-weight: 600; color: var(--sf-ink); font-size: 1.02rem; }
+/* On a setting's row, what follows the name goes to a second line only when the name's longest
+   word, or its key, would run under it, as on a phone. */
+.sf-page .sf-row[data-key] > .sf-head { flex-wrap: wrap; row-gap: 0.5rem; }
+.sf-page .sf-row[data-key] > .sf-head > .sf-name { flex-basis: 0; min-width: min-content; }
 .sf-page .sf-key { display: block; font-style: normal; font-size: 0.76rem; color: var(--sf-key); font-weight: 400; font-family: var(--sf-mono); margin-top: 0.1rem; }
 .sf-page .is-keyless .sf-key:not(.sf-keep) { display: none; }
 .sf-page .sf-desc { margin: 0.45rem 0 0; font-size: 0.92rem; color: var(--sf-ink-3); }
@@ -237,7 +241,8 @@
 
 /* The three states, as one segmented control per row. Only the pressed segment
    carries a fill; the other two are quiet text until the pointer is over the row. */
-.sf-page .sf-state { display: inline-flex; gap: 2px; margin-left: auto; padding: 2px; border: 1px solid transparent; border-radius: 999px; flex: none; transition: border-color 0.15s; }
+.sf-page .sf-ends { display: flex; align-items: center; gap: 0.8rem; margin-left: auto; flex: none; }
+.sf-page .sf-state { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid transparent; border-radius: 999px; flex: none; transition: border-color 0.15s; }
 .sf-page .sf-row:hover .sf-state, .sf-page .sf-state:focus-within { border-color: var(--sf-line); }
 .sf-page .sf-state button {
     border: 0; background: transparent; cursor: pointer; font-size: 0.78rem; font-weight: 700;

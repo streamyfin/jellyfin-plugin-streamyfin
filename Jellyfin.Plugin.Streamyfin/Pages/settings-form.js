@@ -907,15 +907,18 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
                 notify();
             });
         }
-        head.appendChild(states);
+        // Together, so the drop button never ends up alone on a line of its own.
+        const ends = el("div", "sf-ends");
+        ends.appendChild(states);
         if (overridesOnly) {
             const drop = el("button", "sf-drop", "\u00d7");
             drop.type = "button";
             drop.title = "Stop overriding this setting";
             drop.setAttribute("aria-label", `Stop overriding ${field.title ?? field.key}`);
             drop.addEventListener("click", () => setState(row, "free"));
-            head.appendChild(drop);
+            ends.appendChild(drop);
         }
+        head.appendChild(ends);
         row.el.appendChild(head);
 
         if (field.description) row.el.appendChild(describe(field.description));

@@ -35,6 +35,17 @@ describe("a number field left empty", () => {
     });
 });
 
+describe("a setting's row on a phone", () => {
+    // The name could shrink below its longest word, which then ran under Free, Suggested and Locked.
+    test("moves what follows the name to a second line rather than over it", () => {
+        expect(rule(".sf-page .sf-row[data-key] > .sf-head")?.style.getPropertyValue("flex-wrap")).toBe("wrap");
+        const name = rule(".sf-page .sf-row[data-key] > .sf-head > .sf-name")?.style;
+        expect(name?.getPropertyValue("min-width")).toBe("min-content");
+        // From nothing, not from the whole name: a name that can break over two lines keeps the buttons beside it.
+        expect(name?.getPropertyValue("flex-basis")).toStartWith("0");
+    });
+});
+
 describe("the help text switched off", () => {
     // Problems are written with the help text's class, so hiding every description hid
     // what was wrong with a value, and the save stayed refused for no visible reason.
