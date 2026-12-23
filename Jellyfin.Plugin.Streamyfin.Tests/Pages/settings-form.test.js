@@ -1238,6 +1238,14 @@ describe("overrides mode", () => {
         expect(form.overridden()).toEqual(["forwardSkipTime"]);
     });
 
+    // Apart, a long key sent the title to a second line and left the box alone above it.
+    test("keeps a toggle's box with its title", () => {
+        const { mount } = mountLevel({ enableDoubleTapToSeek: { value: true, locked: false } });
+        const lead = row(mount, "enableDoubleTapToSeek").querySelector(".sf-head > .sf-lead");
+        expect([...lead.children].map((c) => c.className.split(" ")[0])).toEqual([lead.firstElementChild.className.split(" ")[0], "sf-name"]);
+        expect(lead.firstElementChild.dataset.control).toBe("Toggle");
+    });
+
     test("offers suggested and locked, never free, and a way to stop overriding", () => {
         const { mount, form } = mountLevel({ forwardSkipTime: { value: 45, locked: true } });
         const states = [...row(mount, "forwardSkipTime").querySelectorAll(".sf-state button")].map((b) => b.dataset.state);

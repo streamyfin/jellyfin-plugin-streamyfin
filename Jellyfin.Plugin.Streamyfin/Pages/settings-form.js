@@ -872,11 +872,13 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         row.el.dataset.key = field.key;
 
         const head = el("div", "sf-head");
-        if (field.control === "Toggle") head.appendChild(row.control);
+        const lead = el("div", "sf-lead");
+        if (field.control === "Toggle") lead.appendChild(row.control);
 
         const name = el("span", "sf-name", field.title ?? field.key);
         name.appendChild(el("i", "sf-key", field.key));
-        head.appendChild(name);
+        lead.appendChild(name);
+        head.appendChild(lead);
 
         const states = el("div", "sf-state");
         states.setAttribute("role", "group");
