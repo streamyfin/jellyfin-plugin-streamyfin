@@ -8,6 +8,46 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-23, the app reads never transcode at Max
+
+#378. streamyfin/streamyfin#2744 landed, so `neverTranscodeAtMax` is in the manifest and no longer declared ahead of the
+app. The dashboard says the app 0.56 and later read it, and can put its default back. A lock set before the update is
+served the same after it, on 12.4.0 and 10.11.11.
+
+## 2026-12-23, the plugin's pages fit a phone
+
+#376. At 360 px, 64 of the 94 settings of the Application tab had a word of their title under Free, Suggested or
+Locked, and 50 of 93 on the Targeting tab. The buttons go to a second line when the title's longest word does not fit
+beside them. So does the save bar, whose Save changes ended past the screen with a value to fix, and the endpoint's
+address breaks, so Targeting and Notifications no longer scroll sideways. Measured on every row at six widths, on
+12.4.0 and 10.11.11.
+
+## 2026-12-23, never transcode at Max is declared ahead of the app
+
+#375, for streamyfin/streamyfin#2744. `neverTranscodeAtMax` plays the original file at Max and never asks for a
+transcode. It ships no default and says that no released app reads it yet, like the player gestures switch. Locked, a
+user's app is served it on 12.4.0 and 10.11.11. Not seen on a device: the app applying it.
+
+## 2026-12-23, the Yaml tab offers the libraries and collections for a parentId
+
+#374. The tab has asked for both since #72, and never showed one: the dashboard's `ajax` gives the raw response unless
+the request asks for JSON, so no `Items` was found in it and only `null` was offered. Each line now shows a name and what
+it is, and a collection says it is for an items section, the only kind both versions of Jellyfin fill from one. A pick
+now replaces the whole value, which is found by reading the line key by key: it was written against the colon, after a
+name holding one of its own, or in front of the end of the id already there. Tried in the real editor on Jellyfin 12.4
+and 10.11, and against js-yaml with the cursor at 480,012 places.
+
+## 2026-12-23, every pull request runs on a real Jellyfin
+
+#371, part of #249. CI checked that a build finds in each Jellyfin what it calls, and never started a server. Each of the
+five jobs now starts one with the build in it and calls every route as nobody, a user, a user who sees two libraries out
+of four, a disabled account, an administrator and an API key. The status codes, not the bodies, are compared to
+`scripts/trial/routes.json`, and a warning or an error of the plugin in the log fails the job, unless
+`scripts/trial/known-log-entries.json` lists it. A push to `develop` also updates a server from the latest release, from
+0.68.1.0 and from Jellyfin 10.11 to 12, and what was written before has to be served the same. 160 servers started
+without one false failure, and five faults put in on purpose were all caught. Stopping a release on it comes in a second
+pull request, once it has been green for seven days.
+
 ## 2026-12-22, new episodes wait for their own ratings
 
 #369, for #362. An episode can be rated above its show, Stargate SG-1 is TV-PG and most of its episodes TV-14, and
