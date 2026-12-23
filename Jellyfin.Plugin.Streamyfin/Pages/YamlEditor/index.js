@@ -104,11 +104,12 @@ export default function (view, params) {
                               })
                             : null;
 
-                        // Fetch in parallel using ApiClient.ajax to include auth
+                        // Fetch in parallel using ApiClient.ajax to include auth. It gives the raw
+                        // response, with no Items, unless the request says it wants JSON.
                         const [libsRes, colRes] = await Promise.all([
-                            window.ApiClient.ajax({ type: 'GET', url: libsUrl, contentType: 'application/json' }),
+                            window.ApiClient.ajax({ type: 'GET', url: libsUrl, dataType: 'json' }),
                             collectionsUrl
-                                ? window.ApiClient.ajax({ type: 'GET', url: collectionsUrl, contentType: 'application/json' })
+                                ? window.ApiClient.ajax({ type: 'GET', url: collectionsUrl, dataType: 'json' })
                                 : Promise.resolve(null)
                         ]);
 
@@ -122,20 +123,20 @@ export default function (view, params) {
                         const libSuggestions = libraries
                             .filter(i => i?.Id && i?.Name)
                             .map(i => ({
-                                label: `${i.Name} (${i.Id})`,
+                                label: { label: i.Name, description: 'Library' },
+                                filterText: `${i.Name} ${i.Id}`,
                                 kind: monaco.languages.CompletionItemKind.Value,
                                 insertText: i.Id,
-                                detail: 'Library folder',
                                 documentation: i.Path ? `Path: ${i.Path}` : undefined
                             }));
 
                         const colSuggestions = collections
                             .filter(i => i?.Id && i?.Name)
                             .map(i => ({
-                                label: `${i.Name} (${i.Id})`,
+                                label: { label: i.Name, description: 'Collection, for an items section only' },
+                                filterText: `${i.Name} ${i.Id}`,
                                 kind: monaco.languages.CompletionItemKind.Value,
                                 insertText: i.Id,
-                                detail: 'Collection',
                                 documentation: i.Overview || undefined
                             }));
 

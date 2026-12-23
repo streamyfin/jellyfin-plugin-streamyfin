@@ -53,7 +53,13 @@ const fakeMonaco = () => {
                 };
             },
         },
-        languages: { registerCompletionItemProvider: () => ({ dispose() {} }), CompletionItemKind: {} },
+        languages: {
+            registerCompletionItemProvider: (language, provider) => {
+                fake.completion = provider;
+                return { dispose() {} };
+            },
+            CompletionItemKind: {},
+        },
         Uri: { parse: (uri) => uri },
         Range: class {},
     };
@@ -161,6 +167,32 @@ describe("the Yaml tab", () => {
 
         expect(jsYaml.load(model().getValue()).settings.forwardSkipTime.value).toBe(60);
         expect(summary(view)).toBe("Nothing to save");
+    });
+
+    // Jellyfin reads a collection as a parentId for the items route only. The others answer with
+    // nothing, or with every library's titles.
+    test("a parentId is offered the libraries, and the collections for an items section", async () => {
+        const libraries = [{ Id: "f1", Name: "Movies" }];
+        const collections = [{ Id: "c1", Name: "Trilogy" }];
+        await open();
+        window.ApiClient.getCurrentUserId = () => "u1";
+        // As the dashboard's: the raw response, unless the request says it wants JSON.
+        window.ApiClient.ajax = async ({ url, dataType }) => {
+            const answer = { Items: url.endsWith("/Views") ? libraries : collections };
+            return dataType === "json" ? answer : { json: async () => answer };
+        };
+
+        const line = "  parentId: ";
+        const { suggestions } = await monaco.completion.provideCompletionItems(
+            { getLineContent: () => line, getWordUntilPosition: () => ({ startColumn: line.length + 1 }) },
+            { lineNumber: 1, column: line.length + 1 },
+        );
+        delete window.ApiClient.getCurrentUserId;
+
+        expect(suggestions.map(({ insertText, label }) => [insertText, label.label, label.description])).toEqual([
+            ["f1", "Movies", "Library"],
+            ["c1", "Trilogy", "Collection, for an items section only"],
+        ]);
     });
 
     // Another tab's save, answered while a text was being typed here, replaced the text: only a
