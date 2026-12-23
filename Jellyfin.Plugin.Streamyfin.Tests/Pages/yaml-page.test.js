@@ -61,7 +61,7 @@ const fakeMonaco = () => {
             CompletionItemKind: {},
         },
         Uri: { parse: (uri) => uri },
-        Range: class {},
+        Range: class { constructor(...at) { this.at = at; } },
     };
     return fake;
 };
@@ -169,12 +169,9 @@ describe("the Yaml tab", () => {
         expect(summary(view)).toBe("Nothing to save");
     });
 
-    // Jellyfin reads a collection as a parentId for the items route only. The others answer with
-    // nothing, or with every library's titles.
-    test("a parentId is offered the libraries, and the collections for an items section", async () => {
+    const offered = async (line) => {
         const libraries = [{ Id: "f1", Name: "Movies" }];
         const collections = [{ Id: "c1", Name: "Trilogy" }];
-        await open();
         window.ApiClient.getCurrentUserId = () => "u1";
         // As the dashboard's: the raw response, unless the request says it wants JSON.
         window.ApiClient.ajax = async ({ url, dataType }) => {
@@ -182,17 +179,41 @@ describe("the Yaml tab", () => {
             return dataType === "json" ? answer : { json: async () => answer };
         };
 
-        const line = "  parentId: ";
         const { suggestions } = await monaco.completion.provideCompletionItems(
-            { getLineContent: () => line, getWordUntilPosition: () => ({ startColumn: line.length + 1 }) },
+            { getLineContent: () => line },
             { lineNumber: 1, column: line.length + 1 },
         );
         delete window.ApiClient.getCurrentUserId;
+        return suggestions;
+    };
+
+    // Jellyfin reads a collection as a parentId for the items route only. The others answer with
+    // nothing, or with every library's titles.
+    test("a parentId is offered the libraries, and the collections for an items section", async () => {
+        await open();
+        const suggestions = await offered("  parentId: ");
 
         expect(suggestions.map(({ insertText, label }) => [insertText, label.label, label.description])).toEqual([
             ["f1", "Movies", "Library"],
             ["c1", "Trilogy", "Collection, for an items section only"],
         ]);
+    });
+
+    // A name may hold a colon of its own: what is replaced starts after the key's.
+    test.each([
+        ["nothing yet", "  parentId: ", ""],
+        ["an opened quote", '  parentId: "', ""],
+        ["a name", "  - id: ", "Tri"],
+        ["a name with a colon", "  parentId: ", "Sci-Fi: Mov"],
+        ["a quoted name with a colon", '  parentId: "', "Sci-Fi: "],
+        ["the last key of a line", "  - { id: a, parentId: ", "Tri"],
+    ])("picking one replaces all that was typed: %s", async (_what, before, typed) => {
+        await open();
+        const suggestions = await offered(before + typed);
+
+        expect(suggestions.map(({ range }) => range.at)).toEqual(
+            Array(2).fill([1, before.length + 1, 1, before.length + typed.length + 1]),
+        );
     });
 
     // Another tab's save, answered while a text was being typed here, replaced the text: only a

@@ -156,10 +156,10 @@ export default function (view, params) {
                             try {
                                 const line = model.getLineContent(position.lineNumber);
                                 const beforeCursor = line.substring(0, position.column - 1);
-                                // Heuristic: we're in a value position for a key named 'parentId'
-                                // Match lines like: "parentId: |" or "id: |" with optional indent or list dash
-                                const isTargetLine = /(^|\s|-)\b(parentId|id)\b\s*:\s*[^#]*$/i.test(beforeCursor);
-                                if (!isTargetLine) {
+                                // The line up to the value of its last parentId or id key, optional
+                                // quote included. A name being typed may hold a colon of its own.
+                                const upToValue = /^(?:.*[\s-])?(?:parentId|id)\s*:\s*["']?(?=[^#]*$)/i.exec(beforeCursor);
+                                if (!upToValue) {
                                     return { suggestions: [] };
                                 }
 
@@ -167,22 +167,10 @@ export default function (view, params) {
                                     await Page.loadParentIdSuggestions();
                                 }
 
-                                // Compute replacement range: from word start to cursor
-                                const word = model.getWordUntilPosition(position);
-                                const startColFromColon = (() => {
-                                    const idx = beforeCursor.lastIndexOf(':');
-                                    if (idx === -1) return word.startColumn;
-                                    let start = idx + 1; // first char after colon
-                                    // skip spaces
-                                    while (start < beforeCursor.length && beforeCursor.charAt(start) === ' ') start++;
-                                    // skip optional opening quotes
-                                    while (start < beforeCursor.length && (beforeCursor.charAt(start) === '"' || beforeCursor.charAt(start) === "'")) start++;
-                                    // Monaco columns are 1-based
-                                    return start + 1;
-                                })();
+                                // Replace all that was typed for the value. Monaco columns are 1-based.
                                 const range = new monaco.Range(
                                     position.lineNumber,
-                                    Math.max(1, startColFromColon),
+                                    upToValue[0].length + 1,
                                     position.lineNumber,
                                     position.column
                                 );
