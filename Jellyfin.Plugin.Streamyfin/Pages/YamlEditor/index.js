@@ -10,6 +10,28 @@ const WORKERS = {
     yaml: "yaml.worker.js",
 };
 
+// Where the value of a parentId or id key stands on a line, from its first character to its
+// last, for a cursor inside it; null when the cursor is not in one. A key opens the line or
+// follows a brace or a comma, since a name being typed may hold a colon of its own.
+const idValueAt = (line, cursor) => {
+    const before = line.slice(0, cursor);
+    const after = line.slice(cursor);
+    const key = /^(?:\s*(?:-\s+)*|(.*[{,]\s*))(?:parentId|id)\s*:\s*(["']?)(?=[^#]*$)/i.exec(before);
+    if (!key) return null;
+
+    const [upToValue, inBraces, quote] = key;
+    const start = upToValue.length;
+    if (quote) {
+        // YAML doubles a single quote, and escapes a double one.
+        const rest = quote === "'" ? /^(?:''|[^'])*/ : /^(?:\\.|[^"\\])*/;
+        return { start, end: cursor + rest.exec(after)[0].length };
+    }
+    // Read from the character before the cursor: a # opens a comment only after a space. A comma
+    // or a brace ends the value between braces, and belongs to a name anywhere else.
+    const rest = inBraces ? /^.*?(?=\s*(?:[,{}]|$)|\s+#)/ : /^.*?(?=\s*$|\s+#)/;
+    return { start, end: cursor + Math.max(0, rest.exec(before.slice(-1) + after)[0].length - 1) };
+};
+
 const yamlEditor = () => page.querySelector('#yaml-editor');
 const exampleBtn = () => page.querySelector('#example-btn');
 const saveBtn = () => page.querySelector('#save-btn');
@@ -105,13 +127,13 @@ export default function (view, params) {
                             : null;
 
                         // Fetch in parallel using ApiClient.ajax to include auth. It gives the raw
-                        // response, with no Items, unless the request says it wants JSON.
-                        const [libsRes, colRes] = await Promise.all([
-                            window.ApiClient.ajax({ type: 'GET', url: libsUrl, dataType: 'json' }),
-                            collectionsUrl
-                                ? window.ApiClient.ajax({ type: 'GET', url: collectionsUrl, dataType: 'json' })
-                                : Promise.resolve(null)
-                        ]);
+                        // response, with no Items, unless the request says it wants JSON. One that
+                        // fails leaves the other's answer to be offered.
+                        const [libsRes, colRes] = await Promise.all([libsUrl, collectionsUrl].map((url) => url
+                            && window.ApiClient.ajax({ type: 'GET', url, dataType: 'json' }).catch((e) => {
+                                console.warn('Failed to load parentId suggestions', e);
+                                return null;
+                            })));
 
                         const libsJson = libsRes ? libsRes : { Items: [] };
                         const colsJson = colRes ? colRes : { Items: [] };
@@ -155,12 +177,8 @@ export default function (view, params) {
                         provideCompletionItems: async (model, position) => {
                             try {
                                 const line = model.getLineContent(position.lineNumber);
-                                const beforeCursor = line.substring(0, position.column - 1);
-                                // The line up to the value of a parentId or id key, optional quote
-                                // included. A key opens the line or follows a brace or a comma: a
-                                // name being typed may hold a colon of its own.
-                                const upToValue = /^(?:\s*(?:-\s+)*|.*[{,]\s*)(?:parentId|id)\s*:\s*(["']?)(?=[^#]*$)/i.exec(beforeCursor);
-                                if (!upToValue) {
+                                const value = idValueAt(line, position.column - 1);
+                                if (!value) {
                                     return { suggestions: [] };
                                 }
 
@@ -168,22 +186,20 @@ export default function (view, params) {
                                     await Page.loadParentIdSuggestions();
                                 }
 
-                                // Replace the whole value, what follows the cursor included, up to its
-                                // quote, a comment or the next key. Monaco columns are 1-based.
-                                const afterCursor = line.substring(position.column - 1);
-                                const [restOfValue] = upToValue[1]
-                                    ? afterCursor.split(upToValue[1], 1)
-                                    : /^.*?(?=\s*(?:[#,}]|$))/.exec(afterCursor);
+                                // Replace the whole value, what follows the cursor included. Monaco
+                                // columns are 1-based.
                                 const range = new monaco.Range(
                                     position.lineNumber,
-                                    upToValue[0].length + 1,
+                                    value.start + 1,
                                     position.lineNumber,
-                                    position.column + restOfValue.length
+                                    value.end + 1
                                 );
 
-                                // Typing the colon opens the list, and YAML wants a space after it.
-                                const space = upToValue[0].endsWith(':') ? ' ' : '';
-                                const suggestions = Page.parentIdSuggestions.map(s => ({ ...s, insertText: space + s.insertText, range }));
+                                // Typing the colon opens the list, and YAML wants a space after it, as
+                                // it does before a comment.
+                                const lead = line[value.start - 1] === ':' ? ' ' : '';
+                                const trail = line[value.end] === '#' ? ' ' : '';
+                                const suggestions = Page.parentIdSuggestions.map(s => ({ ...s, insertText: lead + s.insertText + trail, range }));
                                 return { suggestions };
                             } catch (err) {
                                 console.warn('parentId provider error', err);

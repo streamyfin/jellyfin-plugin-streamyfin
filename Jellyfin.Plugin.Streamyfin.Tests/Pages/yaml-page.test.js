@@ -170,12 +170,13 @@ describe("the Yaml tab", () => {
     });
 
     // What is offered with the cursor between these two parts of a line.
-    const offered = async (before, after = "") => {
+    const offered = async (before, after = "", { collectionsFail = false } = {}) => {
         const libraries = [{ Id: "f1", Name: "Movies" }];
         const collections = [{ Id: "c1", Name: "Trilogy" }];
         window.ApiClient.getCurrentUserId = () => "u1";
         // As the dashboard's: the raw response, unless the request says it wants JSON.
         window.ApiClient.ajax = async ({ url, dataType }) => {
+            if (collectionsFail && !url.endsWith("/Views")) throw new Error("offline");
             const answer = { Items: url.endsWith("/Views") ? libraries : collections };
             return dataType === "json" ? answer : { json: async () => answer };
         };
@@ -212,6 +213,11 @@ describe("the Yaml tab", () => {
         ["an id, from its start", "  parentId: ", "|0123abcd", ""],
         ["an id, from its middle", "  parentId: ", "0123|abcd", "  # Movies"],
         ["a quoted id, from its middle", "  parentId: '", "0123|abcd", "' # Movies"],
+        ["a quoted name with a quote of its own", "  parentId: '", "|Kid''s Movies", "' # Movies"],
+        ["a name with an escaped quote", '  parentId: "', 'The |\\"Best\\" Of', '"'],
+        ["a name with a comma", "  parentId: ", "|Movies, TV", ""],
+        ["a name with a hash", "  parentId: ", "|Movies#1", " # Movies"],
+        ["nothing, before a comment", "  parentId: ", "|", "# Movies"],
         ["the last key of a line", "  - { id: a, parentId: ", "01|23", " }"],
         ["the first key of a line", "  - { parentId: ", "01|23", ", limit: 5 }"],
     ])("picking one replaces the whole value: %s", async (_what, key, value, rest) => {
@@ -224,12 +230,23 @@ describe("the Yaml tab", () => {
         );
     });
 
-    // The list opens on the colon, and YAML reads no value without a space after it.
-    test("picking one right after the colon adds the space", async () => {
+    test("the libraries are offered when the collections cannot be read", async () => {
+        const warned = spyOn(console, "warn").mockImplementation(() => {});
+        await open();
+        const suggestions = await offered("  parentId: ", "", { collectionsFail: true });
+        warned.mockRestore();
+
+        expect(suggestions.map(({ insertText }) => insertText)).toEqual(["f1"]);
+    });
+
+    // The list opens on the colon, and YAML reads no value without a space after it, nor a comment
+    // without one before.
+    test("picking one adds the space YAML wants on either side", async () => {
         await open();
 
         expect((await offered("  parentId:")).map(({ insertText }) => insertText)).toEqual([" f1", " c1"]);
         expect((await offered("  parentId: ")).map(({ insertText }) => insertText)).toEqual(["f1", "c1"]);
+        expect((await offered("  parentId: ", "# Movies")).map(({ insertText }) => insertText)).toEqual(["f1 ", "c1 "]);
     });
 
     // Another tab's save, answered while a text was being typed here, replaced the text: only a
