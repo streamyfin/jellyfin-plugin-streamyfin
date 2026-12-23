@@ -231,6 +231,15 @@ keeps those switches' values for when it is turned back on. It completes the ges
 above rather than replacing them: an administrator who locks the six on still needs this one
 locked too, or a user can turn every gesture off with it.
 
+**Ahead of the app: never transcode at Max.** `neverTranscodeAtMax` is declared for
+streamyfin#2744, which adds the switch under the default quality, before the app reads it, so it is
+in `DeclaredAheadOfTheApp` under that pull request and ships no default. On, a stream asked for at
+Max is the original file: the app sends the server a profile with no transcode in it, and nothing
+falls back to one when the device cannot play the file. The other qualities, live TV, casting and
+downloads do not read it. The app's default is off. Locking it does not lock the quality: a person
+can still leave Max, unless `defaultBitrate` is locked too, and even then the player's own menu
+picks another quality for one playback.
+
 **Remote playback quality, streamyfin#2572.** `remotePlaybackQuality` is the quality a cast
 plays at: one per kind of receiver in `byKind`, one per receiver in `byTarget`, keyed by the id
 this device's discovery lists, and `known`, the receivers this device connected to, which its
