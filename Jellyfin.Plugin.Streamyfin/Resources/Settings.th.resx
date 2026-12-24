@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by PageTextsTests from what the server describes to the admin pages. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="category.Home and appearance" xml:space="preserve">
+        <value>หน้าหลักและรูปลักษณ์</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Home screen" xml:space="preserve">
+        <value>หน้าหลัก</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="home.title" xml:space="preserve">
+        <value>มุมมองหน้าหลัก</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="home.description" xml:space="preserve">
+        <value>ปรับแต่งรูปลักษณ์หน้าหลักของแอป</value>
+        <comment>Application and Targeting tabs, help text under "Home view".</comment>
+    </data>
+  <data name="showHomeBackdrop.title" xml:space="preserve">
+        <value>พื้นหลังหน้าหลักแบบไดนามิก</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHomeBackdrop.description" xml:space="preserve">
+        <value>เฉพาะ Apple TV และ Android TV แสดงภาพพื้นหลังด้านหลังหน้าหลัก</value>
+        <comment>Application and Targeting tabs, help text under "Show the home backdrop".</comment>
+    </data>
+  <data name="showUpcomingOnHome.title" xml:space="preserve">
+        <value>ตอนที่กำลังจะออกอากาศบนหน้าหลัก</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showUpcomingOnHome.description" xml:space="preserve">
+        <value>เพิ่มแถวบนหน้าหลักที่แสดงตอนที่กำลังจะออกอากาศจากไลบรารีซีรีส์</value>
+        <comment>Application and Targeting tabs, help text under "Upcoming episodes on home".</comment>
+    </data>
+  <data name="group.Hero carousel" xml:space="preserve">
+        <value>แบนเนอร์เด่น</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showHeroCarousel.title" xml:space="preserve">
+        <value>แสดงแบนเนอร์เด่น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHeroCarousel.description" xml:space="preserve">
+        <value>แสดงแบนเนอร์หมุนขนาดใหญ่ที่ด้านบนของหน้าหลัก</value>
+        <comment>Application and Targeting tabs, help text under "Show the hero carousel".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.title" xml:space="preserve">
+        <value>ส่วนที่ซ่อนจากแบนเนอร์เด่น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.description" xml:space="preserve">
+        <value>กลุ่มที่ไม่ต้องการให้แสดงในแบนเนอร์เด่น</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.option.continueWatching" xml:space="preserve">
+        <value>ดูต่อ</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.title" xml:space="preserve">
+        <value>ประเภทสื่อที่ซ่อนจากแบนเนอร์เด่น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.description" xml:space="preserve">
+        <value>ประเภทสื่อที่ไม่ต้องการให้แสดงในแบนเนอร์เด่น</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.movie" xml:space="preserve">
+        <value>ภาพยนตร์</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.tv" xml:space="preserve">
+        <value>รายการทีวี</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.title" xml:space="preserve">
+        <value>รวมดูต่อกับตอนถัดไป</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.description" xml:space="preserve">
+        <value>แสดงทั้งสองอย่างในแถวเดียวแทนที่จะเป็นสองแถว</value>
+        <comment>Application and Targeting tabs, help text under "Merge Next Up and Continue Watching".</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.title" xml:space="preserve">
+        <value>ใช้ภาพของตอนในตอนถัดไป</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.description" xml:space="preserve">
+        <value>แสดงภาพของตอนนั้นแทนโปสเตอร์ซีรีส์</value>
+        <comment>Application and Targeting tabs, help text under "Use episode images in Next Up".</comment>
+    </data>
+  <data name="group.TV" xml:space="preserve">
+        <value>ทีวี</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.title" xml:space="preserve">
+        <value>แสดงโปสเตอร์ซีรีส์ในหน้าตอน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.description" xml:space="preserve">
+        <value>เฉพาะ Apple TV และ Android TV ใช้โปสเตอร์ซีรีส์แทนภาพของตอนในหน้าตอน</value>
+        <comment>Application and Targeting tabs, help text under "Show the series poster on an episode".</comment>
+    </data>
+  <data name="category.Playback controls" xml:space="preserve">
+        <value>การเล่นและการควบคุม</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Skip and seek" xml:space="preserve">
+        <value>การข้ามและการเลื่อน</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="forwardSkipTime.title" xml:space="preserve">
+        <value>ระยะเดินหน้า</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="forwardSkipTime.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ข้ามไปข้างหน้าระหว่างเล่น</value>
+        <comment>Application and Targeting tabs, help text under "Forward skip time".</comment>
+    </data>
+  <data name="rewindSkipTime.title" xml:space="preserve">
+        <value>ระยะย้อนกลับ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rewindSkipTime.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ย้อนกลับระหว่างเล่น</value>
+        <comment>Application and Targeting tabs, help text under "Rewind skip time".</comment>
+    </data>
+  <data name="category.Media segment skip" xml:space="preserve">
+        <value>การข้ามช่วงของสื่อ</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="skipIntro.title" xml:space="preserve">
+        <value>ข้ามอินโทร</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipIntro.description" xml:space="preserve">
+        <value>ข้ามอินโทรโดยอัตโนมัติระหว่างเล่น: none, ask หรือ auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.auto" xml:space="preserve">
+        <value>ข้าม</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.ask" xml:space="preserve">
+        <value>ถามก่อนข้าม</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.none" xml:space="preserve">
+        <value>ไม่ทำอะไร</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipOutro.title" xml:space="preserve">
+        <value>ข้ามเครดิตท้ายเรื่อง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipOutro.description" xml:space="preserve">
+        <value>ข้ามเครดิตท้ายเรื่องโดยอัตโนมัติระหว่างเล่น: none, ask หรือ auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip outro".</comment>
+    </data>
+  <data name="skipRecap.title" xml:space="preserve">
+        <value>ข้ามบทสรุป</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipRecap.description" xml:space="preserve">
+        <value>ข้ามบทสรุปโดยอัตโนมัติระหว่างเล่น: none, ask หรือ auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip recap".</comment>
+    </data>
+  <data name="skipCommercial.title" xml:space="preserve">
+        <value>ข้ามโฆษณา</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipCommercial.description" xml:space="preserve">
+        <value>ข้ามโฆษณาโดยอัตโนมัติระหว่างเล่น: none, ask หรือ auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip commercial".</comment>
+    </data>
+  <data name="skipPreview.title" xml:space="preserve">
+        <value>ข้ามตัวอย่าง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipPreview.description" xml:space="preserve">
+        <value>ข้ามตัวอย่างโดยอัตโนมัติระหว่างเล่น: none, ask หรือ auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip preview".</comment>
+    </data>
+  <data name="category.Audio and subtitles" xml:space="preserve">
+        <value>เสียงและคำบรรยาย</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Audio" xml:space="preserve">
+        <value>เสียง</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="rememberAudioSelections.title" xml:space="preserve">
+        <value>ตั้งค่าแทร็กเสียงจากรายการก่อนหน้า</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberAudioSelections.description" xml:space="preserve">
+        <value>ใช้ภาษาเสียงเดียวกับรายการที่เล่นก่อนหน้า</value>
+        <comment>Application and Targeting tabs, help text under "Remember audio selection".</comment>
+    </data>
+  <data name="category.Music" xml:space="preserve">
+        <value>เพลง</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="preferLocalAudio.title" xml:space="preserve">
+        <value>ใช้เพลงที่ดาวน์โหลดไว้ก่อน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferLocalAudio.description" xml:space="preserve">
+        <value>เล่นเสียงที่ดาวน์โหลดไว้แทนการสตรีมเมื่อมีไฟล์อยู่</value>
+        <comment>Application and Targeting tabs, help text under "Prefer local audio".</comment>
+    </data>
+  <data name="musicNormalizationMode.title" xml:space="preserve">
+        <value>ปรับระดับเสียงให้เท่ากัน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="musicNormalizationMode.description" xml:space="preserve">
+        <value>เล่นเพลงด้วยความดังที่ใกล้เคียงกัน: off, track หรือ album</value>
+        <comment>Application and Targeting tabs, help text under "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.track" xml:space="preserve">
+        <value>แทร็ก</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.album" xml:space="preserve">
+        <value>อัลบั้ม</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="audioLookaheadEnabled.title" xml:space="preserve">
+        <value>เปิดการแคชเสียงล่วงหน้า</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadEnabled.description" xml:space="preserve">
+        <value>แคชแทร็กถัดไปล่วงหน้าเพื่อให้เล่นเพลงต่อเนื่องไม่มีสะดุด</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead caching".</comment>
+    </data>
+  <data name="audioLookaheadCount.title" xml:space="preserve">
+        <value>จำนวนเพลงที่แคชล่วงหน้า</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadCount.description" xml:space="preserve">
+        <value>จำนวนแทร็กถัดไปที่จะแคชล่วงหน้า</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead count".</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.title" xml:space="preserve">
+        <value>ขนาดแคชเสียงสูงสุด (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.description" xml:space="preserve">
+        <value>พื้นที่ดิสก์สูงสุดที่ใช้สำหรับการแคชเสียงล่วงหน้า</value>
+        <comment>Application and Targeting tabs, help text under "Audio max cache size (MB)".</comment>
+    </data>
+  <data name="category.Audiobooks" xml:space="preserve">
+        <value>หนังสือเสียง</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Playback" xml:space="preserve">
+        <value>การเล่น</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.title" xml:space="preserve">
+        <value>ข้ามย้อนกลับ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ปุ่มข้ามย้อนกลับจะย้อนในหนังสือ รวมถึงเมื่อกดจากหน้าจอล็อกและหูฟัง แอปมีให้เลือก 5, 10, 15, 30, 45 และ 60 และรับค่าอื่นได้ด้วย</value>
+        <comment>Application and Targeting tabs, help text under "Skip back".</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.title" xml:space="preserve">
+        <value>ข้ามไปข้างหน้า</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ปุ่มข้ามไปข้างหน้าจะเดินหน้าในหนังสือ รวมถึงเมื่อกดจากหน้าจอล็อกและหูฟัง แอปมีให้เลือก 5, 10, 15, 30, 45 และ 60 และรับค่าอื่นได้ด้วย</value>
+        <comment>Application and Targeting tabs, help text under "Skip forward".</comment>
+    </data>
+  <data name="audiobookPlaybackRate.title" xml:space="preserve">
+        <value>ความเร็วในการเล่น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookPlaybackRate.description" xml:space="preserve">
+        <value>ความเร็วที่ใช้เล่นหนังสือ แอปมีให้เลือก 14 ระดับ ตั้งแต่ 0.5 ถึง 3 และรับค่าอื่นได้ด้วย เมื่อล็อกไว้ เมนูความเร็วของเครื่องเล่นยังเปลี่ยนความเร็วได้ แต่จะไม่บันทึกลงในการตั้งค่า</value>
+        <comment>Application and Targeting tabs, help text under "Playback speed".</comment>
+    </data>
+  <data name="audiobookAutoRewind.title" xml:space="preserve">
+        <value>ย้อนกลับเมื่อเล่นต่อ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookAutoRewind.description" xml:space="preserve">
+        <value>ย้อนกลับไม่กี่วินาทีเมื่อเล่นหนังสือต่อ ยิ่งหยุดไว้นานก็ยิ่งย้อนมากขึ้น</value>
+        <comment>Application and Targeting tabs, help text under "Rewind on resume".</comment>
+    </data>
+  <data name="group.Downloads and cache" xml:space="preserve">
+        <value>การดาวน์โหลดและแคช</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.title" xml:space="preserve">
+        <value>แคชส่วนถัดไป</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.description" xml:space="preserve">
+        <value>ดึงส่วนถัดไปของหนังสือที่มีหลายไฟล์มาไว้ล่วงหน้าในแคชเสียงที่ใช้ร่วมกับเพลง เฉพาะส่วนที่มีขนาดไม่เกิน 200 MB และไม่เกินครึ่งหนึ่งของแคชเสียง และเฉพาะเมื่อออนไลน์</value>
+        <comment>Application and Targeting tabs, help text under "Cache the next part".</comment>
+    </data>
+  <data name="category.Downloads" xml:space="preserve">
+        <value>ดาวน์โหลด</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Next episodes" xml:space="preserve">
+        <value>ตอนต่อ ๆ ไป</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.title" xml:space="preserve">
+        <value>จำนวนตอนที่เก็บไว้</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>จำนวนตอนต่อ ๆ ไปที่ยังไม่ได้ดู ซึ่งใช้เป็นค่าตั้งต้นของซีรีส์ที่เปิดใช้ตั้งแต่นี้ไป ซีรีส์ที่เปิดใช้อยู่แล้วจะคงจำนวนเดิม และผู้ใช้เลือกจำนวนอื่นให้ซีรีส์ได้ในแผงดาวน์โหลดของซีรีส์นั้น ไม่ว่าจะล็อกไว้หรือไม่ ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.title" xml:space="preserve">
+        <value>ดาวน์โหลดผ่าน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>การเชื่อมต่อที่ใช้ดาวน์โหลดตอนต่อ ๆ ไปได้ ตัวเลือกเฉพาะเครือข่ายในบ้านจะใช้ที่อยู่ภายในของเซิร์ฟเวอร์ที่ตั้งไว้ในแอปในส่วนเครือข่ายเท่านั้น ไม่ใช้ที่อยู่ระยะไกล และอุปกรณ์ที่ไม่ได้ตั้งที่อยู่นี้ไว้จะไม่ดาวน์โหลดตอนต่อ ๆ ไป ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
+        <value>ทุกเครือข่าย</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.wifi" xml:space="preserve">
+        <value>เฉพาะ Wi-Fi</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.home" xml:space="preserve">
+        <value>เฉพาะเครือข่ายในบ้าน</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
+        <value>ลบทุกรายการดาวน์โหลดที่ดูแล้ว</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>เมื่อซีรีส์ลบตอนที่ดูแล้ว ให้ลบตอนที่ดาวน์โหลดด้วยตัวเองด้วย ไม่ใช่เฉพาะตอนที่ซีรีส์ดาวน์โหลดให้ ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
+    </data>
+  <data name="defaultAudioLanguage.title" xml:space="preserve">
+        <value>ภาษาเสียงเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultAudioLanguage.description" xml:space="preserve">
+        <value>ภาษาที่จะเลือกโดยอัตโนมัติเมื่อเรื่องนั้นมีให้</value>
+        <comment>Application and Targeting tabs, help text under "Default audio language".</comment>
+    </data>
+  <data name="group.Subtitles" xml:space="preserve">
+        <value>คำบรรยาย</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.title" xml:space="preserve">
+        <value>ภาษาคำบรรยายเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.description" xml:space="preserve">
+        <value>ภาษาคำบรรยายที่จะเลือกโดยอัตโนมัติเมื่อเรื่องนั้นมีให้</value>
+        <comment>Application and Targeting tabs, help text under "Default subtitle language".</comment>
+    </data>
+  <data name="subtitleMode.title" xml:space="preserve">
+        <value>โหมดคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMode.description" xml:space="preserve">
+        <value>กำหนดว่าคำบรรยายจะเปิดเองเมื่อใดระหว่างเล่นวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Default" xml:space="preserve">
+        <value>ค่าเริ่มต้น</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Smart" xml:space="preserve">
+        <value>อัจฉริยะ</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.OnlyForced" xml:space="preserve">
+        <value>เฉพาะที่บังคับ</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Always" xml:space="preserve">
+        <value>เสมอ</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="rememberSubtitleSelections.title" xml:space="preserve">
+        <value>ใช้แทร็กคำบรรยายจากรายการก่อนหน้า</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberSubtitleSelections.description" xml:space="preserve">
+        <value>ใช้ภาษาคำบรรยายเดียวกับรายการที่เล่นก่อนหน้า</value>
+        <comment>Application and Targeting tabs, help text under "Remember subtitle selection".</comment>
+    </data>
+  <data name="subtitlesOnMute.title" xml:space="preserve">
+        <value>เปิดคำบรรยายเมื่อปิดเสียง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMute.description" xml:space="preserve">
+        <value>เปิดคำบรรยายโดยอัตโนมัติขณะปิดเสียง และปิดคำบรรยายอีกครั้งเมื่อเปิดเสียงกลับมา</value>
+        <comment>Application and Targeting tabs, help text under "Subtitles when muted".</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.title" xml:space="preserve">
+        <value>อนุญาตให้เริ่มการเล่นใหม่เพื่อเปิดคำบรรยายเมื่อปิดเสียง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.description" xml:space="preserve">
+        <value>คำบรรยายบางรูปแบบเปิดไม่ได้หากเซิร์ฟเวอร์ไม่ประมวลผลสตรีมใหม่ ซึ่งทำให้การเล่นหยุดไปชั่วครู่</value>
+        <comment>Application and Targeting tabs, help text under "Allow restarting playback for subtitles when muted".</comment>
+    </data>
+  <data name="group.Subtitle appearance" xml:space="preserve">
+        <value>รูปแบบคำบรรยาย</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="subtitleSize.title" xml:space="preserve">
+        <value>ขนาดคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleSize.description" xml:space="preserve">
+        <value>ขนาดคำบรรยายระหว่างเล่นวิดีโอ เป็นเปอร์เซ็นต์ โดย 100 คือขนาดของแอปเอง</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle scale size".</comment>
+    </data>
+  <data name="subtitleFont.title" xml:space="preserve">
+        <value>แบบอักษรคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleFont.description" xml:space="preserve">
+        <value>ตระกูลแบบอักษรที่ใช้แสดงคำบรรยาย</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle font".</comment>
+    </data>
+  <data name="subtitleColor.title" xml:space="preserve">
+        <value>สีคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleColor.description" xml:space="preserve">
+        <value>สีข้อความของคำบรรยาย เป็นค่าเลขฐานสิบหก เช่น #FFFFFF</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle colour".</comment>
+    </data>
+  <data name="subtitleBackground.title" xml:space="preserve">
+        <value>พื้นหลังคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackground.description" xml:space="preserve">
+        <value>แสดงกรอบทึบด้านหลังคำบรรยาย</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background".</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.title" xml:space="preserve">
+        <value>ความทึบของพื้นหลังคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.description" xml:space="preserve">
+        <value>ระดับความทึบของพื้นหลังคำบรรยาย ตั้งแต่ 0 ถึง 100</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background opacity".</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.title" xml:space="preserve">
+        <value>ระยะห่างภายในพื้นหลังคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.description" xml:space="preserve">
+        <value>ระยะห่างระหว่างข้อความคำบรรยายกับขอบพื้นหลัง</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background padding".</comment>
+    </data>
+  <data name="subtitleMarginY.title" xml:space="preserve">
+        <value>ระยะขอบแนวตั้งของคำบรรยาย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMarginY.description" xml:space="preserve">
+        <value>ระยะห่างระหว่างคำบรรยายกับขอบวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical margin".</comment>
+    </data>
+  <data name="subtitleAlignX.title" xml:space="preserve">
+        <value>การจัดตำแหน่งคำบรรยายแนวนอน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignX.description" xml:space="preserve">
+        <value>left, center หรือ right</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.left" xml:space="preserve">
+        <value>ซ้าย</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.center" xml:space="preserve">
+        <value>กึ่งกลาง</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.right" xml:space="preserve">
+        <value>ขวา</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.title" xml:space="preserve">
+        <value>การจัดตำแหน่งคำบรรยายแนวตั้ง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignY.description" xml:space="preserve">
+        <value>top, center หรือ bottom</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.top" xml:space="preserve">
+        <value>บน</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.bottom" xml:space="preserve">
+        <value>ล่าง</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="group.Quality" xml:space="preserve">
+        <value>คุณภาพ</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultVideoOrientation.title" xml:space="preserve">
+        <value>การวางแนววิดีโอเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultVideoOrientation.description" xml:space="preserve">
+        <value>ล็อกการวางแนวระหว่างเล่นวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
+        <value>ตามการหมุนของอุปกรณ์</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
+        <value>แนวตั้งปกติ</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Landscape" xml:space="preserve">
+        <value>แนวนอนอัตโนมัติ</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeLeft" xml:space="preserve">
+        <value>แนวนอนด้านซ้าย</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeRight" xml:space="preserve">
+        <value>แนวนอนด้านขวา</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="group.Gestures" xml:space="preserve">
+        <value>ท่าทาง</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="enablePlayerGestures.title" xml:space="preserve">
+        <value>การควบคุมเครื่องเล่นด้วยท่าทาง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>ปิดเพื่อหยุดใช้การปัด การกดค้าง การหนีบนิ้ว และการแตะสองครั้งทั้งหมดในเครื่องเล่น การแตะครั้งเดียวยังแสดงปุ่มควบคุมได้ ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
+        <value>พื้นที่ปลอดภัยในปุ่มควบคุมวิดีโอ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.description" xml:space="preserve">
+        <value>เปิดหรือปิดพื้นที่ปลอดภัยสำหรับปุ่มควบคุมวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Safe area in video controls".</comment>
+    </data>
+  <data name="group.App" xml:space="preserve">
+        <value>แอป</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showCustomMenuLinks.title" xml:space="preserve">
+        <value>แสดงลิงก์เมนูที่กำหนดเอง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showCustomMenuLinks.description" xml:space="preserve">
+        <value>แสดงลิงก์เมนูที่กำหนดเองในการกำหนดค่าเว็บของ Jellyfin</value>
+        <comment>Application and Targeting tabs, help text under "Show custom menu links".</comment>
+    </data>
+  <data name="hiddenLibraries.title" xml:space="preserve">
+        <value>ไลบรารีที่ซ่อน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenLibraries.description" xml:space="preserve">
+        <value>ไลบรารีที่ต้องการซ่อนจากผู้ใช้</value>
+        <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
+    </data>
+  <data name="disableHapticFeedback.title" xml:space="preserve">
+        <value>ปิดการตอบสนองแบบสัมผัส</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.title" xml:space="preserve">
+        <value>คุณภาพการเล่นเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.option.none" xml:space="preserve">
+        <value>อัตโนมัติ</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="defaultBitrate.option.Max" xml:space="preserve">
+        <value>Max</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="neverTranscodeAtMax.title" xml:space="preserve">
+        <value>ไม่แปลงรหัสเมื่อเลือก Max</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>เฉพาะ Max เล่นไฟล์ต้นฉบับไม่ว่าอุปกรณ์จะรองรับอะไร โดยไม่เปลี่ยนไปแปลงรหัสเลย บางไฟล์จึงอาจเล่นไม่ได้ อัตโนมัติ คุณภาพอื่น ทีวีสด การแคสต์ และการดาวน์โหลดไม่เปลี่ยนแปลง ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
+  <data name="autoBitrateRatio.title" xml:space="preserve">
+        <value>สัดส่วนของความเร็วที่วัดได้</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>เฉพาะอัตโนมัติ สัดส่วนของความเร็วไปยังเซิร์ฟเวอร์ที่อัตโนมัติวัดได้ ซึ่งสตรีมหนึ่งใช้ได้ ตั้งแต่ 0.1 ถึง 1 แอปมีให้เลือก 0.5 ถึง 0.9 ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
+        <value>วัดอีกครั้งหลังจาก</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>เฉพาะอัตโนมัติ ระยะเวลาเป็นนาทีที่ใช้ค่าที่วัดได้ก่อนที่อัตโนมัติจะวัดใหม่ แอปมีให้เลือก 15, 30, 60, 240 และ 1440 ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
+        <value>ค่าต่ำสุดในเครือข่ายของเซิร์ฟเวอร์</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>เฉพาะอัตโนมัติ ค่าต่ำสุดที่สตรีมได้รับเมื่ออุปกรณ์อยู่ในเครือข่ายของเซิร์ฟเวอร์ หน่วยเป็นบิตต่อวินาที: 140000000 คือ 140 Mb/s และ 0 คือไม่กำหนด การวัดช่วงสั้น ๆ จะจบก่อนที่เครือข่ายภายในจะทำความเร็วได้เต็มที่ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
+    </data>
+  <data name="autoBitrateAdapt.title" xml:space="preserve">
+        <value>ปรับระหว่างเล่น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>เฉพาะอัตโนมัติ ลดคุณภาพลงเมื่อสตรีมสะดุด และเพิ่มกลับเมื่อการเชื่อมต่อเอื้ออำนวย ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
+  <data name="remotePlaybackQuality.title" xml:space="preserve">
+        <value>คุณภาพ Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>คุณภาพที่อุปกรณ์ทุกเครื่องใช้แคสต์ไปยัง Chromecast ระบุด้วยคีย์: อัตโนมัติ, Max หรือค่าสูงสุด เช่น 8 Mb/s มีผลเฉพาะเมื่อล็อกไว้ โดยจะใช้แทนตัวเลือกของแต่ละอุปกรณ์ รวมถึงตัวเลือกแยกตามตัวรับสัญญาณ จนกว่าจะปลดล็อก หากไม่ล็อก แอปจะไม่สนใจค่านี้ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
+    </data>
+  <data name="group.Autoplay and resume" xml:space="preserve">
+        <value>เล่นอัตโนมัติและเล่นต่อ</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.title" xml:space="preserve">
+        <value>จำนวนตอนสูงสุดที่เล่นอัตโนมัติ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>สำหรับแอปก่อนเวอร์ชัน 0.56: จำนวนตอนที่เล่นต่อเนื่องกันเอง สูงสุด 7 ตอน โดย 0 หรือ -1 คือไม่จำกัด หากต้องการปิดการเล่นอัตโนมัติ ให้ใช้การตั้งค่าเล่นตอนถัดไปอัตโนมัติ แอปเวอร์ชัน 0.56 จะอ่านค่านี้เป็นตัวเลือกแรกของคำถามว่ายังรับชมอยู่หรือไม่ที่ยอมให้เล่นได้อย่างน้อยเท่าจำนวนตอนนี้ และอ่าน 0 หรือ -1 เป็นปิดใช้งาน หากล็อกค่านี้ไว้ จะมีผลเหนือตัวเลือกของคำถามที่ไม่ได้ล็อก</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
+  <data name="stillWatchingPreset.title" xml:space="preserve">
+        <value>ถาม "คุณยังรับชมอยู่หรือไม่?"</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>ก่อนที่ตอนถัดไปจะเล่นเอง ให้ถามว่ายังมีคนรับชมอยู่หรือไม่ เมื่อเซสชันนานครบจำนวนนาทีของตัวเลือก แอปจะถามหลังเล่นติดต่อกันครบจำนวนตอน หรือหลังไม่มีการแตะนานเท่าจำนวนนาทีเดียวกัน: สั้น 60 นาทีและ 2 ตอน, ค่าเริ่มต้น 90 และ 3, ยาว 150 และ 5, ยาวมาก 240 และ 8 ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป ซึ่งใช้แทนจำนวนตอนสูงสุดที่เล่นอัตโนมัติ หากล็อกจำนวนนั้นไว้ จะมีผลเหนือการตั้งค่านี้ที่ไม่ได้ล็อก</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
+        <value>ปิดใช้งาน</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.short" xml:space="preserve">
+        <value>สั้น</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.long" xml:space="preserve">
+        <value>ยาว</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.veryLong" xml:space="preserve">
+        <value>ยาวมาก</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.title" xml:space="preserve">
+        <value>ไม่ต้องรออุปกรณ์นี้ใน SyncPlay</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.description" xml:space="preserve">
+        <value>เมื่อเปิด อุปกรณ์จะเปิดไม่ต้องรออุปกรณ์นี้ทุกครั้งที่เข้าร่วมกลุ่ม SyncPlay กลุ่มจึงเริ่มและเล่นต่อได้โดยไม่ต้องรอ ผู้ใช้ยังเปลี่ยนได้ในเครื่องเล่น การล็อกจึงกำหนดเพียงค่าตอนเข้าร่วมแต่ละครั้ง หากเปิดสำหรับทุกคน กลุ่มจะไม่รออุปกรณ์ใดเลย</value>
+        <comment>Application and Targeting tabs, help text under "Don't wait for this device in SyncPlay".</comment>
+    </data>
+  <data name="autoPlayNextEpisode.title" xml:space="preserve">
+        <value>เล่นตอนถัดไปอัตโนมัติ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoPlayNextEpisode.description" xml:space="preserve">
+        <value>เริ่มตอนถัดไปโดยอัตโนมัติเมื่อจบตอน</value>
+        <comment>Application and Targeting tabs, help text under "Auto play next episode".</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.title" xml:space="preserve">
+        <value>ความเร็วเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.description" xml:space="preserve">
+        <value>ตัวคูณความเร็วเริ่มต้นในการเล่นวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Default playback speed".</comment>
+    </data>
+  <data name="enableHorizontalSwipeSkip.title" xml:space="preserve">
+        <value>ปัดแนวนอนเพื่อข้าม</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableLeftSideBrightnessSwipe.title" xml:space="preserve">
+        <value>ควบคุมความสว่างด้านซ้าย</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableRightSideVolumeSwipe.title" xml:space="preserve">
+        <value>ควบคุมระดับเสียงด้านขวา</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.title" xml:space="preserve">
+        <value>ซ่อนแถบเลื่อนระดับเสียง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.description" xml:space="preserve">
+        <value>ซ่อนแถบเลื่อนระดับเสียงในปุ่มควบคุมวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Hide volume slider".</comment>
+    </data>
+  <data name="hideBrightnessSlider.title" xml:space="preserve">
+        <value>ซ่อนแถบเลื่อนความสว่าง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideBrightnessSlider.description" xml:space="preserve">
+        <value>ซ่อนแถบเลื่อนความสว่างในปุ่มควบคุมวิดีโอ</value>
+        <comment>Application and Targeting tabs, help text under "Hide brightness slider".</comment>
+    </data>
+  <data name="enableDoubleTapToSeek.title" xml:space="preserve">
+        <value>แตะสองครั้งเพื่อข้าม</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableHoldToSpeed.title" xml:space="preserve">
+        <value>กดค้างเพื่อเปลี่ยนความเร็ว</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.title" xml:space="preserve">
+        <value>ความเร็วเมื่อกดค้าง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.description" xml:space="preserve">
+        <value>ตัวคูณความเร็วในการเล่นขณะกดหน้าจอค้างไว้</value>
+        <comment>Application and Targeting tabs, help text under "Hold to speed rate".</comment>
+    </data>
+  <data name="enablePinchToZoom.title" xml:space="preserve">
+        <value>หนีบนิ้วเพื่อซูม</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.title" xml:space="preserve">
+        <value>ถามว่าจะเล่นต่อหรือเริ่มใหม่</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.description" xml:space="preserve">
+        <value>ถามว่าจะเล่นต่อหรือเริ่มใหม่ แทนที่จะเล่นต่อทันที</value>
+        <comment>Application and Targeting tabs, help text under "Ask before resuming".</comment>
+    </data>
+  <data name="playDefaultAudioTrack.title" xml:space="preserve">
+        <value>เล่นแทร็กเสียงเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="playDefaultAudioTrack.description" xml:space="preserve">
+        <value>เล่นแทร็กที่เซิร์ฟเวอร์กำหนดเป็นค่าเริ่มต้นแทนแทร็กที่เลือกล่าสุด</value>
+        <comment>Application and Targeting tabs, help text under "Play the default audio track".</comment>
+    </data>
+  <data name="audioTranscodeMode.title" xml:space="preserve">
+        <value>โหมดการแปลงรหัสเสียง</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioTranscodeMode.description" xml:space="preserve">
+        <value>วิธีจัดการเสียงเซอร์ราวด์: auto, stereo, 5.1 หรือ passthrough</value>
+        <comment>Application and Targeting tabs, help text under "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.stereo" xml:space="preserve">
+        <value>บังคับสเตอริโอ</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.5.1" xml:space="preserve">
+        <value>อนุญาต 5.1</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.passthrough" xml:space="preserve">
+        <value>ส่งผ่านโดยตรง</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="category.Plugins" xml:space="preserve">
+        <value>ปลั๊กอิน</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.title" xml:space="preserve">
+        <value>URL ของเซิร์ฟเวอร์ Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.description" xml:space="preserve">
+        <value>ใส่ URL ของเซิร์ฟเวอร์ Seerr ซึ่งเดิมชื่อ Jellyseerr **ต้องใช้การยืนยันตัวตนผ่าน Jellyfin**</value>
+        <comment>Application and Targeting tabs, help text under "Seerr server URL". Keep the ** around the words in bold as written.</comment>
+    </data>
+  <data name="jellyseerrApiKey.title" xml:space="preserve">
+        <value>คีย์ API ของ Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrApiKey.description" xml:space="preserve">
+        <value>คีย์ API ผู้ดูแลของ Seerr (ใน Seerr: Settings &gt; General) ช่วยให้ Streamyfin นำผู้ใช้แต่ละคนเข้าสู่ระบบ Seerr ได้โดยไม่ต้องใช้รหัสผ่าน **คำเตือน: ผู้ใช้ Jellyfin ทุกคนที่เข้าสู่ระบบบนเซิร์ฟเวอร์นี้อ่านคีย์นี้ได้ และคีย์นี้ให้สิทธิ์ผู้ดูแลเต็มรูปแบบใน API ของ Seerr ตั้งค่าเฉพาะเมื่อคุณเชื่อใจผู้ใช้ทุกคนเท่านั้น** ต้องใช้ Seerr เวอร์ชันที่มีเส้นทาง /user/jellyfin/{id}</value>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+    </data>
+  <data name="group.Marlin search" xml:space="preserve">
+        <value>การค้นหา Marlin</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="searchEngine.title" xml:space="preserve">
+        <value>เครื่องมือค้นหาเริ่มต้น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="searchEngine.description" xml:space="preserve">
+        <value>ระบบค้นหาที่แอปใช้ Streamystats และ Marlin ต่างต้องมี URL ของเซิร์ฟเวอร์ตัวเองด้านล่าง หากไม่มี แอปจะได้ใช้การค้นหาของ Jellyfin แทนระบบที่ตอบกลับไม่ได้</value>
+        <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
+    </data>
+  <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>URL ของเซิร์ฟเวอร์ Marlin</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>ใส่ URL ของเซิร์ฟเวอร์ Marlin การใส่ URL อย่างเดียวไม่ได้เปลี่ยนเครื่องมือค้นหา การตั้งค่าด้านบนเป็นตัวกำหนด</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
+    </data>
+  <data name="streamyStatsServerUrl.title" xml:space="preserve">
+        <value>URL ของเซิร์ฟเวอร์ Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsServerUrl.description" xml:space="preserve">
+        <value>ใส่ URL ของเซิร์ฟเวอร์ Streamystats การใส่ URL อย่างเดียวไม่ได้เปลี่ยนเครื่องมือค้นหา การตั้งค่าด้านบนเป็นตัวกำหนด</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats server URL".</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.title" xml:space="preserve">
+        <value>แนะนำภาพยนตร์จาก Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.description" xml:space="preserve">
+        <value>อนุญาตให้ Streamystats แนะนำภาพยนตร์จากประวัติการรับชมของคุณ</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats movie recommendations".</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.title" xml:space="preserve">
+        <value>แนะนำซีรีส์จาก Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.description" xml:space="preserve">
+        <value>อนุญาตให้ Streamystats แนะนำซีรีส์จากประวัติการรับชมของคุณ</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats series recommendations".</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.title" xml:space="preserve">
+        <value>รายการที่อยากดูที่โปรโมตจาก Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.description" xml:space="preserve">
+        <value>อนุญาตให้ Streamystats โปรโมตรายการที่อยากดูจากประวัติการรับชมของคุณ</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats promoted watchlists".</comment>
+    </data>
+  <data name="hideWatchlistsTab.title" xml:space="preserve">
+        <value>ซ่อนแท็บรายการที่อยากดู</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideWatchlistsTab.description" xml:space="preserve">
+        <value>ซ่อนแท็บรายการที่อยากดูของ Streamystats ในแอป</value>
+        <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+  <data name="useKefinTweaks.title" xml:space="preserve">
+        <value>การเชื่อมต่อรายการที่อยากดูของ KefinTweaks</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useKefinTweaks.description" xml:space="preserve">
+        <value>เปิดการเชื่อมต่อกับรายการที่อยากดูของ KefinTweaks</value>
+        <comment>Application and Targeting tabs, help text under "KefinTweaks watchlist integration".</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.title" xml:space="preserve">
+        <value>รางวัลจาก Wikidata</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.description" xml:space="preserve">
+        <value>แสดงรางวัลที่ดึงมาจาก Wikidata ในหน้าของเรื่อง</value>
+        <comment>Application and Targeting tabs, help text under "Awards from Wikidata".</comment>
+    </data>
+  <data name="openSubtitlesEnabled.description" xml:space="preserve">
+        <value>อนุญาตให้ค้นหาคำบรรยายจาก OpenSubtitles ระหว่างเล่น</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles".</comment>
+    </data>
+  <data name="autoLoginJellyseerr.title" xml:space="preserve">
+        <value>เข้าสู่ระบบ Seerr โดยอัตโนมัติ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoLoginJellyseerr.description" xml:space="preserve">
+        <value>นำผู้ใช้เข้าสู่ระบบ Seerr โดยไม่ต้องถาม เมื่อเซิร์ฟเวอร์อนุญาต</value>
+        <comment>Application and Targeting tabs, help text under "Sign in to Seerr automatically".</comment>
+    </data>
+  <data name="preferedLanguage.title" xml:space="preserve">
+        <value>ภาษาแอป</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferedLanguage.description" xml:space="preserve">
+        <value>ภาษาที่ใช้แสดงข้อความในแอป ตัวเลือกภาษาของอุปกรณ์จะใช้ภาษาที่ตั้งไว้ในแต่ละอุปกรณ์</value>
+        <comment>Application and Targeting tabs, help text under "App language".</comment>
+    </data>
+  <data name="preferedLanguage.option.none" xml:space="preserve">
+        <value>ภาษาของอุปกรณ์</value>
+        <comment>Application and Targeting tabs, choice of "App language".</comment>
+    </data>
+  <data name="showDownloadLiveActivity.title" xml:space="preserve">
+        <value>กิจกรรมสดของการดาวน์โหลด</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showDownloadLiveActivity.description" xml:space="preserve">
+        <value>แสดงความคืบหน้าการดาวน์โหลดบนหน้าจอล็อก</value>
+        <comment>Application and Targeting tabs, help text under "Download live activity".</comment>
+    </data>
+  <data name="enableH265ForChromecast.title" xml:space="preserve">
+        <value>HEVC สำหรับ Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>สำหรับแอปก่อนเวอร์ชัน 0.56: ส่ง HEVC ให้ Chromecast ซึ่งมีเพียงบางรุ่นที่ถอดรหัสได้ แอปเวอร์ชัน 0.56 แคสต์ผ่านตัวรับสัญญาณของ Jellyfin เอง ซึ่งตรวจสอบได้ว่า Chromecast แต่ละเครื่องเล่นอะไรได้ จึงไม่ใช้ค่านี้อีกต่อไป</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
+  <data name="group.Cast" xml:space="preserve">
+        <value>แคสต์</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="castReceiverChannel.title" xml:space="preserve">
+        <value>ตัวรับสัญญาณแคสต์</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="castReceiverChannel.description" xml:space="preserve">
+        <value>ตัวรับสัญญาณของ Streamyfin ที่เปิดขึ้นเมื่อแคสต์ เบต้าได้รับการเปลี่ยนแปลงทุกอย่างก่อนและอาจมีปัญหาได้ หากเว้นว่างไว้ แต่ละอุปกรณ์จะใช้ตัวรับสัญญาณที่เวอร์ชันแอปของตัวเองกำหนด</value>
+        <comment>Application and Targeting tabs, help text under "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.stable" xml:space="preserve">
+        <value>เสถียร</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.beta" xml:space="preserve">
+        <value>เบต้า</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="mpvCacheEnabled.title" xml:space="preserve">
+        <value>แคชของ mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheEnabled.description" xml:space="preserve">
+        <value>กำหนดว่า mpv จะแคชล่วงหน้าหรือไม่: auto, yes หรือ no</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheEnabled.option.yes" xml:space="preserve">
+        <value>เปิด</value>
+        <comment>Application and Targeting tabs, choice of "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheSeconds.title" xml:space="preserve">
+        <value>จำนวนวินาทีที่ mpv แคช</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheSeconds.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ mpv แคชไว้ล่วงหน้า</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache seconds".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.title" xml:space="preserve">
+        <value>บัฟเฟอร์ demuxer ของ mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.description" xml:space="preserve">
+        <value>ขนาดบัฟเฟอร์สำหรับอ่านล่วงหน้า ค่าเริ่มต้นของแอปคือ 150 MB บนโทรศัพท์ และ 75 MB บน Android TV ตัวเลขที่ใส่ที่นี่จึงใช้กับทั้งสองแบบ</value>
+        <comment>Application and Targeting tabs, help text under "mpv demuxer buffer (MB)".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.title" xml:space="preserve">
+        <value>บัฟเฟอร์ย้อนหลังของ mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.description" xml:space="preserve">
+        <value>ปริมาณข้อมูลที่เล่นไปแล้วซึ่ง mpv เก็บไว้ ค่าเริ่มต้นของแอปคือ 50 MB บนโทรศัพท์ และ 30 MB บน Android TV</value>
+        <comment>Application and Targeting tabs, help text under "mpv back buffer (MB)".</comment>
+    </data>
+  <data name="mpvVoDriver.title" xml:space="preserve">
+        <value>ไดรเวอร์เอาต์พุตวิดีโอของ mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvVoDriver.description" xml:space="preserve">
+        <value>gpu-next หรือ gpu โดย gpu เป็นตัวเลือกสำรองสำหรับอุปกรณ์ที่ gpu-next ทำงานผิดปกติ</value>
+        <comment>Application and Targeting tabs, help text under "mpv video output driver".</comment>
+    </data>
+  <data name="mpvVoDriver.option.gpu-next" xml:space="preserve">
+        <value>gpu-next (แนะนำ)</value>
+        <comment>Application and Targeting tabs, choice of "mpv video output driver".</comment>
+    </data>
+  <data name="group.Diagnostics" xml:space="preserve">
+        <value>การวินิจฉัย</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="sentryEnabled.title" xml:space="preserve">
+        <value>รายงานการแครช</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="sentryEnabled.description" xml:space="preserve">
+        <value>กำหนดว่าแอปจะส่งรายงานการแครชหรือไม่ การปิดสำหรับทุกคนเป็นนโยบายที่สมเหตุสมผล แต่การเปิดเป็นการตัดสินใจเรื่องความยินยอมแทนผู้ใช้</value>
+        <comment>Application and Targeting tabs, help text under "Crash reporting".</comment>
+    </data>
+  <data name="openSubtitlesApiKey.title" xml:space="preserve">
+        <value>คีย์ API ของ OpenSubtitles</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="openSubtitlesApiKey.description" xml:space="preserve">
+        <value>คีย์ OpenSubtitles สำหรับผู้ใช้ทุกคนบนเซิร์ฟเวอร์นี้ เมื่อตั้งค่าแล้วจะเขียนทับคีย์ที่ผู้ใช้ใส่ไว้เอง ซึ่งอาจเป็นคีย์ที่ผู้ใช้จ่ายเงินซื้อ</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
+    </data>
+  <data name="category.Advanced" xml:space="preserve">
+        <value>ขั้นสูง</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="libraryOptions.title" xml:space="preserve">
+        <value>ตัวเลือกไลบรารี</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="libraryOptions.description" xml:space="preserve">
+        <value>วิธีที่แท็บไลบรารีของแอปแสดงรายการ</value>
+        <comment>Application and Targeting tabs, help text under "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.title" xml:space="preserve">
+        <value>การแสดงผล</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.row" xml:space="preserve">
+        <value>แถว</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.list" xml:space="preserve">
+        <value>รายการ</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.title" xml:space="preserve">
+        <value>รูปแบบภาพ</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.poster" xml:space="preserve">
+        <value>โปสเตอร์</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.cover" xml:space="preserve">
+        <value>ปก</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showTitles.title" xml:space="preserve">
+        <value>แสดงชื่อเรื่อง</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showStats.title" xml:space="preserve">
+        <value>แสดงสถิติ</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="tvTypographyScale.title" xml:space="preserve">
+        <value>ขนาดตัวอักษรบนทีวี</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvTypographyScale.description" xml:space="preserve">
+        <value>ขนาดข้อความในแอปบนทีวี: small, default, large หรือ extraLarge</value>
+        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.small" xml:space="preserve">
+        <value>เล็ก</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.large" xml:space="preserve">
+        <value>ใหญ่</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.extraLarge" xml:space="preserve">
+        <value>ใหญ่พิเศษ</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.title" xml:space="preserve">
+        <value>เพลงประกอบบนทีวี</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.description" xml:space="preserve">
+        <value>เฉพาะ Apple TV และ Android TV เล่นเพลงประกอบของซีรีส์ขณะเปิดดูหน้าซีรีส์นั้น</value>
+        <comment>Application and Targeting tabs, help text under "TV theme music".</comment>
+    </data>
+  <data name="hideRemoteSessionButton.title" xml:space="preserve">
+        <value>ซ่อนปุ่มเซสชันระยะไกล</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="category.Security" xml:space="preserve">
+        <value>ความปลอดภัย</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="inactivityTimeout.title" xml:space="preserve">
+        <value>หมดเวลาเมื่อไม่ใช้งาน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="inactivityTimeout.description" xml:space="preserve">
+        <value>ออกจากระบบแอปบนทีวีเมื่อไม่มีการใช้งานนานเท่านี้</value>
+        <comment>Application and Targeting tabs, help text under "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneMinute" xml:space="preserve">
+        <value>1 นาที</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FiveMinutes" xml:space="preserve">
+        <value>5 นาที</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FifteenMinutes" xml:space="preserve">
+        <value>15 นาที</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.ThirtyMinutes" xml:space="preserve">
+        <value>30 นาที</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneHour" xml:space="preserve">
+        <value>1 ชั่วโมง</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FourHours" xml:space="preserve">
+        <value>4 ชั่วโมง</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.TwentyFourHours" xml:space="preserve">
+        <value>24 ชั่วโมง</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="group.Video player" xml:space="preserve">
+        <value>เครื่องเล่นวิดีโอ</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.title" xml:space="preserve">
+        <value>เครื่องเล่นเนทีฟบน Apple TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.description" xml:space="preserve">
+        <value>Apple TV ที่ใช้ tvOS 26 ขึ้นไป เปิดเป็นค่าเริ่มต้น: Apple TV เล่นด้วยปุ่มควบคุมเนทีฟ ปิดเพื่อใช้เครื่องเล่นแบบเดิม</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Apple TV".</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.title" xml:space="preserve">
+        <value>เครื่องเล่นเนทีฟบน Android TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.description" xml:space="preserve">
+        <value>เฉพาะ Android TV ปิดเป็นค่าเริ่มต้น: เปิดเพื่อใช้ปุ่มควบคุมเนทีฟ การเล่นยังใช้เอนจินที่ตั้งไว้ในแต่ละอุปกรณ์ คือ MPV หรือ ExoPlayer</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Android TV".</comment>
+    </data>
+  <data name="matchRefreshRate.title" xml:space="preserve">
+        <value>ปรับอัตรารีเฟรชหน้าจอให้ตรงกัน</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>เฉพาะ Android TV ที่ใช้เครื่องเล่นเนทีฟ เปลี่ยนหน้าจอให้ตรงกับอัตราเฟรมของวิดีโอ ปิดเป็นค่าเริ่มต้น: หน้าจอส่วนใหญ่จะดับไปชั่วครู่เมื่ออัตราเปลี่ยน ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
+        <value>ยืนยันก่อนหยุดการเล่น</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>เฉพาะ Apple TV และ Android TV ถาม "หยุดเล่นหรือไม่?" ก่อนที่ปุ่มย้อนกลับจะออกจากเครื่องเล่น แทนที่จะหยุดทันที ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป ส่วนแอปเวอร์ชันก่อนหน้าจะถามเสมอ</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
+    </data>
+  <data name="category.Session started" xml:space="preserve">
+        <value>เริ่มเซสชันแล้ว</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="sessionStarted.enabled.description" xml:space="preserve">
+        <value>ผู้ดูแลจะได้รับแจ้งเมื่อผู้ใช้ Jellyfin ออนไลน์</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.title" xml:space="preserve">
+        <value>ระยะเว้นของเหตุการณ์ซ้ำ</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ต้องรอก่อนที่เหตุการณ์เดียวกันจะแจ้งเตือนได้อีกครั้ง</value>
+        <comment>Notifications tab, help text under "Recent event threshold".</comment>
+    </data>
+  <data name="category.Playback started" xml:space="preserve">
+        <value>เริ่มเล่นแล้ว</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="playbackStarted.enabled.description" xml:space="preserve">
+        <value>ผู้ดูแลจะได้รับแจ้งเมื่อผู้ใช้ Jellyfin เริ่มเล่นสื่อ</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.User locked out" xml:space="preserve">
+        <value>ผู้ใช้ถูกล็อก</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="userLockedOut.enabled.description" xml:space="preserve">
+        <value>ผู้ดูแลและตัวผู้ใช้เองจะได้รับแจ้งเมื่อ Jellyfin ล็อกบัญชี</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Item added" xml:space="preserve">
+        <value>เพิ่มรายการแล้ว</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="itemAdded.enabled.description" xml:space="preserve">
+        <value>รับการแจ้งเตือนเมื่อ Jellyfin เพิ่มภาพยนตร์หรือตอนใหม่</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.title" xml:space="preserve">
+        <value>ไลบรารีที่เปิดใช้</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.description" xml:space="preserve">
+        <value>ไลบรารีที่จะแจ้งเมื่อมีรายการใหม่ หากไม่เลือกเลย จะแจ้งสำหรับทุกไลบรารี</value>
+        <comment>Notifications tab, help text under "Enabled libraries".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.title" xml:space="preserve">
+        <value>รอข้อมูลเมตาของเรื่อง</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ข้อความของภาพยนตร์ใหม่ หรือของชุดตอนจากซีรีส์ใหม่ จะรอต่อหลังครบนาทีแรก เพื่อให้ข้อมูลเมตาของ Jellyfin นำชื่อ โปสเตอร์ และเรตอายุของเรื่องมา ข้อความจะส่งทันทีที่ข้อมูลครบ 0 คือไม่รอ หากเว้นว่างไว้จะรอหนึ่งนาที สูงสุดสิบนาที</value>
+        <comment>Notifications tab, help text under "Wait for the title's metadata".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.title" xml:space="preserve">
+        <value>รอรหัสหรือเรตอายุของเรื่อง</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.description" xml:space="preserve">
+        <value>จำนวนวินาทีที่ข้อความของเรื่องใหม่จะรอสองสิ่ง เมื่อมีผู้ใช้รอเรื่องใดอยู่ ข้อความจะรอให้ข้อมูลเมตาของ Jellyfin หารหัส TMDB หรือ TVDB ของเรื่องนั้นพบ เพื่อให้ผู้ที่รอเรื่องนั้นได้รับเฉพาะข้อความเรื่องที่รอ และบัญชีที่มีการควบคุมโดยผู้ปกครองจะได้รับแจ้งเรื่องใหม่หรือตอนใหม่ต่อเมื่อข้อมูลเมตามาถึงแล้วเท่านั้น เพราะข้อมูลนี้บอกว่าบัญชีเปิดดูได้หรือไม่ หากข้อมูลมาไม่ทัน บัญชีนั้นจะไม่ได้รับแจ้ง 0 คือไม่รอทั้งสองสิ่ง หากเว้นว่างไว้จะรอสิบนาที สูงสุดหนึ่งชั่วโมง</value>
+        <comment>Notifications tab, help text under "Wait for the title's id or rating".</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.title" xml:space="preserve">
+        <value>สำเนาของเรื่องภายใน</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.description" xml:space="preserve">
+        <value>จำนวนวินาทีหลังจากผู้ใช้ได้รับแจ้งว่าภาพยนตร์หรือเรื่องที่รอมาถึงแล้ว ซึ่งสำเนาของเรื่องนั้นจะไม่ส่งข้อความรายการใหม่ให้ผู้ใช้เหล่านั้นอีก ไม่ว่าจะเป็นสำเนาในไลบรารีอื่น สำเนา 4K ข้างไฟล์หลัก หรือไฟล์เดียวกันที่ Jellyfin เพิ่มสองครั้ง 0 คือส่งทุกครั้ง หากเว้นว่างไว้จะเป็นหนึ่งชั่วโมง สูงสุดหนึ่งวัน</value>
+        <comment>Notifications tab, help text under "Copies of a title within".</comment>
+    </data>
+  <data name="category.Awaited title" xml:space="preserve">
+        <value>เรื่องที่รอ</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="awaitedTitle.enabled.description" xml:space="preserve">
+        <value>ผู้ใช้จะได้รับแจ้งเมื่อเรื่องที่ขอให้แจ้งมาถึง แม้จะปิดการแจ้งรายการใหม่หรือปิดไลบรารีของเรื่องนั้นไว้ เว้นแต่จะหยุดการแจ้งเตือนของตัวเองชั่วคราว</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Scheduled task failed" xml:space="preserve">
+        <value>งานตามกำหนดการล้มเหลว</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="taskFailed.enabled.description" xml:space="preserve">
+        <value>ผู้ดูแลจะได้รับแจ้งเมื่องานตามกำหนดการของเซิร์ฟเวอร์ล้มเหลว พร้อมสาเหตุที่งานระบุ</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Plugin changed" xml:space="preserve">
+        <value>ปลั๊กอินมีการเปลี่ยนแปลง</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="pluginChanged.enabled.description" xml:space="preserve">
+        <value>ผู้ดูแลจะได้รับแจ้งเมื่อมีการติดตั้ง อัปเดต หรือถอนการติดตั้งปลั๊กอิน</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Failed sign in" xml:space="preserve">
+        <value>เข้าสู่ระบบไม่สำเร็จ</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="signInFailed.enabled.description" xml:space="preserve">
+        <value>ผู้ดูแลจะได้รับแจ้งเมื่อการเข้าสู่ระบบถูกปฏิเสธ พร้อมชื่อที่ใช้และที่มาของการเข้าสู่ระบบ การแจ้งเตือนเกี่ยวกับที่อยู่เดียวกันจะเว้นห้านาทีเป็นค่าเริ่มต้น</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sentence.UserWatching" xml:space="preserve">
+        <value>0 = ชื่อผู้ใช้</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} watching".</comment>
+    </data>
+  <data name="sentence.SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>0 = ชื่อ, 1 = หมายเลขซีซัน, 2 = หมายเลขตอน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, S{1}E{2}".</comment>
+    </data>
+  <data name="sentence.SeriesSeason" xml:space="preserve">
+        <value>0 = ชื่อ, 1 = หมายเลขซีซัน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Season {1}".</comment>
+    </data>
+  <data name="sentence.Series Episode" xml:space="preserve">
+        <value>0 = ชื่อ, 1 = หมายเลขตอน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Episode {1}".</comment>
+    </data>
+  <data name="sentence.ItemAddedTitle" xml:space="preserve">
+        <value>0 = ประเภทสื่อ</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} added".</comment>
+    </data>
+  <data name="sentence.ItemUpdatedTitle" xml:space="preserve">
+        <value>0 = ประเภทสื่อ เมื่อมีไฟล์ใหม่มาแทนไฟล์เดิม</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} updated".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>หัวข้อของการแจ้งเตือนเกี่ยวกับภาพยนตร์หรือซีรีส์ที่ผู้ใช้ขอให้แจ้ง</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "Now on the server".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>0 = ชื่อภาพยนตร์หรือซีรีส์ พร้อมปี</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, which you were waiting for, is here.".</comment>
+    </data>
+  <data name="sentence.EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>0 = ชื่อซีรีส์, 1 = หมายเลขตอน, 2 = หมายเลขซีซัน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodeAdded" xml:space="preserve">
+        <value>0 = ชื่อซีรีส์, 1 = หมายเลขตอน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added".</comment>
+    </data>
+  <data name="sentence.EpisodeAddedForSeason" xml:space="preserve">
+        <value>0 = ชื่อซีรีส์, 1 = หมายเลขซีซัน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode added for Season {1}".</comment>
+    </data>
+  <data name="sentence.TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>0 = ชื่อซีรีส์, 1 = จำนวนตอน, 2 = หมายเลขซีซัน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodesAddedToSeries" xml:space="preserve">
+        <value>0 = ชื่อซีรีส์, 1 = จำนวนตอน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added".</comment>
+    </data>
+  <data name="sentence.NameAndYear" xml:space="preserve">
+        <value>0 = ชื่อ, 1 = ปี</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} ({1})".</comment>
+    </data>
+  <data name="sentence.SeerrRequestPendingBody" xml:space="preserve">
+        <value>0 = ผู้ขอ, 1 = ชื่อสื่อ</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} requested {1}".</comment>
+    </data>
+  <data name="sentence.TaskFailed" xml:space="preserve">
+        <value>0 = ชื่องาน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed".</comment>
+    </data>
+  <data name="sentence.TaskFailedWithReason" xml:space="preserve">
+        <value>0 = ชื่องาน, 1 = ข้อผิดพลาดที่งานแจ้ง</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed: {1}".</comment>
+    </data>
+  <data name="sentence.PluginInstalled" xml:space="preserve">
+        <value>0 = ชื่อปลั๊กอิน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} was installed".</comment>
+    </data>
+  <data name="sentence.PluginInstalledVersion" xml:space="preserve">
+        <value>0 = ชื่อปลั๊กอิน, 1 = เวอร์ชัน</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} {1} was installed".</comment>
+    </data>
+  <data name="sentence.SignInFailed" xml:space="preserve">
+        <value>0 = ชื่อผู้ใช้ที่ลองเข้าสู่ระบบ</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in".</comment>
+    </data>
+  <data name="sentence.SignInFailedFrom" xml:space="preserve">
+        <value>0 = ชื่อผู้ใช้ที่ลองเข้าสู่ระบบ, 1 = ที่อยู่ต้นทาง</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in from {1}".</comment>
+    </data>
+  <data name="sentence.SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>0 = ที่อยู่ต้นทาง</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "A sign in from {0} was refused".</comment>
+    </data>
+  <data name="home.Items.sortBy.title" xml:space="preserve">
+        <value>เรียงตาม</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.sortOrder.title" xml:space="preserve">
+        <value>ลำดับการเรียง</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.genres.title" xml:space="preserve">
+        <value>ประเภท</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.parentId.title" xml:space="preserve">
+        <value>รหัสรายการหลัก</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.filters.title" xml:space="preserve">
+        <value>ตัวกรอง</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.includeItemTypes.title" xml:space="preserve">
+        <value>ชนิดรายการที่รวมไว้</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.limit.title" xml:space="preserve">
+        <value>จำนวนสูงสุดต่อหน้า</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableResumable.title" xml:space="preserve">
+        <value>รวมรายการที่ดูค้างไว้</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableRewatching.title" xml:space="preserve">
+        <value>รวมรายการที่ดูซ้ำ</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.groupItems.title" xml:space="preserve">
+        <value>จัดกลุ่มรายการ</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.isPlayed.title" xml:space="preserve">
+        <value>ดูแล้ว</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.headers.title" xml:space="preserve">
+        <value>เฮดเดอร์ของคำขอ</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.query.title" xml:space="preserve">
+        <value>พารามิเตอร์คิวรี</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+</root>

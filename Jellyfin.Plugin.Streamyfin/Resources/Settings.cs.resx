@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by PageTextsTests from what the server describes to the admin pages. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="category.Home and appearance" xml:space="preserve">
+        <value>Domovská obrazovka a vzhled</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Home screen" xml:space="preserve">
+        <value>Domovská obrazovka</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="home.title" xml:space="preserve">
+        <value>Zobrazení domovské obrazovky</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="home.description" xml:space="preserve">
+        <value>Přizpůsobte vzhled domovské obrazovky aplikace</value>
+        <comment>Application and Targeting tabs, help text under "Home view".</comment>
+    </data>
+  <data name="showHomeBackdrop.title" xml:space="preserve">
+        <value>Dynamické pozadí domovské obrazovky</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHomeBackdrop.description" xml:space="preserve">
+        <value>Pouze Apple TV a Android TV. Zobrazí za domovskou obrazovkou obrázek na pozadí</value>
+        <comment>Application and Targeting tabs, help text under "Show the home backdrop".</comment>
+    </data>
+  <data name="showUpcomingOnHome.title" xml:space="preserve">
+        <value>Nadcházející epizody na úvodní stránce</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showUpcomingOnHome.description" xml:space="preserve">
+        <value>Přidá na domovskou obrazovku řádek s epizodami z knihoven seriálů, které se budou brzy vysílat</value>
+        <comment>Application and Targeting tabs, help text under "Upcoming episodes on home".</comment>
+    </data>
+  <data name="group.Hero carousel" xml:space="preserve">
+        <value>Hlavní karusel</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showHeroCarousel.title" xml:space="preserve">
+        <value>Zobrazit hlavní karusel</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHeroCarousel.description" xml:space="preserve">
+        <value>Zobrazí velký otáčivý karusel v horní části domovské obrazovky</value>
+        <comment>Application and Targeting tabs, help text under "Show the hero carousel".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.title" xml:space="preserve">
+        <value>Skryté sekce hlavního karuselu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.description" xml:space="preserve">
+        <value>Skupiny, které se v hlavním karuselu nemají zobrazovat</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.option.continueWatching" xml:space="preserve">
+        <value>Pokračovat ve sledování</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.title" xml:space="preserve">
+        <value>Skryté typy médií hlavního karuselu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.description" xml:space="preserve">
+        <value>Druhy médií, které se v hlavním karuselu nemají zobrazovat</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.movie" xml:space="preserve">
+        <value>Filmy</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.tv" xml:space="preserve">
+        <value>Seriály</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.title" xml:space="preserve">
+        <value>Sloučit Pokračovat ve sledování a Další v pořadí</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.description" xml:space="preserve">
+        <value>Zobrazí obojí v jednom řádku místo dvou</value>
+        <comment>Application and Targeting tabs, help text under "Merge Next Up and Continue Watching".</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.title" xml:space="preserve">
+        <value>Používat obrázky epizod v Další v pořadí</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.description" xml:space="preserve">
+        <value>Zobrazí obrázek samotné epizody místo plakátu seriálu</value>
+        <comment>Application and Targeting tabs, help text under "Use episode images in Next Up".</comment>
+    </data>
+  <data name="group.TV" xml:space="preserve">
+        <value>Televize</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.title" xml:space="preserve">
+        <value>Zobrazovat plakát seriálu u epizod</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.description" xml:space="preserve">
+        <value>Pouze Apple TV a Android TV. Na stránce epizody použije plakát seriálu místo obrázku epizody</value>
+        <comment>Application and Targeting tabs, help text under "Show the series poster on an episode".</comment>
+    </data>
+  <data name="category.Playback controls" xml:space="preserve">
+        <value>Přehrávání a ovládání</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Skip and seek" xml:space="preserve">
+        <value>Přeskakování a posun</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="forwardSkipTime.title" xml:space="preserve">
+        <value>Délka přeskočení vpřed</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="forwardSkipTime.description" xml:space="preserve">
+        <value>O kolik sekund se má při přehrávání přeskočit vpřed</value>
+        <comment>Application and Targeting tabs, help text under "Forward skip time".</comment>
+    </data>
+  <data name="rewindSkipTime.title" xml:space="preserve">
+        <value>Délka přetočení zpět</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rewindSkipTime.description" xml:space="preserve">
+        <value>O kolik sekund se má při přehrávání přetočit zpět</value>
+        <comment>Application and Targeting tabs, help text under "Rewind skip time".</comment>
+    </data>
+  <data name="category.Media segment skip" xml:space="preserve">
+        <value>Přeskakování částí médií</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="skipIntro.title" xml:space="preserve">
+        <value>Přeskočit úvod</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipIntro.description" xml:space="preserve">
+        <value>Automaticky přeskočí úvody při přehrávání: none, ask nebo auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.auto" xml:space="preserve">
+        <value>Přeskočit</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.ask" xml:space="preserve">
+        <value>Zeptat se na přeskočení</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.none" xml:space="preserve">
+        <value>Nic</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipOutro.title" xml:space="preserve">
+        <value>Přeskočit závěrečné titulky</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipOutro.description" xml:space="preserve">
+        <value>Automaticky přeskočí závěrečné titulky při přehrávání: none, ask nebo auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip outro".</comment>
+    </data>
+  <data name="skipRecap.title" xml:space="preserve">
+        <value>Přeskočit rekapitulaci</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipRecap.description" xml:space="preserve">
+        <value>Automaticky přeskočí rekapitulace při přehrávání: none, ask nebo auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip recap".</comment>
+    </data>
+  <data name="skipCommercial.title" xml:space="preserve">
+        <value>Přeskočit reklamu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipCommercial.description" xml:space="preserve">
+        <value>Automaticky přeskočí reklamy při přehrávání: none, ask nebo auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip commercial".</comment>
+    </data>
+  <data name="skipPreview.title" xml:space="preserve">
+        <value>Přeskočit upoutávku</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipPreview.description" xml:space="preserve">
+        <value>Automaticky přeskočí upoutávky při přehrávání: none, ask nebo auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip preview".</comment>
+    </data>
+  <data name="category.Audio and subtitles" xml:space="preserve">
+        <value>Zvuk a titulky</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Audio" xml:space="preserve">
+        <value>Zvuk</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="rememberAudioSelections.title" xml:space="preserve">
+        <value>Nastavit zvukovou stopu z předchozí položky</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberAudioSelections.description" xml:space="preserve">
+        <value>Použije znovu jazyk zvuku naposledy přehrané položky</value>
+        <comment>Application and Targeting tabs, help text under "Remember audio selection".</comment>
+    </data>
+  <data name="category.Music" xml:space="preserve">
+        <value>Hudba</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="preferLocalAudio.title" xml:space="preserve">
+        <value>Upřednostňovat stažené skladby</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferLocalAudio.description" xml:space="preserve">
+        <value>Upřednostní stažený zvuk před streamováním, pokud je k dispozici</value>
+        <comment>Application and Targeting tabs, help text under "Prefer local audio".</comment>
+    </data>
+  <data name="musicNormalizationMode.title" xml:space="preserve">
+        <value>Normalizace hlasitosti</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="musicNormalizationMode.description" xml:space="preserve">
+        <value>Přehrává skladby se sjednocenou hlasitostí: off, track nebo album</value>
+        <comment>Application and Targeting tabs, help text under "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.track" xml:space="preserve">
+        <value>Stopa</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.album" xml:space="preserve">
+        <value>Album</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="audioLookaheadEnabled.title" xml:space="preserve">
+        <value>Zapnout přednačítání</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadEnabled.description" xml:space="preserve">
+        <value>Přednačte následující skladby, aby hudba hrála bez mezer</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead caching".</comment>
+    </data>
+  <data name="audioLookaheadCount.title" xml:space="preserve">
+        <value>Počet skladeb k přednačtení</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadCount.description" xml:space="preserve">
+        <value>Kolik následujících skladeb se má přednačíst</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead count".</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.title" xml:space="preserve">
+        <value>Maximální velikost mezipaměti zvuku (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.description" xml:space="preserve">
+        <value>Maximální místo na disku pro přednačítání zvuku</value>
+        <comment>Application and Targeting tabs, help text under "Audio max cache size (MB)".</comment>
+    </data>
+  <data name="category.Audiobooks" xml:space="preserve">
+        <value>Audioknihy</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Playback" xml:space="preserve">
+        <value>Přehrávání</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.title" xml:space="preserve">
+        <value>Přeskočit zpět</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.description" xml:space="preserve">
+        <value>O kolik sekund se tlačítko pro přeskočení zpět v knize vrátí, i ze zamykací obrazovky a ze sluchátek. Aplikace nabízí 5, 10, 15, 30, 45 a 60 a přijme jakoukoli jinou hodnotu</value>
+        <comment>Application and Targeting tabs, help text under "Skip back".</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.title" xml:space="preserve">
+        <value>Přeskočit vpřed</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.description" xml:space="preserve">
+        <value>O kolik sekund se tlačítko pro přeskočení vpřed v knize posune, i ze zamykací obrazovky a ze sluchátek. Aplikace nabízí 5, 10, 15, 30, 45 a 60 a přijme jakoukoli jinou hodnotu</value>
+        <comment>Application and Targeting tabs, help text under "Skip forward".</comment>
+    </data>
+  <data name="audiobookPlaybackRate.title" xml:space="preserve">
+        <value>Rychlost přehrávání</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookPlaybackRate.description" xml:space="preserve">
+        <value>Rychlost, kterou se knihy přehrávají. Aplikace nabízí 14 rychlostí od 0.5 do 3 a přijme jakoukoli jinou. Je-li nastavení zamčené, lze rychlost v nabídce přehrávače dál měnit, ale do nastavení se neuloží</value>
+        <comment>Application and Targeting tabs, help text under "Playback speed".</comment>
+    </data>
+  <data name="audiobookAutoRewind.title" xml:space="preserve">
+        <value>Při pokračování vrátit zpět</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookAutoRewind.description" xml:space="preserve">
+        <value>Při pokračování v knize se vrátí o několik sekund, tím víc, čím delší byla pauza</value>
+        <comment>Application and Targeting tabs, help text under "Rewind on resume".</comment>
+    </data>
+  <data name="group.Downloads and cache" xml:space="preserve">
+        <value>Stažené soubory a mezipaměť</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.title" xml:space="preserve">
+        <value>Přednačíst další část</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.description" xml:space="preserve">
+        <value>Předem načte další část knihy rozdělené do více souborů do mezipaměti zvuku společné s hudbou. Jen část o velikosti nejvýše 200 MB a poloviny mezipaměti zvuku, a jen online</value>
+        <comment>Application and Targeting tabs, help text under "Cache the next part".</comment>
+    </data>
+  <data name="category.Downloads" xml:space="preserve">
+        <value>Stahování</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Next episodes" xml:space="preserve">
+        <value>Další epizody</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.title" xml:space="preserve">
+        <value>Počet uchovávaných epizod</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>S kolika dalšími nezhlédnutými epizodami začne seriál, u kterého se to od teď zapne. Seriál, u kterého už je to zapnuté, si ponechá vlastní počet a každý si může pro seriál zvolit jiný v jeho nabídce stahování, ať je nastavení zamčené, nebo ne. Žádná vydaná verze aplikace to zatím nepoužívá</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.title" xml:space="preserve">
+        <value>Stahovat přes</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Přes jaké připojení se smějí další epizody stahovat. Pouze domácí síť používá jen místní adresu serveru nastavenou v aplikaci v části Síť, nikdy vzdálenou, a zařízení, které ji tam nastavenou nemá, žádnou další epizodu nestáhne. Žádná vydaná verze aplikace to zatím nepoužívá</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
+        <value>Jakákoli síť</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.wifi" xml:space="preserve">
+        <value>Pouze Wi-Fi</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.home" xml:space="preserve">
+        <value>Pouze domácí síť</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
+        <value>Mazat všechny zhlédnuté stažené epizody</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Když seriál maže své zhlédnuté epizody, smaže i ty stažené ručně, nejen ty, které stáhl sám. Žádná vydaná verze aplikace to zatím nepoužívá</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
+    </data>
+  <data name="defaultAudioLanguage.title" xml:space="preserve">
+        <value>Výchozí jazyk zvuku</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultAudioLanguage.description" xml:space="preserve">
+        <value>Jazyk, který se automaticky vybere, pokud ho titul nabízí</value>
+        <comment>Application and Targeting tabs, help text under "Default audio language".</comment>
+    </data>
+  <data name="group.Subtitles" xml:space="preserve">
+        <value>Titulky</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.title" xml:space="preserve">
+        <value>Výchozí jazyk titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.description" xml:space="preserve">
+        <value>Jazyk titulků, který se automaticky vybere, pokud ho titul nabízí</value>
+        <comment>Application and Targeting tabs, help text under "Default subtitle language".</comment>
+    </data>
+  <data name="subtitleMode.title" xml:space="preserve">
+        <value>Režim titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMode.description" xml:space="preserve">
+        <value>Kdy se titulky při přehrávání videa samy zapnou</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Default" xml:space="preserve">
+        <value>Výchozí</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Smart" xml:space="preserve">
+        <value>Chytré</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.OnlyForced" xml:space="preserve">
+        <value>Pouze vynucené</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Always" xml:space="preserve">
+        <value>Vždy</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="rememberSubtitleSelections.title" xml:space="preserve">
+        <value>Nastavit stopu titulků z předchozí položky</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberSubtitleSelections.description" xml:space="preserve">
+        <value>Použije znovu jazyk titulků naposledy přehrané položky</value>
+        <comment>Application and Targeting tabs, help text under "Remember subtitle selection".</comment>
+    </data>
+  <data name="subtitlesOnMute.title" xml:space="preserve">
+        <value>Zapnout titulky při ztlumení</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMute.description" xml:space="preserve">
+        <value>Automaticky zapne titulky, když je zvuk ztlumený, a jakmile se zvuk vrátí, opět je vypne.</value>
+        <comment>Application and Targeting tabs, help text under "Subtitles when muted".</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.title" xml:space="preserve">
+        <value>Povolit restart přehrávání kvůli titulkům při ztlumení</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.description" xml:space="preserve">
+        <value>Některé formáty titulků nelze zapnout, aniž by server stream znovu zpracoval, což přehrávání krátce přeruší</value>
+        <comment>Application and Targeting tabs, help text under "Allow restarting playback for subtitles when muted".</comment>
+    </data>
+  <data name="group.Subtitle appearance" xml:space="preserve">
+        <value>Vzhled titulků</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="subtitleSize.title" xml:space="preserve">
+        <value>Velikost titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleSize.description" xml:space="preserve">
+        <value>Velikost titulků při přehrávání videa v procentech: 100 je vlastní velikost aplikace</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle scale size".</comment>
+    </data>
+  <data name="subtitleFont.title" xml:space="preserve">
+        <value>Písmo titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleFont.description" xml:space="preserve">
+        <value>Rodina písma použitá k vykreslení titulků</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle font".</comment>
+    </data>
+  <data name="subtitleColor.title" xml:space="preserve">
+        <value>Barva titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleColor.description" xml:space="preserve">
+        <value>Barva textu titulků jako hexadecimální hodnota, například #FFFFFF</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle colour".</comment>
+    </data>
+  <data name="subtitleBackground.title" xml:space="preserve">
+        <value>Pozadí titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackground.description" xml:space="preserve">
+        <value>Vykreslí za titulky rámeček</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background".</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.title" xml:space="preserve">
+        <value>Neprůhlednost pozadí titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.description" xml:space="preserve">
+        <value>Jak neprůhledné je pozadí titulků, od 0 do 100</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background opacity".</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.title" xml:space="preserve">
+        <value>Vnitřní okraj pozadí titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.description" xml:space="preserve">
+        <value>Mezera mezi textem titulků a okrajem jejich pozadí</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background padding".</comment>
+    </data>
+  <data name="subtitleMarginY.title" xml:space="preserve">
+        <value>Svislý okraj titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMarginY.description" xml:space="preserve">
+        <value>Vzdálenost mezi titulky a okrajem videa</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical margin".</comment>
+    </data>
+  <data name="subtitleAlignX.title" xml:space="preserve">
+        <value>Vodorovné zarovnání titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignX.description" xml:space="preserve">
+        <value>left, center nebo right</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.left" xml:space="preserve">
+        <value>Vlevo</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.center" xml:space="preserve">
+        <value>Na střed</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.right" xml:space="preserve">
+        <value>Vpravo</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.title" xml:space="preserve">
+        <value>Svislé zarovnání titulků</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignY.description" xml:space="preserve">
+        <value>top, center nebo bottom</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.top" xml:space="preserve">
+        <value>Nahoru</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.bottom" xml:space="preserve">
+        <value>Dolů</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="group.Quality" xml:space="preserve">
+        <value>Kvalita</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultVideoOrientation.title" xml:space="preserve">
+        <value>Výchozí orientace videa</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultVideoOrientation.description" xml:space="preserve">
+        <value>Uzamkne orientaci při přehrávání videa</value>
+        <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
+        <value>Výchozí</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
+        <value>Na výšku nahoru</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Landscape" xml:space="preserve">
+        <value>Na šířku</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeLeft" xml:space="preserve">
+        <value>Na šířku vlevo</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeRight" xml:space="preserve">
+        <value>Na šířku vpravo</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="group.Gestures" xml:space="preserve">
+        <value>Gesta</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="enablePlayerGestures.title" xml:space="preserve">
+        <value>Ovládání přehrávače gesty</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Vypnutím zrušíte v přehrávači všechna přejetí, podržení, sevření prstů i dvojitá klepnutí. Klepnutí dál zobrazí ovládání. Žádná vydaná verze aplikace to zatím nepoužívá</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
+        <value>Bezpečná oblast v ovládání videa</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.description" xml:space="preserve">
+        <value>Zapne nebo vypne bezpečnou oblast pro ovládání videa</value>
+        <comment>Application and Targeting tabs, help text under "Safe area in video controls".</comment>
+    </data>
+  <data name="group.App" xml:space="preserve">
+        <value>Aplikace</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showCustomMenuLinks.title" xml:space="preserve">
+        <value>Zobrazit vlastní odkazy v nabídce</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showCustomMenuLinks.description" xml:space="preserve">
+        <value>Zobrazí vlastní odkazy v nabídce definované ve webové konfiguraci Jellyfinu</value>
+        <comment>Application and Targeting tabs, help text under "Show custom menu links".</comment>
+    </data>
+  <data name="hiddenLibraries.title" xml:space="preserve">
+        <value>Skryté knihovny</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenLibraries.description" xml:space="preserve">
+        <value>Knihovny, které se mají uživatelům skrýt</value>
+        <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
+    </data>
+  <data name="disableHapticFeedback.title" xml:space="preserve">
+        <value>Zakázat haptickou zpětnou vazbu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.title" xml:space="preserve">
+        <value>Výchozí kvalita přehrávání</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.option.none" xml:space="preserve">
+        <value>Automaticky</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="defaultBitrate.option.Max" xml:space="preserve">
+        <value>Max</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="neverTranscodeAtMax.title" xml:space="preserve">
+        <value>V kvalitě Max nikdy netranskódovat</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Pouze Max. Přehraje původní soubor bez ohledu na to, co zařízení podporuje: k transkódování se nikdy nepřejde, takže některé soubory se nemusí přehrát. Automaticky, ostatní kvality, živé vysílání, odesílání na Chromecast a stahování se nemění. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
+  <data name="autoBitrateRatio.title" xml:space="preserve">
+        <value>Podíl naměřené rychlosti</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Pouze Automaticky. Jakou část rychlosti naměřené k serveru smí stream využít, od 0.1 do 1. Aplikace nabízí 0.5 až 0.9. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
+        <value>Změřit znovu po</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Pouze Automaticky. Jak dlouho se měření používá, než se rychlost změří znovu, v minutách. Aplikace nabízí 15, 30, 60, 240 a 1440. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
+        <value>Minimum v síti serveru</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Pouze Automaticky. Nejnižší hodnota, kterou stream dostane, když je zařízení v síti serveru, v bitech za sekundu: 140000000 je 140 Mb/s, 0 znamená žádnou. Krátké měření skončí dřív, než se místní síť rozběhne na plnou rychlost. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
+    </data>
+  <data name="autoBitrateAdapt.title" xml:space="preserve">
+        <value>Přizpůsobovat při přehrávání</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Pouze Automaticky. Když se stream zasekává, kvalitu sníží, a jakmile to připojení dovolí, zase ji zvýší. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
+  <data name="remotePlaybackQuality.title" xml:space="preserve">
+        <value>Kvalita pro Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Kvalita, ve které všechna zařízení odesílají na Chromecast, podle jejího klíče: Automaticky, Max nebo strop, například 8 Mb/s. Platí jen zamčená: zamčená potlačí vlastní volby každého zařízení, i ty pro jednotlivé přijímače, dokud se neodemkne; odemčenou aplikace ignoruje. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
+    </data>
+  <data name="group.Autoplay and resume" xml:space="preserve">
+        <value>Automatické přehrávání a pokračování</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.title" xml:space="preserve">
+        <value>Maximální počet automaticky přehraných epizod</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Pro aplikaci starší než 0.56: kolik epizod se samo přehraje po sobě, nejvýše 7, a 0 nebo -1 pro neomezený počet. Automatické přehrávání se vypíná nastavením Automaticky přehrát další epizodu. Aplikace 0.56 to chápe jako první předvolbu otázky „Ještě se díváte?“, která dovolí alespoň tolik epizod, 0 nebo -1 jako Vypnuto, a zámek zde má přednost před předvolbou otázky, která zůstala odemčená</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
+  <data name="stillWatchingPreset.title" xml:space="preserve">
+        <value>Zeptat se „Ještě se díváte?“</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Než se další epizoda sama přehraje, zeptá se, zda se ještě někdo dívá. Jakmile sledování trvá tolik minut, kolik určuje předvolba, aplikace se zeptá po daném počtu epizod v řadě nebo po stejném počtu minut bez dotyku: Krátký 60 minut a 2 epizody, Výchozí 90 a 3, Dlouhý 150 a 5, Velmi dlouhý 240 a 8. Platí pro aplikaci 0.56 a novější, kde nahrazuje maximální počet automaticky přehraných epizod; zámek na tomto počtu má přednost, pokud toto nastavení zůstalo odemčené</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
+        <value>Vypnuto</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.short" xml:space="preserve">
+        <value>Krátký</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.long" xml:space="preserve">
+        <value>Dlouhý</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.veryLong" xml:space="preserve">
+        <value>Velmi dlouhý</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.title" xml:space="preserve">
+        <value>Nečekat na toto zařízení v SyncPlay</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.description" xml:space="preserve">
+        <value>Je-li zapnuto, zařízení si při každém připojení ke skupině SyncPlay zapne Nečekat na toto zařízení, takže skupina začne i pokračuje bez čekání na něj. V přehrávači to lze dál změnit, zámek tedy určuje jen stav při připojení. Je-li zapnuto pro všechny, nečeká se na žádné zařízení</value>
+        <comment>Application and Targeting tabs, help text under "Don't wait for this device in SyncPlay".</comment>
+    </data>
+  <data name="autoPlayNextEpisode.title" xml:space="preserve">
+        <value>Automaticky přehrát další epizodu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoPlayNextEpisode.description" xml:space="preserve">
+        <value>Po skončení epizody automaticky spustí další</value>
+        <comment>Application and Targeting tabs, help text under "Auto play next episode".</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.title" xml:space="preserve">
+        <value>Výchozí rychlost přehrávání</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.description" xml:space="preserve">
+        <value>Výchozí násobek rychlosti přehrávání videa</value>
+        <comment>Application and Targeting tabs, help text under "Default playback speed".</comment>
+    </data>
+  <data name="enableHorizontalSwipeSkip.title" xml:space="preserve">
+        <value>Přeskočení vodorovným přejetím</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableLeftSideBrightnessSwipe.title" xml:space="preserve">
+        <value>Ovládání jasu na levé straně</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableRightSideVolumeSwipe.title" xml:space="preserve">
+        <value>Ovládání hlasitosti na pravé straně</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.title" xml:space="preserve">
+        <value>Skrýt posuvník hlasitosti</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.description" xml:space="preserve">
+        <value>Skryje posuvník hlasitosti v ovládání videa</value>
+        <comment>Application and Targeting tabs, help text under "Hide volume slider".</comment>
+    </data>
+  <data name="hideBrightnessSlider.title" xml:space="preserve">
+        <value>Skrýt posuvník jasu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideBrightnessSlider.description" xml:space="preserve">
+        <value>Skryje posuvník jasu v ovládání videa</value>
+        <comment>Application and Targeting tabs, help text under "Hide brightness slider".</comment>
+    </data>
+  <data name="enableDoubleTapToSeek.title" xml:space="preserve">
+        <value>Dvojitým klepnutím přeskočit</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableHoldToSpeed.title" xml:space="preserve">
+        <value>Podržením změnit rychlost</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.title" xml:space="preserve">
+        <value>Rychlost při podržení</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.description" xml:space="preserve">
+        <value>Násobek rychlosti přehrávání, když držíte prst na obrazovce</value>
+        <comment>Application and Targeting tabs, help text under "Hold to speed rate".</comment>
+    </data>
+  <data name="enablePinchToZoom.title" xml:space="preserve">
+        <value>Přiblížení sevřením prstů</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.title" xml:space="preserve">
+        <value>Zeptat se, zda pokračovat nebo začít znovu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.description" xml:space="preserve">
+        <value>Zeptá se, zda pokračovat, nebo začít znovu, místo aby se rovnou pokračovalo</value>
+        <comment>Application and Targeting tabs, help text under "Ask before resuming".</comment>
+    </data>
+  <data name="playDefaultAudioTrack.title" xml:space="preserve">
+        <value>Přehrávat výchozí zvukovou stopu</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="playDefaultAudioTrack.description" xml:space="preserve">
+        <value>Přehraje stopu, kterou server označuje jako výchozí, místo naposledy zvolené</value>
+        <comment>Application and Targeting tabs, help text under "Play the default audio track".</comment>
+    </data>
+  <data name="audioTranscodeMode.title" xml:space="preserve">
+        <value>Překódování zvuku</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioTranscodeMode.description" xml:space="preserve">
+        <value>Jak se zachází s prostorovým zvukem: auto, stereo, 5.1 nebo passthrough</value>
+        <comment>Application and Targeting tabs, help text under "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.stereo" xml:space="preserve">
+        <value>Vynutit stereo</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.5.1" xml:space="preserve">
+        <value>Povolit 5.1</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.passthrough" xml:space="preserve">
+        <value>Průchozí režim</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="category.Plugins" xml:space="preserve">
+        <value>Pluginy</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.title" xml:space="preserve">
+        <value>Adresa URL serveru Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.description" xml:space="preserve">
+        <value>Zadejte adresu URL serveru Seerr, projektu dříve nazývaného Jellyseerr. **Vyžaduje se ověřování přes Jellyfin**</value>
+        <comment>Application and Targeting tabs, help text under "Seerr server URL". Keep the ** around the words in bold as written.</comment>
+    </data>
+  <data name="jellyseerrApiKey.title" xml:space="preserve">
+        <value>Klíč API Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrApiKey.description" xml:space="preserve">
+        <value>Klíč API správce Seerr (v Seerr Settings &gt; General). Umožní Streamyfinu přihlásit každého uživatele k Seerr bez hesla. **Upozornění: tento klíč může přečíst každý přihlášený uživatel Jellyfinu na tomto serveru a klíč dává plný přístup správce k API Seerr. Nastavte ho, jen pokud všem svým uživatelům důvěřujete.** Vyžaduje verzi Seerr s cestou /user/jellyfin/{id}.</value>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+    </data>
+  <data name="group.Marlin search" xml:space="preserve">
+        <value>Vyhledávání Marlin</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="searchEngine.title" xml:space="preserve">
+        <value>Výchozí vyhledávač</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="searchEngine.description" xml:space="preserve">
+        <value>Které vyhledávání aplikace používá. Streamystats i Marlin potřebují níže adresu URL svého serveru; bez ní aplikace dostane vyhledávání Jellyfinu místo takového, které nemůže odpovědět</value>
+        <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
+    </data>
+  <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>Adresa URL serveru Marlin</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>Zadejte adresu URL serveru Marlin. Samo zadání vyhledávač nezmění: rozhoduje nastavení výše</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
+    </data>
+  <data name="streamyStatsServerUrl.title" xml:space="preserve">
+        <value>Adresa URL serveru Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsServerUrl.description" xml:space="preserve">
+        <value>Zadejte adresu URL serveru Streamystats. Samo zadání vyhledávač nezmění: rozhoduje nastavení výše</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats server URL".</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.title" xml:space="preserve">
+        <value>Doporučené filmy ze Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.description" xml:space="preserve">
+        <value>Umožní Streamystats doporučovat filmy podle vaší historie sledování</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats movie recommendations".</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.title" xml:space="preserve">
+        <value>Doporučené seriály ze Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.description" xml:space="preserve">
+        <value>Umožní Streamystats doporučovat seriály podle vaší historie sledování</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats series recommendations".</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.title" xml:space="preserve">
+        <value>Doporučené seznamy ke zhlédnutí ze Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.description" xml:space="preserve">
+        <value>Umožní Streamystats doporučovat seznamy ke zhlédnutí podle vaší historie sledování</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats promoted watchlists".</comment>
+    </data>
+  <data name="hideWatchlistsTab.title" xml:space="preserve">
+        <value>Skrýt záložku seznamů ke zhlédnutí</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideWatchlistsTab.description" xml:space="preserve">
+        <value>Skryje v aplikaci záložku seznamů ke zhlédnutí ze Streamystats</value>
+        <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+  <data name="useKefinTweaks.title" xml:space="preserve">
+        <value>Propojení se seznamem ke zhlédnutí KefinTweaks</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useKefinTweaks.description" xml:space="preserve">
+        <value>Zapne propojení se seznamem ke zhlédnutí KefinTweaks</value>
+        <comment>Application and Targeting tabs, help text under "KefinTweaks watchlist integration".</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.title" xml:space="preserve">
+        <value>Ocenění z databáze Wikidata</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.description" xml:space="preserve">
+        <value>Zobrazí na stránce titulu ocenění načtená z databáze Wikidata</value>
+        <comment>Application and Targeting tabs, help text under "Awards from Wikidata".</comment>
+    </data>
+  <data name="openSubtitlesEnabled.description" xml:space="preserve">
+        <value>Umožní při přehrávání hledat titulky na OpenSubtitles</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles".</comment>
+    </data>
+  <data name="autoLoginJellyseerr.title" xml:space="preserve">
+        <value>Přihlašovat se k Seerr automaticky</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoLoginJellyseerr.description" xml:space="preserve">
+        <value>Přihlásí uživatele k Seerr bez ptaní, pokud to server dovoluje</value>
+        <comment>Application and Targeting tabs, help text under "Sign in to Seerr automatically".</comment>
+    </data>
+  <data name="preferedLanguage.title" xml:space="preserve">
+        <value>Jazyk aplikace</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferedLanguage.description" xml:space="preserve">
+        <value>Jazyk, ve kterém se zobrazují texty aplikace. Jazyk zařízení se řídí jazykem nastaveným v každém zařízení</value>
+        <comment>Application and Targeting tabs, help text under "App language".</comment>
+    </data>
+  <data name="preferedLanguage.option.none" xml:space="preserve">
+        <value>Jazyk zařízení</value>
+        <comment>Application and Targeting tabs, choice of "App language".</comment>
+    </data>
+  <data name="showDownloadLiveActivity.title" xml:space="preserve">
+        <value>Živá aktivita stahování</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showDownloadLiveActivity.description" xml:space="preserve">
+        <value>Zobrazí průběh stahování na zamykací obrazovce</value>
+        <comment>Application and Targeting tabs, help text under "Download live activity".</comment>
+    </data>
+  <data name="enableH265ForChromecast.title" xml:space="preserve">
+        <value>HEVC pro Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Pro aplikaci starší než 0.56: nabídne Chromecastu HEVC, které dekódují jen některé modely. Aplikace 0.56 odesílá přes vlastní přijímač Jellyfinu, který sám zjistí, co který Chromecast umí přehrát, a toto nastavení už nečte</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
+  <data name="group.Cast" xml:space="preserve">
+        <value>Cast</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="castReceiverChannel.title" xml:space="preserve">
+        <value>Přijímač Cast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="castReceiverChannel.description" xml:space="preserve">
+        <value>Přijímač Streamyfin, který se při odesílání spustí. Beta dostává všechny změny jako první a může se rozbít. Zůstane-li pole prázdné, každé zařízení použije přijímač určený verzí své aplikace</value>
+        <comment>Application and Targeting tabs, help text under "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.stable" xml:space="preserve">
+        <value>Stabilní</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.beta" xml:space="preserve">
+        <value>Beta</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="mpvCacheEnabled.title" xml:space="preserve">
+        <value>Mezipaměť mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheEnabled.description" xml:space="preserve">
+        <value>Zda mpv načítá data do mezipaměti předem: auto, yes nebo no</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheEnabled.option.yes" xml:space="preserve">
+        <value>Zapnuto</value>
+        <comment>Application and Targeting tabs, choice of "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheSeconds.title" xml:space="preserve">
+        <value>Délka mezipaměti mpv v sekundách</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheSeconds.description" xml:space="preserve">
+        <value>Kolik sekund mpv načítá do mezipaměti předem</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache seconds".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.title" xml:space="preserve">
+        <value>Vyrovnávací paměť demuxeru mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.description" xml:space="preserve">
+        <value>Velikost vyrovnávací paměti pro čtení dopředu. Výchozí hodnota aplikace je 150 MB na telefonu a 75 MB na Android TV, jedno číslo zde tedy platí pro obojí</value>
+        <comment>Application and Targeting tabs, help text under "mpv demuxer buffer (MB)".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.title" xml:space="preserve">
+        <value>Zpětná vyrovnávací paměť mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.description" xml:space="preserve">
+        <value>Kolik už přehraných dat mpv uchovává. Výchozí hodnota aplikace je 50 MB na telefonu a 30 MB na Android TV</value>
+        <comment>Application and Targeting tabs, help text under "mpv back buffer (MB)".</comment>
+    </data>
+  <data name="mpvVoDriver.title" xml:space="preserve">
+        <value>Ovladač výstupu videa mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvVoDriver.description" xml:space="preserve">
+        <value>gpu-next nebo gpu. gpu je záložní volba pro zařízení, na kterých gpu-next nefunguje správně</value>
+        <comment>Application and Targeting tabs, help text under "mpv video output driver".</comment>
+    </data>
+  <data name="mpvVoDriver.option.gpu-next" xml:space="preserve">
+        <value>gpu-next (doporučeno)</value>
+        <comment>Application and Targeting tabs, choice of "mpv video output driver".</comment>
+    </data>
+  <data name="group.Diagnostics" xml:space="preserve">
+        <value>Diagnostika</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="sentryEnabled.title" xml:space="preserve">
+        <value>Hlášení o pádech</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="sentryEnabled.description" xml:space="preserve">
+        <value>Zda aplikace odesílá hlášení o pádech. Vypnout je pro všechny je rozumné pravidlo; jejich zapnutí bere uživateli rozhodnutí o souhlasu</value>
+        <comment>Application and Targeting tabs, help text under "Crash reporting".</comment>
+    </data>
+  <data name="openSubtitlesApiKey.title" xml:space="preserve">
+        <value>Klíč API OpenSubtitles</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="openSubtitlesApiKey.description" xml:space="preserve">
+        <value>Klíč OpenSubtitles pro všechny uživatele tohoto serveru. Jeho nastavení přepíše klíč, který uživatel zadal sám a za který možná platí</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
+    </data>
+  <data name="category.Advanced" xml:space="preserve">
+        <value>Pokročilé</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="libraryOptions.title" xml:space="preserve">
+        <value>Možnosti knihovny</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="libraryOptions.description" xml:space="preserve">
+        <value>Jak záložka knihovny v aplikaci zobrazuje své položky</value>
+        <comment>Application and Targeting tabs, help text under "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.title" xml:space="preserve">
+        <value>Zobrazení</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.row" xml:space="preserve">
+        <value>Řádek</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.list" xml:space="preserve">
+        <value>Seznam</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.title" xml:space="preserve">
+        <value>Styl obrázku</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.poster" xml:space="preserve">
+        <value>Plakát</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.cover" xml:space="preserve">
+        <value>Obal</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showTitles.title" xml:space="preserve">
+        <value>Zobrazit názvy</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showStats.title" xml:space="preserve">
+        <value>Zobrazit statistiky</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="tvTypographyScale.title" xml:space="preserve">
+        <value>Velikost zobrazení na TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvTypographyScale.description" xml:space="preserve">
+        <value>Velikost textu v aplikaci pro TV: small, default, large nebo extraLarge</value>
+        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.small" xml:space="preserve">
+        <value>Malá</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.large" xml:space="preserve">
+        <value>Velká</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.extraLarge" xml:space="preserve">
+        <value>Extra velká</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.title" xml:space="preserve">
+        <value>Znělka na TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.description" xml:space="preserve">
+        <value>Pouze Apple TV a Android TV. Při prohlížení seriálu přehrává jeho znělku</value>
+        <comment>Application and Targeting tabs, help text under "TV theme music".</comment>
+    </data>
+  <data name="hideRemoteSessionButton.title" xml:space="preserve">
+        <value>Skrýt tlačítko vzdálených relací</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="category.Security" xml:space="preserve">
+        <value>Zabezpečení</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="inactivityTimeout.title" xml:space="preserve">
+        <value>Časový limit nečinnosti</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="inactivityTimeout.description" xml:space="preserve">
+        <value>Po této době nečinnosti odhlásí z aplikace pro TV</value>
+        <comment>Application and Targeting tabs, help text under "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneMinute" xml:space="preserve">
+        <value>1 minuta</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FiveMinutes" xml:space="preserve">
+        <value>5 minut</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FifteenMinutes" xml:space="preserve">
+        <value>15 minut</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.ThirtyMinutes" xml:space="preserve">
+        <value>30 minut</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneHour" xml:space="preserve">
+        <value>1 hodina</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FourHours" xml:space="preserve">
+        <value>4 hodiny</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.TwentyFourHours" xml:space="preserve">
+        <value>24 hodin</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="group.Video player" xml:space="preserve">
+        <value>Videopřehrávač</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.title" xml:space="preserve">
+        <value>Nativní přehrávač na Apple TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.description" xml:space="preserve">
+        <value>Apple TV s tvOS 26 nebo novějším. Ve výchozím stavu zapnuto: Apple TV přehrává s nativním ovládáním. Vypnutím se vrátíte k předchozímu přehrávači.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Apple TV".</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.title" xml:space="preserve">
+        <value>Nativní přehrávač na Android TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.description" xml:space="preserve">
+        <value>Pouze Android TV. Ve výchozím stavu vypnuto: zapnutím získáte nativní ovládání. Přehrávání si ponechá jádro nastavené v každém zařízení, MPV nebo ExoPlayer.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Android TV".</comment>
+    </data>
+  <data name="matchRefreshRate.title" xml:space="preserve">
+        <value>Přizpůsobit obnovovací frekvenci</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Pouze Android TV s nativním přehrávačem. Přepne obrazovku na snímkovou frekvenci videa. Ve výchozím stavu vypnuto: většina obrazovek při změně frekvence na okamžik zčerná. Platí pro aplikaci 0.56 a novější</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
+        <value>Potvrdit před zastavením přehrávání</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Pouze Apple TV a Android TV. Než tlačítko Zpět opustí přehrávač, zeptá se „Zastavit přehrávání?“, místo aby přehrávání rovnou zastavilo. Platí pro aplikaci 0.56 a novější; starší verze se ptají vždy</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
+    </data>
+  <data name="category.Session started" xml:space="preserve">
+        <value>Relace zahájena</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="sessionStarted.enabled.description" xml:space="preserve">
+        <value>Správci dostanou oznámení, když se uživatel Jellyfinu připojí.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.title" xml:space="preserve">
+        <value>Práh nedávné události</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.description" xml:space="preserve">
+        <value>Jak dlouho v sekundách čekat, než může stejná událost znovu vyvolat oznámení.</value>
+        <comment>Notifications tab, help text under "Recent event threshold".</comment>
+    </data>
+  <data name="category.Playback started" xml:space="preserve">
+        <value>Přehrávání zahájeno</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="playbackStarted.enabled.description" xml:space="preserve">
+        <value>Správci dostanou oznámení, když uživatel Jellyfinu začne něco přehrávat.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.User locked out" xml:space="preserve">
+        <value>Uživatel uzamčen</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="userLockedOut.enabled.description" xml:space="preserve">
+        <value>Správci i samotný uživatel dostanou oznámení, když Jellyfin uzamkne účet.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Item added" xml:space="preserve">
+        <value>Položka přidána</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="itemAdded.enabled.description" xml:space="preserve">
+        <value>Oznámení, když Jellyfin přidá nové filmy nebo epizody.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.title" xml:space="preserve">
+        <value>Zapnuté knihovny</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.description" xml:space="preserve">
+        <value>Knihovny, jejichž nové položky se oznamují. Pokud nevyberete žádnou, oznamují se všechny knihovny.</value>
+        <comment>Notifications tab, help text under "Enabled libraries".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.title" xml:space="preserve">
+        <value>Čekat na metadata titulu</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.description" xml:space="preserve">
+        <value>Jak dlouho v sekundách čeká zpráva o novém filmu nebo o dávce epizod nového seriálu po uplynutí své minuty, než metadata Jellyfinu doplní název, plakát a věkové hodnocení titulu. Odejde, jakmile jsou k dispozici. 0 na ně nečeká. Prázdné pole znamená minutu, nejvýše lze zadat deset minut.</value>
+        <comment>Notifications tab, help text under "Wait for the title's metadata".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.title" xml:space="preserve">
+        <value>Čekat na id nebo věkové hodnocení titulu</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.description" xml:space="preserve">
+        <value>Jak dlouho v sekundách čeká zpráva o novém titulu na dvě věci. Pokud na titul někdo čeká, čeká zpráva, až metadata Jellyfinu najdou jeho id TMDB nebo TVDB, aby lidé, kteří na titul čekali, dostali jen zprávu o očekávaném titulu. A účet s rodičovskou kontrolou se o novém titulu nebo nových epizodách dozví, až když dorazí jejich metadata, podle nichž se pozná, zda je smí otevřít: pokud metadata nedorazí včas, nedozví se nic. 0 nečeká na nic z toho. Prázdné pole znamená deset minut, nejvýše lze zadat hodinu.</value>
+        <comment>Notifications tab, help text under "Wait for the title's id or rating".</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.title" xml:space="preserve">
+        <value>Kopie titulu během</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.description" xml:space="preserve">
+        <value>Jak dlouho v sekundách poté, co se lidé dozvěděli o příchodu filmu nebo titulu, na který čekali, je jeho kopie vynechá ze zprávy o nové položce: kopie v jiné knihovně, verze 4K vedle hlavní nebo stejný soubor, který Jellyfin přidá dvakrát. 0 je nevynechá nikdy. Prázdné pole znamená hodinu, nejvýše lze zadat den.</value>
+        <comment>Notifications tab, help text under "Copies of a title within".</comment>
+    </data>
+  <data name="category.Awaited title" xml:space="preserve">
+        <value>Očekávaný titul</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="awaitedTitle.enabled.description" xml:space="preserve">
+        <value>Lidé dostanou oznámení, když dorazí titul, o kterém chtěli vědět, i když jsou nové položky nebo jeho knihovna vypnuté, pokud si oznámení nepozastavili.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Scheduled task failed" xml:space="preserve">
+        <value>Chyba naplánované úlohy</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="taskFailed.enabled.description" xml:space="preserve">
+        <value>Správci dostanou oznámení, když selže některá z naplánovaných úloh serveru, i s důvodem, který uvedla.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Plugin changed" xml:space="preserve">
+        <value>Změna pluginu</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="pluginChanged.enabled.description" xml:space="preserve">
+        <value>Správci dostanou oznámení, když je plugin nainstalován, aktualizován nebo odinstalován.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Failed sign in" xml:space="preserve">
+        <value>Neúspěšné přihlášení</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="signInFailed.enabled.description" xml:space="preserve">
+        <value>Správci dostanou oznámení, když je přihlášení odmítnuto, se jménem, které bylo použito, a místem, odkud přišlo. Mezi oznámeními o stejné adrese je ve výchozím stavu pět minut.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sentence.UserWatching" xml:space="preserve">
+        <value>0 = Uživatelské jméno</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} watching".</comment>
+    </data>
+  <data name="sentence.SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>0 = Název, 1 = Číslo série, 2 = Číslo epizody</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, S{1}E{2}".</comment>
+    </data>
+  <data name="sentence.SeriesSeason" xml:space="preserve">
+        <value>0 = Název, 1 = Číslo série</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Season {1}".</comment>
+    </data>
+  <data name="sentence.Series Episode" xml:space="preserve">
+        <value>0 = Název, 1 = Číslo epizody</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Episode {1}".</comment>
+    </data>
+  <data name="sentence.ItemAddedTitle" xml:space="preserve">
+        <value>0 = Typ média</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} added".</comment>
+    </data>
+  <data name="sentence.ItemUpdatedTitle" xml:space="preserve">
+        <value>0 = Typ média; dorazil náhradní soubor</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} updated".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>Nadpis oznámení o filmu nebo seriálu, o kterém chtěla osoba vědět</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "Now on the server".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>0 = Název filmu nebo seriálu s rokem</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, which you were waiting for, is here.".</comment>
+    </data>
+  <data name="sentence.EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>0 = Název seriálu, 1 = Číslo epizody, 2 = Číslo série</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodeAdded" xml:space="preserve">
+        <value>0 = Název seriálu, 1 = Číslo epizody</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added".</comment>
+    </data>
+  <data name="sentence.EpisodeAddedForSeason" xml:space="preserve">
+        <value>0 = Název seriálu, 1 = Číslo série</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode added for Season {1}".</comment>
+    </data>
+  <data name="sentence.TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>0 = Název seriálu, 1 = Počet epizod, 2 = Číslo série</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodesAddedToSeries" xml:space="preserve">
+        <value>0 = Název seriálu, 1 = Počet epizod</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added".</comment>
+    </data>
+  <data name="sentence.NameAndYear" xml:space="preserve">
+        <value>0 = Název, 1 = Rok</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} ({1})".</comment>
+    </data>
+  <data name="sentence.SeerrRequestPendingBody" xml:space="preserve">
+        <value>0 = Žadatel, 1 = Název média</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} requested {1}".</comment>
+    </data>
+  <data name="sentence.TaskFailed" xml:space="preserve">
+        <value>0 = Název úlohy</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed".</comment>
+    </data>
+  <data name="sentence.TaskFailedWithReason" xml:space="preserve">
+        <value>0 = Název úlohy, 1 = Co se podle úlohy pokazilo</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed: {1}".</comment>
+    </data>
+  <data name="sentence.PluginInstalled" xml:space="preserve">
+        <value>0 = Název pluginu</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} was installed".</comment>
+    </data>
+  <data name="sentence.PluginInstalledVersion" xml:space="preserve">
+        <value>0 = Název pluginu, 1 = Verze</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} {1} was installed".</comment>
+    </data>
+  <data name="sentence.SignInFailed" xml:space="preserve">
+        <value>0 = Použité uživatelské jméno</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in".</comment>
+    </data>
+  <data name="sentence.SignInFailedFrom" xml:space="preserve">
+        <value>0 = Použité uživatelské jméno, 1 = Adresa, ze které pokus přišel</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in from {1}".</comment>
+    </data>
+  <data name="sentence.SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>0 = Adresa, ze které pokus přišel</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "A sign in from {0} was refused".</comment>
+    </data>
+  <data name="home.Items.sortBy.title" xml:space="preserve">
+        <value>Seřadit podle</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.sortOrder.title" xml:space="preserve">
+        <value>Řazení</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.genres.title" xml:space="preserve">
+        <value>Žánry</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.parentId.title" xml:space="preserve">
+        <value>Id nadřazené položky</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.filters.title" xml:space="preserve">
+        <value>Filtry</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.includeItemTypes.title" xml:space="preserve">
+        <value>Zahrnuté typy položek</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.limit.title" xml:space="preserve">
+        <value>Limit na stránku</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableResumable.title" xml:space="preserve">
+        <value>Zahrnout rozkoukané</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableRewatching.title" xml:space="preserve">
+        <value>Zahrnout opakované sledování</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.groupItems.title" xml:space="preserve">
+        <value>Seskupit položky</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.isPlayed.title" xml:space="preserve">
+        <value>Přehráno</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.headers.title" xml:space="preserve">
+        <value>Hlavičky požadavku</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.query.title" xml:space="preserve">
+        <value>Parametry dotazu</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+</root>

@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by PageTextsTests from what the server describes to the admin pages. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="category.Home and appearance" xml:space="preserve">
+        <value>Αρχική και εμφάνιση</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Home screen" xml:space="preserve">
+        <value>Αρχική οθόνη</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="home.title" xml:space="preserve">
+        <value>Προβολή αρχικής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="home.description" xml:space="preserve">
+        <value>Προσαρμόστε την εμφάνιση της αρχικής σελίδας της εφαρμογής</value>
+        <comment>Application and Targeting tabs, help text under "Home view".</comment>
+    </data>
+  <data name="showHomeBackdrop.title" xml:space="preserve">
+        <value>Δυναμικό φόντο αρχικής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHomeBackdrop.description" xml:space="preserve">
+        <value>Μόνο Apple TV και Android TV. Εμφανίζει μια εικόνα φόντου πίσω από την αρχική οθόνη</value>
+        <comment>Application and Targeting tabs, help text under "Show the home backdrop".</comment>
+    </data>
+  <data name="showUpcomingOnHome.title" xml:space="preserve">
+        <value>Επερχόμενα επεισόδια στην αρχική</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showUpcomingOnHome.description" xml:space="preserve">
+        <value>Προσθέτει στην αρχική μια γραμμή με τα επεισόδια των βιβλιοθηκών σειρών που πρόκειται να προβληθούν</value>
+        <comment>Application and Targeting tabs, help text under "Upcoming episodes on home".</comment>
+    </data>
+  <data name="group.Hero carousel" xml:space="preserve">
+        <value>Κεντρικό καρουζέλ</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showHeroCarousel.title" xml:space="preserve">
+        <value>Εμφάνιση κεντρικού καρουζέλ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHeroCarousel.description" xml:space="preserve">
+        <value>Εμφανίζει το μεγάλο περιστρεφόμενο καρουζέλ στο πάνω μέρος της αρχικής οθόνης</value>
+        <comment>Application and Targeting tabs, help text under "Show the hero carousel".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.title" xml:space="preserve">
+        <value>Κρυφές ενότητες του καρουζέλ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.description" xml:space="preserve">
+        <value>Οι ομάδες που δεν θα εμφανίζονται στο κεντρικό καρουζέλ</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.option.continueWatching" xml:space="preserve">
+        <value>Συνέχεια παρακολούθησης</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.title" xml:space="preserve">
+        <value>Κρυφοί τύποι πολυμέσων του καρουζέλ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.description" xml:space="preserve">
+        <value>Τα είδη πολυμέσων που δεν θα εμφανίζονται στο κεντρικό καρουζέλ</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.movie" xml:space="preserve">
+        <value>Ταινίες</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.tv" xml:space="preserve">
+        <value>Σειρές</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.title" xml:space="preserve">
+        <value>Συνδυασμός «Συνέχεια προβολής» και «Επόμενα»</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.description" xml:space="preserve">
+        <value>Εμφανίζει και τα δύο σε μία γραμμή αντί για δύο</value>
+        <comment>Application and Targeting tabs, help text under "Merge Next Up and Continue Watching".</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.title" xml:space="preserve">
+        <value>Χρήση εικόνων επεισοδίων στα «Επόμενα»</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.description" xml:space="preserve">
+        <value>Εμφανίζει την εικόνα του ίδιου του επεισοδίου αντί για την αφίσα της σειράς</value>
+        <comment>Application and Targeting tabs, help text under "Use episode images in Next Up".</comment>
+    </data>
+  <data name="group.TV" xml:space="preserve">
+        <value>Τηλεόραση</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.title" xml:space="preserve">
+        <value>Εμφάνιση αφίσας σειράς στα επεισόδια</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.description" xml:space="preserve">
+        <value>Μόνο Apple TV και Android TV. Χρησιμοποιεί την αφίσα της σειράς αντί για την εικόνα του επεισοδίου στη σελίδα ενός επεισοδίου</value>
+        <comment>Application and Targeting tabs, help text under "Show the series poster on an episode".</comment>
+    </data>
+  <data name="category.Playback controls" xml:space="preserve">
+        <value>Αναπαραγωγή και χειριστήρια</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Skip and seek" xml:space="preserve">
+        <value>Παράλειψη και μετακίνηση</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="forwardSkipTime.title" xml:space="preserve">
+        <value>Διάρκεια μετακίνησης μπροστά</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="forwardSkipTime.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα μπροστά μετακινείται η αναπαραγωγή</value>
+        <comment>Application and Targeting tabs, help text under "Forward skip time".</comment>
+    </data>
+  <data name="rewindSkipTime.title" xml:space="preserve">
+        <value>Διάρκεια μετακίνησης πίσω</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rewindSkipTime.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα πίσω μετακινείται η αναπαραγωγή</value>
+        <comment>Application and Targeting tabs, help text under "Rewind skip time".</comment>
+    </data>
+  <data name="category.Media segment skip" xml:space="preserve">
+        <value>Παράλειψη τμημάτων</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="skipIntro.title" xml:space="preserve">
+        <value>Παράλειψη εισαγωγής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipIntro.description" xml:space="preserve">
+        <value>Παραλείπει αυτόματα τις εισαγωγές κατά την αναπαραγωγή: none, ask ή auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.auto" xml:space="preserve">
+        <value>Παράλειψη</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.ask" xml:space="preserve">
+        <value>Ερώτηση για παράλειψη</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.none" xml:space="preserve">
+        <value>Καμία</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipOutro.title" xml:space="preserve">
+        <value>Παράλειψη τίτλων τέλους</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipOutro.description" xml:space="preserve">
+        <value>Παραλείπει αυτόματα τους τίτλους τέλους κατά την αναπαραγωγή: none, ask ή auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip outro".</comment>
+    </data>
+  <data name="skipRecap.title" xml:space="preserve">
+        <value>Παράλειψη ανακεφαλαίωσης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipRecap.description" xml:space="preserve">
+        <value>Παραλείπει αυτόματα τις ανακεφαλαιώσεις κατά την αναπαραγωγή: none, ask ή auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip recap".</comment>
+    </data>
+  <data name="skipCommercial.title" xml:space="preserve">
+        <value>Παράλειψη διαφήμισης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipCommercial.description" xml:space="preserve">
+        <value>Παραλείπει αυτόματα τις διαφημίσεις κατά την αναπαραγωγή: none, ask ή auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip commercial".</comment>
+    </data>
+  <data name="skipPreview.title" xml:space="preserve">
+        <value>Παράλειψη προεπισκόπησης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipPreview.description" xml:space="preserve">
+        <value>Παραλείπει αυτόματα τις προεπισκοπήσεις κατά την αναπαραγωγή: none, ask ή auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip preview".</comment>
+    </data>
+  <data name="category.Audio and subtitles" xml:space="preserve">
+        <value>Ήχος και υπότιτλοι</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Audio" xml:space="preserve">
+        <value>Ήχος</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="rememberAudioSelections.title" xml:space="preserve">
+        <value>Ορισμός κομματιού ήχου από το προηγούμενο στοιχείο</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberAudioSelections.description" xml:space="preserve">
+        <value>Χρησιμοποιεί ξανά τη γλώσσα ήχου του στοιχείου που αναπαράχθηκε προηγουμένως</value>
+        <comment>Application and Targeting tabs, help text under "Remember audio selection".</comment>
+    </data>
+  <data name="category.Music" xml:space="preserve">
+        <value>Μουσική</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="preferLocalAudio.title" xml:space="preserve">
+        <value>Προτίμηση σε ληφθέντα τραγούδια</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferLocalAudio.description" xml:space="preserve">
+        <value>Προτιμά τον ληφθέντα ήχο αντί για τη ροή, όταν είναι διαθέσιμος</value>
+        <comment>Application and Targeting tabs, help text under "Prefer local audio".</comment>
+    </data>
+  <data name="musicNormalizationMode.title" xml:space="preserve">
+        <value>Ομαλοποίηση έντασης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="musicNormalizationMode.description" xml:space="preserve">
+        <value>Αναπαράγει τα τραγούδια με ομοιόμορφη ένταση: off, track ή album</value>
+        <comment>Application and Targeting tabs, help text under "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.track" xml:space="preserve">
+        <value>Κομμάτι</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.album" xml:space="preserve">
+        <value>Άλμπουμ</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="audioLookaheadEnabled.title" xml:space="preserve">
+        <value>Ενεργοποίηση προφόρτωσης ήχου</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadEnabled.description" xml:space="preserve">
+        <value>Προφορτώνει τα επόμενα κομμάτια για αναπαραγωγή μουσικής χωρίς κενά</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead caching".</comment>
+    </data>
+  <data name="audioLookaheadCount.title" xml:space="preserve">
+        <value>Τραγούδια για προφόρτωση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadCount.description" xml:space="preserve">
+        <value>Πόσα από τα επόμενα κομμάτια προφορτώνονται</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead count".</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.title" xml:space="preserve">
+        <value>Μέγιστο μέγεθος προσωρινής μνήμης ήχου (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.description" xml:space="preserve">
+        <value>Ο μέγιστος χώρος στον δίσκο για την προφόρτωση ήχου</value>
+        <comment>Application and Targeting tabs, help text under "Audio max cache size (MB)".</comment>
+    </data>
+  <data name="category.Audiobooks" xml:space="preserve">
+        <value>Ηχητικά βιβλία</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Playback" xml:space="preserve">
+        <value>Αναπαραγωγή</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.title" xml:space="preserve">
+        <value>Μετακίνηση πίσω</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα πίσω πηγαίνει το αντίστοιχο κουμπί σε ένα βιβλίο, ακόμη και από την οθόνη κλειδώματος και τα ακουστικά. Η εφαρμογή προσφέρει 5, 10, 15, 30, 45 και 60 και δέχεται οποιαδήποτε άλλη τιμή</value>
+        <comment>Application and Targeting tabs, help text under "Skip back".</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.title" xml:space="preserve">
+        <value>Μετακίνηση μπροστά</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα μπροστά πηγαίνει το αντίστοιχο κουμπί σε ένα βιβλίο, ακόμη και από την οθόνη κλειδώματος και τα ακουστικά. Η εφαρμογή προσφέρει 5, 10, 15, 30, 45 και 60 και δέχεται οποιαδήποτε άλλη τιμή</value>
+        <comment>Application and Targeting tabs, help text under "Skip forward".</comment>
+    </data>
+  <data name="audiobookPlaybackRate.title" xml:space="preserve">
+        <value>Ταχύτητα αναπαραγωγής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookPlaybackRate.description" xml:space="preserve">
+        <value>Η ταχύτητα με την οποία αναπαράγονται τα βιβλία. Η εφαρμογή προσφέρει 14 ταχύτητες από 0.5 έως 3 και δέχεται οποιαδήποτε άλλη. Αν είναι κλειδωμένη, το μενού ταχύτητας του προγράμματος αναπαραγωγής εξακολουθεί να αλλάζει την ταχύτητα, χωρίς να την κρατά στις ρυθμίσεις</value>
+        <comment>Application and Targeting tabs, help text under "Playback speed".</comment>
+    </data>
+  <data name="audiobookAutoRewind.title" xml:space="preserve">
+        <value>Επιστροφή πίσω στη συνέχιση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookAutoRewind.description" xml:space="preserve">
+        <value>Πηγαίνει λίγα δευτερόλεπτα πίσω όταν συνεχίζεται ένα βιβλίο, και περισσότερα όσο μεγαλύτερη ήταν η παύση</value>
+        <comment>Application and Targeting tabs, help text under "Rewind on resume".</comment>
+    </data>
+  <data name="group.Downloads and cache" xml:space="preserve">
+        <value>Λήψεις και προσωρινή μνήμη</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.title" xml:space="preserve">
+        <value>Προφόρτωση επόμενου μέρους</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.description" xml:space="preserve">
+        <value>Φέρνει από πριν το επόμενο μέρος ενός βιβλίου με πολλά αρχεία, στην προσωρινή μνήμη ήχου που μοιράζεται με τη μουσική. Μόνο για μέρη έως 200 MB και έως το μισό της προσωρινής μνήμης ήχου, και μόνο με σύνδεση</value>
+        <comment>Application and Targeting tabs, help text under "Cache the next part".</comment>
+    </data>
+  <data name="category.Downloads" xml:space="preserve">
+        <value>Λήψεις</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Next episodes" xml:space="preserve">
+        <value>Επόμενα επεισόδια</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.title" xml:space="preserve">
+        <value>Επεισόδια προς διατήρηση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Με πόσα από τα επόμενα επεισόδια που δεν έχουν προβληθεί ξεκινά μια σειρά που ενεργοποιείται από εδώ και πέρα. Μια σειρά που είναι ήδη ενεργή κρατά τον δικό της αριθμό, και κάθε άτομο μπορεί να επιλέξει άλλον για μια σειρά στο φύλλο λήψης της, με ή χωρίς κλείδωμα. Καμία δημοσιευμένη εφαρμογή δεν το διαβάζει ακόμη</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.title" xml:space="preserve">
+        <value>Λήψη μέσω</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Με ποια σύνδεση επιτρέπεται η λήψη των επόμενων επεισοδίων. Η επιλογή «Μόνο οικιακό δίκτυο» χρησιμοποιεί την τοπική διεύθυνση του διακομιστή που έχει οριστεί στην εφαρμογή, στην ενότητα «Δίκτυο», ποτέ την απομακρυσμένη· μια συσκευή χωρίς τέτοια διεύθυνση δεν κατεβάζει κανένα επόμενο επεισόδιο. Καμία δημοσιευμένη εφαρμογή δεν το διαβάζει ακόμη</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
+        <value>Οποιοδήποτε δίκτυο</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.wifi" xml:space="preserve">
+        <value>Μόνο Wi-Fi</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.home" xml:space="preserve">
+        <value>Μόνο οικιακό δίκτυο</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
+        <value>Διαγραφή κάθε λήψης που έχει προβληθεί</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Όταν μια σειρά διαγράφει τα επεισόδια που έχουν προβληθεί, διαγράφει και όσα κατέβηκαν χειροκίνητα, όχι μόνο όσα κατέβασε η ίδια. Καμία δημοσιευμένη εφαρμογή δεν το διαβάζει ακόμη</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
+    </data>
+  <data name="defaultAudioLanguage.title" xml:space="preserve">
+        <value>Προεπιλεγμένη γλώσσα ήχου</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultAudioLanguage.description" xml:space="preserve">
+        <value>Η γλώσσα που επιλέγεται αυτόματα όταν την προσφέρει ένας τίτλος</value>
+        <comment>Application and Targeting tabs, help text under "Default audio language".</comment>
+    </data>
+  <data name="group.Subtitles" xml:space="preserve">
+        <value>Υπότιτλοι</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.title" xml:space="preserve">
+        <value>Προεπιλεγμένη γλώσσα υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.description" xml:space="preserve">
+        <value>Η γλώσσα υποτίτλων που επιλέγεται αυτόματα όταν την προσφέρει ένας τίτλος</value>
+        <comment>Application and Targeting tabs, help text under "Default subtitle language".</comment>
+    </data>
+  <data name="subtitleMode.title" xml:space="preserve">
+        <value>Λειτουργία υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMode.description" xml:space="preserve">
+        <value>Πότε ενεργοποιούνται μόνοι τους οι υπότιτλοι κατά την αναπαραγωγή βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Default" xml:space="preserve">
+        <value>Προεπιλογή</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Smart" xml:space="preserve">
+        <value>Έξυπνο</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.OnlyForced" xml:space="preserve">
+        <value>Μόνο αναγκαστικοί</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Always" xml:space="preserve">
+        <value>Πάντα</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="rememberSubtitleSelections.title" xml:space="preserve">
+        <value>Ορισμός κομματιού υποτίτλων από το προηγούμενο στοιχείο</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberSubtitleSelections.description" xml:space="preserve">
+        <value>Χρησιμοποιεί ξανά τη γλώσσα υποτίτλων του στοιχείου που αναπαράχθηκε προηγουμένως</value>
+        <comment>Application and Targeting tabs, help text under "Remember subtitle selection".</comment>
+    </data>
+  <data name="subtitlesOnMute.title" xml:space="preserve">
+        <value>Ενεργοποίηση υπότιτλων στη σίγαση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMute.description" xml:space="preserve">
+        <value>Ενεργοποιεί αυτόματα τους υπότιτλους όσο ο ήχος είναι κλειστός και τους απενεργοποιεί ξανά όταν ο ήχος επανέλθει</value>
+        <comment>Application and Targeting tabs, help text under "Subtitles when muted".</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.title" xml:space="preserve">
+        <value>Να επιτρέπεται επανεκκίνηση αναπαραγωγής για τους υπότιτλους στη σίγαση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.description" xml:space="preserve">
+        <value>Ορισμένες μορφές υποτίτλων δεν μπορούν να ενεργοποιηθούν χωρίς να επεξεργαστεί ξανά τη ροή ο διακομιστής, κάτι που διακόπτει για λίγο την αναπαραγωγή</value>
+        <comment>Application and Targeting tabs, help text under "Allow restarting playback for subtitles when muted".</comment>
+    </data>
+  <data name="group.Subtitle appearance" xml:space="preserve">
+        <value>Εμφάνιση υποτίτλων</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="subtitleSize.title" xml:space="preserve">
+        <value>Μέγεθος υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleSize.description" xml:space="preserve">
+        <value>Το μέγεθος των υποτίτλων κατά την αναπαραγωγή βίντεο, ως ποσοστό: 100 είναι το μέγεθος της ίδιας της εφαρμογής</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle scale size".</comment>
+    </data>
+  <data name="subtitleFont.title" xml:space="preserve">
+        <value>Γραμματοσειρά υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleFont.description" xml:space="preserve">
+        <value>Η οικογένεια γραμματοσειρών με την οποία εμφανίζονται οι υπότιτλοι</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle font".</comment>
+    </data>
+  <data name="subtitleColor.title" xml:space="preserve">
+        <value>Χρώμα υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleColor.description" xml:space="preserve">
+        <value>Το χρώμα του κειμένου των υποτίτλων, ως δεκαεξαδική τιμή όπως #FFFFFF</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle colour".</comment>
+    </data>
+  <data name="subtitleBackground.title" xml:space="preserve">
+        <value>Φόντο υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackground.description" xml:space="preserve">
+        <value>Σχεδιάζει ένα πλαίσιο πίσω από τους υπότιτλους</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background".</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.title" xml:space="preserve">
+        <value>Αδιαφάνεια φόντου υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.description" xml:space="preserve">
+        <value>Πόσο αδιαφανές είναι το φόντο των υποτίτλων, από 0 έως 100</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background opacity".</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.title" xml:space="preserve">
+        <value>Εσωτερικό περιθώριο φόντου υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.description" xml:space="preserve">
+        <value>Ο χώρος ανάμεσα στο κείμενο των υποτίτλων και την άκρη του φόντου τους</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background padding".</comment>
+    </data>
+  <data name="subtitleMarginY.title" xml:space="preserve">
+        <value>Κατακόρυφο περιθώριο υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMarginY.description" xml:space="preserve">
+        <value>Η απόσταση ανάμεσα στους υπότιτλους και την άκρη του βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical margin".</comment>
+    </data>
+  <data name="subtitleAlignX.title" xml:space="preserve">
+        <value>Οριζόντια στοίχιση υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignX.description" xml:space="preserve">
+        <value>left, center ή right</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.left" xml:space="preserve">
+        <value>Αριστερά</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.center" xml:space="preserve">
+        <value>Κέντρο</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.right" xml:space="preserve">
+        <value>Δεξιά</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.title" xml:space="preserve">
+        <value>Κατακόρυφη στοίχιση υποτίτλων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignY.description" xml:space="preserve">
+        <value>top, center ή bottom</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.top" xml:space="preserve">
+        <value>Πάνω</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.bottom" xml:space="preserve">
+        <value>Κάτω</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="group.Quality" xml:space="preserve">
+        <value>Ποιότητα</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultVideoOrientation.title" xml:space="preserve">
+        <value>Προεπιλεγμένος προσανατολισμός βίντεο</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultVideoOrientation.description" xml:space="preserve">
+        <value>Κλειδώνει τον προσανατολισμό κατά την αναπαραγωγή βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
+        <value>Προεπιλογή</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
+        <value>Πορτραίτο πάνω</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Landscape" xml:space="preserve">
+        <value>Οριζόντια</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeLeft" xml:space="preserve">
+        <value>Οριζόντια αριστερά</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeRight" xml:space="preserve">
+        <value>Οριζόντια δεξιά</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="group.Gestures" xml:space="preserve">
+        <value>Χειρονομίες</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="enablePlayerGestures.title" xml:space="preserve">
+        <value>Έλεγχοι χειρονομιών</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Απενεργοποιήστε το για να σταματήσει κάθε σάρωση, παρατεταμένο πάτημα, τσίμπημα και διπλό πάτημα στο πρόγραμμα αναπαραγωγής. Το απλό πάτημα εξακολουθεί να εμφανίζει τα χειριστήρια. Καμία δημοσιευμένη εφαρμογή δεν το διαβάζει ακόμη</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
+        <value>Ασφαλής περιοχή στα χειριστήρια βίντεο</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.description" xml:space="preserve">
+        <value>Ενεργοποιεί ή απενεργοποιεί την ασφαλή περιοχή για τα χειριστήρια βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Safe area in video controls".</comment>
+    </data>
+  <data name="group.App" xml:space="preserve">
+        <value>Εφαρμογή</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showCustomMenuLinks.title" xml:space="preserve">
+        <value>Εμφάνιση προσαρμοσμένων συνδέσμων μενού</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showCustomMenuLinks.description" xml:space="preserve">
+        <value>Εμφανίζει τους προσαρμοσμένους συνδέσμους μενού από τη διαμόρφωση web του Jellyfin</value>
+        <comment>Application and Targeting tabs, help text under "Show custom menu links".</comment>
+    </data>
+  <data name="hiddenLibraries.title" xml:space="preserve">
+        <value>Κρυφές βιβλιοθήκες</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenLibraries.description" xml:space="preserve">
+        <value>Οι βιβλιοθήκες που δεν θα βλέπουν οι χρήστες</value>
+        <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
+    </data>
+  <data name="disableHapticFeedback.title" xml:space="preserve">
+        <value>Απενεργοποίηση απτικής ανατροφοδότησης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.title" xml:space="preserve">
+        <value>Προεπιλεγμένη ποιότητα αναπαραγωγής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.option.none" xml:space="preserve">
+        <value>Αυτόματο</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="defaultBitrate.option.Max" xml:space="preserve">
+        <value>Max</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="neverTranscodeAtMax.title" xml:space="preserve">
+        <value>Ποτέ μετακωδικοποίηση στο Max</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Μόνο για το Max. Αναπαράγει το αρχικό αρχείο, ό,τι κι αν υποστηρίζει η συσκευή: τίποτα δεν καταφεύγει σε μετακωδικοποίηση, οπότε ορισμένα αρχεία μπορεί να μην παίζουν. Το Αυτόματο, οι άλλες ποιότητες, η ζωντανή τηλεόραση, η μετάδοση και οι λήψεις δεν αλλάζουν. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
+  <data name="autoBitrateRatio.title" xml:space="preserve">
+        <value>Ποσοστό της μετρημένης ταχύτητας</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Μόνο για το Αυτόματο. Πόσο από την ταχύτητα που μετρά το Αυτόματο προς τον διακομιστή μπορεί να πάρει μια ροή, από 0.1 έως 1. Η εφαρμογή προσφέρει από 0.5 έως 0.9. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
+        <value>Νέα μέτρηση μετά από</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Μόνο για το Αυτόματο. Για πόσα λεπτά χρησιμοποιείται μια μέτρηση προτού το Αυτόματο μετρήσει ξανά. Η εφαρμογή προσφέρει 15, 30, 60, 240 και 1440. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
+        <value>Ελάχιστο στο δίκτυο του διακομιστή</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Μόνο για το Αυτόματο. Το ελάχιστο που παίρνει μια ροή όταν η συσκευή είναι στο δίκτυο του διακομιστή, σε bit ανά δευτερόλεπτο: 140000000 σημαίνει 140 Mb/s, 0 σημαίνει κανένα ελάχιστο. Μια σύντομη μέτρηση τελειώνει προτού ένα τοπικό δίκτυο φτάσει στην πλήρη ταχύτητά του. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
+    </data>
+  <data name="autoBitrateAdapt.title" xml:space="preserve">
+        <value>Προσαρμογή κατά την αναπαραγωγή</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Μόνο για το Αυτόματο. Χαμηλώνει την ποιότητα όταν κολλάει μια ροή και την ανεβάζει ξανά μόλις το επιτρέψει η σύνδεση. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
+  <data name="remotePlaybackQuality.title" xml:space="preserve">
+        <value>Ποιότητα Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Η ποιότητα με την οποία κάθε συσκευή μεταδίδει σε ένα Chromecast, με το κλειδί της: Αυτόματο, Max ή ένα όριο όπως 8 Mb/s. Ισχύει μόνο όταν είναι κλειδωμένη: τότε παραμερίζει τις επιλογές κάθε συσκευής, ακόμη και ανά δέκτη, μέχρι να ξεκλειδωθεί· ξεκλείδωτη, η εφαρμογή την αγνοεί. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
+    </data>
+  <data name="group.Autoplay and resume" xml:space="preserve">
+        <value>Αυτόματη αναπαραγωγή και συνέχιση</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.title" xml:space="preserve">
+        <value>Μέγιστος αριθμός επεισοδίων αυτόματης αναπαραγωγής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Για την εφαρμογή πριν από την 0.56: πόσα επεισόδια παίζουν μόνα τους το ένα μετά το άλλο, έως 7, με 0 ή -1 για κανένα όριο. Η αυτόματη αναπαραγωγή απενεργοποιείται από τη ρύθμιση «Αυτόματη αναπαραγωγή επόμενου επεισοδίου». Η εφαρμογή 0.56 το διαβάζει ως την πρώτη επιλογή της ερώτησης «Συνεχίζετε να παρακολουθείτε;» που επιτρέπει τουλάχιστον τόσα επεισόδια, και το 0 ή -1 ως Απενεργοποιημένο· αν αυτό είναι κλειδωμένο, υπερισχύει μιας επιλογής της ερώτησης που έμεινε ξεκλείδωτη</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
+  <data name="stillWatchingPreset.title" xml:space="preserve">
+        <value>Ερώτηση «Συνεχίζετε να παρακολουθείτε;»</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Πριν παίξει μόνο του το επόμενο επεισόδιο, ρωτά αν κάποιος παρακολουθεί ακόμη. Μόλις μια συνεδρία διαρκέσει τα λεπτά της επιλογής, η εφαρμογή ρωτά μετά από τον αντίστοιχο αριθμό συνεχόμενων επεισοδίων ή μετά από άλλα τόσα λεπτά χωρίς κανένα άγγιγμα: σύντομο 60 λεπτά και 2 επεισόδια, προεπιλογή 90 και 3, μεγάλο 150 και 5, πολύ μεγάλο 240 και 8. Διαβάζεται από την εφαρμογή 0.56 και νεότερη, όπου αντικαθιστά τον μέγιστο αριθμό επεισοδίων αυτόματης αναπαραγωγής· αν εκείνος ο αριθμός είναι κλειδωμένος, υπερισχύει αυτής της ρύθμισης όταν έμεινε ξεκλείδωτη</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
+        <value>Απενεργοποιημένο</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.short" xml:space="preserve">
+        <value>Σύντομο</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.long" xml:space="preserve">
+        <value>Μεγάλο</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.veryLong" xml:space="preserve">
+        <value>Πολύ μεγάλο</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.title" xml:space="preserve">
+        <value>Να μην περιμένει αυτή τη συσκευή στο SyncPlay</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.description" xml:space="preserve">
+        <value>Όταν είναι ενεργό, μια συσκευή ενεργοποιεί το «Να μην περιμένει αυτή τη συσκευή» κάθε φορά που μπαίνει σε ομάδα SyncPlay, ώστε η ομάδα να ξεκινά και να συνεχίζει χωρίς να την περιμένει. Οι χρήστες μπορούν να το αλλάξουν στο πρόγραμμα αναπαραγωγής, οπότε ένα κλείδωμα καθορίζει μόνο πώς ξεκινά κάθε συμμετοχή. Αν είναι ενεργό για όλους, η ομάδα δεν περιμένει καμία συσκευή</value>
+        <comment>Application and Targeting tabs, help text under "Don't wait for this device in SyncPlay".</comment>
+    </data>
+  <data name="autoPlayNextEpisode.title" xml:space="preserve">
+        <value>Αυτόματη αναπαραγωγή επόμενου επεισοδίου</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoPlayNextEpisode.description" xml:space="preserve">
+        <value>Ξεκινά αυτόματα το επόμενο επεισόδιο όταν τελειώνει ένα</value>
+        <comment>Application and Targeting tabs, help text under "Auto play next episode".</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.title" xml:space="preserve">
+        <value>Προεπιλεγμένη ταχύτητα αναπαραγωγής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.description" xml:space="preserve">
+        <value>Ο προεπιλεγμένος πολλαπλασιαστής ταχύτητας για την αναπαραγωγή βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Default playback speed".</comment>
+    </data>
+  <data name="enableHorizontalSwipeSkip.title" xml:space="preserve">
+        <value>Οριζόντια σάρωση για παράλειψη</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableLeftSideBrightnessSwipe.title" xml:space="preserve">
+        <value>Έλεγχος φωτεινότητας στην αριστερή πλευρά</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableRightSideVolumeSwipe.title" xml:space="preserve">
+        <value>Έλεγχος έντασης στη δεξιά πλευρά</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.title" xml:space="preserve">
+        <value>Απόκρυψη ρυθμιστικού έντασης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.description" xml:space="preserve">
+        <value>Κρύβει το ρυθμιστικό έντασης στα χειριστήρια βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Hide volume slider".</comment>
+    </data>
+  <data name="hideBrightnessSlider.title" xml:space="preserve">
+        <value>Απόκρυψη ρυθμιστικού φωτεινότητας</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideBrightnessSlider.description" xml:space="preserve">
+        <value>Κρύβει το ρυθμιστικό φωτεινότητας στα χειριστήρια βίντεο</value>
+        <comment>Application and Targeting tabs, help text under "Hide brightness slider".</comment>
+    </data>
+  <data name="enableDoubleTapToSeek.title" xml:space="preserve">
+        <value>Διπλό πάτημα για μετακίνηση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableHoldToSpeed.title" xml:space="preserve">
+        <value>Παρατεταμένο πάτημα για αλλαγή ταχύτητας</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.title" xml:space="preserve">
+        <value>Ταχύτητα με παρατεταμένο πάτημα</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.description" xml:space="preserve">
+        <value>Ο πολλαπλασιαστής ταχύτητας αναπαραγωγής όσο κρατάτε πατημένη την οθόνη</value>
+        <comment>Application and Targeting tabs, help text under "Hold to speed rate".</comment>
+    </data>
+  <data name="enablePinchToZoom.title" xml:space="preserve">
+        <value>Τσίμπημα για ζουμ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.title" xml:space="preserve">
+        <value>Ερώτηση για συνέχιση ή έναρξη από την αρχή</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.description" xml:space="preserve">
+        <value>Ρωτά αν θέλετε συνέχιση ή έναρξη από την αρχή, αντί να συνεχίζει αμέσως</value>
+        <comment>Application and Targeting tabs, help text under "Ask before resuming".</comment>
+    </data>
+  <data name="playDefaultAudioTrack.title" xml:space="preserve">
+        <value>Αναπαραγωγή προεπιλεγμένου κομματιού ήχου</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="playDefaultAudioTrack.description" xml:space="preserve">
+        <value>Αναπαράγει το κομμάτι που ο διακομιστής σημειώνει ως προεπιλεγμένο αντί για το τελευταίο που επιλέχθηκε</value>
+        <comment>Application and Targeting tabs, help text under "Play the default audio track".</comment>
+    </data>
+  <data name="audioTranscodeMode.title" xml:space="preserve">
+        <value>Λειτουργία μετακωδικοποίησης ήχου</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioTranscodeMode.description" xml:space="preserve">
+        <value>Πώς αντιμετωπίζεται ο περιφερειακός ήχος: auto, stereo, 5.1 ή passthrough</value>
+        <comment>Application and Targeting tabs, help text under "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.stereo" xml:space="preserve">
+        <value>Επιβολή στέρεο</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.5.1" xml:space="preserve">
+        <value>Να επιτρέπεται 5.1</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.passthrough" xml:space="preserve">
+        <value>Απευθείας μετάδοση</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="category.Plugins" xml:space="preserve">
+        <value>Πρόσθετα</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.title" xml:space="preserve">
+        <value>Διεύθυνση URL του διακομιστή Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.description" xml:space="preserve">
+        <value>Εισαγάγετε τη διεύθυνση URL του διακομιστή Seerr, του έργου που παλαιότερα λεγόταν Jellyseerr. **Απαιτείται έλεγχος ταυτότητας μέσω Jellyfin**</value>
+        <comment>Application and Targeting tabs, help text under "Seerr server URL". Keep the ** around the words in bold as written.</comment>
+    </data>
+  <data name="jellyseerrApiKey.title" xml:space="preserve">
+        <value>Κλειδί API του Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrApiKey.description" xml:space="preserve">
+        <value>Κλειδί API διαχειριστή του Seerr (στο Seerr: Settings &gt; General). Επιτρέπει στο Streamyfin να συνδέει κάθε χρήστη στο Seerr χωρίς κωδικό πρόσβασης. **Προειδοποίηση: κάθε συνδεδεμένος χρήστης Jellyfin σε αυτόν τον διακομιστή μπορεί να διαβάσει αυτό το κλειδί, το οποίο δίνει πλήρη πρόσβαση διαχειριστή στο API του Seerr. Ορίστε το μόνο αν εμπιστεύεστε όλους τους χρήστες σας.** Απαιτείται έκδοση του Seerr με τη διαδρομή /user/jellyfin/{id}.</value>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+    </data>
+  <data name="group.Marlin search" xml:space="preserve">
+        <value>Αναζήτηση Marlin</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="searchEngine.title" xml:space="preserve">
+        <value>Προεπιλεγμένη μηχανή αναζήτησης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="searchEngine.description" xml:space="preserve">
+        <value>Ποια αναζήτηση χρησιμοποιεί η εφαρμογή. Το Streamystats και το Marlin χρειάζονται το καθένα τη διεύθυνση URL του διακομιστή τους παρακάτω· χωρίς αυτήν, η εφαρμογή παίρνει την αναζήτηση του Jellyfin αντί για μια που δεν μπορεί να απαντήσει</value>
+        <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
+    </data>
+  <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>Διεύθυνση URL του διακομιστή Marlin</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>Εισαγάγετε τη διεύθυνση URL του διακομιστή Marlin. Ο ορισμός της δεν αλλάζει από μόνος του τη μηχανή αναζήτησης: αποφασίζει η παραπάνω ρύθμιση</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
+    </data>
+  <data name="streamyStatsServerUrl.title" xml:space="preserve">
+        <value>Διεύθυνση URL του διακομιστή Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsServerUrl.description" xml:space="preserve">
+        <value>Εισαγάγετε τη διεύθυνση URL του διακομιστή Streamystats. Ο ορισμός της δεν αλλάζει από μόνος του τη μηχανή αναζήτησης: αποφασίζει η παραπάνω ρύθμιση</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats server URL".</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.title" xml:space="preserve">
+        <value>Προτάσεις ταινιών από το Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.description" xml:space="preserve">
+        <value>Επιτρέπει στο Streamystats να προτείνει ταινίες με βάση το ιστορικό παρακολούθησής σας</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats movie recommendations".</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.title" xml:space="preserve">
+        <value>Προτάσεις σειρών από το Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.description" xml:space="preserve">
+        <value>Επιτρέπει στο Streamystats να προτείνει σειρές με βάση το ιστορικό παρακολούθησής σας</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats series recommendations".</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.title" xml:space="preserve">
+        <value>Προβεβλημένες λίστες παρακολούθησης του Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.description" xml:space="preserve">
+        <value>Επιτρέπει στο Streamystats να προβάλλει λίστες παρακολούθησης με βάση το ιστορικό παρακολούθησής σας</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats promoted watchlists".</comment>
+    </data>
+  <data name="hideWatchlistsTab.title" xml:space="preserve">
+        <value>Απόκρυψη καρτέλας λιστών παρακολούθησης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideWatchlistsTab.description" xml:space="preserve">
+        <value>Κρύβει στην εφαρμογή την καρτέλα με τις λίστες παρακολούθησης του Streamystats</value>
+        <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+  <data name="useKefinTweaks.title" xml:space="preserve">
+        <value>Ενσωμάτωση λίστας παρακολούθησης του KefinTweaks</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useKefinTweaks.description" xml:space="preserve">
+        <value>Ενεργοποιεί την ενσωμάτωση της λίστας παρακολούθησης του KefinTweaks</value>
+        <comment>Application and Targeting tabs, help text under "KefinTweaks watchlist integration".</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.title" xml:space="preserve">
+        <value>Βραβεία από τη Wikidata</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.description" xml:space="preserve">
+        <value>Εμφανίζει στη σελίδα ενός τίτλου τα βραβεία που λαμβάνονται από τη Wikidata</value>
+        <comment>Application and Targeting tabs, help text under "Awards from Wikidata".</comment>
+    </data>
+  <data name="openSubtitlesEnabled.description" xml:space="preserve">
+        <value>Επιτρέπει την αναζήτηση υποτίτλων στο OpenSubtitles κατά την αναπαραγωγή</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles".</comment>
+    </data>
+  <data name="autoLoginJellyseerr.title" xml:space="preserve">
+        <value>Αυτόματη σύνδεση στο Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoLoginJellyseerr.description" xml:space="preserve">
+        <value>Συνδέει τον χρήστη στο Seerr χωρίς να ρωτά, όταν το επιτρέπει ο διακομιστής</value>
+        <comment>Application and Targeting tabs, help text under "Sign in to Seerr automatically".</comment>
+    </data>
+  <data name="preferedLanguage.title" xml:space="preserve">
+        <value>Γλώσσα εφαρμογής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferedLanguage.description" xml:space="preserve">
+        <value>Η γλώσσα στην οποία εμφανίζονται τα κείμενα της εφαρμογής. Η επιλογή «Γλώσσα συσκευής» ακολουθεί τη γλώσσα που έχει οριστεί σε κάθε συσκευή</value>
+        <comment>Application and Targeting tabs, help text under "App language".</comment>
+    </data>
+  <data name="preferedLanguage.option.none" xml:space="preserve">
+        <value>Γλώσσα συσκευής</value>
+        <comment>Application and Targeting tabs, choice of "App language".</comment>
+    </data>
+  <data name="showDownloadLiveActivity.title" xml:space="preserve">
+        <value>Ζωντανή δραστηριότητα λήψεων</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showDownloadLiveActivity.description" xml:space="preserve">
+        <value>Εμφανίζει την πρόοδο των λήψεων στην οθόνη κλειδώματος</value>
+        <comment>Application and Targeting tabs, help text under "Download live activity".</comment>
+    </data>
+  <data name="enableH265ForChromecast.title" xml:space="preserve">
+        <value>HEVC για το Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Για την εφαρμογή πριν από την 0.56: προσφέρει HEVC σε ένα Chromecast, που μόνο ορισμένα μοντέλα αποκωδικοποιούν. Η εφαρμογή 0.56 μεταδίδει μέσω του δέκτη του ίδιου του Jellyfin, ο οποίος βρίσκει τι μπορεί να παίξει κάθε Chromecast, και δεν το διαβάζει πλέον</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
+  <data name="group.Cast" xml:space="preserve">
+        <value>Cast</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="castReceiverChannel.title" xml:space="preserve">
+        <value>Δέκτης Cast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="castReceiverChannel.description" xml:space="preserve">
+        <value>Ο δέκτης Streamyfin που ανοίγει μια μετάδοση. Η Beta παίρνει πρώτη κάθε αλλαγή και μπορεί να παρουσιάσει προβλήματα. Αν μείνει κενό, κάθε συσκευή ακολουθεί τον δέκτη που ορίζει η έκδοση της εφαρμογής της</value>
+        <comment>Application and Targeting tabs, help text under "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.stable" xml:space="preserve">
+        <value>Σταθερή</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.beta" xml:space="preserve">
+        <value>Beta</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="mpvCacheEnabled.title" xml:space="preserve">
+        <value>Προσωρινή μνήμη mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheEnabled.description" xml:space="preserve">
+        <value>Αν το mpv αποθηκεύει δεδομένα από πριν στην προσωρινή μνήμη: auto, yes ή no</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheEnabled.option.yes" xml:space="preserve">
+        <value>Ενεργό</value>
+        <comment>Application and Targeting tabs, choice of "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheSeconds.title" xml:space="preserve">
+        <value>Δευτερόλεπτα προσωρινής μνήμης mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheSeconds.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα αποθηκεύει από πριν το mpv στην προσωρινή μνήμη</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache seconds".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.title" xml:space="preserve">
+        <value>Buffer του demuxer mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.description" xml:space="preserve">
+        <value>Το μέγεθος του buffer για την ανάγνωση από πριν. Η προεπιλογή της εφαρμογής είναι 150 MB στο τηλέφωνο και 75 MB στο Android TV, οπότε ένας αριθμός εδώ ισχύει και για τα δύο</value>
+        <comment>Application and Targeting tabs, help text under "mpv demuxer buffer (MB)".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.title" xml:space="preserve">
+        <value>Buffer mpv προς τα πίσω (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.description" xml:space="preserve">
+        <value>Πόσα δεδομένα που έχουν ήδη παιχτεί κρατά το mpv. Η προεπιλογή της εφαρμογής είναι 50 MB στο τηλέφωνο και 30 MB στο Android TV</value>
+        <comment>Application and Targeting tabs, help text under "mpv back buffer (MB)".</comment>
+    </data>
+  <data name="mpvVoDriver.title" xml:space="preserve">
+        <value>Πρόγραμμα οδήγησης εξόδου βίντεο mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvVoDriver.description" xml:space="preserve">
+        <value>gpu-next ή gpu. Το gpu είναι η εναλλακτική για συσκευές όπου το gpu-next παρουσιάζει προβλήματα</value>
+        <comment>Application and Targeting tabs, help text under "mpv video output driver".</comment>
+    </data>
+  <data name="mpvVoDriver.option.gpu-next" xml:space="preserve">
+        <value>gpu-next (Συνιστάται)</value>
+        <comment>Application and Targeting tabs, choice of "mpv video output driver".</comment>
+    </data>
+  <data name="group.Diagnostics" xml:space="preserve">
+        <value>Διαγνωστικά</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="sentryEnabled.title" xml:space="preserve">
+        <value>Αναφορές κατάρρευσης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="sentryEnabled.description" xml:space="preserve">
+        <value>Αν η εφαρμογή στέλνει αναφορές κατάρρευσης. Η απενεργοποίηση για όλους είναι μια λογική πολιτική· η ενεργοποίηση αφαιρεί από τον χρήστη μια απόφαση συγκατάθεσης</value>
+        <comment>Application and Targeting tabs, help text under "Crash reporting".</comment>
+    </data>
+  <data name="openSubtitlesApiKey.title" xml:space="preserve">
+        <value>Κλειδί API του OpenSubtitles</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="openSubtitlesApiKey.description" xml:space="preserve">
+        <value>Ένα κλειδί OpenSubtitles για όλους τους χρήστες αυτού του διακομιστή. Αν το ορίσετε, αντικαθιστά το κλειδί που έχει εισαγάγει ο ίδιος ο χρήστης και για το οποίο ίσως πληρώνει</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
+    </data>
+  <data name="category.Advanced" xml:space="preserve">
+        <value>Προχωρημένα</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="libraryOptions.title" xml:space="preserve">
+        <value>Επιλογές βιβλιοθήκης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="libraryOptions.description" xml:space="preserve">
+        <value>Πώς εμφανίζει τα στοιχεία της η καρτέλα βιβλιοθήκης της εφαρμογής</value>
+        <comment>Application and Targeting tabs, help text under "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.title" xml:space="preserve">
+        <value>Εμφάνιση</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.row" xml:space="preserve">
+        <value>Γραμμή</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.list" xml:space="preserve">
+        <value>Λίστα</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.title" xml:space="preserve">
+        <value>Στυλ εικόνας</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.poster" xml:space="preserve">
+        <value>Αφίσα</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.cover" xml:space="preserve">
+        <value>Εξώφυλλο</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showTitles.title" xml:space="preserve">
+        <value>Εμφάνιση τίτλων</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showStats.title" xml:space="preserve">
+        <value>Εμφάνιση στατιστικών</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="tvTypographyScale.title" xml:space="preserve">
+        <value>Μέγεθος κειμένου στην τηλεόραση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvTypographyScale.description" xml:space="preserve">
+        <value>Το μέγεθος του κειμένου στην εφαρμογή τηλεόρασης: small, default, large ή extraLarge</value>
+        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.small" xml:space="preserve">
+        <value>Μικρό</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.large" xml:space="preserve">
+        <value>Μεγάλο</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.extraLarge" xml:space="preserve">
+        <value>Πολύ μεγάλο</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.title" xml:space="preserve">
+        <value>Μουσική θέματος στην τηλεόραση</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.description" xml:space="preserve">
+        <value>Μόνο Apple TV και Android TV. Παίζει τη μουσική θέματος μιας σειράς όσο την περιηγείστε</value>
+        <comment>Application and Targeting tabs, help text under "TV theme music".</comment>
+    </data>
+  <data name="hideRemoteSessionButton.title" xml:space="preserve">
+        <value>Απόκρυψη κουμπιού απομακρυσμένων συνεδριών</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="category.Security" xml:space="preserve">
+        <value>Ασφάλεια</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="inactivityTimeout.title" xml:space="preserve">
+        <value>Χρόνος αδράνειας</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="inactivityTimeout.description" xml:space="preserve">
+        <value>Αποσυνδέει από την εφαρμογή τηλεόρασης μετά από τόσο χρόνο χωρίς δραστηριότητα</value>
+        <comment>Application and Targeting tabs, help text under "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneMinute" xml:space="preserve">
+        <value>1 λεπτό</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FiveMinutes" xml:space="preserve">
+        <value>5 λεπτά</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FifteenMinutes" xml:space="preserve">
+        <value>15 λεπτά</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.ThirtyMinutes" xml:space="preserve">
+        <value>30 λεπτά</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneHour" xml:space="preserve">
+        <value>1 ώρα</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FourHours" xml:space="preserve">
+        <value>4 ώρες</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.TwentyFourHours" xml:space="preserve">
+        <value>24 ώρες</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="group.Video player" xml:space="preserve">
+        <value>Πρόγραμμα αναπαραγωγής βίντεο</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.title" xml:space="preserve">
+        <value>Εγγενές πρόγραμμα αναπαραγωγής στο Apple TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.description" xml:space="preserve">
+        <value>Apple TV με tvOS 26 ή νεότερο. Ενεργό από προεπιλογή: το Apple TV αναπαράγει με τα εγγενή χειριστήρια. Απενεργοποιήστε το για το προηγούμενο πρόγραμμα αναπαραγωγής.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Apple TV".</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.title" xml:space="preserve">
+        <value>Εγγενές πρόγραμμα αναπαραγωγής στο Android TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.description" xml:space="preserve">
+        <value>Μόνο Android TV. Ανενεργό από προεπιλογή: ενεργοποιήστε το για τα εγγενή χειριστήρια. Η αναπαραγωγή κρατά τη μηχανή που έχει οριστεί σε κάθε συσκευή, MPV ή ExoPlayer.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Android TV".</comment>
+    </data>
+  <data name="matchRefreshRate.title" xml:space="preserve">
+        <value>Προσαρμογή ρυθμού ανανέωσης οθόνης</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Μόνο Android TV, με το εγγενές πρόγραμμα αναπαραγωγής. Αλλάζει την οθόνη στον ρυθμό καρέ του βίντεο. Ανενεργό από προεπιλογή: οι περισσότερες οθόνες μαυρίζουν για μια στιγμή όταν αλλάζει ο ρυθμός. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
+        <value>Επιβεβαίωση πριν από τη διακοπή της αναπαραγωγής</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Μόνο Apple TV και Android TV. Ρωτά «Διακοπή αναπαραγωγής;» προτού το κουμπί «Πίσω» κλείσει το πρόγραμμα αναπαραγωγής, αντί να σταματά αμέσως. Διαβάζεται από την εφαρμογή 0.56 και νεότερη· οι προηγούμενες εκδόσεις ρωτούν πάντα</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
+    </data>
+  <data name="category.Session started" xml:space="preserve">
+        <value>Ξεκίνησε συνεδρία</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="sessionStarted.enabled.description" xml:space="preserve">
+        <value>Οι διαχειριστές ειδοποιούνται όταν συνδέεται ένας χρήστης του Jellyfin.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.title" xml:space="preserve">
+        <value>Όριο πρόσφατου συμβάντος</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα πρέπει να περάσουν προτού το ίδιο συμβάν στείλει ξανά ειδοποίηση.</value>
+        <comment>Notifications tab, help text under "Recent event threshold".</comment>
+    </data>
+  <data name="category.Playback started" xml:space="preserve">
+        <value>Ξεκίνησε αναπαραγωγή</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="playbackStarted.enabled.description" xml:space="preserve">
+        <value>Οι διαχειριστές ειδοποιούνται όταν ένας χρήστης του Jellyfin αρχίζει να αναπαράγει κάτι.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.User locked out" xml:space="preserve">
+        <value>Ο χρήστης αποκλείστηκε</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="userLockedOut.enabled.description" xml:space="preserve">
+        <value>Οι διαχειριστές και ο ίδιος ο χρήστης ειδοποιούνται όταν το Jellyfin κλειδώνει έναν λογαριασμό.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Item added" xml:space="preserve">
+        <value>Προστέθηκε στοιχείο</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="itemAdded.enabled.description" xml:space="preserve">
+        <value>Ειδοποίηση όταν το Jellyfin προσθέτει νέες ταινίες ή επεισόδια.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.title" xml:space="preserve">
+        <value>Ενεργές βιβλιοθήκες</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.description" xml:space="preserve">
+        <value>Οι βιβλιοθήκες των οποίων τα νέα στοιχεία ανακοινώνονται. Μην επιλέξετε καμία για να ανακοινώνονται όλες.</value>
+        <comment>Notifications tab, help text under "Enabled libraries".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.title" xml:space="preserve">
+        <value>Αναμονή για τα μεταδεδομένα του τίτλου</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα περιμένει, μετά το πρώτο λεπτό, το μήνυμα για μια νέα ταινία ή για τα επεισόδια μιας νέας σειράς, ώστε τα μεταδεδομένα του Jellyfin να φέρουν το όνομα, την αφίσα και την ηλικιακή κατηγορία του τίτλου. Φεύγει μόλις είναι έτοιμα. Με 0 δεν τα περιμένει. Ένα λεπτό αν μείνει κενό, δέκα λεπτά το πολύ.</value>
+        <comment>Notifications tab, help text under "Wait for the title's metadata".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.title" xml:space="preserve">
+        <value>Αναμονή για το αναγνωριστικό ή την ηλικιακή κατηγορία του τίτλου</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.description" xml:space="preserve">
+        <value>Πόσα δευτερόλεπτα περιμένει το μήνυμα για έναν νέο τίτλο δύο πράγματα. Όσο κάποιος περιμένει έναν τίτλο, το μήνυμα περιμένει τα μεταδεδομένα του Jellyfin να βρουν το αναγνωριστικό TMDB ή TVDB του, ώστε όσοι περίμεναν αυτόν τον τίτλο να λάβουν μόνο το μήνυμα αναμενόμενου τίτλου. Επίσης, ένας λογαριασμός με γονικό έλεγχο ειδοποιείται για έναν νέο τίτλο ή για νέα επεισόδια μόνο αφού έρθουν τα μεταδεδομένα τους, που δείχνουν αν επιτρέπεται να τα ανοίξει: αν δεν έρθουν εγκαίρως, δεν ειδοποιείται. Με 0 δεν περιμένει τίποτα από τα δύο. Δέκα λεπτά αν μείνει κενό, μία ώρα το πολύ.</value>
+        <comment>Notifications tab, help text under "Wait for the title's id or rating".</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.title" xml:space="preserve">
+        <value>Αντίγραφα ενός τίτλου μέσα σε</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.description" xml:space="preserve">
+        <value>Για πόσα δευτερόλεπτα, αφού οι χρήστες ειδοποιηθούν ότι ήρθε μια ταινία ή ένας τίτλος που περίμεναν, ένα αντίγραφό του δεν τους στέλνει μήνυμα νέου στοιχείου: ένα αντίγραφο σε άλλη βιβλιοθήκη, ένα 4K δίπλα στο κύριο ή το ίδιο αρχείο που το Jellyfin προσθέτει δύο φορές. Με 0 στέλνεται πάντα. Μία ώρα αν μείνει κενό, μία ημέρα το πολύ.</value>
+        <comment>Notifications tab, help text under "Copies of a title within".</comment>
+    </data>
+  <data name="category.Awaited title" xml:space="preserve">
+        <value>Αναμενόμενος τίτλος</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="awaitedTitle.enabled.description" xml:space="preserve">
+        <value>Οι χρήστες ειδοποιούνται όταν έρχεται ένας τίτλος για τον οποίο ζήτησαν να ενημερωθούν, ακόμη κι αν τα νέα στοιχεία ή η βιβλιοθήκη του είναι απενεργοποιημένα, εκτός αν έχουν θέσει τις ειδοποιήσεις τους σε παύση.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Scheduled task failed" xml:space="preserve">
+        <value>Αποτυχία προγραμματισμένης εργασίας</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="taskFailed.enabled.description" xml:space="preserve">
+        <value>Οι διαχειριστές ειδοποιούνται όταν αποτυγχάνει μια προγραμματισμένη εργασία του διακομιστή, μαζί με την αιτία που έδωσε.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Plugin changed" xml:space="preserve">
+        <value>Αλλαγή πρόσθετου</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="pluginChanged.enabled.description" xml:space="preserve">
+        <value>Οι διαχειριστές ειδοποιούνται όταν ένα πρόσθετο εγκαθίσταται, ενημερώνεται ή απεγκαθίσταται.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Failed sign in" xml:space="preserve">
+        <value>Αποτυχία σύνδεσης</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="signInFailed.enabled.description" xml:space="preserve">
+        <value>Οι διαχειριστές ειδοποιούνται όταν απορρίπτεται μια σύνδεση, με το όνομα που δοκιμάστηκε και την προέλευσή της. Οι ειδοποιήσεις για την ίδια διεύθυνση απέχουν πέντε λεπτά από προεπιλογή.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sentence.UserWatching" xml:space="preserve">
+        <value>0 = Όνομα χρήστη</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} watching".</comment>
+    </data>
+  <data name="sentence.SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>0 = Όνομα, 1 = Αριθμός περιόδου, 2 = Αριθμός επεισοδίου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, S{1}E{2}".</comment>
+    </data>
+  <data name="sentence.SeriesSeason" xml:space="preserve">
+        <value>0 = Όνομα, 1 = Αριθμός περιόδου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Season {1}".</comment>
+    </data>
+  <data name="sentence.Series Episode" xml:space="preserve">
+        <value>0 = Όνομα, 1 = Αριθμός επεισοδίου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Episode {1}".</comment>
+    </data>
+  <data name="sentence.ItemAddedTitle" xml:space="preserve">
+        <value>0 = Τύπος πολυμέσου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} added".</comment>
+    </data>
+  <data name="sentence.ItemUpdatedTitle" xml:space="preserve">
+        <value>0 = Τύπος πολυμέσου· ήρθε ένα αρχείο αντικατάστασης</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} updated".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>Τίτλος της ειδοποίησης για μια ταινία ή σειρά για την οποία το άτομο ζήτησε να ενημερωθεί</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "Now on the server".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>0 = Όνομα της ταινίας ή της σειράς, με το έτος της</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, which you were waiting for, is here.".</comment>
+    </data>
+  <data name="sentence.EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>0 = Όνομα σειράς, 1 = Αριθμός επεισοδίου, 2 = Αριθμός περιόδου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodeAdded" xml:space="preserve">
+        <value>0 = Όνομα σειράς, 1 = Αριθμός επεισοδίου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added".</comment>
+    </data>
+  <data name="sentence.EpisodeAddedForSeason" xml:space="preserve">
+        <value>0 = Όνομα σειράς, 1 = Αριθμός περιόδου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode added for Season {1}".</comment>
+    </data>
+  <data name="sentence.TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>0 = Όνομα σειράς, 1 = Πλήθος επεισοδίων, 2 = Αριθμός περιόδου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodesAddedToSeries" xml:space="preserve">
+        <value>0 = Όνομα σειράς, 1 = Πλήθος επεισοδίων</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added".</comment>
+    </data>
+  <data name="sentence.NameAndYear" xml:space="preserve">
+        <value>0 = Όνομα, 1 = Έτος</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} ({1})".</comment>
+    </data>
+  <data name="sentence.SeerrRequestPendingBody" xml:space="preserve">
+        <value>0 = Ποιος έκανε το αίτημα, 1 = Όνομα πολυμέσου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} requested {1}".</comment>
+    </data>
+  <data name="sentence.TaskFailed" xml:space="preserve">
+        <value>0 = Όνομα εργασίας</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed".</comment>
+    </data>
+  <data name="sentence.TaskFailedWithReason" xml:space="preserve">
+        <value>0 = Όνομα εργασίας, 1 = Τι πήγε στραβά σύμφωνα με την εργασία</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed: {1}".</comment>
+    </data>
+  <data name="sentence.PluginInstalled" xml:space="preserve">
+        <value>0 = Όνομα πρόσθετου</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} was installed".</comment>
+    </data>
+  <data name="sentence.PluginInstalledVersion" xml:space="preserve">
+        <value>0 = Όνομα πρόσθετου, 1 = Έκδοση</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} {1} was installed".</comment>
+    </data>
+  <data name="sentence.SignInFailed" xml:space="preserve">
+        <value>0 = Όνομα χρήστη που δοκιμάστηκε</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in".</comment>
+    </data>
+  <data name="sentence.SignInFailedFrom" xml:space="preserve">
+        <value>0 = Όνομα χρήστη που δοκιμάστηκε, 1 = Διεύθυνση προέλευσης</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in from {1}".</comment>
+    </data>
+  <data name="sentence.SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>0 = Διεύθυνση προέλευσης</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "A sign in from {0} was refused".</comment>
+    </data>
+  <data name="home.Items.sortBy.title" xml:space="preserve">
+        <value>Ταξινόμηση κατά</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.sortOrder.title" xml:space="preserve">
+        <value>Σειρά ταξινόμησης</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.genres.title" xml:space="preserve">
+        <value>Είδη</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.parentId.title" xml:space="preserve">
+        <value>Αναγνωριστικό γονικού στοιχείου</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.filters.title" xml:space="preserve">
+        <value>Φίλτρα</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.includeItemTypes.title" xml:space="preserve">
+        <value>Τύποι στοιχείων που περιλαμβάνονται</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.limit.title" xml:space="preserve">
+        <value>Όριο ανά σελίδα</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableResumable.title" xml:space="preserve">
+        <value>Με όσα μπορούν να συνεχιστούν</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableRewatching.title" xml:space="preserve">
+        <value>Με όσα προβάλλονται ξανά</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.groupItems.title" xml:space="preserve">
+        <value>Ομαδοποίηση στοιχείων</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.isPlayed.title" xml:space="preserve">
+        <value>Έχει προβληθεί</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.headers.title" xml:space="preserve">
+        <value>Κεφαλίδες αιτήματος</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.query.title" xml:space="preserve">
+        <value>Παράμετροι ερωτήματος</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+</root>

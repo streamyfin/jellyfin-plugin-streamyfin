@@ -62,8 +62,18 @@
         <value>{0} bäigesat</value>
         <comment>0 = Media type</comment>
     </data>
+  <data name="ItemUpdatedTitle" xml:space="preserve">
+        <value>{0} aktualiséiert</value>
+        <comment>0 = Media type; a replacement file arrived</comment>
+    </data>
+  <data name="EpisodeUpdatedTitle" xml:space="preserve">
+        <value>Episod aktualiséiert</value>
+    </data>
+  <data name="EpisodesUpdatedTitle" xml:space="preserve">
+        <value>Episode aktualiséiert</value>
+    </data>
   <data name="AwaitedTitleArrivedTitle" xml:space="preserve">
-        <value>Elo um Servery</value>
+        <value>Elo um Server</value>
         <comment>Title of the notification about a movie or a show the person asked to be told about</comment>
     </data>
   <data name="AwaitedTitleArrivedBody" xml:space="preserve">
