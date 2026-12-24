@@ -14,9 +14,28 @@
 // module runs under a test DOM as it does in the dashboard. The page fetches the data
 // and hands it in.
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
+// A text written here and translated where it is shown, since this runs before the texts are read.
+const later = (text) => text;
+
 const STATES = ["free", "suggested", "locked"];
 
-const STATE_LABELS = { free: "Free", suggested: "Suggested", locked: "Locked" };
+const STATE_LABELS = { free: later("Free"), suggested: later("Suggested"), locked: later("Locked") };
+
+// A field the server describes, with the words it shows in the dashboard's language. Its key,
+// its category and its group are what the pages know it by, and stay as they are, and so do
+// the server's libraries, which are choices known by their id and named by the administrator.
+const LIBRARY_ID = /^[0-9a-f]{32}$/i;
+export const inWords = (field) => ({
+    ...field,
+    ...(field.title ? { title: t(field.title) } : {}),
+    ...(field.description ? { description: t(field.description) } : {}),
+    ...(field.options ? { options: field.options.map((option) => (LIBRARY_ID.test(option.value ?? "") ? option : { ...option, label: t(option.label) })) } : {}),
+    ...(field.parts ? { parts: field.parts.map(inWords) } : {}),
+});
 
 // The state a setting takes when it is given a value: one the app reads only when locked is locked,
 // since suggested it does nothing, or lifts the lock of the level above.
@@ -191,7 +210,7 @@ export const askingFailed = (error) => {
     let said = null;
     try { said = JSON.parse(typeof error?.body === "string" ? error.body : ""); } catch { /* not a sentence */ }
 
-    return typeof said === "string" && said.trim() ? said.trim() : "The server could not be asked.";
+    return typeof said === "string" && said.trim() ? said.trim() : t("The server could not be asked.");
 };
 
 // What a probe answer reads as. The server says what it found and why; this only
@@ -199,29 +218,29 @@ export const askingFailed = (error) => {
 // What each answer reads as and reads like. One table, since a tone and a sentence that
 // disagree is how a hard failure ends up in the quiet italics of "nothing to try".
 const OUTCOMES = {
-    Ok: { tone: "sf-said--ok", said: "Answered." },
+    Ok: { tone: "sf-said--ok", said: later("Answered.") },
     // Not a pass. The Jellyfin address in the Marlin field answers 200 and lands here,
     // and green would read as confirmed.
-    Reachable: { tone: "sf-said--maybe", said: "Something answered, and nothing there says what it is." },
-    NotConfigured: { tone: "sf-said--quiet", said: "Nothing to try yet." },
-    NotAUrl: { tone: "sf-said--no", said: "That is not an address the server will open." },
-    WrongService: { tone: "sf-said--no", said: "Something answered, but not this service." },
-    Down: { tone: "sf-said--no", said: "The service answered that it is not working." },
-    Unreachable: { tone: "sf-said--no", said: "Nothing answered at that address." },
+    Reachable: { tone: "sf-said--maybe", said: later("Something answered, and nothing there says what it is.") },
+    NotConfigured: { tone: "sf-said--quiet", said: later("Nothing to try yet.") },
+    NotAUrl: { tone: "sf-said--no", said: later("That is not an address the server will open.") },
+    WrongService: { tone: "sf-said--no", said: later("Something answered, but not this service.") },
+    Down: { tone: "sf-said--no", said: later("The service answered that it is not working.") },
+    Unreachable: { tone: "sf-said--no", said: later("Nothing answered at that address.") },
 };
 
 // A server that gained an outcome this page does not know. Red would call a healthy
 // integration broken.
-const UNKNOWN = { tone: "sf-said--quiet", said: "The server gave an answer this page does not understand." };
+const UNKNOWN = { tone: "sf-said--quiet", said: later("The server gave an answer this page does not understand.") };
 
 export const probeText = (health) => {
-    if (!health) return "The server gave no answer.";
+    if (!health) return t("The server gave no answer.");
 
     // Shown whole. The server bounds it, and a second cut here would put an ellipsis on
     // a string that had already lost its tail silently.
-    if (health.outcome === "Ok" && health.version) return `Answered, running ${health.version}.`;
+    if (health.outcome === "Ok" && health.version) return t("Answered, running {version}.", { version: health.version });
 
-    return health.detail ?? (OUTCOMES[health.outcome] ?? UNKNOWN).said;
+    return t(health.detail ?? (OUTCOMES[health.outcome] ?? UNKNOWN).said);
 };
 
 export const probeTone = (health) => (OUTCOMES[health?.outcome] ?? UNKNOWN).tone;
@@ -231,12 +250,12 @@ const boundsHint = (field) => {
     if (field.minimum !== null && field.minimum !== undefined && field.maximum !== null && field.maximum !== undefined) {
         parts.push(`${formatBound(field.minimum)}–${formatBound(field.maximum)}`);
     } else if (field.minimum !== null && field.minimum !== undefined) {
-        parts.push(`min ${formatBound(field.minimum)}`);
+        parts.push(t("min {value}", { value: formatBound(field.minimum) }));
     } else if (field.maximum !== null && field.maximum !== undefined) {
-        parts.push(`max ${formatBound(field.maximum)}`);
+        parts.push(t("max {value}", { value: formatBound(field.maximum) }));
     }
     if (field.step !== null && field.step !== undefined) {
-        parts.push(`step ${formatBound(field.step)}`);
+        parts.push(t("step {value}", { value: formatBound(field.step) }));
     }
     return parts.join(" · ");
 };
@@ -285,7 +304,7 @@ const buildControl = (field, cultures) => {
             }
             control = el("textarea", "sf-list");
             control.rows = 3;
-            control.placeholder = "One per line";
+            control.placeholder = t("One per line");
             break;
         case "Fields": {
             // A shape made only of switches and choices, the library's display options:
@@ -318,7 +337,7 @@ const buildControl = (field, cultures) => {
         }
         case "Language": {
             control = el("select", "sf-select");
-            const blank = el("option", null, "Choose a language");
+            const blank = el("option", null, t("Choose a language"));
             blank.value = "";
             control.appendChild(blank);
             for (const culture of cultures ?? []) {
@@ -344,7 +363,7 @@ const APP_DEFAULT = "\u0000app-default";
 const placeholderOption = (select) => {
     let option = [...select.options].find((o) => o.value === APP_DEFAULT);
     if (!option) {
-        option = el("option", null, "App default");
+        option = el("option", null, t("App default"));
         option.value = APP_DEFAULT;
         option.disabled = true;
         option.hidden = true;
@@ -362,7 +381,7 @@ const drawChecks = (control, field, chosen) => {
     // mistake can be undone without discarding every other edit.
     const others = control.sfOthers ?? (control.sfOthers = []);
     for (const one of chosen) if (!known.has(one) && !others.includes(one)) others.push(one);
-    const choices = [...field.options, ...others.map((one) => ({ value: one, label: `Other (${one})` }))];
+    const choices = [...field.options, ...others.map((one) => ({ value: one, label: t("Other ({value})", { value: one }) }))];
 
     // The same boxes ticked in place, so the one just toggled keeps the focus.
     const boxes = [...control.querySelectorAll("input[data-choice]")];
@@ -387,7 +406,7 @@ const drawChecks = (control, field, chosen) => {
 // stays among the choices once another one is picked. Opening the page never loses it.
 const ensureOption = (select, wanted) => {
     if (wanted !== "" && ![...select.options].some((option) => option.value === wanted)) {
-        const other = el("option", null, `Other (${wanted})`);
+        const other = el("option", null, t("Other ({value})", { value: wanted }));
         other.value = wanted;
         select.appendChild(other);
     }
@@ -410,7 +429,7 @@ const writeParts = (control, value) => {
         const [key, wanted] = line.dataset.depends.split("=");
         const inert = control.querySelector(`[data-part="${key}"]`)?.value !== wanted;
         line.classList.toggle("is-inert", inert);
-        line.title = inert ? `Only matters while ${key} is ${wanted}` : "";
+        line.title = inert ? t("Only matters while {part} is {value}", { part: key, value: wanted }) : "";
         // Disabled as well, as in the app's sheet: greyed only, it still took a keypress.
         // A part is a box or a choice, never a value that could be refused, so this cannot
         // leave the row stuck with a problem nobody can fix.
@@ -429,7 +448,7 @@ const writeControl = (row) => {
             case "Toggle":
                 control.checked = false;
                 control.indeterminate = true;
-                control.title = "The app decides until you set it";
+                control.title = t("The app decides until you set it");
                 break;
             case "Select":
                 placeholderOption(control).selected = true;
@@ -440,14 +459,14 @@ const writeControl = (row) => {
                     break;
                 }
                 control.value = "";
-                control.placeholder = "App default";
+                control.placeholder = t("App default");
                 break;
             case "Fields":
                 writeParts(control, row.fallback ?? {});
                 break;
             default:
                 control.value = "";
-                control.placeholder = "App default";
+                control.placeholder = t("App default");
         }
         return;
     }
@@ -487,7 +506,7 @@ const writeControl = (row) => {
             control.value = value === null || value === undefined ? "" : String(value);
     }
     if (field.control !== "Toggle" && field.control !== "Select") {
-        control.placeholder = field.control === "List" ? "One per line" : "";
+        control.placeholder = field.control === "List" ? t("One per line") : "";
     }
 };
 
@@ -554,14 +573,14 @@ const problemOf = (row) => {
     const { field, value } = row;
 
     if (field.control === "Number") {
-        if (value === null || Number.isNaN(value)) return "Enter a number.";
-        if (field.integer && !Number.isInteger(value)) return "Enter a whole number.";
+        if (value === null || Number.isNaN(value)) return t("Enter a number.");
+        if (field.integer && !Number.isInteger(value)) return t("Enter a whole number.");
         const low = field.minimum ?? null;
         const high = field.maximum ?? null;
         if ((low !== null && value < low) || (high !== null && value > high)) {
             return low !== null && high !== null
-                ? `Enter a number between ${low} and ${high}.`
-                : low !== null ? `Enter a number of at least ${low}.` : `Enter a number of at most ${high}.`;
+                ? t("Enter a number between {low} and {high}.", { low, high })
+                : low !== null ? t("Enter a number of at least {low}.", { low }) : t("Enter a number of at most {high}.", { high });
         }
     }
 
@@ -569,20 +588,20 @@ const problemOf = (row) => {
     // own default. Jellyfin's JSON options omit a null, so that option arrives with no value
     // key at all: compared strictly it looked absent, and it was refused as an empty field.
     if (field.control === "Select" && value === null && !(field.options ?? []).some((o) => (o.value ?? null) === null)) {
-        return "Choose a value.";
+        return t("Choose a value.");
     }
 
     if ((field.control === "Text" || field.control === "Secret") && !String(value ?? "").trim()) {
-        return "Enter a value.";
+        return t("Enter a value.");
     }
 
     // The obvious half of the server's rule, so a plain mistake is caught on the field.
     // Anything subtler is the server's to refuse, by name.
     if (field.address && !looksLikeAddress(String(value ?? ""))) {
-        return "Enter a whole address, starting with http:// or https://.";
+        return t("Enter a whole address, starting with http:// or https://.");
     }
 
-    if (field.control === "Language" && !value) return "Choose a language.";
+    if (field.control === "Language" && !value) return t("Choose a language.");
 
     return null;
 };
@@ -596,7 +615,8 @@ const snapshot = (row) => JSON.stringify({ state: row.state, value: row.value })
 // tab, a group or one user: only what the level overrides is listed, in one card, and
 // each override says what it falls through to. In that mode `defaults` is what the level
 // inherits, which for a group is what everyone gets.
-export const createForm = (mount, { fields = [], values = {}, defaults = {}, cultures = [], terse = false, keys = true, mode = "settings", probe = null } = {}) => {
+export const createForm = (mount, { fields: described = [], values = {}, defaults = {}, cultures = [], terse = false, keys = true, mode = "settings", probe = null } = {}) => {
+    const fields = described.map(inWords);
     const rows = new Map();
     const cards = [];
     const listeners = [];
@@ -660,8 +680,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             const title = parent?.field.title ?? row.field.dependsOn;
             row.el.classList.toggle("is-inert", inert);
             row.why.textContent = inert
-                ? `“${title}” is locked off here, so this changes nothing.`
-                : `Only matters while “${title}” is on.`;
+                ? t("“{setting}” is locked off here, so this changes nothing.", { setting: title })
+                : t("Only matters while “{setting}” is on.", { setting: title });
         }
 
         // A composite setting has no control here, so it cannot go from free to set:
@@ -737,7 +757,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     // declares nothing.
     const inheritedText = (field) => {
         const entry = defaults?.[field.key];
-        if (!entry || typeof entry !== "object") return "the app's default";
+        if (!entry || typeof entry !== "object") return t("the app's default");
         return valueText(field, entry.value ?? null);
     };
 
@@ -745,19 +765,19 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     // its items.
     const valueText = (field, value) => {
         switch (field.control) {
-            case "Toggle": return value ? "on" : "off";
-            case "Select": return (field.options ?? []).find((o) => (o.value ?? null) === value)?.label ?? String(value ?? "nothing");
+            case "Toggle": return value ? t("on") : t("off");
+            case "Select": return (field.options ?? []).find((o) => (o.value ?? null) === value)?.label ?? String(value ?? t("nothing"));
             case "List": return Array.isArray(value) && value.length
                 ? value.map((one) => (field.options ?? []).find((o) => o.value === one)?.label ?? one).join(", ")
-                : "nothing";
+                : t("nothing");
             case "Fields": return (field.parts ?? []).map((part) => {
                 const one = partOf(value, part.key);
                 return part.control === "Toggle"
-                    ? `${part.title} ${one ? "on" : "off"}`
+                    ? `${part.title} ${one ? t("on") : t("off")}`
                     : `${part.title} ${(part.options ?? []).find((o) => o.value === one)?.label ?? one}`;
             }).join(", ");
-            case "Language": return value?.displayName ?? value?.DisplayName ?? "nothing";
-            default: return value === null || value === "" ? "nothing" : String(value);
+            case "Language": return value?.displayName ?? value?.DisplayName ?? t("nothing");
+            default: return value === null || value === "" ? t("nothing") : String(value);
         }
     };
 
@@ -765,7 +785,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
     // only Reset, with the value in the title.
     const resetLabel = (field, value) => {
         const said = valueText(field, value);
-        return field.control === "List" || field.control === "Fields" || said.length > 18 ? "Reset" : `Reset to ${said}`;
+        return field.control === "List" || field.control === "Fields" || said.length > 18 ? t("Reset") : t("Reset to {value}", { value: said });
     };
 
     const resetArrow = () => {
@@ -882,14 +902,14 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
 
         const states = el("div", "sf-state");
         states.setAttribute("role", "group");
-        states.setAttribute("aria-label", "How this setting reaches users");
+        states.setAttribute("aria-label", t("How this setting reaches users"));
         // A level has no "free": a setting is overridden here or it is not listed. The
         // way out is the drop button, which is what "free" means on that tab.
         const offered = (field.lockable === false ? ["free", "suggested"] : STATES)
             .filter((state) => !overridesOnly || state !== "free")
             .filter((state) => state !== "suggested" || firstState(field) === state || row.state === state);
         for (const state of offered) {
-            const button = el("button", null, field.lockable === false && state === "suggested" ? "Set" : STATE_LABELS[state]);
+            const button = el("button", null, field.lockable === false && state === "suggested" ? t("Set") : t(STATE_LABELS[state]));
             button.type = "button";
             button.dataset.state = state;
             states.appendChild(button);
@@ -901,8 +921,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             row.reset = el("button", "sf-reset");
             row.reset.type = "button";
             row.reset.append(resetArrow(), el("span", null, resetLabel(field, resetValue(field) ?? null)));
-            row.reset.title = `Put back the app's default, ${valueText(field, resetValue(field) ?? null)}`;
-            row.reset.setAttribute("aria-label", `Put back the app's default for ${field.title ?? field.key}`);
+            row.reset.title = t("Put back the app's default, {value}", { value: valueText(field, resetValue(field) ?? null) });
+            row.reset.setAttribute("aria-label", t("Put back the app's default for {setting}", { setting: field.title ?? field.key }));
             row.reset.addEventListener("click", () => {
                 row.value = structuredClone(resetValue(field));
                 refreshRow(row);
@@ -915,8 +935,8 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         if (overridesOnly) {
             const drop = el("button", "sf-drop", "\u00d7");
             drop.type = "button";
-            drop.title = "Stop overriding this setting";
-            drop.setAttribute("aria-label", `Stop overriding ${field.title ?? field.key}`);
+            drop.title = t("Stop overriding this setting");
+            drop.setAttribute("aria-label", t("Stop overriding {setting}", { setting: field.title ?? field.key }));
             drop.addEventListener("click", () => setState(row, "free"));
             ends.appendChild(drop);
         }
@@ -933,14 +953,14 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
 
         if (field.control === "Composite") {
             // The home layout has a tab of its own to edit it on; any other shape is written on the Yaml tab.
-            const [tab, tabName] = field.key === "home" ? ["Home", "Home"] : ["Yaml", "Yaml Editor"];
+            const [tab, tabName] = field.key === "home" ? ["Home", t("Home")] : ["Yaml", t("Yaml Editor")];
             const foot = el("div", "sf-foot");
             // Those tabs edit the server's configuration: on a level the link led to changing everyone's.
             const note = el("span", "sf-note", overridesOnly
-                ? `Set through the API. The ${tabName} tab edits the server's, not this one.`
-                : `Edited on the ${tabName} tab. `);
+                ? t("Set through the API. The {tab} tab edits the server's, not this one.", { tab: tabName })
+                : `${t("Edited on the {tab} tab.", { tab: tabName })} `);
             if (!overridesOnly) {
-                const link = el("a", null, `Open the ${tabName} tab`);
+                const link = el("a", null, t("Open the {tab} tab", { tab: tabName }));
                 link.href = `#/configurationpage?name=${tab}`;
                 note.appendChild(link);
             }
@@ -950,12 +970,12 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             const foot = el("div", "sf-foot");
             foot.appendChild(row.control);
             if (field.control === "Secret") {
-                const reveal = el("button", "sf-reveal", "Show");
+                const reveal = el("button", "sf-reveal", t("Show"));
                 reveal.type = "button";
                 reveal.addEventListener("click", () => {
                     const masked = row.control.type === "password";
                     row.control.type = masked ? "text" : "password";
-                    reveal.textContent = masked ? "Hide" : "Show";
+                    reveal.textContent = masked ? t("Hide") : t("Show");
                 });
                 foot.appendChild(reveal);
             }
@@ -968,11 +988,11 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
             // server does the reaching, since it is the one that can see an internal
             // address a phone never will. No button when the page passed no way to ask.
             if (field.probe && probe) {
-                const test = el("button", "sf-try", "Test");
+                const test = el("button", "sf-try", t("Test"));
                 test.type = "button";
                 // Three of these on a page, all reading "Test" to anything that lists
                 // the buttons, unless each says what it tests.
-                test.setAttribute("aria-label", `Test ${field.title ?? field.key}`);
+                test.setAttribute("aria-label", t("Test {setting}", { setting: field.title ?? field.key }));
                 // Always in the tree, empty: a live region that was hidden when its text
                 // changed is not announced.
                 const said = el("span", "sf-said");
@@ -1010,7 +1030,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
 
                     test.disabled = true;
                     said.className = "sf-said";
-                    said.textContent = "Asking the server\u2026";
+                    said.textContent = t("Asking the server\u2026");
 
                     // The call itself inside the chain, not only its result: a helper
                     // that throws before returning a promise would otherwise escape both
@@ -1034,7 +1054,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
         }
 
         if (overridesOnly && field.control !== "Composite") {
-            row.el.appendChild(el("p", "sf-from", `everyone gets ${inheritedText(field)}`));
+            row.el.appendChild(el("p", "sf-from", t("everyone gets {value}", { value: inheritedText(field) })));
         }
 
         row.problem.hidden = true;
@@ -1056,7 +1076,7 @@ export const createForm = (mount, { fields = [], values = {}, defaults = {}, cul
 
             if (!overridesOnly) {
                 const header = el("header");
-                header.appendChild(el("h2", null, group.name));
+                header.appendChild(el("h2", null, t(group.name)));
                 header.appendChild(el("span", "sf-count", String(group.fields.length)));
                 card.appendChild(header);
             }

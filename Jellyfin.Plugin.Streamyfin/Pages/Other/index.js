@@ -2,6 +2,13 @@
 // an element with the same id. Everything here is looked up inside this view.
 let page = null;
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
+// A text written here and translated where it is shown, since one of two is picked first.
+const later = (text) => text;
+
 const homePage = () => page.querySelector('#home-page');
 const saveBtn = () => page.querySelector('#save-other-btn');
 const backupBtn = () => page.querySelector('#backup-btn');
@@ -28,7 +35,7 @@ const draw = () => {
     homePage().value = chosen ?? base ?? '';
     page.querySelector('#sf-dot').hidden = !dirty;
     // The dock only has one thing to save here, so it says so rather than counting.
-    page.querySelector('#sf-dock-summary').textContent = dirty ? 'Start page changed' : 'Nothing to save';
+    page.querySelector('#sf-dock-summary').textContent = dirty ? t('Start page changed') : t('Nothing to save');
     saveBtn().disabled = !dirty || sending !== undefined;
 };
 
@@ -65,29 +72,30 @@ const download = (text, name) => {
 // is whether the server they backed up is the server they have now.
 export const restored = (report) => {
     const parts = [];
-    if (report.configuration) parts.push('the configuration');
-    if (report.groups) parts.push(`${report.groups} group${report.groups === 1 ? '' : 's'}`);
-    if (report.users) parts.push(`${report.users} user${report.users === 1 ? '' : 's'}`);
-    if (report.preferences) {
-        parts.push(`the notification choices of ${report.preferences} ${report.preferences === 1 ? 'person' : 'people'}`);
-    }
-    if (report.awaited) {
-        parts.push(`the ${report.awaited} title${report.awaited === 1 ? '' : 's'} people wait for`);
-    }
+    const some = (count, one, more) => {
+        if (count) parts.push(t(count === 1 ? one : more, { count }));
+    };
+    if (report.configuration) parts.push(t('the configuration'));
+    some(report.groups, later('1 group'), later('{count} groups'));
+    some(report.users, later('1 user'), later('{count} users'));
+    some(report.preferences, later('the notification choices of 1 person'), later('the notification choices of {count} people'));
+    some(report.awaited, later('the 1 title people wait for'), later('the {count} titles people wait for'));
 
-    const sentence = parts.length ? `Restored ${parts.join(', ')}.` : 'That file had nothing in it.';
+    const sentence = parts.length ? t('Restored {parts}.', { parts: parts.join(', ') }) : t('That file had nothing in it.');
     const missing = [];
 
     if (report.unknownMembers) {
-        missing.push(`${report.unknownMembers} group member${report.unknownMembers === 1 ? '' : 's'}`);
+        missing.push(report.unknownMembers === 1 ? t('1 group member') : t('{count} group members', { count: report.unknownMembers }));
     }
 
     if (report.unknownUsers) {
-        missing.push(`${report.unknownUsers} user${report.unknownUsers === 1 ? '' : 's'} it targets`);
+        missing.push(report.unknownUsers === 1 ? t('1 user it targets') : t('{count} users it targets', { count: report.unknownUsers }));
     }
 
     return missing.length
-        ? `${sentence} ${missing.join(' and ')} are not on this server, and were left out.`
+        ? `${sentence} ${t('{missing} are not on this server, and were left out.', {
+            missing: missing.length === 2 ? t('{first} and {second}', { first: missing[0], second: missing[1] }) : missing[0],
+        })}`
         : sentence;
 };
 
@@ -96,7 +104,9 @@ export default function (view, params) {
     // init code here
     view.addEventListener('viewshow', (e) => {
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (shared) => {
+            await shared.followLanguage?.();
             shared.setPage("Other");
+            shared.translateView?.(view);
 
             page = view;
 
@@ -141,7 +151,7 @@ export default function (view, params) {
 
             shared.keyedEventListener(backupBtn(), 'click', async function (e) {
                 e.preventDefault();
-                say('Collecting…');
+                say(t('Collecting…'));
                 try {
                     const backup = await window.ApiClient.ajax({
                         type: 'GET',
@@ -151,16 +161,16 @@ export default function (view, params) {
 
                     try {
                         download(backup, fileName());
-                        say('Downloaded.', 'ok');
+                        say(t('Downloaded.'), 'ok');
                     } catch (error) {
                         // The server answered. Saying it did not would send an
                         // administrator to the wrong place.
                         console.error(error);
-                        say('The backup could not be saved by this browser.', 'no');
+                        say(t('The backup could not be saved by this browser.'), 'no');
                     }
                 } catch (error) {
                     console.error(error);
-                    say('The server could not be asked for a backup.', 'no');
+                    say(t('The server could not be asked for a backup.'), 'no');
                 }
             })
 
@@ -169,9 +179,9 @@ export default function (view, params) {
 
                 // The one action here that cannot be undone: it replaces the
                 // configuration and drops every group and every per user override.
-                const sure = await shared.confirmed(
+                const sure = await shared.confirmed(t(
                     'Restoring replaces the configuration and every group and per user setting on this server. '
-                    + 'What is there now is not kept. Continue?');
+                    + 'What is there now is not kept. Continue?'));
                 if (!sure) return;
 
                 restoreFile().value = '';
@@ -182,7 +192,7 @@ export default function (view, params) {
                 const file = restoreFile().files?.[0];
                 if (!file) return;
 
-                say('Restoring…');
+                say(t('Restoring…'));
                 try {
                     const report = await window.ApiClient.ajax({
                         type: 'POST',
@@ -193,14 +203,14 @@ export default function (view, params) {
 
                     // Read before the page is reloaded, since the tabs hold what they
                     // read at load and a reload on the same turn paints nothing.
-                    say(`${restored(report)} Reload the page to see it.`, 'ok');
+                    say(`${restored(report)} ${t('Reload the page to see it.')}`, 'ok');
                 } catch (rejected) {
                     console.error(rejected);
                     const response = typeof rejected?.text === 'function' ? rejected : rejected?.response;
                     const body = await response?.text?.().catch(() => null);
                     let problem = null;
                     try { problem = JSON.parse(body ?? '').problem; } catch { /* not ours */ }
-                    say(problem ?? 'That file could not be restored.', 'no');
+                    say(problem ?? t('That file could not be restored.'), 'no');
                 }
             })
         })

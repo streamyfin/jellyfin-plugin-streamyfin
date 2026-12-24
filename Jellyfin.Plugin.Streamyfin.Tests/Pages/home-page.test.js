@@ -244,7 +244,7 @@ describe("a section's card", () => {
         serveExamples(async () => new Response("[]"));
         const view = await open([{ title: "A", kind: "latest", latest: {} }]);
 
-        expect(cards(view)[0].querySelector(".sf-kind-help").textContent).toBe("Recently added: What arrived most recently, newest first.");
+        expect(cards(view)[0].querySelector(".sf-kind-help").textContent).toBe("Recently added · What arrived most recently, newest first.");
     });
 });
 

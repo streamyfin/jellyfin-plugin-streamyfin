@@ -171,7 +171,7 @@ async function short(tools, { image, target, plugin, version, logs, turn = '' })
         const admin = await server.firstSetUp(tools, held.server);
         tools.say(`ready in ${seconds(tools, started)} s`);
 
-        // A plugin that does not run answers nothing, and 58 rows would only say it again.
+        // A plugin that does not run answers nothing, and every row would only say it again.
         if (!await checkState(tools, held.server, admin, version, problems)) {
             return;
         }

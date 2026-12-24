@@ -185,7 +185,7 @@ test("when Jellyfin moves, the table is played again on the 12 that took over th
 
     expect(result).toEqual({ ok: true, problems: [] });
     expect(tools.said).toContain("== Jellyfin moves from jellyfin/jellyfin:10.11 to jellyfin/jellyfin:12 with jf11");
-    expect(tools.said).toContain("routes: 58 rows, none differs");
+    expect(tools.said).toContain("routes: 59 rows, none differs");
 });
 
 test("a plugin Jellyfin 12 will not run after the move fails it", async () => {

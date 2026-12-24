@@ -10,6 +10,10 @@
 
 const PLUGIN_ID = "1e9e5d38-6e67-4615-8719-e98a5c34f004";
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
 // One glyph per category the app uses, as the elements of a 16 by 16 line icon. A
 // category without one shows its name alone.
 const ICONS = {
@@ -67,13 +71,16 @@ export const keptVersion = (shared) => shared.remembered("version", readVersion)
 export const whyNotLoaded = (error) => {
     // ApiClient rejects with the response itself.
     if (typeof error?.status === "number") {
-        const path = error.url ? new URL(error.url).pathname : "The server";
-        return `${path} answered ${error.status}.${error.status >= 500 ? " The server log has the reason." : ""}`;
+        const said = error.url
+            ? t("{path} answered {status}.", { path: new URL(error.url).pathname, status: error.status })
+            : t("The server answered {status}.", { status: error.status });
+        return error.status >= 500 ? `${said} ${t("The server log has the reason.")}` : said;
     }
     if (error instanceof SyntaxError) {
-        return `the browser could not read a script or an answer (${error.message}). An outdated browser does that, and so does a proxy that answers with a page of its own.`;
+        return t("the browser could not read a script or an answer ({reason}). An outdated browser does that, and so does a proxy that answers with a page of its own.",
+            { reason: error.message });
     }
-    return `${error?.message ?? error}. The browser's console has more.`;
+    return `${error?.message ?? error}. ${t("The browser's console has more.")}`;
 };
 
 export default function (view) {
@@ -105,13 +112,13 @@ export default function (view) {
         const dock = el("sf-dock");
         const parts = [];
 
-        if (dirty) parts.push(`${dirty} unsaved`);
+        if (dirty) parts.push(t("{count} unsaved", { count: dirty }));
         // "needs a value" pointed at an empty field, and an address the server refuses
         // has one. What they share is that the save is waiting on them.
-        if (invalid) parts.push(`${invalid} to fix`);
+        if (invalid) parts.push(t("{count} to fix", { count: invalid }));
         el("sf-find-problem").hidden = invalid === 0;
 
-        el("sf-dock-summary").textContent = parts.join(" · ") || "Nothing to save";
+        el("sf-dock-summary").textContent = parts.join(" · ") || t("Nothing to save");
         dock.classList.toggle("is-clean", dirty === 0);
         // Nothing to say while nothing changed: the dock appears with the first edit.
         dock.hidden = dirty === 0 && invalid === 0;
@@ -129,7 +136,7 @@ export default function (view) {
         for (const pill of el("sf-pills").children) {
             const badge = pill.querySelector(".sf-set");
             const set = counts.get(pill.dataset.category)?.set ?? 0;
-            badge.textContent = set ? `${set} set` : "";
+            badge.textContent = set ? t("{count} set", { count: set }) : "";
             badge.hidden = set === 0;
         }
     };
@@ -173,7 +180,7 @@ export default function (view) {
                 const chip = document.createElement("button");
                 chip.type = "button";
                 chip.className = "sf-chip";
-                chip.textContent = group.name;
+                chip.textContent = t(group.name);
                 chip.addEventListener("click", () => {
                     form.cardFor(category, group.name)?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }, { signal: showing.signal });
@@ -207,7 +214,7 @@ export default function (view) {
 
             const icon = iconFor(category.name);
             if (icon) pill.appendChild(icon);
-            pill.appendChild(document.createTextNode(category.name));
+            pill.appendChild(document.createTextNode(t(category.name)));
 
             const count = document.createElement("span");
             count.className = "sf-n";
@@ -284,7 +291,7 @@ export default function (view) {
     };
 
     const load = async (shared) => {
-        setStatus("Loading the settings…");
+        setStatus(t("Loading the settings…"));
 
         const [fields, cultures, version] = await Promise.all([
             shared.readKept("streamyfin/v1/settings/form"),
@@ -297,7 +304,7 @@ export default function (view) {
         // app decides. The page refuses instead.
         const config = shared.getConfig();
         const defaults = shared.getDefaultConfig();
-        if (!config || !defaults) throw new Error("The configuration or the defaults did not load");
+        if (!config || !defaults) throw new Error(t("The configuration or the defaults did not load"));
 
         under ??= shared.flag();
         const app = el("sf-app");
@@ -316,7 +323,7 @@ export default function (view) {
             probe: shared.probeIntegration,
         });
 
-        el("sf-meta").textContent = [version, `${fields.length} settings`].filter(Boolean).join(" · ");
+        el("sf-meta").textContent = [version, t("{count} settings", { count: fields.length })].filter(Boolean).join(" · ");
 
         buildNavigation();
         shared.drawLegend(el("sf-legend"));
@@ -348,11 +355,13 @@ export default function (view) {
 
         const failed = (error) => {
             console.error(error);
-            setStatus(`The settings could not be loaded: ${whyNotLoaded(error)}`, true);
+            setStatus(t("The settings could not be loaded: {reason}", { reason: whyNotLoaded(error) }), true);
         };
 
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (shared) => {
+            await shared.followLanguage?.();
             shared.setPage("Application");
+            shared.translateView?.(view);
             renderer = await import(window.ApiClient.getUrl("web/configurationpage?name=settings-form.js"));
 
             // The tab was left while the modules were still on their way: nothing to draw.

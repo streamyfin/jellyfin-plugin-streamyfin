@@ -297,7 +297,15 @@ The [notifications guide](NOTIFICATIONS.md) has the details, the endpoint and it
 
 ## Translations
 
-The notifications' sentences live in `Jellyfin.Plugin.Streamyfin/Resources/Strings.resx`, with a comment saying what each placeholder stands for. Change that file only: the translations are made on [Crowdin](https://translate.streamyfin.app), in the `jellyfin-plugin-streamyfin` folder of the app's Streamyfin project, and come back as a pull request that writes the other `Strings.*.resx` files. A sentence not translated yet is sent in English.
+The notifications and the admin pages are translated on [Crowdin](https://translate.streamyfin.app), in the `jellyfin-plugin-streamyfin` folder of the app's Streamyfin project. The pages follow the language of the Jellyfin dashboard. What is not translated yet is shown, or sent, in English.
+
+Only the English files in `Jellyfin.Plugin.Streamyfin/Resources` change here. Crowdin writes the others, which come back as a pull request:
+
+- `Strings.resx` is what the notifications say, with a comment saying what each placeholder stands for. Edit it by hand.
+- `Pages.resx` is what the admin pages say. Write the text in English in the page, through `t("…")` in a script, then run `bun scripts/page-texts.js --write`.
+- `Settings.resx` is what the server describes to the pages: the settings, their help and choices, the events. Change it in the C# attributes, then run `STREAMYFIN_WRITE_TEXTS=1 dotnet test --filter PageTextsTests`.
+
+A test fails when one of the last two is out of step with the code.
 
 ## Development
 

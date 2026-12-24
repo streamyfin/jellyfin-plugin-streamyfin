@@ -9,6 +9,10 @@
 // events, so there is less to interpolate than a webhook has, which is exactly the
 // pushback the issue got.
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
 /** How many things a wording asks to be given, counted from one. */
 export const asks = (text) => {
     if (!text) return 0;
@@ -61,12 +65,12 @@ export const problems = (list, sentences) => {
         const sentence = sentenceOf(sentences, one.key);
 
         if (!sentence) {
-            found.set(at, "This server does not write that sentence.");
+            found.set(at, t("This server does not write that sentence."));
             return;
         }
 
         if (!String(one.text ?? "").trim()) {
-            found.set(at, "Empty, so the plugin's own wording is used.");
+            found.set(at, t("Empty, so the plugin's own wording is used."));
             return;
         }
 
@@ -74,8 +78,9 @@ export const problems = (list, sentences) => {
 
         if (wanted > sentence.placeholders) {
             found.set(at, sentence.placeholders === 0
-                ? "That sentence names nothing, so it has no placeholders."
-                : `That sentence names ${sentence.placeholders} thing(s), so {${wanted - 1}} has nothing to show.`);
+                ? t("That sentence names nothing, so it has no placeholders.")
+                : t("That sentence names {count} thing(s), so {placeholder} has nothing to show.",
+                    { count: sentence.placeholders, placeholder: `{${wanted - 1}}` }));
         }
 
         // Two rows for the same sentence and language: the second never wins, so it is
@@ -84,7 +89,7 @@ export const problems = (list, sentences) => {
             other.key === one.key && sameLanguage(other.locale) === sameLanguage(one.locale));
 
         if (same !== at) {
-            found.set(at, "Another row already covers that sentence and language.");
+            found.set(at, t("Another row already covers that sentence and language."));
         }
     });
 
@@ -127,7 +132,7 @@ export const rowsOf = (stored) =>
 export const summarise = (list) => {
     const rows = toConfig(list).length;
 
-    if (rows === 0) return "The plugin's own wording";
+    if (rows === 0) return t("The plugin's own wording");
 
-    return rows === 1 ? "1 sentence written differently" : `${rows} sentences written differently`;
+    return rows === 1 ? t("1 sentence written differently") : t("{count} sentences written differently", { count: rows });
 };
