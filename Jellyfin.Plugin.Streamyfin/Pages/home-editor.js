@@ -44,25 +44,17 @@ const NOT_OFFERED = {
     items: ["genres"],
 };
 
-// Next up and Recently added are asked without a library as well, but the plugin still
-// reads one named on them: it leaves the section out for anyone who cannot open that
-// library. The field is offered with what it really does, since hiding it hid a rule the
-// server applies. The schema has nothing to say about any of them.
-const VISIBILITY_ONLY = "People who cannot open this library do not see the row. The app does not narrow the row to it.";
-const FILLED_FROM = "The library the row is filled from. People who cannot open it do not see the row.";
+// The plugin leaves a section out for anyone who cannot open the library it names. Filling
+// the row from it is the app's part, which it only does for Next up and Recently added since
+// 0.56. The schema has nothing to say about either.
+const HIDDEN_WITHOUT_IT = "People who cannot open it do not see the row.";
+const FILLED_FROM = `The library the row is filled from. ${HIDDEN_WITHOUT_IT}`;
+const FILLED_FROM_SINCE = `The library the row is filled from, by the app 0.56 and later. ${HIDDEN_WITHOUT_IT}`;
 const DESCRIBED = {
     items: { parentId: FILLED_FROM },
     upcoming: { parentId: FILLED_FROM },
-    nextUp: { parentId: VISIBILITY_ONLY },
-    latest: { parentId: VISIBILITY_ONLY },
-};
-
-// What leaving the library out means, which is not the same for all of them.
-const NO_LIBRARY = {
-    items: "Every library",
-    upcoming: "Every library",
-    nextUp: "None, everyone sees the row",
-    latest: "None, everyone sees the row",
+    nextUp: { parentId: FILLED_FROM_SINCE },
+    latest: { parentId: FILLED_FROM_SINCE },
 };
 
 /// The server's libraries as the choices a library field offers: Jellyfin's virtual
@@ -130,7 +122,7 @@ export const fieldsFor = (schema, kind, libraries = []) => {
     return Object.entries(payload.properties).flatMap(([key, property]) => {
         if (NOT_OFFERED[kind]?.includes(key)) return [];
         const control = key === "parentId" && libraries.length
-            ? { control: "Library", options: libraries, empty: NO_LIBRARY[kind] ?? "None" }
+            ? { control: "Library", options: libraries, empty: "Every library" }
             : controlFor(schema, property);
         if (!control) return [];
         return [{
