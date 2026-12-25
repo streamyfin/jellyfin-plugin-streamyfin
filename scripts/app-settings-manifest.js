@@ -1,6 +1,8 @@
 // Writes Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json from a checkout of
 // the app: every setting it reads, its type, its default, the other names it reads that
-// setting under, and the values it offers for a setting it picks from a list of its own.
+// setting under, the values it offers for a setting it picks from a list of its own, and
+// those it offers for a setting it types as an enum. And AppRetiredSettings.json beside it:
+// the settings the app no longer reads and the plugin still serves to older apps.
 // SettingsParityTests holds the plugin to that file, and docs/rewrite/settings-parity.md
 // says why it exists.
 //
@@ -10,7 +12,9 @@
 // fields of each setting are this file. Where the checkout has one, it is what is written,
 // checked against the app's TypeScript: the two disagreeing stops the run. Once settings.ts
 // no longer holds the settings, the app having moved them into its registry, the manifest
-// is taken alone. Where there is no manifest, the TypeScript is read alone, as before.
+// is taken alone. Where there is no manifest, the TypeScript is read alone, as before. It
+// does not say which values an enum offers nor which settings were retired, so those stay
+// as this repository has them.
 //
 // Bun rather than node: the app's settingsOverrides.ts is loaded as it is, TypeScript
 // and all. Reading the TypeScript needs the checkout's node_modules, for the values the
@@ -24,6 +28,7 @@ const ts = require('typescript');
 const SETTINGS = path.join('utils', 'atoms', 'settings.ts');
 const OVERRIDES = path.join('utils', 'atoms', 'settingsOverrides.ts');
 const MANIFEST = path.join(__dirname, '..', 'Jellyfin.Plugin.Streamyfin', 'AppSettingsManifest.json');
+const RETIRED = path.join(__dirname, '..', 'Jellyfin.Plugin.Streamyfin', 'AppRetiredSettings.json');
 
 // Values settings.ts takes from a module of the app that cannot be read as plain data.
 // Each is checked against its sources on every run, so an app change stops the run
@@ -905,14 +910,8 @@ class Disagreement extends Error {}
 
 const byKey = (a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
 
-/**
- * This repository's file as the app's manifest gives it: each setting's first fields, in
- * their order, sorted by key.
- *
- * @param {string} appRoot The checkout.
- * @returns {Array<object>|null} The entries, or null when the checkout has no manifest.
- */
-function readAppManifest(appRoot) {
+/** The app's own manifest, or null when the checkout has none. */
+function loadAppManifest(appRoot) {
     const where = path.join(appRoot, APP_MANIFEST);
     if (!fs.existsSync(where)) {
         return null;
@@ -934,6 +933,47 @@ function readAppManifest(appRoot) {
     }
     if (!Array.isArray(manifest.settings)) {
         throw new Unreadable(`${APP_MANIFEST} has no list of settings`);
+    }
+    return manifest;
+}
+
+/**
+ * The settings the app no longer reads and the plugin still serves to older apps, sorted by
+ * key: each with the default those apps use and why the app dropped it.
+ *
+ * @param {string} appRoot The checkout.
+ * @returns {Array<object>|null} The settings, or null when the checkout has no manifest.
+ */
+function readRetired(appRoot) {
+    const manifest = loadAppManifest(appRoot);
+    if (!manifest) {
+        return null;
+    }
+
+    const { retired, settings } = manifest;
+    const isText = (value) => typeof value === 'string' && value !== '';
+    if (!Array.isArray(retired) || new Set(retired.map((one) => one?.key)).size !== retired.length
+        || !retired.every((one) => isPlainObject(one) && isText(one.key) && isText(one.reason) && hasOwn(one, 'default'))) {
+        throw new Unreadable(`${APP_MANIFEST}: retired is not a list of { key, default, reason }, each key once`);
+    }
+    const back = retired.find((one) => settings.some((setting) => setting?.key === one.key));
+    if (back) {
+        throw new Unreadable(`${APP_MANIFEST}: ${back.key} is retired and still a setting`);
+    }
+    return retired.map((one) => ({ key: one.key, default: one.default, reason: one.reason })).sort(byKey);
+}
+
+/**
+ * This repository's file as the app's manifest gives it: each setting's first fields, in
+ * their order, sorted by key.
+ *
+ * @param {string} appRoot The checkout.
+ * @returns {Array<object>|null} The entries, or null when the checkout has no manifest.
+ */
+function readAppManifest(appRoot) {
+    const manifest = loadAppManifest(appRoot);
+    if (!manifest) {
+        return null;
     }
 
     const seen = new Set();
@@ -964,6 +1004,8 @@ function readAppManifest(appRoot) {
             }
             if (setting.options !== undefined && setting.options !== null) {
                 entry.options = choiceList(setting.options, `${APP_MANIFEST}: ${key}.options`);
+            } else if (setting.value?.kind === 'enum') {
+                entry.values = offeredValues(setting, `${APP_MANIFEST}: ${key}`);
             }
             return entry;
         })
@@ -980,6 +1022,30 @@ const FIELD_KINDS = {
     wireDefault: () => true,
     wireNote: (value) => value === null || typeof value === 'string',
 };
+
+/**
+ * What the app offers for a setting it types as an enum, sorted: its values, without the ones
+ * its own screen never offers. Only the app's manifest has them, so the two readings are not
+ * compared on it.
+ */
+function offeredValues({ value: { members }, control }, where) {
+    const oneType = Array.isArray(members)
+        && ['string', 'number'].some((type) => members.every((member) => typeof member === type));
+    if (!oneType || members.length === 0 || new Set(members).size !== members.length) {
+        throw new Unreadable(`${where}.value.members is ${JSON.stringify(members)}, not strings or numbers, each once`);
+    }
+    const never = control?.unoffered?.values ?? [];
+    if (!Array.isArray(never) || never.some((member) => !members.includes(member))) {
+        throw new Unreadable(`${where}.control.unoffered is not a list of its values`);
+    }
+    return members.filter((member) => !never.includes(member)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
+/** The entries with the enum values they had before, for a checkout whose manifest cannot give them. */
+function keepValues(entries, before) {
+    const values = new Map(before.filter((one) => one.values).map((one) => [one.key, one.values]));
+    return entries.map((entry) => (values.has(entry.key) && !entry.options ? { ...entry, values: values.get(entry.key) } : entry));
+}
 
 /** A setting's other names: strings, each once, sorted. */
 function wireNameList(names, where) {
@@ -1035,7 +1101,8 @@ function readApp(appRoot, { before = [] } = {}) {
         if (!hasTypeScript) {
             throw new Unreadable(`the checkout has neither ${APP_MANIFEST} nor ${SETTINGS}: is it the app?`);
         }
-        return { entries: readTypeScript(appRoot, { before }), from: 'typescript', checked: false, note: null };
+        const entries = keepValues(readTypeScript(appRoot, { before }), before);
+        return { entries, from: 'typescript', checked: false, note: null };
     }
 
     const alone = (note) => ({ entries: fromManifest, from: 'manifest', checked: false, note });
@@ -1080,7 +1147,7 @@ const serialize = (entries) => `${JSON.stringify(entries, null, 2)}\n`;
  */
 function report({ from, checked, note }, { githubActions = false } = {}) {
     if (from === 'typescript') {
-        return [`Read from the app's TypeScript: the checkout has no ${APP_MANIFEST}`];
+        return [`Read from the app's TypeScript: the checkout has no ${APP_MANIFEST}, so the values of the enums and the retired settings stay as they were`];
     }
     if (checked) {
         return [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, and the TypeScript agrees`];
@@ -1104,7 +1171,11 @@ if (require.main === module) {
     const before = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : [];
     const reading = readApp(path.resolve(appRoot), { before });
     const { entries } = reading;
+    const retired = readRetired(path.resolve(appRoot));
     fs.writeFileSync(MANIFEST, serialize(entries));
+    if (retired) {
+        fs.writeFileSync(RETIRED, serialize(retired));
+    }
     for (const line of report(reading, { githubActions: process.env.GITHUB_ACTIONS === 'true' })) {
         console.log(line);
     }
@@ -1115,8 +1186,11 @@ if (require.main === module) {
     for (const [key] of was) if (!now.has(key)) console.log(`- ${key}`);
     for (const [key, text] of now) if (was.has(key) && was.get(key) !== text) console.log(`~ ${key}`);
     console.log(`${entries.length} settings written to ${path.relative(process.cwd(), MANIFEST)}`);
+    if (retired) {
+        console.log(`${retired.length} retired settings written to ${path.relative(process.cwd(), RETIRED)}`);
+    }
 }
 
 module.exports = {
-    buildManifest, Disagreement, readApp, readSettings, readWireNames, report, serialize, Unreadable,
+    buildManifest, Disagreement, readApp, readRetired, readSettings, readWireNames, report, serialize, Unreadable,
 };
