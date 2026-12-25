@@ -597,6 +597,13 @@ public class Settings
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<Bitrate?>? defaultBitrate { get; set; } // = null: the app's default, Auto;
 
+    // Only Max reads it, streamyfin/streamyfin#2744. No default, as for the other keys of the
+    // app 0.56.
+    [NotNull]
+    [Display(Name = "Never transcode at Max", Description = "Max only. Plays the original file, whatever the device supports: nothing falls back to a transcode, so some files may not play. Auto, the other qualities, live TV, casting and downloads do not change. Read by the app 0.56 and later")]
+    [SettingScope("Playback controls", Group = "Quality")]
+    public Lockable<bool>? neverTranscodeAtMax { get; set; } // = false;
+
     // The four rows the app puts under the default quality, which only Auto reads. The app
     // offers a few values of each and takes any other one, so the bounds are wider than its
     // list and stop where a value stops making sense. No default, as for the other keys of the
