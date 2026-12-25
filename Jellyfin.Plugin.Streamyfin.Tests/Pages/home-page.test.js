@@ -256,7 +256,7 @@ describe("a section's library", () => {
         const view = await open([{ title: "A", kind: "latest", latest: { parentId: "a656b907eb3a73532e40e44b968d0225" } }]);
         const select = libraryRow(view).querySelector("select");
 
-        expect([...select.options].map((option) => option.textContent)).toEqual(["None, everyone sees the row", "Movies", "Shows"]);
+        expect([...select.options].map((option) => option.textContent)).toEqual(["Every library", "Movies", "Shows"]);
         expect(select.value).toBe("a656b907eb3a73532e40e44b968d0225");
 
         select.value = "f137a2dd21bbc1b99aa5c0f6bf02a805";
