@@ -93,16 +93,17 @@ describe("fieldsFor", () => {
         expect(fieldsFor(SCHEMA, "items").map((field) => field.key)).not.toContain("genres");
     });
 
-    // Next up and Recently added are asked without a library too, but the plugin leaves
-    // the section out for anyone who cannot open the one named: hiding the field hid that.
-    test("a library the app does not filter by is offered for what it does", () => {
-        const library = (kind) => fieldsFor(SCHEMA, kind).find((field) => field.key === "parentId");
+    // The plugin leaves the section out for anyone who cannot open the library named, whatever
+    // the app does of it, and an app before 0.56 fills Next up and Recently added from them all.
+    test("a library says what it does to the row, and since which app", () => {
+        const library = (kind) => fieldsFor(SCHEMA, kind).find((field) => field.key === "parentId").description;
 
-        for (const kind of ["nextUp", "latest"]) {
-            expect(library(kind).description).toContain("do not see the row");
-            expect(library(kind).description).toContain("does not narrow");
+        for (const kind of ["items", "nextUp", "latest", "upcoming"]) {
+            expect(library(kind)).toContain("filled from");
+            expect(library(kind)).toContain("do not see the row");
         }
-        for (const kind of ["items", "upcoming"]) expect(library(kind).description).toContain("filled from");
+        for (const kind of ["nextUp", "latest"]) expect(library(kind)).toContain("0.56");
+        for (const kind of ["items", "upcoming"]) expect(library(kind)).not.toContain("0.56");
     });
 
     test("a list of enums carries what there is to choose", () => {
@@ -144,14 +145,9 @@ describe("a library", () => {
     const library = (kind, libraries) => fieldsFor(SCHEMA, kind, libraries).find((field) => field.key === "parentId");
 
     test("is picked by name once the server's libraries are known", () => {
-        for (const kind of ["items", "upcoming"]) {
+        for (const kind of ["items", "nextUp", "latest", "upcoming"]) {
             expect(library(kind, LIBRARIES)).toMatchObject({ control: "Library", title: "Library", options: LIBRARIES, empty: "Every library" });
         }
-    });
-
-    test("says what leaving it out means where the app does not narrow the row", () => {
-        expect(library("latest", LIBRARIES).empty).toBe("None, everyone sees the row");
-        expect(library("nextUp", LIBRARIES).empty).toBe("None, everyone sees the row");
     });
 
     test("is an id to type without them", () => {

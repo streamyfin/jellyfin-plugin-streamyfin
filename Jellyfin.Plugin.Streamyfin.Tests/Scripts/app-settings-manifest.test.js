@@ -10,7 +10,7 @@ const os = require("os");
 const path = require("path");
 
 const {
-    buildManifest, Disagreement, readApp, readSettings, readWireNames, report, serialize, Unreadable,
+    buildManifest, Disagreement, readApp, readRetired, readSettings, readWireNames, report, serialize, Unreadable,
 } = require("../../scripts/app-settings-manifest");
 
 const made = [];
@@ -526,9 +526,9 @@ describe("the app's manifest", () => {
         schema,
         sections: [{ id: "video-audio", title: "Video and audio", pages: ["playback"] }],
         pages: [{ id: "playback", section: "video-audio", title: "Playback", groups: [] }],
-        settings: entries.map((entry) => ({
+        settings: entries.map(({ values, ...entry }) => ({
             ...entry,
-            value: { kind: "text", name: null, members: null },
+            value: values ? { kind: "enum", name: null, members: values } : { kind: "text", name: null, members: null },
             declared: true,
             notDeclaredReason: null,
             secret: false,
@@ -590,6 +590,19 @@ describe("the app's manifest", () => {
         expect(readApp(root)).toMatchObject({ from: "typescript", checked: false });
         expect(readApp(root).entries).toEqual(buildManifest(root));
         expect(buildManifest(root).find((entry) => entry.key === "rewindSkipTime")).toMatchObject({ default: 10, hasDefault: true });
+    });
+
+    // The TypeScript does not say what a screen leaves out of an enum, so there is nothing to replace them with.
+    test("without one, the values of the enums stay as they were", () => {
+        const root = checkout(typescript());
+        const before = readApp(root).entries.map((entry) => (entry.key === "rewindSkipTime" ? { ...entry, default: 5, values: [5, 10] } : entry));
+        const gone = { ...before[0], key: "aGoneSetting", values: ["a"] };
+
+        const { entries } = readApp(root, { before: [gone, ...before] });
+
+        expect(entries.find((entry) => entry.key === "rewindSkipTime")).toMatchObject({ default: 10, values: [5, 10] });
+        expect(entries.filter((entry) => "values" in entry)).toHaveLength(1);
+        expect(entries.map((entry) => entry.key)).not.toContain("aGoneSetting");
     });
 
     test("is taken once the TypeScript agrees with it", () => {
@@ -715,6 +728,36 @@ describe("the app's manifest", () => {
         expect("wireNames" in buildManifest(manifestOnly(appManifest([{ ...first, wireNames: null }])))[0]).toBe(false);
     });
 
+    test("writes what the app offers for an enum, sorted, without the values its screen never offers", () => {
+        const [first] = readFrom(typescript());
+        const written = (more) =>
+            buildManifest(manifestOnly(JSON.stringify({ schema: 1, settings: [{ ...first, ...more }] })))[0].values;
+        const value = { kind: "enum", name: null, members: [3, 0, 10, 1] };
+
+        expect(written({ value })).toEqual([0, 1, 3, 10]);
+        expect(written({ value, control: { kind: "select", unoffered: { values: [1], reason: "never a choice" } } })).toEqual([0, 3, 10]);
+        // Its list says the same, with the labels.
+        expect(written({ value: { ...value, members: ["a"] }, options: [{ value: "a", label: "A" }] })).toBeUndefined();
+        expect(written({ value: { ...value, kind: "integer" } })).toBeUndefined();
+        for (const members of [null, [], ["a", "a"], ["a", 1], [true]]) {
+            expect(() => written({ value: { ...value, members } })).toThrow(/autoLoginSeerr\.value\.members/);
+        }
+        expect(() => written({ value, control: { unoffered: { values: [2] } } })).toThrow(/autoLoginSeerr\.control\.unoffered/);
+    });
+
+    test("gives the settings the app retired, sorted, with the default of the apps that read them", () => {
+        const retired = (list, settings = []) => readRetired(manifestOnly(JSON.stringify({ schema: 1, settings, retired: list })));
+        const one = { key: "b", default: 3, reason: "replaced" };
+
+        expect(retired([one, { reason: "gone", key: "a", default: null, since: "0.56" }]))
+            .toEqual([{ key: "a", default: null, reason: "gone" }, one]);
+        expect(readRetired(checkout(typescript()))).toBeNull();
+        for (const list of [undefined, [one, one], [{ ...one, key: "" }], [{ ...one, reason: "" }], [{ key: "b", reason: "r" }]]) {
+            expect(() => retired(list)).toThrow(/settings-manifest\.json.*retired/);
+        }
+        expect(() => retired([one], [{ key: "b" }])).toThrow(/b is retired and still a setting/);
+    });
+
     test("neither it nor settings.ts in the checkout stops the run, naming both", () => {
         const root = checkout(null, { "utils/atoms/settingsOverrides.ts": null });
 
@@ -727,7 +770,7 @@ describe("what a run says it read", () => {
 
     test("names the source, and why the TypeScript was not read", () => {
         expect(report({ from: "typescript", checked: false, note: null }))
-            .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json/)]);
+            .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json, .* stay as they were/)]);
         expect(report({ from: "manifest", checked: true, note: null })).toEqual([expect.stringMatching(/the TypeScript agrees/)]);
         expect(report(alone)).toEqual([expect.stringMatching(/alone: settings\.ts has no "defaultValues"/)]);
     });
