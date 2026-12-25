@@ -564,10 +564,10 @@ public class Settings
     // The app's master switch over every player gesture, streamyfin/streamyfin#2440.
     // First in the Gestures group: the form draws a group in declaration order.
     // Off, it stops every gesture whatever its own switch says, and the
-    // app keeps their values for when it is turned back on. No default until the app
-    // reads it: an unlocked one would be written into every refreshing app's settings.
+    // app keeps their values for when it is turned back on. No default, as for the other
+    // keys of the app 0.56: an unlocked one would be written into every refreshing app's settings.
     [NotNull]
-    [Display(Name = "Player gestures", Description = "Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. No released app reads it yet")]
+    [Display(Name = "Player gestures", Description = "Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. Read by the app 0.56 and later")]
     [SettingScope("Playback controls", Group = "Gestures")]
     public Lockable<bool>? enablePlayerGestures { get; set; } // = true;
 

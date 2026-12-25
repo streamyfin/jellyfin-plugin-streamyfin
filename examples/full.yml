@@ -167,7 +167,7 @@ settings:
     value: false  # Disable haptic/vibration feedback
 
   # ==================== Swipe Gesture Controls ====================
-  # For the app's coming master switch, streamyfin/streamyfin#2440: no released app reads it yet.
+  # The master switch over every gesture below, app 0.56.
   enablePlayerGestures:
     locked: false
     value: true  # false stops every swipe, hold, pinch and double tap in the player, whatever the switches below say
