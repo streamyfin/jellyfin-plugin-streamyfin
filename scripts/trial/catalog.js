@@ -6,7 +6,23 @@ const path = require('path');
 
 const CATALOG = 'https://raw.githubusercontent.com/streamyfin/jellyfin-plugin-streamyfin/main/manifest.json';
 
-const fetched = (tools, url) => tools.fetch(url, { signal: AbortSignal.timeout(30000) });
+const WAITS = [5000, 10000, 20000];
+
+// GitHub answers a 5xx now and then, which says nothing about the build on trial: it is asked again.
+async function fetched(tools, url) {
+    const ask = () => tools.fetch(url, { signal: AbortSignal.timeout(30000) });
+    let response = await ask();
+    for (const wait of WAITS) {
+        if (response.status < 500) {
+            break;
+        }
+
+        await tools.sleep(wait);
+        response = await ask();
+    }
+
+    return response;
+}
 
 async function versions(tools, url = CATALOG) {
     const response = await fetched(tools, url);
