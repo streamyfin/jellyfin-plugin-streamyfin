@@ -635,6 +635,88 @@ describe("the app's manifest", () => {
         expect(() => buildManifest(root)).toThrow(/autoLoginSeerr\.wireNames: \["seerr\.autoLogin"\] in the manifest, \["autoLoginJellyseerr","seerr\.autoLogin"\] in the TypeScript/);
     });
 
+    // The app replaces its settings screens by ones drawn from its manifest. With the manifest
+    // there, a screen that goes says nothing about the list, which is still compared.
+    describe("and the screens that offer a list", () => {
+        const LANGUAGES = '[{ label: "English", value: "en" }, { label: "Deutsch", value: "de" }]';
+        const screens = {
+            "components/settings/AppLanguageSelector.tsx":
+                'import { APP_LANGUAGES } from "@/i18n";\nupdateSettings({ preferedLanguage: APP_LANGUAGES[0].value });\n',
+            "app/(auth)/(tabs)/(more)/settings.tv.tsx":
+                'import { APP_LANGUAGES } from "@/i18n";\nupdateSettings({ preferedLanguage: APP_LANGUAGES[1].value });\n',
+        };
+        const source = settings(`  preferedLanguage?: string;\n${SEERR}`, "  preferedLanguage: undefined,\n  autoLoginSeerr: true,");
+        const list = { "i18n.ts": `export const APP_LANGUAGES = ${LANGUAGES};\n` };
+        const gone = Object.fromEntries(Object.keys(screens).map((screen) => [screen, null]));
+        const entries = () => buildManifest(checkout(source, { ...list, ...screens }));
+
+        test("a screen that is gone does not stop the run", () => {
+            const committed = { [APP_MANIFEST]: appManifest(entries()) };
+
+            for (const screen of Object.keys(screens)) {
+                expect(readApp(checkout(source, { ...list, ...screens, [screen]: null, ...committed })))
+                    .toMatchObject({ from: "manifest", checked: true });
+            }
+            expect(buildManifest(checkout(source, { ...list, ...committed }))).toEqual(entries());
+        });
+
+        test("without the manifest, it still does", () => {
+            for (const screen of Object.keys(screens)) {
+                expect(() => buildManifest(checkout(source, { ...list, ...screens, [screen]: null })))
+                    .toThrow(/which CHOICES says offers APP_LANGUAGES for preferedLanguage, is not in the checkout/);
+            }
+        });
+
+        // This screen holds its own list, so both go together.
+        const RECEIVER = "components/settings/CastReceiverSettings.tsx";
+        const channel = settings(`  castReceiverChannel?: string;\n${SEERR}`, "  castReceiverChannel: undefined,\n  autoLoginSeerr: true,");
+        const screen = (body) => ({ [RECEIVER]: `${body}\nupdateSettings({ castReceiverChannel: "beta" });\n` });
+        const en = { "translations/en.json": JSON.stringify({ cast: { stable: "Stable", beta: "Beta" } }) };
+        const receiver = screen('const CHANNEL_LABEL_KEYS = { stable: "cast.stable", beta: "cast.beta" };');
+
+        test("a screen that is gone with its own list leaves the manifest's word for it", () => {
+            const before = buildManifest(checkout(channel, { ...en, ...receiver }));
+            const committed = { ...en, [APP_MANIFEST]: appManifest(before) };
+
+            expect(before.find((entry) => entry.key === "castReceiverChannel").options).toHaveLength(2);
+            const reading = readApp(checkout(channel, committed));
+            expect(reading).toMatchObject({ from: "manifest", checked: true, entries: before });
+            // Nothing was left to compare that list with, and the run says so.
+            expect(reading.note).toMatch(/castReceiverChannel/);
+            const without = before.map(({ options, ...entry }) => entry);
+            expect(() => buildManifest(checkout(channel, { ...committed, [APP_MANIFEST]: appManifest(without) })))
+                .toThrow(/castReceiverChannel has no options/);
+            // The list gone from a screen that stays is a break to see.
+            expect(() => buildManifest(checkout(channel, { ...committed, ...screen("") })))
+                .toThrow(/CastReceiverSettings\.tsx has no "CHANNEL_LABEL_KEYS"/);
+            expect(() => buildManifest(checkout(channel, en))).toThrow(/is not in the checkout/);
+        });
+
+        // A folder that cannot be opened says nothing about the screen in it. Root opens every folder.
+        test.skipIf(process.platform === "win32" || process.getuid() === 0)("a screen that cannot be reached is not taken for gone", () => {
+            const closed = checkout(channel, { ...en, ...receiver, [APP_MANIFEST]: appManifest(buildManifest(checkout(channel, { ...en, ...receiver }))) });
+            const folder = path.join(closed, path.dirname(RECEIVER));
+            expect(readApp(closed)).toMatchObject({ from: "manifest", checked: true, note: null });
+
+            fs.chmodSync(folder, 0o000);
+            try {
+                expect(() => buildManifest(closed)).toThrow(/EACCES/);
+            } finally {
+                fs.chmodSync(folder, 0o755);
+            }
+        });
+
+        test("a list the manifest does not agree with stops the run", () => {
+            const fewer = entries().map((entry) => (entry.key === "preferedLanguage"
+                ? { ...entry, options: entry.options.slice(1) }
+                : entry));
+            const root = checkout(source, { ...list, ...gone, [APP_MANIFEST]: appManifest(fewer) });
+
+            expect(() => buildManifest(root)).toThrow(Disagreement);
+            expect(() => buildManifest(root)).toThrow(/preferedLanguage\.options/);
+        });
+    });
+
     test("is taken alone once the TypeScript is gone", () => {
         const entries = readFrom(typescript());
         const root = manifestOnly(appManifest(entries));
@@ -772,6 +854,8 @@ describe("what a run says it read", () => {
         expect(report({ from: "typescript", checked: false, note: null }))
             .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json, .* stay as they were/)]);
         expect(report({ from: "manifest", checked: true, note: null })).toEqual([expect.stringMatching(/the TypeScript agrees/)]);
+        expect(report({ from: "manifest", checked: true, note: "castReceiverChannel was not compared" }))
+            .toEqual([expect.stringMatching(/the TypeScript agrees; castReceiverChannel was not compared$/)]);
         expect(report(alone)).toEqual([expect.stringMatching(/alone: settings\.ts has no "defaultValues"/)]);
     });
 
