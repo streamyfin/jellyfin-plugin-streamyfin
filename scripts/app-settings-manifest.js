@@ -12,7 +12,9 @@
 // fields of each setting are this file. Where the checkout has one, it is what is written,
 // checked against the app's TypeScript: the two disagreeing stops the run. Once settings.ts
 // no longer holds the settings, the app having moved them into its registry, the manifest
-// is taken alone. Where there is no manifest, the TypeScript is read alone, as before.
+// is taken alone. Where there is no manifest, the TypeScript is read alone, as before. It
+// does not say which values an enum offers nor which settings were retired, so those stay
+// as this repository has them.
 //
 // Bun rather than node: the app's settingsOverrides.ts is loaded as it is, TypeScript
 // and all. Reading the TypeScript needs the checkout's node_modules, for the values the
@@ -1039,6 +1041,12 @@ function offeredValues({ value: { members }, control }, where) {
     return members.filter((member) => !never.includes(member)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
+/** The entries with the enum values they had before, for a checkout whose manifest cannot give them. */
+function keepValues(entries, before) {
+    const values = new Map(before.filter((one) => one.values).map((one) => [one.key, one.values]));
+    return entries.map((entry) => (values.has(entry.key) && !entry.options ? { ...entry, values: values.get(entry.key) } : entry));
+}
+
 /** A setting's other names: strings, each once, sorted. */
 function wireNameList(names, where) {
     if (!Array.isArray(names) || names.length === 0
@@ -1093,7 +1101,8 @@ function readApp(appRoot, { before = [] } = {}) {
         if (!hasTypeScript) {
             throw new Unreadable(`the checkout has neither ${APP_MANIFEST} nor ${SETTINGS}: is it the app?`);
         }
-        return { entries: readTypeScript(appRoot, { before }), from: 'typescript', checked: false, note: null };
+        const entries = keepValues(readTypeScript(appRoot, { before }), before);
+        return { entries, from: 'typescript', checked: false, note: null };
     }
 
     const alone = (note) => ({ entries: fromManifest, from: 'manifest', checked: false, note });
@@ -1138,7 +1147,7 @@ const serialize = (entries) => `${JSON.stringify(entries, null, 2)}\n`;
  */
 function report({ from, checked, note }, { githubActions = false } = {}) {
     if (from === 'typescript') {
-        return [`Read from the app's TypeScript: the checkout has no ${APP_MANIFEST}`];
+        return [`Read from the app's TypeScript: the checkout has no ${APP_MANIFEST}, so the values of the enums and the retired settings stay as they were`];
     }
     if (checked) {
         return [`Read from ${APP_MANIFEST}, schema ${APP_MANIFEST_SCHEMA}, and the TypeScript agrees`];

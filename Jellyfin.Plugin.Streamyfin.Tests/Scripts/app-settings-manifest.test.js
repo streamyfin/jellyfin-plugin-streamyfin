@@ -592,6 +592,19 @@ describe("the app's manifest", () => {
         expect(buildManifest(root).find((entry) => entry.key === "rewindSkipTime")).toMatchObject({ default: 10, hasDefault: true });
     });
 
+    // The TypeScript does not say what a screen leaves out of an enum, so there is nothing to replace them with.
+    test("without one, the values of the enums stay as they were", () => {
+        const root = checkout(typescript());
+        const before = readApp(root).entries.map((entry) => (entry.key === "rewindSkipTime" ? { ...entry, default: 5, values: [5, 10] } : entry));
+        const gone = { ...before[0], key: "aGoneSetting", values: ["a"] };
+
+        const { entries } = readApp(root, { before: [gone, ...before] });
+
+        expect(entries.find((entry) => entry.key === "rewindSkipTime")).toMatchObject({ default: 10, values: [5, 10] });
+        expect(entries.filter((entry) => "values" in entry)).toHaveLength(1);
+        expect(entries.map((entry) => entry.key)).not.toContain("aGoneSetting");
+    });
+
     test("is taken once the TypeScript agrees with it", () => {
         const entries = readFrom(typescript());
         const root = checkout(typescript(), { [APP_MANIFEST]: appManifest(entries) });
@@ -757,7 +770,7 @@ describe("what a run says it read", () => {
 
     test("names the source, and why the TypeScript was not read", () => {
         expect(report({ from: "typescript", checked: false, note: null }))
-            .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json/)]);
+            .toEqual([expect.stringMatching(/TypeScript: the checkout has no utils\/settings\/settings-manifest\.json, .* stay as they were/)]);
         expect(report({ from: "manifest", checked: true, note: null })).toEqual([expect.stringMatching(/the TypeScript agrees/)]);
         expect(report(alone)).toEqual([expect.stringMatching(/alone: settings\.ts has no "defaultValues"/)]);
     });

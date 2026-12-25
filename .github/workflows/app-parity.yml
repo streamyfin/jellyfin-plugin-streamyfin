@@ -56,6 +56,8 @@ jobs:
 
       - name: Compare
         run: |
+          # A file the generator had to create is untracked, and git diff would not show it.
+          git add --intent-to-add -- Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json
           if ! git diff --exit-code -- Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json; then
             echo "::error title=The app moved::AppSettingsManifest.json or AppRetiredSettings.json no longer matches the app's develop. Regenerate them with scripts/app-settings-manifest.js and follow SettingsParityTests."
             exit 1
