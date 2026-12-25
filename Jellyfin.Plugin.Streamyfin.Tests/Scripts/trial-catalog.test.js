@@ -8,6 +8,7 @@ import { bench, clean, md5 } from "./trial-bench";
 afterAll(clean);
 
 const at = (version, target, more = {}) => ({ version, targetAbi: target === "jf11" ? "10.11.9.0" : "12.0.0.0", sourceUrl: `https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/download/${version}/streamyfin-${version}${target ? `-${target}` : ""}.zip`, checksum: "0".repeat(32), ...more });
+const MANIFEST = "/streamyfin/jellyfin-plugin-streamyfin/main/manifest.json";
 const LISTED = [at("0.71.0.0", "jf12"), at("0.71.0.0", "jf11"), at("0.70.1.0", "jf12"), at("0.70.1.0", "jf11"), at("0.68.1.0", "", { targetAbi: "10.11.11.0" })];
 
 test("the version before is the first the catalogue lists, in the build of the line", () => {
@@ -24,10 +25,36 @@ test("a version is found by its number, and one that is not there is said", () =
     expect(() => named(LISTED, "0.1.0.0")).toThrow("0.1.0.0 is not in the catalogue");
 });
 
-test("a catalogue that does not answer is said, and is not asked twice", async () => {
-    const tools = bench({ answers: { "GET /streamyfin/jellyfin-plugin-streamyfin/main/manifest.json": [503, {}] } });
+// raw.githubusercontent.com answers 503 now and then, and that says nothing about the build on trial.
+const after = (failures, status, answer) => () => (failures-- > 0 ? [status, {}] : [200, answer]);
+
+test("a catalogue whose server fails is asked again", async () => {
+    const tools = bench({ answers: { [`GET ${MANIFEST}`]: after(2, 503, [{ versions: LISTED }]) } });
+
+    expect(await versions(tools)).toEqual(LISTED);
+    expect(tools.asked).toHaveLength(3);
+});
+
+test("a zip whose server fails is asked for again", async () => {
+    const tools = bench({ answers: { [`GET ${new URL(LISTED[1].sourceUrl).pathname}`]: after(1, 502, "the zip") } });
+
+    await download(tools, { ...LISTED[1], checksum: md5("the zip") });
+    expect(tools.asked).toHaveLength(2);
+});
+
+test("a catalogue that keeps failing is said, after four tries over 35 s", async () => {
+    const tools = bench({ answers: { [`GET ${MANIFEST}`]: [503, {}] } });
+    const start = tools.now();
 
     await expect(versions(tools)).rejects.toThrow("the catalogue answered 503");
+    expect(tools.asked).toHaveLength(4);
+    expect(tools.now() - start).toBe(35000);
+});
+
+test("a catalogue that is not there is said at once", async () => {
+    const tools = bench({ answers: { [`GET ${MANIFEST}`]: [404, {}] } });
+
+    await expect(versions(tools)).rejects.toThrow("the catalogue answered 404");
     expect(tools.asked).toHaveLength(1);
 });
 
