@@ -97,8 +97,9 @@ const CHOICES = {
     castReceiverChannel: { file: CAST_RECEIVER, name: 'CHANNEL_LABEL_KEYS', translated: true, offeredBy: [CAST_RECEIVER] },
 };
 
-/** Whether a screen that held its own list is gone, and the list with it. */
-const goneWithItsScreen = (appRoot, { file, offeredBy }) => offeredBy.includes(file) && !fs.existsSync(path.join(appRoot, file));
+/** Whether a screen that held its own list is gone, and the list with it. One that cannot be reached stops the run. */
+const goneWithItsScreen = (appRoot, { file, offeredBy }) => offeredBy.includes(file)
+    && !fs.statSync(path.join(appRoot, file), { throwIfNoEntry: false });
 
 /** The app's English string for a translation key such as "home.next_up". */
 const englishStrings = new Map();

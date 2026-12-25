@@ -689,6 +689,15 @@ describe("the app's manifest", () => {
             expect(() => buildManifest(checkout(channel, { ...committed, ...screen("") })))
                 .toThrow(/CastReceiverSettings\.tsx has no "CHANNEL_LABEL_KEYS"/);
             expect(() => buildManifest(checkout(channel, en))).toThrow(/is not in the checkout/);
+            // A folder that cannot be opened says nothing about the screen in it.
+            const closed = checkout(channel, { ...committed, ...there });
+            const folder = path.join(closed, path.dirname(RECEIVER));
+            fs.chmodSync(folder, 0o000);
+            try {
+                expect(() => buildManifest(closed)).toThrow(/EACCES/);
+            } finally {
+                fs.chmodSync(folder, 0o755);
+            }
         });
 
         test("a list the manifest does not agree with stops the run", () => {
