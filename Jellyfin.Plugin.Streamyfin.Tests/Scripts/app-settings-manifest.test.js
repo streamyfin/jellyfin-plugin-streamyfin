@@ -668,13 +668,14 @@ describe("the app's manifest", () => {
         });
 
         // This screen holds its own list, so both go together.
+        const RECEIVER = "components/settings/CastReceiverSettings.tsx";
+        const channel = settings(`  castReceiverChannel?: string;\n${SEERR}`, "  castReceiverChannel: undefined,\n  autoLoginSeerr: true,");
+        const screen = (body) => ({ [RECEIVER]: `${body}\nupdateSettings({ castReceiverChannel: "beta" });\n` });
+        const en = { "translations/en.json": JSON.stringify({ cast: { stable: "Stable", beta: "Beta" } }) };
+        const receiver = screen('const CHANNEL_LABEL_KEYS = { stable: "cast.stable", beta: "cast.beta" };');
+
         test("a screen that is gone with its own list leaves the manifest's word for it", () => {
-            const RECEIVER = "components/settings/CastReceiverSettings.tsx";
-            const channel = settings(`  castReceiverChannel?: string;\n${SEERR}`, "  castReceiverChannel: undefined,\n  autoLoginSeerr: true,");
-            const screen = (body) => ({ [RECEIVER]: `${body}\nupdateSettings({ castReceiverChannel: "beta" });\n` });
-            const en = { "translations/en.json": JSON.stringify({ cast: { stable: "Stable", beta: "Beta" } }) };
-            const there = screen('const CHANNEL_LABEL_KEYS = { stable: "cast.stable", beta: "cast.beta" };');
-            const before = buildManifest(checkout(channel, { ...en, ...there }));
+            const before = buildManifest(checkout(channel, { ...en, ...receiver }));
             const committed = { ...en, [APP_MANIFEST]: appManifest(before) };
 
             expect(before.find((entry) => entry.key === "castReceiverChannel").options).toHaveLength(2);
@@ -689,9 +690,14 @@ describe("the app's manifest", () => {
             expect(() => buildManifest(checkout(channel, { ...committed, ...screen("") })))
                 .toThrow(/CastReceiverSettings\.tsx has no "CHANNEL_LABEL_KEYS"/);
             expect(() => buildManifest(checkout(channel, en))).toThrow(/is not in the checkout/);
-            // A folder that cannot be opened says nothing about the screen in it.
-            const closed = checkout(channel, { ...committed, ...there });
+        });
+
+        // A folder that cannot be opened says nothing about the screen in it. Root opens every folder.
+        test.skipIf(process.platform === "win32" || process.getuid() === 0)("a screen that cannot be reached is not taken for gone", () => {
+            const closed = checkout(channel, { ...en, ...receiver, [APP_MANIFEST]: appManifest(buildManifest(checkout(channel, { ...en, ...receiver }))) });
             const folder = path.join(closed, path.dirname(RECEIVER));
+            expect(readApp(closed)).toMatchObject({ from: "manifest", checked: true, note: null });
+
             fs.chmodSync(folder, 0o000);
             try {
                 expect(() => buildManifest(closed)).toThrow(/EACCES/);

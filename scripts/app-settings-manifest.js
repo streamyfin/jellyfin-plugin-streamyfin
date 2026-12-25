@@ -98,8 +98,13 @@ const CHOICES = {
 };
 
 /** Whether a screen that held its own list is gone, and the list with it. One that cannot be reached stops the run. */
-const goneWithItsScreen = (appRoot, { file, offeredBy }) => offeredBy.includes(file)
-    && !fs.statSync(path.join(appRoot, file), { throwIfNoEntry: false });
+function goneWithItsScreen(appRoot, { file, offeredBy }) {
+    if (!offeredBy.includes(file)) {
+        return false;
+    }
+    // Undefined when nothing is there. Anything else that fails, a closed folder say, throws.
+    return fs.statSync(path.join(appRoot, file), { throwIfNoEntry: false }) === undefined;
+}
 
 /** The app's English string for a translation key such as "home.next_up". */
 const englishStrings = new Map();
