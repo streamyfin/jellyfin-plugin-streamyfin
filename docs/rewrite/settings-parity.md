@@ -121,7 +121,7 @@ treatment for the simpler reason that the app has no default for them either.
 `Lockable<int>` and `Lockable<string>` unchanged. Two shapes need care:
 
 - **Enumerations.** `audioTranscodeMode`, `mpvCacheEnabled`, `mpvVoDriver`,
-  `tvTypographyScale`, `subtitleAlignX` and `subtitleAlignY` each need a C# enum
+  `mpvHwdecMode`, `tvTypographyScale`, `subtitleAlignX` and `subtitleAlignY` each need a C# enum
   whose member names are the strings the app compares against. `inactivityTimeout`
   is an enum too, but the app compares it as a number, so it joins `OrientationLock`
   and `Bitrate` in the number converters `SerializationHelper` registers. `Bitrate.Max`
@@ -245,7 +245,7 @@ plays at: one per kind of receiver in `byKind`, one per receiver in `byTarget`, 
 this device's discovery lists, and `known`, the receivers this device connected to, which its
 settings page lists. The last two belong to one device, so the plugin declares `byKind` alone, and
 of it `cast`, the one kind the app's page offers a quality for, as the keys the app stores: `Auto`,
-`Max`, `8 Mb/s` down to `250 Kb/s`. Since streamyfin#2580 the app applies it only when locked: an
+`Max`, `120 Mb/s` down to `250 Kb/s`. Since streamyfin#2580 the app applies it only when locked: an
 unlocked value would be written over the device's own receivers, so the app never seeds it, and
 its default is never empty, so it is never a fallback either. Locked, it is applied on top when
 the app reads its settings, `byTarget` and `known` read as empty, and the device's own come back

@@ -28,7 +28,7 @@ dotnet_diagnostic.CA2227.severity = none
 
 # CA1707: identifiers should not contain underscores
 #
-# The Bitrate members are _250KB through _8MB. A leading digit is not a legal
+# The Bitrate members are _250KB through _120MB. A leading digit is not a legal
 # identifier, the underscore is what makes them legal, and the names are part of
 # the YAML an admin writes. Renaming them would break every configuration.
 dotnet_diagnostic.CA1707.severity = none

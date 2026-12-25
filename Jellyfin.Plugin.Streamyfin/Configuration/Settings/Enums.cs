@@ -85,6 +85,14 @@ public enum Bitrate
 {
     [Display(Name = "Max")]
     Max = int.MaxValue,
+    [Display(Name = "120 Mb/s")]
+    _120MB = 120000000,
+    [Display(Name = "80 Mb/s")]
+    _80MB = 80000000,
+    [Display(Name = "40 Mb/s")]
+    _40MB = 40000000,
+    [Display(Name = "20 Mb/s")]
+    _20MB = 20000000,
     [Display(Name = "8 Mb/s")]
     _8MB = 8000000,
     [Display(Name = "4 Mb/s")]
@@ -115,6 +123,26 @@ public enum RemoteQuality
     [JsonStringEnumMemberName("Max")]
     [Display(Name = "Max")]
     Max = int.MaxValue,
+
+    [EnumMember(Value = "120 Mb/s")]
+    [JsonStringEnumMemberName("120 Mb/s")]
+    [Display(Name = "120 Mb/s")]
+    _120MB = 120000000,
+
+    [EnumMember(Value = "80 Mb/s")]
+    [JsonStringEnumMemberName("80 Mb/s")]
+    [Display(Name = "80 Mb/s")]
+    _80MB = 80000000,
+
+    [EnumMember(Value = "40 Mb/s")]
+    [JsonStringEnumMemberName("40 Mb/s")]
+    [Display(Name = "40 Mb/s")]
+    _40MB = 40000000,
+
+    [EnumMember(Value = "20 Mb/s")]
+    [JsonStringEnumMemberName("20 Mb/s")]
+    [Display(Name = "20 Mb/s")]
+    _20MB = 20000000,
 
     [EnumMember(Value = "8 Mb/s")]
     [JsonStringEnumMemberName("8 Mb/s")]
@@ -241,6 +269,26 @@ public enum MpvVoDriver
     [JsonStringEnumMemberName("gpu")]
     [Display(Name = "gpu")]
     Gpu
+};
+
+// How an Android phone hands decoded frames to the screen.
+[JsonConverter(typeof(StringEnumConverter))]
+public enum MpvHwdecMode
+{
+    [EnumMember(Value = "auto")]
+    [JsonStringEnumMemberName("auto")]
+    [Display(Name = "Automatic")]
+    Auto,
+
+    [EnumMember(Value = "copy")]
+    [JsonStringEnumMemberName("copy")]
+    [Display(Name = "Copy")]
+    Copy,
+
+    [EnumMember(Value = "direct")]
+    [JsonStringEnumMemberName("direct")]
+    [Display(Name = "Direct")]
+    Direct
 };
 
 [JsonConverter(typeof(StringEnumConverter))]

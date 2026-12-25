@@ -48,7 +48,7 @@ settings:
     locked: true  # applied only when locked; unlocked, the app ignores it
     value:
       byKind:
-        cast: "4 Mb/s"  # what every device casts to a Chromecast at: Auto, Max, or a cap from 8 Mb/s down to 250 Kb/s
+        cast: "4 Mb/s"  # what every device casts to a Chromecast at: Auto, Max, or a cap from 120 Mb/s down to 250 Kb/s
 
   maxAutoPlayEpisodeCount:
     locked: false
@@ -342,6 +342,12 @@ settings:
     locked: false
     value: gpu-next  # gpu-next or gpu
   
+  # Android phones only. No default is shipped: the app copies until direct decoding
+  # is measured on real phones.
+  mpvHwdecMode:
+    locked: false
+    value: copy  # auto, copy or direct
+
   # Turning crash reporting off for everyone is a policy. Turning it on takes a
   # consent decision away from the user.
   sentryEnabled:
