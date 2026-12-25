@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by PageTextsTests from what the server describes to the admin pages. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="category.Home and appearance" xml:space="preserve">
+        <value>Heimeside og utsjånad</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Home screen" xml:space="preserve">
+        <value>Heimeside</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="home.title" xml:space="preserve">
+        <value>Vising av heimesida</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="home.description" xml:space="preserve">
+        <value>Tilpass utsjånaden på heimesida i appen</value>
+        <comment>Application and Targeting tabs, help text under "Home view".</comment>
+    </data>
+  <data name="showHomeBackdrop.title" xml:space="preserve">
+        <value>Dynamisk bakgrunn på heimesida</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHomeBackdrop.description" xml:space="preserve">
+        <value>Berre Apple TV og Android TV. Vis eit bakgrunnsbilete bak heimesida</value>
+        <comment>Application and Targeting tabs, help text under "Show the home backdrop".</comment>
+    </data>
+  <data name="showUpcomingOnHome.title" xml:space="preserve">
+        <value>Komande episodar på heimesida</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showUpcomingOnHome.description" xml:space="preserve">
+        <value>Legg til ei rad på heimesida med episodane som snart blir sende, frå seriebiblioteka</value>
+        <comment>Application and Targeting tabs, help text under "Upcoming episodes on home".</comment>
+    </data>
+  <data name="group.Hero carousel" xml:space="preserve">
+        <value>Toppkarusell</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showHeroCarousel.title" xml:space="preserve">
+        <value>Vis toppkarusellen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHeroCarousel.description" xml:space="preserve">
+        <value>Vis den store roterande karusellen øvst på heimesida</value>
+        <comment>Application and Targeting tabs, help text under "Show the hero carousel".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.title" xml:space="preserve">
+        <value>Skjulte seksjonar i toppkarusellen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.description" xml:space="preserve">
+        <value>Gruppene som ikkje skal vera med i toppkarusellen</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.option.continueWatching" xml:space="preserve">
+        <value>Hald fram med å sjå</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.title" xml:space="preserve">
+        <value>Skjulte medietypar i toppkarusellen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.description" xml:space="preserve">
+        <value>Medietypane som ikkje skal vera med i toppkarusellen</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.movie" xml:space="preserve">
+        <value>Filmar</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.tv" xml:space="preserve">
+        <value>TV-seriar</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.title" xml:space="preserve">
+        <value>Slå saman Hald fram med å sjå og Neste</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.description" xml:space="preserve">
+        <value>Vis begge i éi rad i staden for to</value>
+        <comment>Application and Targeting tabs, help text under "Merge Next Up and Continue Watching".</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.title" xml:space="preserve">
+        <value>Bruk episodebilete i Neste</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.description" xml:space="preserve">
+        <value>Vis biletet til episoden i staden for serieplakaten</value>
+        <comment>Application and Targeting tabs, help text under "Use episode images in Next Up".</comment>
+    </data>
+  <data name="group.TV" xml:space="preserve">
+        <value>TV</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.title" xml:space="preserve">
+        <value>Vis serieplakaten på episodar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.description" xml:space="preserve">
+        <value>Berre Apple TV og Android TV. Bruk serieplakaten i staden for episodebiletet på sida til ein episode</value>
+        <comment>Application and Targeting tabs, help text under "Show the series poster on an episode".</comment>
+    </data>
+  <data name="category.Playback controls" xml:space="preserve">
+        <value>Avspeling og kontrollar</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Skip and seek" xml:space="preserve">
+        <value>Hopp over og spol</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="forwardSkipTime.title" xml:space="preserve">
+        <value>Lengd på framoverhopp</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="forwardSkipTime.description" xml:space="preserve">
+        <value>Kor mange sekund du hoppar framover under avspeling</value>
+        <comment>Application and Targeting tabs, help text under "Forward skip time".</comment>
+    </data>
+  <data name="rewindSkipTime.title" xml:space="preserve">
+        <value>Lengd på tilbakespoling</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rewindSkipTime.description" xml:space="preserve">
+        <value>Kor mange sekund du spolar tilbake under avspeling</value>
+        <comment>Application and Targeting tabs, help text under "Rewind skip time".</comment>
+    </data>
+  <data name="category.Media segment skip" xml:space="preserve">
+        <value>Hopp over mediesegment</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="skipIntro.title" xml:space="preserve">
+        <value>Hopp over intro</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipIntro.description" xml:space="preserve">
+        <value>Hopp automatisk over introar under avspeling: none, ask eller auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.auto" xml:space="preserve">
+        <value>Hopp over</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.ask" xml:space="preserve">
+        <value>Spør først</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.none" xml:space="preserve">
+        <value>Ingen</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipOutro.title" xml:space="preserve">
+        <value>Hopp over rulletekst</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipOutro.description" xml:space="preserve">
+        <value>Hopp automatisk over avslutning og rulletekst under avspeling: none, ask eller auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip outro".</comment>
+    </data>
+  <data name="skipRecap.title" xml:space="preserve">
+        <value>Hopp over samandrag</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipRecap.description" xml:space="preserve">
+        <value>Hopp automatisk over samandrag under avspeling: none, ask eller auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip recap".</comment>
+    </data>
+  <data name="skipCommercial.title" xml:space="preserve">
+        <value>Hopp over reklame</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipCommercial.description" xml:space="preserve">
+        <value>Hopp automatisk over reklame under avspeling: none, ask eller auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip commercial".</comment>
+    </data>
+  <data name="skipPreview.title" xml:space="preserve">
+        <value>Hopp over førehandsvising</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipPreview.description" xml:space="preserve">
+        <value>Hopp automatisk over førehandsvisingar under avspeling: none, ask eller auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip preview".</comment>
+    </data>
+  <data name="category.Audio and subtitles" xml:space="preserve">
+        <value>Lyd og undertekstar</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Audio" xml:space="preserve">
+        <value>Lyd</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="rememberAudioSelections.title" xml:space="preserve">
+        <value>Hugs val av lydspor</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberAudioSelections.description" xml:space="preserve">
+        <value>Bruk same lydspråk som i det førre elementet som vart spela av</value>
+        <comment>Application and Targeting tabs, help text under "Remember audio selection".</comment>
+    </data>
+  <data name="category.Music" xml:space="preserve">
+        <value>Musikk</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="preferLocalAudio.title" xml:space="preserve">
+        <value>Føretrekk nedlasta songar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferLocalAudio.description" xml:space="preserve">
+        <value>Føretrekk nedlasta lyd framfor strøyming når han er tilgjengeleg</value>
+        <comment>Application and Targeting tabs, help text under "Prefer local audio".</comment>
+    </data>
+  <data name="musicNormalizationMode.title" xml:space="preserve">
+        <value>Volumnormalisering</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="musicNormalizationMode.description" xml:space="preserve">
+        <value>Spelar av songar med jamn lydstyrke: off, track eller album</value>
+        <comment>Application and Targeting tabs, help text under "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.track" xml:space="preserve">
+        <value>Spor</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.album" xml:space="preserve">
+        <value>Album</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="audioLookaheadEnabled.title" xml:space="preserve">
+        <value>Lagre komande songar på førehand</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadEnabled.description" xml:space="preserve">
+        <value>Mellomlagre dei komande songane på førehand, så musikken blir spela utan pausar</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead caching".</comment>
+    </data>
+  <data name="audioLookaheadCount.title" xml:space="preserve">
+        <value>Songar som blir lagra på førehand</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadCount.description" xml:space="preserve">
+        <value>Kor mange komande songar som blir lagra på førehand</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead count".</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.title" xml:space="preserve">
+        <value>Maks. storleik på mellomlageret for lyd (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.description" xml:space="preserve">
+        <value>Diskplassen lyd som er lagra på førehand, høgst kan bruka</value>
+        <comment>Application and Targeting tabs, help text under "Audio max cache size (MB)".</comment>
+    </data>
+  <data name="category.Audiobooks" xml:space="preserve">
+        <value>Lydbøker</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Playback" xml:space="preserve">
+        <value>Avspeling</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.title" xml:space="preserve">
+        <value>Hopp bakover</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.description" xml:space="preserve">
+        <value>Kor mange sekund knappen Hopp bakover går bakover i ei bok, også frå låseskjermen og hovudtelefonar. Appen tilbyr 5, 10, 15, 30, 45 og 60, og godtek alle andre verdiar</value>
+        <comment>Application and Targeting tabs, help text under "Skip back".</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.title" xml:space="preserve">
+        <value>Hopp framover</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.description" xml:space="preserve">
+        <value>Kor mange sekund knappen Hopp framover går framover i ei bok, også frå låseskjermen og hovudtelefonar. Appen tilbyr 5, 10, 15, 30, 45 og 60, og godtek alle andre verdiar</value>
+        <comment>Application and Targeting tabs, help text under "Skip forward".</comment>
+    </data>
+  <data name="audiobookPlaybackRate.title" xml:space="preserve">
+        <value>Avspelingsfart</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookPlaybackRate.description" xml:space="preserve">
+        <value>Farten bøker blir spela av med. Appen tilbyr 14 fartar frå 0.5 til 3, og godtek alle andre. Når innstillinga er låst, kan farten framleis endrast i menyen til spelaren, men han blir ikkje lagra i innstillingane</value>
+        <comment>Application and Targeting tabs, help text under "Playback speed".</comment>
+    </data>
+  <data name="audiobookAutoRewind.title" xml:space="preserve">
+        <value>Spol tilbake når du held fram</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookAutoRewind.description" xml:space="preserve">
+        <value>Gå nokre sekund tilbake når du held fram med ei bok, og meir jo lengre pausen var</value>
+        <comment>Application and Targeting tabs, help text under "Rewind on resume".</comment>
+    </data>
+  <data name="group.Downloads and cache" xml:space="preserve">
+        <value>Nedlastingar og mellomlager</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.title" xml:space="preserve">
+        <value>Mellomlagre den neste delen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.description" xml:space="preserve">
+        <value>Hent på førehand den neste delen av ei bok som er delt i fleire filer, til mellomlageret for lyd, som er delt med musikken. Berre ein del på høgst 200 MB og høgst halvparten av mellomlageret for lyd, og berre på nett</value>
+        <comment>Application and Targeting tabs, help text under "Cache the next part".</comment>
+    </data>
+  <data name="category.Downloads" xml:space="preserve">
+        <value>Nedlastingar</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Next episodes" xml:space="preserve">
+        <value>Neste episodar</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.title" xml:space="preserve">
+        <value>Talet på episodar å behalda</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Kor mange av dei neste usette episodane ein serie startar med når han blir slått på frå no av. Ein serie som alt er slått på, held på sitt eige tal, og ein kan velja eit anna for ein serie i nedlastingspanelet, anten innstillinga er låst eller ikkje. Ingen utgjeven versjon av appen brukar det enno</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.title" xml:space="preserve">
+        <value>Last ned via</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Kva tilkopling dei neste episodane kan lastast ned over. Berre heimenettverk brukar berre den lokale adressa til serveren, som er sett opp i appen under Nettverk, aldri den eksterne, og ei eining utan ei slik adresse lastar ikkje ned nokon neste episode. Ingen utgjeven versjon av appen brukar det enno</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
+        <value>Alle nettverk</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.wifi" xml:space="preserve">
+        <value>Berre Wi-Fi</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.home" xml:space="preserve">
+        <value>Berre heimenettverk</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
+        <value>Slett alle sette nedlastingar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Når ein serie slettar episodane som er sette, blir òg dei som er lasta ned manuelt, sletta, ikkje berre dei serien sjølv har lasta ned. Ingen utgjeven versjon av appen brukar det enno</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
+    </data>
+  <data name="defaultAudioLanguage.title" xml:space="preserve">
+        <value>Standard lydspråk</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultAudioLanguage.description" xml:space="preserve">
+        <value>Lydspråket som blir valt automatisk når ein tittel har det</value>
+        <comment>Application and Targeting tabs, help text under "Default audio language".</comment>
+    </data>
+  <data name="group.Subtitles" xml:space="preserve">
+        <value>Undertekstar</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.title" xml:space="preserve">
+        <value>Standard undertekstspråk</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.description" xml:space="preserve">
+        <value>Undertekstspråket som blir valt automatisk når ein tittel har det</value>
+        <comment>Application and Targeting tabs, help text under "Default subtitle language".</comment>
+    </data>
+  <data name="subtitleMode.title" xml:space="preserve">
+        <value>Undertekstmodus</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMode.description" xml:space="preserve">
+        <value>Når undertekstar blir slått på av seg sjølv under videoavspeling</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Default" xml:space="preserve">
+        <value>Standard</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Smart" xml:space="preserve">
+        <value>Smart</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.OnlyForced" xml:space="preserve">
+        <value>Berre tvungne</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Always" xml:space="preserve">
+        <value>Alltid</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="rememberSubtitleSelections.title" xml:space="preserve">
+        <value>Hugs val av undertekstar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberSubtitleSelections.description" xml:space="preserve">
+        <value>Bruk same undertekstspråk som i det førre elementet som vart spela av</value>
+        <comment>Application and Targeting tabs, help text under "Remember subtitle selection".</comment>
+    </data>
+  <data name="subtitlesOnMute.title" xml:space="preserve">
+        <value>Undertekstar når lyden er av</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMute.description" xml:space="preserve">
+        <value>Slår på undertekstar automatisk medan lyden er av, og slår dei av att når lyden kjem tilbake</value>
+        <comment>Application and Targeting tabs, help text under "Subtitles when muted".</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.title" xml:space="preserve">
+        <value>Tillat omstart av avspelinga for undertekstar når lyden er av</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.description" xml:space="preserve">
+        <value>Nokre undertekstformat kan ikkje slåast på utan at serveren handsamar straumen på nytt, noko som avbryt avspelinga ein kort augeblink</value>
+        <comment>Application and Targeting tabs, help text under "Allow restarting playback for subtitles when muted".</comment>
+    </data>
+  <data name="group.Subtitle appearance" xml:space="preserve">
+        <value>Utsjånad på undertekstane</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="subtitleSize.title" xml:space="preserve">
+        <value>Storleik på undertekstane</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleSize.description" xml:space="preserve">
+        <value>Storleiken på undertekstane under videoavspeling, i prosent: 100 er storleiken appen sjølv brukar</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle scale size".</comment>
+    </data>
+  <data name="subtitleFont.title" xml:space="preserve">
+        <value>Skrifttype for undertekstar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleFont.description" xml:space="preserve">
+        <value>Skrifttypen undertekstane blir viste med</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle font".</comment>
+    </data>
+  <data name="subtitleColor.title" xml:space="preserve">
+        <value>Undertekstfarge</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleColor.description" xml:space="preserve">
+        <value>Tekstfargen på undertekstane som hex-verdi, til dømes #FFFFFF</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle colour".</comment>
+    </data>
+  <data name="subtitleBackground.title" xml:space="preserve">
+        <value>Undertekstbakgrunn</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackground.description" xml:space="preserve">
+        <value>Vis ein boks bak undertekstane</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background".</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.title" xml:space="preserve">
+        <value>Dekkevne for undertekstbakgrunnen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.description" xml:space="preserve">
+        <value>Kor ugjennomsiktig bakgrunnen bak undertekstane er, frå 0 til 100</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background opacity".</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.title" xml:space="preserve">
+        <value>Luft rundt teksten i undertekstbakgrunnen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.description" xml:space="preserve">
+        <value>Avstanden mellom underteksten og kanten av bakgrunnen</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background padding".</comment>
+    </data>
+  <data name="subtitleMarginY.title" xml:space="preserve">
+        <value>Loddrett marg for undertekstar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMarginY.description" xml:space="preserve">
+        <value>Avstanden mellom undertekstane og kanten av videoen</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical margin".</comment>
+    </data>
+  <data name="subtitleAlignX.title" xml:space="preserve">
+        <value>Vassrett justering av undertekstar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignX.description" xml:space="preserve">
+        <value>left, center eller right</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.left" xml:space="preserve">
+        <value>Venstre</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.center" xml:space="preserve">
+        <value>Midten</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.right" xml:space="preserve">
+        <value>Høgre</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.title" xml:space="preserve">
+        <value>Loddrett justering av undertekstar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignY.description" xml:space="preserve">
+        <value>top, center eller bottom</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.top" xml:space="preserve">
+        <value>Øvst</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.bottom" xml:space="preserve">
+        <value>Nedst</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="group.Quality" xml:space="preserve">
+        <value>Kvalitet</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultVideoOrientation.title" xml:space="preserve">
+        <value>Standard videoorientering</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultVideoOrientation.description" xml:space="preserve">
+        <value>Lås orienteringa under videoavspeling</value>
+        <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
+        <value>Følg retninga til eininga</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
+        <value>Portrett opp</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Landscape" xml:space="preserve">
+        <value>Landskap, automatisk</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeLeft" xml:space="preserve">
+        <value>Landskap venstre</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeRight" xml:space="preserve">
+        <value>Landskap høgre</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="group.Gestures" xml:space="preserve">
+        <value>Rørsler</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="enablePlayerGestures.title" xml:space="preserve">
+        <value>Rørslekontrollar i spelaren</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Slå av for å stoppa alle sveip, hald, knip og dobbelttrykk i spelaren. Eit trykk viser framleis kontrollane. Ingen utgjeven versjon av appen brukar det enno</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
+        <value>Trygt område i videokontrollane</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.description" xml:space="preserve">
+        <value>Slå det trygge området for videokontrollane på eller av</value>
+        <comment>Application and Targeting tabs, help text under "Safe area in video controls".</comment>
+    </data>
+  <data name="group.App" xml:space="preserve">
+        <value>App</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showCustomMenuLinks.title" xml:space="preserve">
+        <value>Vis eigendefinerte menylenkjer</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showCustomMenuLinks.description" xml:space="preserve">
+        <value>Vis dei eigendefinerte menylenkjene frå nettkonfigurasjonen til Jellyfin</value>
+        <comment>Application and Targeting tabs, help text under "Show custom menu links".</comment>
+    </data>
+  <data name="hiddenLibraries.title" xml:space="preserve">
+        <value>Skjulte bibliotek</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenLibraries.description" xml:space="preserve">
+        <value>Biblioteka som skal skjulast for brukarane</value>
+        <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
+    </data>
+  <data name="disableHapticFeedback.title" xml:space="preserve">
+        <value>Deaktiver haptisk tilbakemelding</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.title" xml:space="preserve">
+        <value>Standard avspelingskvalitet</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.option.none" xml:space="preserve">
+        <value>Auto</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="defaultBitrate.option.Max" xml:space="preserve">
+        <value>Max</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="neverTranscodeAtMax.title" xml:space="preserve">
+        <value>Aldri omkoding ved Max</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Berre Max. Spelar av originalfila, uansett kva eininga støttar: ho blir aldri omkoda, så nokre filer kan kanskje ikkje spelast av. Auto, dei andre kvalitetane, direktesend TV, casting og nedlastingar blir ikkje endra. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
+  <data name="autoBitrateRatio.title" xml:space="preserve">
+        <value>Del av den målte farten</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Berre Auto. Kor stor del av farten Auto måler til serveren, ein straum kan bruka, frå 0.1 til 1. Appen tilbyr 0.5 til 0.9. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
+        <value>Mål på nytt etter</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Berre Auto. Kor lenge ei måling blir brukt før Auto måler på nytt, i minutt. Appen tilbyr 15, 30, 60, 240 og 1440. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
+        <value>Minimum i nettverket til serveren</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Berre Auto. Det minste ein straum får når eininga er i nettverket til serveren, i bit per sekund: 140000000 er 140 Mb/s, 0 er inga nedre grense. Ei kort måling sluttar før eit lokalt nettverk er oppe i full fart. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
+    </data>
+  <data name="autoBitrateAdapt.title" xml:space="preserve">
+        <value>Tilpass under avspeling</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Berre Auto. Senkar kvaliteten når ein straum stoppar opp, og hevar han att når tilkoplinga tillèt det. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
+  <data name="remotePlaybackQuality.title" xml:space="preserve">
+        <value>Chromecast-kvalitet</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Kvaliteten alle einingar castar til ein Chromecast med, skriven med nøkkelen sin: Auto, Max eller ei grense som 8 Mb/s. Gjeld berre når innstillinga er låst: låst set ho til side vala på kvar eining, også dei for kvar mottakar, til ho blir låst opp; når ho ikkje er låst, ser appen bort frå ho. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
+    </data>
+  <data name="group.Autoplay and resume" xml:space="preserve">
+        <value>Automatisk avspeling og framhald</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.title" xml:space="preserve">
+        <value>Maks. tal på episodar i automatisk avspeling</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>For appen før 0.56: kor mange episodar som blir spela av automatisk etter kvarandre, opptil 7, og 0 eller -1 for inga grense. Det er Spel av neste episode automatisk som slår automatisk avspeling av. Appen 0.56 les dette som det første valet i «Ser du framleis på?» som tillèt minst like mange episodar, og 0 eller -1 som Av, og ein lås her går føre eit val i «Ser du framleis på?» som ikkje er låst</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
+  <data name="stillWatchingPreset.title" xml:space="preserve">
+        <value>Spør «Ser du framleis på?»</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Spør om nokon framleis ser på før den neste episoden blir spela av av seg sjølv. Når ei økt har vart det valde talet på minutt, spør appen etter det talet på episodar på rad som høyrer til, eller etter like mange minutt utan at nokon har rørt skjermen: kort 60 minutt og 2 episodar, standard 90 og 3, lang 150 og 5, svært lang 240 og 8. Blir brukt av appen frå versjon 0.56, der det erstattar maks. tal på episodar i automatisk avspeling; ein lås på det talet går føre denne innstillinga når ho ikkje er låst</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
+        <value>Av</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.short" xml:space="preserve">
+        <value>Kort</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.long" xml:space="preserve">
+        <value>Lang</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.veryLong" xml:space="preserve">
+        <value>Svært lang</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.title" xml:space="preserve">
+        <value>Ikkje vent på denne eininga i SyncPlay</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.description" xml:space="preserve">
+        <value>Når innstillinga er på, slår ei eining på Ikkje vent på denne eininga kvar gong ho blir med i ei SyncPlay-gruppe, så gruppa startar og held fram utan å venta på ho. Det kan framleis endrast i spelaren, så ein lås avgjer berre korleis kvar deltaking startar. Er ho på for alle, blir det ikkje venta på noka eining</value>
+        <comment>Application and Targeting tabs, help text under "Don't wait for this device in SyncPlay".</comment>
+    </data>
+  <data name="autoPlayNextEpisode.title" xml:space="preserve">
+        <value>Spel av neste episode automatisk</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoPlayNextEpisode.description" xml:space="preserve">
+        <value>Start automatisk den neste episoden når ein episode er ferdig</value>
+        <comment>Application and Targeting tabs, help text under "Auto play next episode".</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.title" xml:space="preserve">
+        <value>Standard avspelingsfart</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.description" xml:space="preserve">
+        <value>Farten videoar blir spela av med som standard, som ein faktor</value>
+        <comment>Application and Targeting tabs, help text under "Default playback speed".</comment>
+    </data>
+  <data name="enableHorizontalSwipeSkip.title" xml:space="preserve">
+        <value>Sveip vassrett for å hoppa</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableLeftSideBrightnessSwipe.title" xml:space="preserve">
+        <value>Lysstyrke på venstre side</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableRightSideVolumeSwipe.title" xml:space="preserve">
+        <value>Volum på høgre side</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.title" xml:space="preserve">
+        <value>Skjul volumglidaren</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.description" xml:space="preserve">
+        <value>Skjul volumglidaren i videokontrollane</value>
+        <comment>Application and Targeting tabs, help text under "Hide volume slider".</comment>
+    </data>
+  <data name="hideBrightnessSlider.title" xml:space="preserve">
+        <value>Skjul lysstyrkeglidaren</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideBrightnessSlider.description" xml:space="preserve">
+        <value>Skjul lysstyrkeglidaren i videokontrollane</value>
+        <comment>Application and Targeting tabs, help text under "Hide brightness slider".</comment>
+    </data>
+  <data name="enableDoubleTapToSeek.title" xml:space="preserve">
+        <value>Dobbelttrykk for å spola</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableHoldToSpeed.title" xml:space="preserve">
+        <value>Hald inne for å endra farten</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.title" xml:space="preserve">
+        <value>Fart når du held inne</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.description" xml:space="preserve">
+        <value>Avspelingsfarten medan du held inne skjermen, som ein faktor</value>
+        <comment>Application and Targeting tabs, help text under "Hold to speed rate".</comment>
+    </data>
+  <data name="enablePinchToZoom.title" xml:space="preserve">
+        <value>Knip for å zooma</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.title" xml:space="preserve">
+        <value>Spør før du held fram</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.description" xml:space="preserve">
+        <value>Spør om du vil halda fram eller starta på nytt, i staden for å halda fram med ein gong</value>
+        <comment>Application and Targeting tabs, help text under "Ask before resuming".</comment>
+    </data>
+  <data name="playDefaultAudioTrack.title" xml:space="preserve">
+        <value>Spel av standardlydsporet</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="playDefaultAudioTrack.description" xml:space="preserve">
+        <value>Spel av lydsporet serveren har merkt som standard, i staden for det som sist vart valt</value>
+        <comment>Application and Targeting tabs, help text under "Play the default audio track".</comment>
+    </data>
+  <data name="audioTranscodeMode.title" xml:space="preserve">
+        <value>Lydomkoding</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioTranscodeMode.description" xml:space="preserve">
+        <value>Korleis surroundlyd blir handtert: auto, stereo, 5.1 eller passthrough</value>
+        <comment>Application and Targeting tabs, help text under "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.stereo" xml:space="preserve">
+        <value>Tving stereo</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.5.1" xml:space="preserve">
+        <value>Tillat 5.1</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.passthrough" xml:space="preserve">
+        <value>Passthrough</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="category.Plugins" xml:space="preserve">
+        <value>Tillegg</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.title" xml:space="preserve">
+        <value>URL til Seerr-server</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.description" xml:space="preserve">
+        <value>Skriv inn URL-en til Seerr-serveren din, prosjektet som tidlegare heitte Jellyseerr. **Jellyfin-autentisering er påkravd**</value>
+        <comment>Application and Targeting tabs, help text under "Seerr server URL". Keep the ** around the words in bold as written.</comment>
+    </data>
+  <data name="jellyseerrApiKey.title" xml:space="preserve">
+        <value>API-nøkkel for Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrApiKey.description" xml:space="preserve">
+        <value>API-nøkkel for administrasjon av Seerr (Seerr Settings &gt; General). Lèt Streamyfin logga kvar brukar inn på Seerr utan passord. **Åtvaring: alle autentiserte Jellyfin-brukarar på denne serveren kan lesa nøkkelen, og han gir full administratortilgang til API-et til Seerr. Legg han berre inn om du stoler på alle brukarane dine.** Krev ein versjon av Seerr med ruta /user/jellyfin/{id}.</value>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+    </data>
+  <data name="group.Marlin search" xml:space="preserve">
+        <value>Marlin-søk</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="searchEngine.title" xml:space="preserve">
+        <value>Standard søkjemotor</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="searchEngine.description" xml:space="preserve">
+        <value>Kva søk appen brukar. Streamystats og Marlin må kvar ha sin server-URL nedanfor; utan han får appen søket til Jellyfin i staden for eit som ikkje kan svara</value>
+        <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
+    </data>
+  <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>URL til Marlin-server</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>Skriv inn URL-en til Marlin-serveren din. Det byter ikkje søkjemotor i seg sjølv: det avgjer innstillinga ovanfor</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
+    </data>
+  <data name="streamyStatsServerUrl.title" xml:space="preserve">
+        <value>URL til Streamystats-server</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsServerUrl.description" xml:space="preserve">
+        <value>Skriv inn URL-en til Streamystats-serveren din. Det byter ikkje søkjemotor i seg sjølv: det avgjer innstillinga ovanfor</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats server URL".</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.title" xml:space="preserve">
+        <value>Filmtilrådingar frå Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.description" xml:space="preserve">
+        <value>Lat Streamystats tilrå filmar ut frå sjåarhistorikken din</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats movie recommendations".</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.title" xml:space="preserve">
+        <value>Serietilrådingar frå Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.description" xml:space="preserve">
+        <value>Lat Streamystats tilrå seriar ut frå sjåarhistorikken din</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats series recommendations".</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.title" xml:space="preserve">
+        <value>Framheva sjålister frå Streamystats</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.description" xml:space="preserve">
+        <value>Lat Streamystats framheva sjålister ut frå sjåarhistorikken din</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats promoted watchlists".</comment>
+    </data>
+  <data name="hideWatchlistsTab.title" xml:space="preserve">
+        <value>Skjul fana Sjålister</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideWatchlistsTab.description" xml:space="preserve">
+        <value>Skjul fana med sjålister frå Streamystats i appen</value>
+        <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+  <data name="useKefinTweaks.title" xml:space="preserve">
+        <value>Integrasjon av sjålista frå KefinTweaks</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useKefinTweaks.description" xml:space="preserve">
+        <value>Slå på integrasjonen av sjålista frå KefinTweaks</value>
+        <comment>Application and Targeting tabs, help text under "KefinTweaks watchlist integration".</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.title" xml:space="preserve">
+        <value>Prisar frå Wikidata</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.description" xml:space="preserve">
+        <value>Vis prisar henta frå Wikidata på sida til ein tittel</value>
+        <comment>Application and Targeting tabs, help text under "Awards from Wikidata".</comment>
+    </data>
+  <data name="openSubtitlesEnabled.description" xml:space="preserve">
+        <value>Tillat søk etter undertekstar på OpenSubtitles under avspeling</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles".</comment>
+    </data>
+  <data name="autoLoginJellyseerr.title" xml:space="preserve">
+        <value>Logg inn på Seerr automatisk</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoLoginJellyseerr.description" xml:space="preserve">
+        <value>Logg brukaren inn på Seerr utan å spørja, når serveren tillèt det</value>
+        <comment>Application and Targeting tabs, help text under "Sign in to Seerr automatically".</comment>
+    </data>
+  <data name="preferedLanguage.title" xml:space="preserve">
+        <value>Appspråk</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferedLanguage.description" xml:space="preserve">
+        <value>Språket teksten i appen blir vist på. Språket på eininga følgjer språket kvar eining er sett til</value>
+        <comment>Application and Targeting tabs, help text under "App language".</comment>
+    </data>
+  <data name="preferedLanguage.option.none" xml:space="preserve">
+        <value>Språket på eininga</value>
+        <comment>Application and Targeting tabs, choice of "App language".</comment>
+    </data>
+  <data name="showDownloadLiveActivity.title" xml:space="preserve">
+        <value>Live-aktivitet for nedlastingar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showDownloadLiveActivity.description" xml:space="preserve">
+        <value>Vis framdrifta for nedlastingar på låseskjermen</value>
+        <comment>Application and Targeting tabs, help text under "Download live activity".</comment>
+    </data>
+  <data name="enableH265ForChromecast.title" xml:space="preserve">
+        <value>HEVC for Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>For appen før 0.56: tilby HEVC til ein Chromecast, noko berre nokre modellar kan dekoda. Appen 0.56 castar gjennom mottakaren til Jellyfin sjølv, som finn ut kva kvar Chromecast kan spela av, og brukar ikkje lenger denne innstillinga</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
+  <data name="group.Cast" xml:space="preserve">
+        <value>Cast</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="castReceiverChannel.title" xml:space="preserve">
+        <value>Cast-mottakar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="castReceiverChannel.description" xml:space="preserve">
+        <value>Streamyfin-mottakaren som blir starta når du castar. Beta får alle endringar først og kan slutta å verka. Er feltet tomt, følgjer kvar eining mottakaren som appversjonen på eininga viser til</value>
+        <comment>Application and Targeting tabs, help text under "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.stable" xml:space="preserve">
+        <value>Stabil</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.beta" xml:space="preserve">
+        <value>Beta</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="mpvCacheEnabled.title" xml:space="preserve">
+        <value>Buffermodus for mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheEnabled.description" xml:space="preserve">
+        <value>Om mpv bufrar på førehand: auto, yes eller no</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheEnabled.option.yes" xml:space="preserve">
+        <value>På</value>
+        <comment>Application and Targeting tabs, choice of "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheSeconds.title" xml:space="preserve">
+        <value>Bufferlengd for mpv (sekund)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheSeconds.description" xml:space="preserve">
+        <value>Kor mange sekund mpv bufrar på førehand</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache seconds".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.title" xml:space="preserve">
+        <value>Maks. bufferstorleik for mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.description" xml:space="preserve">
+        <value>Storleiken på bufferen for lesing på førehand. Standarden i appen er 150 MB på ein telefon og 75 MB på Android TV, så eitt tal her gjeld for begge</value>
+        <comment>Application and Targeting tabs, help text under "mpv demuxer buffer (MB)".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.title" xml:space="preserve">
+        <value>Maks. buffer bakover for mpv (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.description" xml:space="preserve">
+        <value>Kor mykje data som alt er spela av, mpv tek vare på. Standarden i appen er 50 MB på ein telefon og 30 MB på Android TV</value>
+        <comment>Application and Targeting tabs, help text under "mpv back buffer (MB)".</comment>
+    </data>
+  <data name="mpvVoDriver.title" xml:space="preserve">
+        <value>VO-drivar for mpv</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvVoDriver.description" xml:space="preserve">
+        <value>gpu-next eller gpu. gpu er reserven for einingar der gpu-next ikkje verkar som han skal</value>
+        <comment>Application and Targeting tabs, help text under "mpv video output driver".</comment>
+    </data>
+  <data name="mpvVoDriver.option.gpu-next" xml:space="preserve">
+        <value>gpu-next (tilrådd)</value>
+        <comment>Application and Targeting tabs, choice of "mpv video output driver".</comment>
+    </data>
+  <data name="group.Diagnostics" xml:space="preserve">
+        <value>Diagnostikk</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="sentryEnabled.title" xml:space="preserve">
+        <value>Krasjrapportar</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="sentryEnabled.description" xml:space="preserve">
+        <value>Om appen sender krasjrapportar. Det er rimeleg å slå det av for alle; å slå det på tek frå brukaren eit val om samtykke</value>
+        <comment>Application and Targeting tabs, help text under "Crash reporting".</comment>
+    </data>
+  <data name="openSubtitlesApiKey.title" xml:space="preserve">
+        <value>API-nøkkel for OpenSubtitles</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="openSubtitlesApiKey.description" xml:space="preserve">
+        <value>Ein OpenSubtitles-nøkkel for alle brukarar på denne serveren. Han erstattar nøkkelen ein brukar sjølv har skrive inn, og som brukaren kanskje betaler for</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
+    </data>
+  <data name="category.Advanced" xml:space="preserve">
+        <value>Avansert</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="libraryOptions.title" xml:space="preserve">
+        <value>Innstillingar for bibliotek</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="libraryOptions.description" xml:space="preserve">
+        <value>Korleis fana Bibliotek i appen viser elementa sine</value>
+        <comment>Application and Targeting tabs, help text under "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.title" xml:space="preserve">
+        <value>Vising</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.row" xml:space="preserve">
+        <value>Rad</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.list" xml:space="preserve">
+        <value>Liste</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.title" xml:space="preserve">
+        <value>Biletstil</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.poster" xml:space="preserve">
+        <value>Plakat</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.cover" xml:space="preserve">
+        <value>Omslag</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showTitles.title" xml:space="preserve">
+        <value>Vis titlar</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showStats.title" xml:space="preserve">
+        <value>Vis statistikk</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="tvTypographyScale.title" xml:space="preserve">
+        <value>Visingsstorleik på TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvTypographyScale.description" xml:space="preserve">
+        <value>Tekststorleik i TV-appen: small, default, large eller extraLarge</value>
+        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.small" xml:space="preserve">
+        <value>Liten</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.large" xml:space="preserve">
+        <value>Stor</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.extraLarge" xml:space="preserve">
+        <value>Ekstra stor</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.title" xml:space="preserve">
+        <value>Temamusikk på TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.description" xml:space="preserve">
+        <value>Berre Apple TV og Android TV. Spel av temamusikken til ein serie medan ein blar i han</value>
+        <comment>Application and Targeting tabs, help text under "TV theme music".</comment>
+    </data>
+  <data name="hideRemoteSessionButton.title" xml:space="preserve">
+        <value>Skjul knappen for fjernøkter</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="category.Security" xml:space="preserve">
+        <value>Tryggleik</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="inactivityTimeout.title" xml:space="preserve">
+        <value>Tidsgrense for inaktivitet</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="inactivityTimeout.description" xml:space="preserve">
+        <value>Logg ut av TV-appen etter så lang tid utan aktivitet</value>
+        <comment>Application and Targeting tabs, help text under "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneMinute" xml:space="preserve">
+        <value>1 minutt</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FiveMinutes" xml:space="preserve">
+        <value>5 minutt</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FifteenMinutes" xml:space="preserve">
+        <value>15 minutt</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.ThirtyMinutes" xml:space="preserve">
+        <value>30 minutt</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneHour" xml:space="preserve">
+        <value>1 time</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FourHours" xml:space="preserve">
+        <value>4 timar</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.TwentyFourHours" xml:space="preserve">
+        <value>24 timar</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="group.Video player" xml:space="preserve">
+        <value>Videospelar</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.title" xml:space="preserve">
+        <value>Native spelar på Apple TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.description" xml:space="preserve">
+        <value>Apple TV med tvOS 26 eller nyare. På som standard: Apple TV spelar av med dei native kontrollane. Slå han av for å bruka den førre spelaren.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Apple TV".</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.title" xml:space="preserve">
+        <value>Native spelar på Android TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.description" xml:space="preserve">
+        <value>Berre Android TV. Av som standard: slå han på for å få dei native kontrollane. Avspelinga held på motoren kvar eining er sett til, MPV eller ExoPlayer.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Android TV".</comment>
+    </data>
+  <data name="matchRefreshRate.title" xml:space="preserve">
+        <value>Tilpass oppdateringsfrekvensen til skjermen</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Berre Android TV, med den native spelaren. Byter skjermen til biletfrekvensen i videoen. Av som standard: dei fleste skjermar blir svarte ein augeblink når frekvensen endrar seg. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
+        <value>Stadfest før avspelinga blir stoppa</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Berre Apple TV og Android TV. Spør «Vil du stoppa avspelinga?» før Tilbake går ut av spelaren, i staden for å stoppa med ein gong. Blir brukt av appen frå versjon 0.56; tidlegare versjonar spør alltid</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
+    </data>
+  <data name="category.Session started" xml:space="preserve">
+        <value>Økt starta</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="sessionStarted.enabled.description" xml:space="preserve">
+        <value>Administratorar blir varsla når ein Jellyfin-brukar kjem på nett.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.title" xml:space="preserve">
+        <value>Terskel for nylege hendingar</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.description" xml:space="preserve">
+        <value>Kor lenge det blir venta, i sekund, før same hending kan varslast på nytt.</value>
+        <comment>Notifications tab, help text under "Recent event threshold".</comment>
+    </data>
+  <data name="category.Playback started" xml:space="preserve">
+        <value>Avspeling starta</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="playbackStarted.enabled.description" xml:space="preserve">
+        <value>Administratorar blir varsla når ein Jellyfin-brukar byrjar å spela av noko.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.User locked out" xml:space="preserve">
+        <value>Brukar utestengd</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="userLockedOut.enabled.description" xml:space="preserve">
+        <value>Administratorar og brukaren sjølv blir varsla når Jellyfin låser ein konto.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Item added" xml:space="preserve">
+        <value>Element lagt til</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="itemAdded.enabled.description" xml:space="preserve">
+        <value>Bli varsla når Jellyfin legg til nye filmar eller episodar.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.title" xml:space="preserve">
+        <value>Bibliotek som er med</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.description" xml:space="preserve">
+        <value>Biblioteka der nye element blir varsla. Vel ingen for å varsla om alle biblioteka.</value>
+        <comment>Notifications tab, help text under "Enabled libraries".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.title" xml:space="preserve">
+        <value>Vent på metadata for tittelen</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.description" xml:space="preserve">
+        <value>Kor lenge, i sekund, meldinga om ein ny film, eller om dei samla episodane av ein ny serie, ventar etter minuttet sitt på at metadata frå Jellyfin skal gi namnet, plakaten og aldersgrensa til tittelen. Ho blir send så snart dei er der. 0 ventar ikkje på dei. Eitt minutt når feltet er tomt, høgst ti minutt.</value>
+        <comment>Notifications tab, help text under "Wait for the title's metadata".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.title" xml:space="preserve">
+        <value>Vent på id-en eller aldersgrensa til tittelen</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.description" xml:space="preserve">
+        <value>Kor lenge, i sekund, meldinga om ein ny tittel ventar på to ting. Medan nokon ventar på ein tittel, ventar ho på at metadata frå Jellyfin skal finna id-en frå TMDB eller TVDB, så dei som venta på tittelen, berre får meldinga om den venta tittelen. Og ein konto med foreldrekontroll får først beskjed om ein ny tittel eller nye episodar når metadata har kome, for dei avgjer om kontoen kan opna dei: kjem dei ikkje i tide, får han ikkje beskjed. 0 ventar ikkje på nokon av delane. Ti minutt når feltet er tomt, høgst ein time.</value>
+        <comment>Notifications tab, help text under "Wait for the title's id or rating".</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.title" xml:space="preserve">
+        <value>Kopiar av ein tittel innan</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.description" xml:space="preserve">
+        <value>Kor lenge, i sekund, etter at nokon har fått beskjed om ein ny film eller ein tittel dei venta på, ein kopi av han ikkje gir dei endå ei melding om eit nytt element: ein kopi i eit anna bibliotek, ein i 4K ved sida av den første, eller den same fila som Jellyfin legg til to gonger. 0 gjer det aldri. Ein time når feltet er tomt, høgst eit døgn.</value>
+        <comment>Notifications tab, help text under "Copies of a title within".</comment>
+    </data>
+  <data name="category.Awaited title" xml:space="preserve">
+        <value>Venta tittel</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="awaitedTitle.enabled.description" xml:space="preserve">
+        <value>Ein blir varsla når ein tittel ein har bede om å få beskjed om, kjem, også når nye element eller biblioteket er slått av, om ein ikkje har sett varsla sine på pause.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Scheduled task failed" xml:space="preserve">
+        <value>Planlagd oppgåve feila</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="taskFailed.enabled.description" xml:space="preserve">
+        <value>Administratorar blir varsla når ei av dei planlagde oppgåvene på serveren feilar, med årsaka oppgåva gav.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Plugin changed" xml:space="preserve">
+        <value>Tillegg endra</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="pluginChanged.enabled.description" xml:space="preserve">
+        <value>Administratorar blir varsla når eit tillegg blir installert, oppdatert eller avinstallert.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Failed sign in" xml:space="preserve">
+        <value>Mislukka innlogging</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="signInFailed.enabled.description" xml:space="preserve">
+        <value>Administratorar blir varsla når ei innlogging blir avvist, med namnet som vart prøvd, og kvar forsøket kom frå. Varsel om same adressa ventar fem minutt som standard.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sentence.UserWatching" xml:space="preserve">
+        <value>0 = Brukarnamn</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} watching".</comment>
+    </data>
+  <data name="sentence.SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>0 = Namn, 1 = Sesongnummer, 2 = Episodenummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, S{1}E{2}".</comment>
+    </data>
+  <data name="sentence.SeriesSeason" xml:space="preserve">
+        <value>0 = Namn, 1 = Sesongnummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Season {1}".</comment>
+    </data>
+  <data name="sentence.Series Episode" xml:space="preserve">
+        <value>0 = Namn, 1 = Episodenummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Episode {1}".</comment>
+    </data>
+  <data name="sentence.ItemAddedTitle" xml:space="preserve">
+        <value>0 = Medietype</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} added".</comment>
+    </data>
+  <data name="sentence.ItemUpdatedTitle" xml:space="preserve">
+        <value>0 = Medietype; ei ny fil har erstatta den gamle</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} updated".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>Tittelen på varselet om ein film eller serie personen har bede om å få beskjed om</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "Now on the server".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>0 = Namnet på filmen eller serien, med årstal</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, which you were waiting for, is here.".</comment>
+    </data>
+  <data name="sentence.EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>0 = Namn på serien, 1 = Episodenummer, 2 = Sesongnummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodeAdded" xml:space="preserve">
+        <value>0 = Namn på serien, 1 = Episodenummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added".</comment>
+    </data>
+  <data name="sentence.EpisodeAddedForSeason" xml:space="preserve">
+        <value>0 = Namn på serien, 1 = Sesongnummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode added for Season {1}".</comment>
+    </data>
+  <data name="sentence.TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>0 = Namn på serien, 1 = Talet på episodar, 2 = Sesongnummer</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodesAddedToSeries" xml:space="preserve">
+        <value>0 = Namn på serien, 1 = Talet på episodar</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added".</comment>
+    </data>
+  <data name="sentence.NameAndYear" xml:space="preserve">
+        <value>0 = Namn, 1 = År</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} ({1})".</comment>
+    </data>
+  <data name="sentence.SeerrRequestPendingBody" xml:space="preserve">
+        <value>0 = Den som bed om det, 1 = Namn på mediet</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} requested {1}".</comment>
+    </data>
+  <data name="sentence.TaskFailed" xml:space="preserve">
+        <value>0 = Namn på oppgåva</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed".</comment>
+    </data>
+  <data name="sentence.TaskFailedWithReason" xml:space="preserve">
+        <value>0 = Namn på oppgåva, 1 = Kva som gjekk gale ifølgje oppgåva</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed: {1}".</comment>
+    </data>
+  <data name="sentence.PluginInstalled" xml:space="preserve">
+        <value>0 = Namn på tillegget</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} was installed".</comment>
+    </data>
+  <data name="sentence.PluginInstalledVersion" xml:space="preserve">
+        <value>0 = Namn på tillegget, 1 = Versjon</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} {1} was installed".</comment>
+    </data>
+  <data name="sentence.SignInFailed" xml:space="preserve">
+        <value>0 = Brukarnamnet som vart prøvd</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in".</comment>
+    </data>
+  <data name="sentence.SignInFailedFrom" xml:space="preserve">
+        <value>0 = Brukarnamnet som vart prøvd, 1 = Adressa forsøket kom frå</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in from {1}".</comment>
+    </data>
+  <data name="sentence.SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>0 = Adressa forsøket kom frå</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "A sign in from {0} was refused".</comment>
+    </data>
+  <data name="home.Items.sortBy.title" xml:space="preserve">
+        <value>Sorter etter</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.sortOrder.title" xml:space="preserve">
+        <value>Sorteringsrekkjefølgje</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.genres.title" xml:space="preserve">
+        <value>Sjangrar</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.parentId.title" xml:space="preserve">
+        <value>Overordna id</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.filters.title" xml:space="preserve">
+        <value>Filter</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.includeItemTypes.title" xml:space="preserve">
+        <value>Ta med elementtypar</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.limit.title" xml:space="preserve">
+        <value>Grense per side</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableResumable.title" xml:space="preserve">
+        <value>Ta med påbyrja episodar</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableRewatching.title" xml:space="preserve">
+        <value>Ta med det som blir sett på nytt</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.groupItems.title" xml:space="preserve">
+        <value>Grupper element</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.isPlayed.title" xml:space="preserve">
+        <value>Allereie sett</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.headers.title" xml:space="preserve">
+        <value>Headerar i førespurnaden</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.query.title" xml:space="preserve">
+        <value>Spørjeparametrar</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+</root>

@@ -8,6 +8,10 @@
 // through json-editor, whose property picker never actually added a setting, so an
 // override could be read and changed but never created. That is what this replaces.
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
 const url = (path) => window.ApiClient.getUrl(`streamyfin/v1/${path}`);
 
 // What one event row says for its level: its state, and a wait the level stored before,
@@ -31,7 +35,7 @@ export const setCount = (said) => Object.values(said).filter((one) => one?.enabl
 // fallback for every refusal: a name in use, a value out of bounds. Anything that is not a
 // sentence still reads as the fallback.
 export const refusal = async (error) => {
-    const fallback = error?.message ?? "Streamyfin could not save that. The server log has the reason.";
+    const fallback = error?.message ?? t("Streamyfin could not save that. The server log has the reason.");
     const response = typeof error?.text === "function" ? error : error?.response;
     const body = await response?.text?.().catch(() => null);
 
@@ -55,13 +59,16 @@ const send = (type, path, body) =>
 export const whyNotLoaded = (error) => {
     // ApiClient rejects with the response itself.
     if (typeof error?.status === "number") {
-        const path = error.url ? new URL(error.url).pathname : "The server";
-        return `${path} answered ${error.status}.${error.status >= 500 ? " The server log has the reason." : ""}`;
+        const said = error.url
+            ? t("{path} answered {status}.", { path: new URL(error.url).pathname, status: error.status })
+            : t("The server answered {status}.", { status: error.status });
+        return error.status >= 500 ? `${said} ${t("The server log has the reason.")}` : said;
     }
     if (error instanceof SyntaxError) {
-        return `the browser could not read a script or an answer (${error.message}). An outdated browser does that, and so does a proxy that answers with a page of its own.`;
+        return t("the browser could not read a script or an answer ({reason}). An outdated browser does that, and so does a proxy that answers with a page of its own.",
+            { reason: error.message });
     }
-    return `${error?.message ?? error}. The browser's console has more.`;
+    return `${error?.message ?? error}. ${t("The browser's console has more.")}`;
 };
 
 // Deleting a group takes everyone's membership of it with it, so it asks first. Older
@@ -150,8 +157,8 @@ export default function (view) {
         }
 
         el("sf-events-count").textContent = changed === 0
-            ? `${setCount(now) || "nothing"} set`
-            : `${changed} changed`;
+            ? (setCount(now) ? t("{count} set", { count: setCount(now) }) : t("nothing set"))
+            : t("{count} changed", { count: changed });
 
         return changed;
     };
@@ -177,12 +184,12 @@ export default function (view) {
             row.dataset.event = one.key;
 
             title.className = "sf-event-title";
-            title.appendChild(document.createTextNode(one.title));
+            title.appendChild(document.createTextNode(t(one.title)));
 
             if (one.aboutSomebodyElse) {
                 const mark = document.createElement("span");
                 mark.className = "sf-names";
-                mark.textContent = "names somebody else";
+                mark.textContent = t("names somebody else");
                 title.appendChild(mark);
             }
 
@@ -192,13 +199,13 @@ export default function (view) {
             if (one.description) {
                 const said_ = document.createElement("div");
                 said_.className = "sf-desc";
-                said_.textContent = one.description;
+                said_.textContent = t(one.description);
                 text.appendChild(said_);
             }
 
             state.className = "sf-select sf-event-state";
-            state.setAttribute("aria-label", `Who gets ${one.title}`);
-            for (const [value, label] of [["", "Follows the level above"], ["on", "Send it to them"], ["off", "Do not send it"]]) {
+            state.setAttribute("aria-label", t("Who gets {event}", { event: t(one.title) }));
+            for (const [value, label] of [["", t("Follows the level above")], ["on", t("Send it to them")], ["off", t("Do not send it")]]) {
                 const option = document.createElement("option");
                 option.value = value;
                 option.textContent = label;
@@ -215,12 +222,13 @@ export default function (view) {
                 if (state.value === "on" && one.aboutSomebodyElse) {
                     const named = notAdministrators();
 
-                    const who = named.length === 1
-                        ? `${named[0]}, who does not administer this server`
-                        : `${named.length} accounts that do not administer this server`;
+                    const question = named.length === 1
+                        ? t("\"{event}\" names other people. Send it to {name}, who does not administer this server?",
+                            { event: t(one.title), name: named[0] })
+                        : t("\"{event}\" names other people. Send it to {count} accounts that do not administer this server?",
+                            { event: t(one.title), count: named.length });
 
-                    if (named.length > 0 && !await shared.confirmed(
-                        `"${one.title}" names other people. Send it to ${who}?`)) {
+                    if (named.length > 0 && !await shared.confirmed(question)) {
                         state.value = theirs.enabled === undefined ? "" : (theirs.enabled ? "on" : "off");
                     }
                 }
@@ -268,8 +276,8 @@ export default function (view) {
     const countMembers = () => {
         const n = memberIds().length;
         el("sf-members-count").textContent = n === 0
-            ? "No members yet"
-            : `${n} member${n === 1 ? "" : "s"} of ${users.length}`;
+            ? t("No members yet")
+            : n === 1 ? t("1 member of {total}", { total: users.length }) : t("{count} members of {total}", { count: n, total: users.length });
     };
 
     const filterMembers = (text) => {
@@ -320,14 +328,14 @@ export default function (view) {
         for (const candidate of candidates) {
             const option = document.createElement("option");
             option.value = candidate.key;
-            option.textContent = `${candidate.title} · ${candidate.category}`;
+            option.textContent = `${candidate.title} · ${t(candidate.category)}`;
             picker.appendChild(option);
         }
 
         picker.disabled = candidates.length === 0;
         el("sf-add-go").disabled = candidates.length === 0;
         el("sf-blank").hidden = form.overridden().length > 0;
-        el("sf-overrides-count").textContent = `${form.overridden().length} of ${fields.length}`;
+        el("sf-overrides-count").textContent = t("{count} of {total}", { count: form.overridden().length, total: fields.length });
     };
 
     const updateDock = () => {
@@ -336,13 +344,13 @@ export default function (view) {
         const dock = el("sf-dock");
         const parts = [];
 
-        if (dirty) parts.push(`${dirty} unsaved`);
+        if (dirty) parts.push(t("{count} unsaved", { count: dirty }));
         // "needs a value" pointed at an empty field, and an address the server refuses
         // has one. What they share is that the save is waiting on them.
-        if (invalid) parts.push(`${invalid} to fix`);
+        if (invalid) parts.push(t("{count} to fix", { count: invalid }));
         el("sf-find-problem").hidden = invalid === 0;
 
-        el("sf-dock-summary").textContent = parts.join(" · ") || "Nothing to save";
+        el("sf-dock-summary").textContent = parts.join(" · ") || t("Nothing to save");
         dock.classList.toggle("is-clean", dirty === 0);
         // A new group is always worth saving, even before anything is typed into it.
         dock.hidden = dirty === 0 && invalid === 0 && !isNewGroup();
@@ -401,7 +409,7 @@ export default function (view) {
 
     const openGroup = (group) => {
         level = { kind: "group", group, cultures: level?.cultures };
-        el("sf-level-title").textContent = group.id ? group.name : "New group";
+        el("sf-level-title").textContent = group.id ? group.name : t("New group");
         el("sf-own-choices").hidden = true;
         el("sf-group-fields").hidden = false;
         el("sf-level-help").hidden = false;
@@ -424,7 +432,7 @@ export default function (view) {
         const user = users.find((candidate) => candidate.Id === userId);
 
         level = { kind: "user", userId, cultures: level?.cultures };
-        el("sf-level-title").textContent = user?.Name ?? "This user";
+        el("sf-level-title").textContent = user?.Name ?? t("This user");
         el("sf-group-fields").hidden = true;
         el("sf-level-help").hidden = true;
         el("sf-people").hidden = true;
@@ -450,7 +458,7 @@ export default function (view) {
         }
 
         const name = el("sf-group-name").value.trim();
-        if (!name) throw new Error("A group needs a name before it can be saved.");
+        if (!name) throw new Error(t("A group needs a name before it can be saved."));
 
         const priority = Number.parseInt(el("sf-group-priority").value, 10) || 0;
         const userIds = memberIds();
@@ -465,12 +473,12 @@ export default function (view) {
 
     const remove = async () => {
         if (level.kind === "user") {
-            if (!await shared.confirmed("Clear every setting aimed at this user?")) return false;
+            if (!await shared.confirmed(t("Clear every setting aimed at this user?"))) return false;
             await send("DELETE", `users/${level.userId}/settings`);
             return true;
         }
 
-        if (!await shared.confirmed(`Delete the group "${level.group.name}" and everyone's membership of it?`)) return false;
+        if (!await shared.confirmed(t("Delete the group \"{name}\" and everyone's membership of it?", { name: level.group.name }))) return false;
         await send("DELETE", `groups/${level.group.id}`);
         return true;
     };
@@ -504,7 +512,7 @@ export default function (view) {
     const blankGroup = () => ({ name: "", priority: 0, settings: {}, userIds: [] });
 
     const load = async (loaded) => {
-        setStatus("Loading the groups…");
+        setStatus(t("Loading the groups…"));
         shared.drawLegend(el("sf-legend"), { kind: "level" });
 
         const [form_, allGroups, allEvents, cultures] = await Promise.all([
@@ -518,7 +526,7 @@ export default function (view) {
         // app's default, which is what the whole page is about. shared.js logs and
         // swallows a failed fetch, so the page checks rather than guessing.
         if (!shared.getConfig() || !shared.getDefaultConfig()) {
-            throw new Error("The server configuration did not load");
+            throw new Error(t("The server configuration did not load"));
         }
 
         fields = form_;
@@ -536,7 +544,10 @@ export default function (view) {
             picker.appendChild(option);
         }
 
-        el("sf-meta").textContent = `${groups.length} group${groups.length === 1 ? "" : "s"} · ${users.length} users`;
+        el("sf-meta").textContent = [
+            groups.length === 1 ? t("1 group") : t("{count} groups", { count: groups.length }),
+            t("{count} users", { count: users.length }),
+        ].join(" · ");
         el("sf-app").dataset.sfTheme = renderer.themeFromBackground(
             window.getComputedStyle(document.documentElement).backgroundColor);
 
@@ -582,7 +593,7 @@ export default function (view) {
 
         const failed = (error) => {
             console.error(error);
-            setStatus(`The targeting screen could not be loaded: ${whyNotLoaded(error)}`, true);
+            setStatus(t("The targeting screen could not be loaded: {reason}", { reason: whyNotLoaded(error) }), true);
         };
 
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (loaded) => {
@@ -592,7 +603,9 @@ export default function (view) {
             if (mine.signal.aborted) return;
 
             shared = loaded;
+            await shared.followLanguage?.();
             shared.setPage("Targeting");
+            shared.translateView?.(view);
 
             try {
                 await load(loaded);

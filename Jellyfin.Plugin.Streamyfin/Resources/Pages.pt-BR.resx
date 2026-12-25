@@ -1,0 +1,1200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/page-texts.js from the admin pages. Change the page, then run it with write. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="Descriptions" xml:space="preserve">
+        <value>Descrições</value>
+        <comment>Application tab, button; Notifications tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="ON" xml:space="preserve">
+        <value>SIM</value>
+        <comment>Application tab, button; Home tab, button; Notifications tab, button; Targeting tab, button; every tab.</comment>
+    </data>
+  <data name="Keys" xml:space="preserve">
+        <value>Chaves</value>
+        <comment>Application tab, button; Notifications tab, button; Targeting tab, button. The names of the settings in the Yaml file, not the keys of a keyboard.</comment>
+    </data>
+  <data name="OFF" xml:space="preserve">
+        <value>NÃO</value>
+        <comment>Application tab, button; Notifications tab, button; Targeting tab, button; every tab.</comment>
+    </data>
+  <data name="Legend" xml:space="preserve">
+        <value>Legenda</value>
+        <comment>Application tab, button; Home tab, button; Notifications tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="Show" xml:space="preserve">
+        <value>Mostrar</value>
+        <comment>Application tab, read by screen readers; the settings, on the Application and Targeting tabs, button; the settings, on the Application and Targeting tabs. Before a choice among all, set or locked, and on the button that shows a hidden password.</comment>
+    </data>
+  <data name="All" xml:space="preserve">
+        <value>Todas</value>
+        <comment>Application tab, button. Every setting.</comment>
+    </data>
+  <data name="Set" xml:space="preserve">
+        <value>Definidas</value>
+        <comment>Application tab, button; the settings, on the Application and Targeting tabs, button. A setting the administrator gave a value to.</comment>
+    </data>
+  <data name="Locked" xml:space="preserve">
+        <value>Bloqueado</value>
+        <comment>Application tab, button; the settings, on the Application and Targeting tabs; every tab. The state of a setting users cannot change.</comment>
+    </data>
+  <data name="SearchAllSettings" xml:space="preserve">
+        <value>Buscar em todas as configurações</value>
+        <comment>Application tab, read by screen readers.</comment>
+    </data>
+  <data name="SearchSettings" xml:space="preserve">
+        <value>Buscar configurações</value>
+        <comment>Application tab, example in an empty field.</comment>
+    </data>
+  <data name="SettingCategories" xml:space="preserve">
+        <value>Categorias de configurações</value>
+        <comment>Application tab, read by screen readers.</comment>
+    </data>
+  <data name="HideTheLegend" xml:space="preserve">
+        <value>Ocultar a legenda</value>
+        <comment>Application tab, read by screen readers; Home tab, read by screen readers; Notifications tab, read by screen readers; Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="LoadingTheSettings" xml:space="preserve">
+        <value>Carregando as configurações…</value>
+        <comment>Application tab, help text; Application tab.</comment>
+    </data>
+  <data name="NothingToSave" xml:space="preserve">
+        <value>Nada para salvar</value>
+        <comment>Application tab, help text; Application tab; Home tab, help text; Notifications tab, help text; Notifications tab; Other tab, help text; Other tab; Targeting tab, help text; Targeting tab; Yaml Editor tab, help text; Yaml Editor tab.</comment>
+    </data>
+  <data name="ShowMe" xml:space="preserve">
+        <value>Ver onde</value>
+        <comment>Application tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="Discard" xml:space="preserve">
+        <value>Descartar</value>
+        <comment>Application tab, button; Home tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="SaveChanges" xml:space="preserve">
+        <value>Salvar alterações</value>
+        <comment>Application tab, button; Home tab, button; Notifications tab, button; Other tab, button; Targeting tab, button; Yaml Editor tab, button.</comment>
+    </data>
+  <data name="PathAnsweredStatus" xml:space="preserve">
+        <value>{path} respondeu {status}.</value>
+        <comment>Application tab; Targeting tab. Keep {path} {status} as written.</comment>
+    </data>
+  <data name="TheServerAnsweredStatus" xml:space="preserve">
+        <value>O servidor respondeu {status}.</value>
+        <comment>Application tab; Targeting tab. Keep {status} as written.</comment>
+    </data>
+  <data name="TheServerLogHasTheReason" xml:space="preserve">
+        <value>O motivo está no log do servidor.</value>
+        <comment>Application tab; Targeting tab.</comment>
+    </data>
+  <data name="TheBrowserCouldNotReadA" xml:space="preserve">
+        <value>o navegador não conseguiu ler um script ou uma resposta ({reason}). Isso acontece com um navegador desatualizado e também com um proxy que responde com uma página própria.</value>
+        <comment>Application tab; Targeting tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="TheBrowserSConsoleHasMore" xml:space="preserve">
+        <value>Há mais detalhes no console do navegador.</value>
+        <comment>Application tab; Targeting tab.</comment>
+    </data>
+  <data name="CountUnsaved" xml:space="preserve">
+        <value>{count} não salvas</value>
+        <comment>Application tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="CountToFix" xml:space="preserve">
+        <value>{count} para corrigir</value>
+        <comment>Application tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="CountSet" xml:space="preserve">
+        <value>{count} definidas</value>
+        <comment>Application tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheConfigurationOrTheDefaultsDid" xml:space="preserve">
+        <value>A configuração ou os valores padrão não foram carregados</value>
+        <comment>Application tab.</comment>
+    </data>
+  <data name="CountSettings" xml:space="preserve">
+        <value>{count} configurações</value>
+        <comment>Application tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheSettingsCouldNotBeLoaded" xml:space="preserve">
+        <value>Não foi possível carregar as configurações: {reason}</value>
+        <comment>Application tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="TheRowsOfTheAppS" xml:space="preserve">
+        <value>As linhas da tela inicial do app, para todos, na ordem em que aparecem. Depois de salvas, elas &lt;1&gt;substituem&lt;/1&gt; a tela inicial do próprio app: as linhas Continuar assistindo, Próximo e das bibliotecas só aparecem enquanto nada estiver definido aqui.</value>
+        <comment>Home tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Home" xml:space="preserve">
+        <value>Início</value>
+        <comment>Home tab, help text; the settings, on the Application and Targeting tabs; every tab.</comment>
+    </data>
+  <data name="Add" xml:space="preserve">
+        <value>Adicionar</value>
+        <comment>Home tab, label.</comment>
+    </data>
+  <data name="WhatFillsTheNewSection" xml:space="preserve">
+        <value>O que preenche a nova seção</value>
+        <comment>Home tab, read by screen readers.</comment>
+    </data>
+  <data name="AddASection" xml:space="preserve">
+        <value>Adicionar uma seção</value>
+        <comment>Home tab, button.</comment>
+    </data>
+  <data name="EachSectionIsOneRowThat" xml:space="preserve">
+        <value>Cada seção é uma linha que rola para o lado, preenchida por uma única fonte: itens que você escolhe, os próximos episódios, o que foi adicionado há pouco ou um endereço do servidor, como as linhas Minha mídia e Para você do plugin. O formato define os cartões: cartazes ou imagens largas em 16:9. Arraste uma seção pela alça para movê-la ou use as setas.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="AGroupOrOnePersonCan" xml:space="preserve">
+        <value>Um grupo, ou uma única pessoa, pode ter uma tela inicial própria, que prevalece sobre esta. O painel ainda não permite montá-la; a API e um arquivo de backup, sim. Os cabeçalhos e os parâmetros de consulta de um endereço são escritos na aba Yaml.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="StartFromAnExample" xml:space="preserve">
+        <value>Começar com um exemplo</value>
+        <comment>Home tab, label.</comment>
+    </data>
+  <data name="LoadIt" xml:space="preserve">
+        <value>Carregar</value>
+        <comment>Home tab, button.</comment>
+    </data>
+  <data name="LoadingTheHomeScreen" xml:space="preserve">
+        <value>Carregando a tela inicial…</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="PreviewOfTheHomeScreen" xml:space="preserve">
+        <value>Prévia da tela inicial</value>
+        <comment>Home tab, read by screen readers.</comment>
+    </data>
+  <data name="HowTheAppDrawsIt" xml:space="preserve">
+        <value>Como aparece no app</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="1Section" xml:space="preserve">
+        <value>1 seção</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="CountSections" xml:space="preserve">
+        <value>{count} seções</value>
+        <comment>Home tab. Keep {count} as written.</comment>
+    </data>
+  <data name="NothingSetHereTheAppDraws" xml:space="preserve">
+        <value>Nada definido aqui: o app mostra a própria tela inicial.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="SectionsNotSaved" xml:space="preserve">
+        <value>{sections}, não salvo</value>
+        <comment>Home tab. Keep {sections} as written.</comment>
+    </data>
+  <data name="SectionMovedToPlacePlaceOf" xml:space="preserve">
+        <value>{section} movida para a posição {place} de {total}.</value>
+        <comment>Home tab. Keep {section} {place} {total} as written.</comment>
+    </data>
+  <data name="OnePerLine" xml:space="preserve">
+        <value>Um por linha</value>
+        <comment>Home tab, example in an empty field; Notifications tab, example in an empty field; the settings, on the Application and Targeting tabs, example in an empty field.</comment>
+    </data>
+  <data name="NothingChosen" xml:space="preserve">
+        <value>Nada escolhido</value>
+        <comment>Home tab, label; Home tab; Home tab, choice in a list.</comment>
+    </data>
+  <data name="OtherValue" xml:space="preserve">
+        <value>Outro ({value})</value>
+        <comment>Home tab, choice in a list; the settings, on the Application and Targeting tabs; the settings, on the Application and Targeting tabs, choice in a list. Keep {value} as written.</comment>
+    </data>
+  <data name="WrittenInTheYamlTab" xml:space="preserve">
+        <value>Escrito na aba Yaml</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="SectionTitle" xml:space="preserve">
+        <value>Título da seção</value>
+        <comment>Home tab, read by screen readers.</comment>
+    </data>
+  <data name="DragToMove" xml:space="preserve">
+        <value>Arraste para mover</value>
+        <comment>Home tab, tooltip.</comment>
+    </data>
+  <data name="TheSection" xml:space="preserve">
+        <value>A seção</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="ThisSection" xml:space="preserve">
+        <value>esta seção</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="MoveUp" xml:space="preserve">
+        <value>Mover para cima</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="MoveDown" xml:space="preserve">
+        <value>Mover para baixo</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="RemoveThisSection" xml:space="preserve">
+        <value>Remover esta seção</value>
+        <comment>Home tab, tooltip.</comment>
+    </data>
+  <data name="RemoveSectionFromTheHomeScreen" xml:space="preserve">
+        <value>Remover “{section}” da tela inicial?</value>
+        <comment>Home tab, message box. Keep {section} as written.</comment>
+    </data>
+  <data name="RemoveThisSectionFromTheHome" xml:space="preserve">
+        <value>Remover esta seção da tela inicial?</value>
+        <comment>Home tab, message box.</comment>
+    </data>
+  <data name="ShapeOfTheCards" xml:space="preserve">
+        <value>Formato dos cartões</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheRowScrollsSidewaysEitherWay" xml:space="preserve">
+        <value>Nos dois casos, a linha rola para o lado</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NoSectionsYetTheAppFalls" xml:space="preserve">
+        <value>Nenhuma seção ainda. O app usa a própria tela inicial.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="ReplaceTheSectionWithExampleNothing" xml:space="preserve">
+        <value>Substituir a seção por “{example}”? Nada é gravado até você salvar.</value>
+        <comment>Home tab, message box. Keep {example} as written.</comment>
+    </data>
+  <data name="ReplaceTheCountSectionsWithExample" xml:space="preserve">
+        <value>Substituir as {count} seções por “{example}”? Nada é gravado até você salvar.</value>
+        <comment>Home tab, message box. Keep {count} {example} as written.</comment>
+    </data>
+  <data name="TheseAreJellyfinSOwnEvents" xml:space="preserve">
+        <value>Estes são os eventos do próprio Jellyfin, enviados aos celulares e tablets conectados a este servidor. Outro programa também pode enviar uma notificação, como descreve o &lt;1&gt;NOTIFICATIONS.md&lt;/1&gt;.</value>
+        <comment>Notifications tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Notifications" xml:space="preserve">
+        <value>Notificações</value>
+        <comment>Notifications tab, help text; every tab.</comment>
+    </data>
+  <data name="Endpoint" xml:space="preserve">
+        <value>Endpoint</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="LoadingTheEvents" xml:space="preserve">
+        <value>Carregando os eventos…</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="ValueByDefault" xml:space="preserve">
+        <value>{value} por padrão</value>
+        <comment>Notifications tab, example in an empty field. Keep {value} as written.</comment>
+    </data>
+  <data name="WriteItDifferently" xml:space="preserve">
+        <value>Escrever de outra forma</value>
+        <comment>Notifications tab, button.</comment>
+    </data>
+  <data name="Wording" xml:space="preserve">
+        <value>Textos</value>
+        <comment>Notifications tab, heading. The card where the administrator writes the notifications differently.</comment>
+    </data>
+  <data name="SayAnyOfTheseDifferentlyIn" xml:space="preserve">
+        <value>Escreva qualquer uma destas frases de outra forma, em um idioma ou em todos. Mantenha os marcadores que a frase tem: este plugin espera e agrupa os eventos, então não há mais nada com que preenchê-los.</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="Remove" xml:space="preserve">
+        <value>Remover</value>
+        <comment>Notifications tab, button.</comment>
+    </data>
+  <data name="CountPlaceholderS" xml:space="preserve">
+        <value>{count} marcador(es)</value>
+        <comment>Notifications tab. Keep {count} as written.</comment>
+    </data>
+  <data name="EveryLanguage" xml:space="preserve">
+        <value>todos os idiomas</value>
+        <comment>Notifications tab, example in an empty field.</comment>
+    </data>
+  <data name="LanguageForSentence" xml:space="preserve">
+        <value>Idioma de {sentence}</value>
+        <comment>Notifications tab, read by screen readers. Keep {sentence} as written.</comment>
+    </data>
+  <data name="WordingForSentence" xml:space="preserve">
+        <value>Texto de {sentence}</value>
+        <comment>Notifications tab, read by screen readers. Keep {sentence} as written.</comment>
+    </data>
+  <data name="TodaySentence" xml:space="preserve">
+        <value>Hoje: {sentence}</value>
+        <comment>Notifications tab, help text. Keep {sentence} as written.</comment>
+    </data>
+  <data name="NothingHereEveryNotificationIsWritten" xml:space="preserve">
+        <value>Nada aqui: todas as notificações usam o texto do próprio plugin.</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="1ChangeToSave" xml:space="preserve">
+        <value>1 alteração para salvar</value>
+        <comment>Notifications tab.</comment>
+    </data>
+  <data name="CountChangesToSave" xml:space="preserve">
+        <value>{count} alterações para salvar</value>
+        <comment>Notifications tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
+        <value>A configuração, os grupos com seus membros e as configurações destinadas a um só usuário. O backup do próprio Jellyfin não inclui os dois últimos. &lt;1&gt;O arquivo contém a chave de API do Seerr, então tenha com ele o mesmo cuidado que tem com essa chave.&lt;/1&gt;</value>
+        <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Other" xml:space="preserve">
+        <value>Outros</value>
+        <comment>Other tab, help text; every tab.</comment>
+    </data>
+  <data name="StartPage" xml:space="preserve">
+        <value>Página inicial</value>
+        <comment>Other tab, heading.</comment>
+    </data>
+  <data name="OpenThisTabFirst" xml:space="preserve">
+        <value>Abrir primeiro esta aba</value>
+        <comment>Other tab, label.</comment>
+    </data>
+  <data name="WhereThePluginLandsWhenIt" xml:space="preserve">
+        <value>A aba que aparece quando o plugin é aberto pelo painel.</value>
+        <comment>Other tab, help text.</comment>
+    </data>
+  <data name="Backup" xml:space="preserve">
+        <value>Backup</value>
+        <comment>Other tab, heading.</comment>
+    </data>
+  <data name="OneFileForAllOfIt" xml:space="preserve">
+        <value>Um só arquivo para tudo</value>
+        <comment>Other tab, help text.</comment>
+    </data>
+  <data name="DownloadABackup" xml:space="preserve">
+        <value>Baixar um backup</value>
+        <comment>Other tab, button.</comment>
+    </data>
+  <data name="RestoreFromAFile" xml:space="preserve">
+        <value>Restaurar de um arquivo</value>
+        <comment>Other tab, button.</comment>
+    </data>
+  <data name="StartPageChanged" xml:space="preserve">
+        <value>Página inicial alterada</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheConfiguration" xml:space="preserve">
+        <value>a configuração</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="1Group" xml:space="preserve">
+        <value>1 grupo</value>
+        <comment>Other tab; Targeting tab.</comment>
+    </data>
+  <data name="CountGroups" xml:space="preserve">
+        <value>{count} grupos</value>
+        <comment>Other tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="1User" xml:space="preserve">
+        <value>1 usuário</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="CountUsers" xml:space="preserve">
+        <value>{count} usuários</value>
+        <comment>Other tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheNotificationChoicesOf1Person" xml:space="preserve">
+        <value>as escolhas de notificação de 1 pessoa</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheNotificationChoicesOfCountPeople" xml:space="preserve">
+        <value>as escolhas de notificação de {count} pessoas</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="The1TitlePeopleWaitFor" xml:space="preserve">
+        <value>o único título aguardado</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheCountTitlesPeopleWaitFor" xml:space="preserve">
+        <value>os {count} títulos aguardados</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="RestoredParts" xml:space="preserve">
+        <value>Restauração concluída: {parts}.</value>
+        <comment>Other tab. Keep {parts} as written.</comment>
+    </data>
+  <data name="ThatFileHadNothingInIt" xml:space="preserve">
+        <value>Esse arquivo estava vazio.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="1GroupMember" xml:space="preserve">
+        <value>1 membro de grupo</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="CountGroupMembers" xml:space="preserve">
+        <value>{count} membros de grupos</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="1UserItTargets" xml:space="preserve">
+        <value>1 usuário com configurações próprias</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="CountUsersItTargets" xml:space="preserve">
+        <value>{count} usuários com configurações próprias</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="MissingAreNotOnThisServer" xml:space="preserve">
+        <value>Não existem neste servidor e ficaram de fora: {missing}.</value>
+        <comment>Other tab. Keep {missing} as written.</comment>
+    </data>
+  <data name="FirstAndSecond" xml:space="preserve">
+        <value>{first} e {second}</value>
+        <comment>Other tab. Two things a file held, such as 2 group members and 1 user it targets. Keep {first} {second} as written.</comment>
+    </data>
+  <data name="Collecting" xml:space="preserve">
+        <value>Reunindo os dados…</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="Downloaded" xml:space="preserve">
+        <value>Baixado.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheBackupCouldNotBeSaved" xml:space="preserve">
+        <value>Este navegador não conseguiu salvar o backup.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheServerCouldNotBeAsked" xml:space="preserve">
+        <value>Não foi possível pedir um backup ao servidor.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="RestoringReplacesTheConfigurationAndEvery" xml:space="preserve">
+        <value>A restauração substitui a configuração e todas as configurações por grupo e por usuário deste servidor. O que existe agora não será mantido. Continuar?</value>
+        <comment>Other tab, message box.</comment>
+    </data>
+  <data name="Restoring" xml:space="preserve">
+        <value>Restaurando…</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="ReloadThePageToSeeIt" xml:space="preserve">
+        <value>Recarregue a página para ver o resultado.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="ThatFileCouldNotBeRestored" xml:space="preserve">
+        <value>Não foi possível restaurar esse arquivo.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="EachEventFollowsTheLevelAbove" xml:space="preserve">
+        <value>Cada evento segue o nível acima, a menos que este diga o contrário. Um evento marcado como &lt;1&gt;cita outra pessoa&lt;/1&gt; traz o nome de outra conta e, às vezes, o endereço de onde ela veio.</value>
+        <comment>Targeting tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Targeting" xml:space="preserve">
+        <value>Segmentação</value>
+        <comment>Targeting tab, heading; every tab. The tab that gives settings to a group of users or to one user.</comment>
+    </data>
+  <data name="SearchThisLevelSOverrides" xml:space="preserve">
+        <value>Buscar nas exceções deste nível</value>
+        <comment>Targeting tab, example in an empty field.</comment>
+    </data>
+  <data name="WhichUsersTheseSettingsReach" xml:space="preserve">
+        <value>Quais usuários recebem estas configurações</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="AppliesTo" xml:space="preserve">
+        <value>Vale para</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="Everyone" xml:space="preserve">
+        <value>Todos</value>
+        <comment>Targeting tab, link.</comment>
+    </data>
+  <data name="Group" xml:space="preserve">
+        <value>+ Grupo</value>
+        <comment>Targeting tab, button. Adds a group.</comment>
+    </data>
+  <data name="OneUser" xml:space="preserve">
+        <value>Um usuário</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="SettingsForOneUser" xml:space="preserve">
+        <value>Configurações de um usuário</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="LoadingTheGroups" xml:space="preserve">
+        <value>Carregando os grupos…</value>
+        <comment>Targeting tab, help text; Targeting tab.</comment>
+    </data>
+  <data name="Name" xml:space="preserve">
+        <value>Nome</value>
+        <comment>Targeting tab, label.</comment>
+    </data>
+  <data name="GroupName" xml:space="preserve">
+        <value>Nome do grupo</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="Priority" xml:space="preserve">
+        <value>Prioridade</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="WhenAUserIsInMore" xml:space="preserve">
+        <value>Quando um usuário está em mais de um grupo, vale o de maior prioridade.</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="FindAUser" xml:space="preserve">
+        <value>Buscar um usuário</value>
+        <comment>Targeting tab, example in an empty field.</comment>
+    </data>
+  <data name="DeleteThisGroup" xml:space="preserve">
+        <value>Excluir este grupo</value>
+        <comment>Targeting tab, button.</comment>
+    </data>
+  <data name="WhatThesePeopleAreTold" xml:space="preserve">
+        <value>O que estas pessoas recebem</value>
+        <comment>Targeting tab, heading.</comment>
+    </data>
+  <data name="CurrentOverrides" xml:space="preserve">
+        <value>Exceções atuais</value>
+        <comment>Targeting tab, heading.</comment>
+    </data>
+  <data name="ThisLevelChangesNothingYet" xml:space="preserve">
+        <value>Este nível ainda não muda nada</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="ItsUsersGetWhatEveryoneGets" xml:space="preserve">
+        <value>Os usuários dele recebem o mesmo que todos. Adicione uma exceção para mudar uma configuração para eles, e para mais ninguém.</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="SettingToOverride" xml:space="preserve">
+        <value>Configuração que terá uma exceção</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="AddAnOverride" xml:space="preserve">
+        <value>Adicionar uma exceção</value>
+        <comment>Targeting tab, button.</comment>
+    </data>
+  <data name="StreamyfinCouldNotSaveThatThe" xml:space="preserve">
+        <value>O Streamyfin não conseguiu salvar. O motivo está no log do servidor.</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="NothingSet" xml:space="preserve">
+        <value>nada definido</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="CountChanged" xml:space="preserve">
+        <value>{count} com alteração</value>
+        <comment>Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="NamesSomebodyElse" xml:space="preserve">
+        <value>cita outra pessoa</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="WhoGetsEvent" xml:space="preserve">
+        <value>Quem recebe {event}</value>
+        <comment>Targeting tab, read by screen readers. Keep {event} as written.</comment>
+    </data>
+  <data name="FollowsTheLevelAbove" xml:space="preserve">
+        <value>Segue o nível acima</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="SendItToThem" xml:space="preserve">
+        <value>Enviar</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="DoNotSendIt" xml:space="preserve">
+        <value>Não enviar</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="EventNamesOtherPeopleSendIt" xml:space="preserve">
+        <value>"{event}" cita outras pessoas. Enviar para {name}, que não administra este servidor?</value>
+        <comment>Targeting tab. Keep {event} {name} as written.</comment>
+    </data>
+  <data name="EventNamesOtherPeopleSendIt2" xml:space="preserve">
+        <value>"{event}" cita outras pessoas. Enviar para {count} contas que não administram este servidor?</value>
+        <comment>Targeting tab. Keep {event} {count} as written.</comment>
+    </data>
+  <data name="NoMembersYet" xml:space="preserve">
+        <value>Nenhum membro ainda</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="1MemberOfTotal" xml:space="preserve">
+        <value>1 membro de {total}</value>
+        <comment>Targeting tab. Keep {total} as written.</comment>
+    </data>
+  <data name="CountMembersOfTotal" xml:space="preserve">
+        <value>{count} membros de {total}</value>
+        <comment>Targeting tab. Keep {count} {total} as written.</comment>
+    </data>
+  <data name="CountOfTotal" xml:space="preserve">
+        <value>{count} de {total}</value>
+        <comment>Targeting tab. Keep {count} {total} as written.</comment>
+    </data>
+  <data name="NewGroup" xml:space="preserve">
+        <value>Novo grupo</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ThisUser" xml:space="preserve">
+        <value>Este usuário</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="AGroupNeedsANameBefore" xml:space="preserve">
+        <value>Um grupo precisa de um nome para ser salvo.</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearEverySettingAimedAtThis" xml:space="preserve">
+        <value>Apagar todas as configurações destinadas a este usuário?</value>
+        <comment>Targeting tab, message box.</comment>
+    </data>
+  <data name="DeleteTheGroupNameAndEveryone" xml:space="preserve">
+        <value>Excluir o grupo "{name}" e retirar todos os seus membros?</value>
+        <comment>Targeting tab, message box. Keep {name} as written.</comment>
+    </data>
+  <data name="TheServerConfigurationDidNotLoad" xml:space="preserve">
+        <value>A configuração do servidor não foi carregada</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="TheTargetingScreenCouldNotBe" xml:space="preserve">
+        <value>Não foi possível carregar a tela de segmentação: {reason}</value>
+        <comment>Targeting tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="YamlEditor" xml:space="preserve">
+        <value>Editor Yaml</value>
+        <comment>Yaml Editor tab, help text.</comment>
+    </data>
+  <data name="Help" xml:space="preserve">
+        <value>Ajuda</value>
+        <comment>Yaml Editor tab, link.</comment>
+    </data>
+  <data name="Examples" xml:space="preserve">
+        <value>Exemplos</value>
+        <comment>Yaml Editor tab, link.</comment>
+    </data>
+  <data name="LoadAnExample" xml:space="preserve">
+        <value>Carregar um exemplo</value>
+        <comment>Yaml Editor tab, button.</comment>
+    </data>
+  <data name="TheWholeConfigurationAsOneFile" xml:space="preserve">
+        <value>Toda a configuração em um só arquivo, do jeito que o servidor a guarda. As outras abas gravam a mesma coisa; aqui você ainda alcança uma configuração que elas não mostram e pode colar uma configuração inteira.</value>
+        <comment>Yaml Editor tab, help text.</comment>
+    </data>
+  <data name="EditedNotSaved" xml:space="preserve">
+        <value>Editado, não salvo</value>
+        <comment>Yaml Editor tab.</comment>
+    </data>
+  <data name="Library" xml:space="preserve">
+        <value>Biblioteca</value>
+        <comment>Yaml Editor tab; Home tab.</comment>
+    </data>
+  <data name="PathPath" xml:space="preserve">
+        <value>Caminho: {path}</value>
+        <comment>Yaml Editor tab. Keep {path} as written.</comment>
+    </data>
+  <data name="CollectionForAnItemsSectionOnly" xml:space="preserve">
+        <value>Coleção, só para uma seção de itens</value>
+        <comment>Yaml Editor tab.</comment>
+    </data>
+  <data name="ItemsYouChoose" xml:space="preserve">
+        <value>Itens que você escolhe</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NextUp" xml:space="preserve">
+        <value>Próximo</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+        <value>Adicionados recentemente</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="UpcomingEpisodes" xml:space="preserve">
+        <value>Próximos episódios</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="AnEndpoint" xml:space="preserve">
+        <value>Um endpoint</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="MoviesShowsOrEpisodesPickedBy" xml:space="preserve">
+        <value>Filmes, séries ou episódios escolhidos por tipo, filtros e ordem, de todas as bibliotecas ou de uma só.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheNextEpisodeOfEachShow" xml:space="preserve">
+        <value>O próximo episódio de cada série que a pessoa está assistindo.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="WhatArrivedMostRecentlyNewestFirst" xml:space="preserve">
+        <value>O que chegou por último, do mais novo ao mais antigo.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
+        <value>Os episódios que vão ao ar em breve, começando pelo mais próximo. Lido pelo app a partir da versão 0.56.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
+        <value>O que um endereço do servidor responder, como as linhas Minha mídia e Para você do plugin.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="PostersPortrait" xml:space="preserve">
+        <value>Cartazes (retrato)</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="Wide169" xml:space="preserve">
+        <value>Largo (16:9)</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
+        <value>A biblioteca que preenche a linha. Quem não tem acesso a ela não vê a linha.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
+        <value>A biblioteca que preenche a linha, no app a partir da versão 0.56. Quem não tem acesso a ela não vê a linha.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="EveryLibrary" xml:space="preserve">
+        <value>Todas as bibliotecas</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NewSection" xml:space="preserve">
+        <value>Nova seção</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NoKindAndNothingToImply" xml:space="preserve">
+        <value>Sem tipo, e nada que indique qual é</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="CountAtMost" xml:space="preserve">
+        <value>{count} no máximo</value>
+        <comment>Home tab. Keep {count} as written.</comment>
+    </data>
+  <data name="CountAtATime" xml:space="preserve">
+        <value>{count} por vez</value>
+        <comment>Home tab. Keep {count} as written.</comment>
+    </data>
+  <data name="Untitled" xml:space="preserve">
+        <value>Sem título</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NothingYet" xml:space="preserve">
+        <value>Nada ainda</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="WatchingThenNew" xml:space="preserve">
+        <value>Em andamento, depois novidades</value>
+        <comment>Home tab, an example of a home screen, its name.</comment>
+    </data>
+  <data name="WhatPeopleArePartWayThrough" xml:space="preserve">
+        <value>O que cada pessoa deixou pela metade, os próximos episódios e depois o que chegou há pouco.</value>
+        <comment>Home tab, an example of a home screen, what it holds.</comment>
+    </data>
+  <data name="ContinueWatching" xml:space="preserve">
+        <value>Continuar assistindo</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="NextUp2" xml:space="preserve">
+        <value>Próximo</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="LatestMovies" xml:space="preserve">
+        <value>Últimos filmes</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="LatestEpisodes" xml:space="preserve">
+        <value>Últimos episódios</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="LibrariesFirst" xml:space="preserve">
+        <value>Bibliotecas primeiro</value>
+        <comment>Home tab, an example of a home screen, its name.</comment>
+    </data>
+  <data name="TheLibrariesEachPersonCanOpen" xml:space="preserve">
+        <value>As bibliotecas a que cada pessoa tem acesso, depois o que ela está assistindo e as novidades.</value>
+        <comment>Home tab, an example of a home screen, what it holds.</comment>
+    </data>
+  <data name="MyMedia" xml:space="preserve">
+        <value>Minha mídia</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="RecentlyAddedMovies" xml:space="preserve">
+        <value>Filmes adicionados recentemente</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="RecentlyAddedEpisodes" xml:space="preserve">
+        <value>Episódios adicionados recentemente</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="AMovieNight" xml:space="preserve">
+        <value>Noite de cinema</value>
+        <comment>Home tab, an example of a home screen, its name.</comment>
+    </data>
+  <data name="UnwatchedFilmsNewestFirstAndSuggestions" xml:space="preserve">
+        <value>Filmes não assistidos, dos mais novos aos mais antigos, e sugestões com base no que cada pessoa assistiu.</value>
+        <comment>Home tab, an example of a home screen, what it holds.</comment>
+    </data>
+  <data name="UnwatchedMovies" xml:space="preserve">
+        <value>Filmes não assistidos</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="ForYou" xml:space="preserve">
+        <value>Para você</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="Favorites" xml:space="preserve">
+        <value>Favoritos</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="SeerrRequestsTheyMade" xml:space="preserve">
+        <value>solicitações feitas no Seerr</value>
+        <comment>Targeting tab, what a person chose for themselves.</comment>
+    </data>
+  <data name="SeerrRequestsToApprove" xml:space="preserve">
+        <value>solicitações do Seerr para aprovar</value>
+        <comment>Targeting tab, what a person chose for themselves.</comment>
+    </data>
+  <data name="PausedUntilTheyTurnItBack" xml:space="preserve">
+        <value>em pausa até a pessoa reativar</value>
+        <comment>Targeting tab, what a person chose for themselves.</comment>
+    </data>
+  <data name="PausedUntilWhen" xml:space="preserve">
+        <value>em pausa até {when}</value>
+        <comment>Targeting tab, what a person chose for themselves. Keep {when} as written.</comment>
+    </data>
+  <data name="OffForNames" xml:space="preserve">
+        <value>desativado para {names}</value>
+        <comment>Targeting tab, what a person chose for themselves. Keep {names} as written.</comment>
+    </data>
+  <data name="TheirOwnChoicesChoices" xml:space="preserve">
+        <value>Escolhas da própria pessoa: {choices}.</value>
+        <comment>Targeting tab, what a person chose for themselves. Keep {choices} as written.</comment>
+    </data>
+  <data name="Free" xml:space="preserve">
+        <value>Livre</value>
+        <comment>the settings, on the Application and Targeting tabs; every tab. The state of a setting left to each user, not a price.</comment>
+    </data>
+  <data name="Suggested" xml:space="preserve">
+        <value>Sugerido</value>
+        <comment>the settings, on the Application and Targeting tabs; every tab. The state of a setting whose value each user starts from and can change.</comment>
+    </data>
+  <data name="TheServerCouldNotBeAsked2" xml:space="preserve">
+        <value>Não foi possível consultar o servidor.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="Answered" xml:space="preserve">
+        <value>Respondeu.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="SomethingAnsweredAndNothingThereSays" xml:space="preserve">
+        <value>Algo respondeu, mas nada indica o que é.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="NothingToTryYet" xml:space="preserve">
+        <value>Nada para testar ainda.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="ThatIsNotAnAddressThe" xml:space="preserve">
+        <value>O servidor não abre esse tipo de endereço.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="SomethingAnsweredButNotThisService" xml:space="preserve">
+        <value>Algo respondeu, mas não é este serviço.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="TheServiceAnsweredThatItIs" xml:space="preserve">
+        <value>O serviço respondeu que não está funcionando.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="NothingAnsweredAtThatAddress" xml:space="preserve">
+        <value>Nada respondeu nesse endereço.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="TheServerGaveAnAnswerThis" xml:space="preserve">
+        <value>O servidor deu uma resposta que esta página não entende.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="TheServerGaveNoAnswer" xml:space="preserve">
+        <value>O servidor não deu nenhuma resposta.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="AnsweredRunningVersion" xml:space="preserve">
+        <value>Respondeu, com a versão {version}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {version} as written.</comment>
+    </data>
+  <data name="MinValue" xml:space="preserve">
+        <value>mín. {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="MaxValue" xml:space="preserve">
+        <value>máx. {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="StepValue" xml:space="preserve">
+        <value>passo {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="ChooseALanguage" xml:space="preserve">
+        <value>Escolha um idioma</value>
+        <comment>the settings, on the Application and Targeting tabs, choice in a list.</comment>
+    </data>
+  <data name="AppDefault" xml:space="preserve">
+        <value>Padrão do app</value>
+        <comment>the settings, on the Application and Targeting tabs, choice in a list; the settings, on the Application and Targeting tabs, example in an empty field.</comment>
+    </data>
+  <data name="OnlyMattersWhilePartIsValue" xml:space="preserve">
+        <value>Só tem efeito quando {part} é {value}</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip. Keep {part} {value} as written.</comment>
+    </data>
+  <data name="TheAppDecidesUntilYouSet" xml:space="preserve">
+        <value>O app decide até você definir um valor</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip.</comment>
+    </data>
+  <data name="EnterANumber" xml:space="preserve">
+        <value>Digite um número.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterAWholeNumber" xml:space="preserve">
+        <value>Digite um número inteiro.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterANumberBetweenLowAnd" xml:space="preserve">
+        <value>Digite um número entre {low} e {high}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {low} {high} as written.</comment>
+    </data>
+  <data name="EnterANumberOfAtLeast" xml:space="preserve">
+        <value>Digite um número maior ou igual a {low}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {low} as written.</comment>
+    </data>
+  <data name="EnterANumberOfAtMost" xml:space="preserve">
+        <value>Digite um número menor ou igual a {high}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {high} as written.</comment>
+    </data>
+  <data name="ChooseAValue" xml:space="preserve">
+        <value>Escolha um valor.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterAValue" xml:space="preserve">
+        <value>Digite um valor.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterAWholeAddressStartingWith" xml:space="preserve">
+        <value>Digite um endereço completo, começando com http:// ou https://.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="ChooseALanguage2" xml:space="preserve">
+        <value>Escolha um idioma.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="SettingIsLockedOffHereSo" xml:space="preserve">
+        <value>“{setting}” está desativado e bloqueado aqui, então isto não muda nada.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {setting} as written.</comment>
+    </data>
+  <data name="OnlyMattersWhileSettingIsOn" xml:space="preserve">
+        <value>Só tem efeito quando “{setting}” está ativado.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {setting} as written.</comment>
+    </data>
+  <data name="TheAppSDefault" xml:space="preserve">
+        <value>o padrão do app</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="On2" xml:space="preserve">
+        <value>ativado</value>
+        <comment>the settings, on the Application and Targeting tabs. A value, as in Reset to on.</comment>
+    </data>
+  <data name="Off2" xml:space="preserve">
+        <value>desativado</value>
+        <comment>the settings, on the Application and Targeting tabs. A value, as in Reset to off.</comment>
+    </data>
+  <data name="Nothing" xml:space="preserve">
+        <value>nada</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="Reset" xml:space="preserve">
+        <value>Redefinir</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="ResetToValue" xml:space="preserve">
+        <value>Redefinir para {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="HowThisSettingReachesUsers" xml:space="preserve">
+        <value>Como esta configuração chega aos usuários</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers.</comment>
+    </data>
+  <data name="PutBackTheAppSDefault" xml:space="preserve">
+        <value>Voltar ao padrão do app, {value}</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip. Keep {value} as written.</comment>
+    </data>
+  <data name="PutBackTheAppSDefault2" xml:space="preserve">
+        <value>Voltar ao padrão do app em {setting}</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers. Keep {setting} as written.</comment>
+    </data>
+  <data name="StopOverridingThisSetting" xml:space="preserve">
+        <value>Remover esta exceção</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip.</comment>
+    </data>
+  <data name="StopOverridingSetting" xml:space="preserve">
+        <value>Remover a exceção de {setting}</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers. Keep {setting} as written.</comment>
+    </data>
+  <data name="YamlEditor2" xml:space="preserve">
+        <value>Editor Yaml</value>
+        <comment>the settings, on the Application and Targeting tabs; every tab.</comment>
+    </data>
+  <data name="SetThroughTheAPITheTab" xml:space="preserve">
+        <value>Definido pela API. A aba {tab} edita a configuração do servidor, não esta.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {tab} as written.</comment>
+    </data>
+  <data name="EditedOnTheTabTab" xml:space="preserve">
+        <value>Editado na aba {tab}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {tab} as written.</comment>
+    </data>
+  <data name="OpenTheTabTab" xml:space="preserve">
+        <value>Abrir a aba {tab}</value>
+        <comment>the settings, on the Application and Targeting tabs, link. Keep {tab} as written.</comment>
+    </data>
+  <data name="Hide" xml:space="preserve">
+        <value>Ocultar</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="Test" xml:space="preserve">
+        <value>Testar</value>
+        <comment>the settings, on the Application and Targeting tabs, button.</comment>
+    </data>
+  <data name="TestSetting" xml:space="preserve">
+        <value>Testar {setting}</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers. Keep {setting} as written.</comment>
+    </data>
+  <data name="AskingTheServer" xml:space="preserve">
+        <value>Consultando o servidor…</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EveryoneGetsValue" xml:space="preserve">
+        <value>todos recebem {value}</value>
+        <comment>the settings, on the Application and Targeting tabs, help text. Keep {value} as written.</comment>
+    </data>
+  <data name="On3" xml:space="preserve">
+        <value>Ativado</value>
+        <comment>every tab. A ticked box.</comment>
+    </data>
+  <data name="Off3" xml:space="preserve">
+        <value>Desativado</value>
+        <comment>every tab. A box that is not ticked.</comment>
+    </data>
+  <data name="HowASettingReachesUsers" xml:space="preserve">
+        <value>Como uma configuração chega aos usuários</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="EachUserDecides" xml:space="preserve">
+        <value>cada usuário decide</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="YourValueSetOnceAsEach" xml:space="preserve">
+        <value>seu valor, definido uma única vez como ponto de partida de cada usuário</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="YourValueAndUsersCannotChange" xml:space="preserve">
+        <value>seu valor, e os usuários não podem alterá-lo</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="WhatABoxSays" xml:space="preserve">
+        <value>O que uma caixa indica</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NotSet" xml:space="preserve">
+        <value>Não definido</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="TheAppUsesItsOwnDefault" xml:space="preserve">
+        <value>o app usa o próprio padrão</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="OnlyWhatYouSetHereTravels" xml:space="preserve">
+        <value>Só o que você define aqui é enviado. Todo o resto fica com o padrão do próprio app.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="HowThisLevelReachesItsUsers" xml:space="preserve">
+        <value>Como este nível chega aos seus usuários</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="ThisLevelSValueSetOnce" xml:space="preserve">
+        <value>o valor deste nível, definido uma única vez como ponto de partida de cada usuário</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="ThisLevelSValueAndUsers" xml:space="preserve">
+        <value>o valor deste nível, e os usuários não podem alterá-lo</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NotListed" xml:space="preserve">
+        <value>Fora da lista</value>
+        <comment>every tab. The setting is not in this group's list.</comment>
+    </data>
+  <data name="TheLevelAboveDecides" xml:space="preserve">
+        <value>o nível acima decide</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="WhatTheBoxesAndStatesMean" xml:space="preserve">
+        <value>O que significam as caixas e os estados</value>
+        <comment>every tab, read by screen readers.</comment>
+    </data>
+  <data name="WhatTheBoxesMean" xml:space="preserve">
+        <value>O que significam as caixas</value>
+        <comment>every tab, read by screen readers.</comment>
+    </data>
+  <data name="NothingWasSavedTheConfigurationCould" xml:space="preserve">
+        <value>Nada foi salvo: não foi possível ler a configuração do servidor. Recarregue a página para tentar de novo.</value>
+        <comment>every tab, message box.</comment>
+    </data>
+  <data name="NothingWasSavedTheConfigurationWas" xml:space="preserve">
+        <value>Nada foi salvo: a configuração foi alterada e salva em outro lugar depois que esta página a leu. Agora a página mostra essa versão, com as suas alterações mantidas. Salve de novo para gravá-las.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedWhatYouChanged" xml:space="preserve">
+        <value>Nada foi salvo: o que você alterou aqui também foi alterado e salvo em outro lugar nesse meio-tempo. Sua alteração continua nesta página. Salve de novo para colocá-la no lugar da outra.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedTheConfigurationWas2" xml:space="preserve">
+        <value>Nada foi salvo: a configuração foi alterada e salva em outro lugar depois que este texto foi lido. Seu texto continua aqui. Salve de novo para colocá-lo no lugar do que está gravado agora.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="TheServerDidNotAnswerSo" xml:space="preserve">
+        <value>O servidor não respondeu, então esta página não sabe se a alteração foi salva. Ela leu a configuração de novo: o que ainda aparece como alterado não foi gravado.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedAsFarAs" xml:space="preserve">
+        <value>Ao que tudo indica, nada foi salvo: não foi possível acessar o servidor. Suas alterações continuam aqui.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedTheYamlCannot" xml:space="preserve">
+        <value>Nada foi salvo: não foi possível ler o Yaml na linha {line}, coluna {column} ({reason}).</value>
+        <comment>every tab. Keep {line} {column} {reason} as written.</comment>
+    </data>
+  <data name="NothingWasSavedTheYamlCannot2" xml:space="preserve">
+        <value>Nada foi salvo: não foi possível ler o Yaml ({reason}).</value>
+        <comment>every tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="Application" xml:space="preserve">
+        <value>Aplicativo</value>
+        <comment>every tab. The tab with the settings of the Streamyfin app.</comment>
+    </data>
+  <data name="ThisServerDoesNotWriteThat" xml:space="preserve">
+        <value>Este servidor não usa essa frase.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="EmptySoThePluginSOwn" xml:space="preserve">
+        <value>Vazio, então vale o texto do próprio plugin.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="ThatSentenceNamesNothingSoIt" xml:space="preserve">
+        <value>Essa frase não cita nada, então não tem marcadores.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="ThatSentenceNamesCountThingS" xml:space="preserve">
+        <value>Elementos citados por essa frase: {count}. Por isso, {placeholder} não tem nada para mostrar.</value>
+        <comment>Notifications tab, Wording card. Keep {count} {placeholder} as written.</comment>
+    </data>
+  <data name="AnotherRowAlreadyCoversThatSentence" xml:space="preserve">
+        <value>Outra linha já trata dessa frase nesse idioma.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="ThePluginSOwnWording" xml:space="preserve">
+        <value>O texto do próprio plugin</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="1SentenceWrittenDifferently" xml:space="preserve">
+        <value>1 frase escrita de outra forma</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="CountSentencesWrittenDifferently" xml:space="preserve">
+        <value>{count} frases escritas de outra forma</value>
+        <comment>Notifications tab, Wording card. Keep {count} as written.</comment>
+    </data>
+</root>

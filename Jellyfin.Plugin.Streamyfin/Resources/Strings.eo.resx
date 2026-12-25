@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Required headers -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <!-- region MediaTypes -->
+  <data name="MovieMediaType" xml:space="preserve">
+        <value>Filmo</value>
+    </data>
+  <!-- endregion MediaTypes -->
+  <!-- region PlaybackStartEvent -->
+  <data name="PlaybackStartTitle" xml:space="preserve">
+        <value>Ludado komenciĝis</value>
+    </data>
+  <data name="UserWatching" xml:space="preserve">
+        <value>{0} spektas</value>
+        <comment>0 = Username</comment>
+    </data>
+  <data name="SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>{0}, S{1}E{2}</value>
+        <comment>0 = Name, 1 = Season index number, 2 = Episode index number</comment>
+    </data>
+  <data name="SeriesSeason" xml:space="preserve">
+        <value>{0}, sezono {1}</value>
+        <comment>0 = Name, 1 = Season index number</comment>
+    </data>
+  <data name="Series Episode" xml:space="preserve">
+        <value>{0}, epizodo {1}</value>
+        <comment>0 = Name, 1 = Episode index number</comment>
+    </data>
+  <!-- endregion PlaybackStartEvent -->
+  <!-- region SessionStartEvent -->
+  <data name="SessionStartTitle" xml:space="preserve">
+        <value>Seanco komenciĝis</value>
+    </data>
+  <data name="UserNowOnline" xml:space="preserve">
+        <value>{0} nun estas konektita</value>
+        <comment>0 = Username</comment>
+    </data>
+  <!-- endregion SessionStartEvent -->
+  <!-- region UserLockedOutEvent -->
+  <data name="UserLockedOutTitle" xml:space="preserve">
+        <value>Uzanto elŝlosita</value>
+    </data>
+  <data name="UserHasBeenLockedOut" xml:space="preserve">
+        <value>{0} estis elŝlosita</value>
+        <comment>0 = Username</comment>
+    </data>
+  <!-- endregion UserLockedOutEvent -->
+  <!-- region ItemAddedEvent -->
+  <data name="ItemAddedTitle" xml:space="preserve">
+        <value>{0} aldonita</value>
+        <comment>0 = Media type</comment>
+    </data>
+  <data name="ItemUpdatedTitle" xml:space="preserve">
+        <value>{0} ĝisdatigita</value>
+        <comment>0 = Media type; a replacement file arrived</comment>
+    </data>
+  <data name="EpisodeUpdatedTitle" xml:space="preserve">
+        <value>Epizodo ĝisdatigita</value>
+    </data>
+  <data name="EpisodesUpdatedTitle" xml:space="preserve">
+        <value>Epizodoj ĝisdatigitaj</value>
+    </data>
+  <data name="AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>Nun en la servilo</value>
+        <comment>Title of the notification about a movie or a show the person asked to be told about</comment>
+    </data>
+  <data name="AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>{0}, kion vi atendis, alvenis.</value>
+        <comment>0 = Name of the movie or the show, with its year</comment>
+    </data>
+  <data name="EpisodeAddedTitle" xml:space="preserve">
+        <value>Epizodo aldonita</value>
+    </data>
+  <data name="EpisodesAddedTitle" xml:space="preserve">
+        <value>Epizodoj aldonitaj</value>
+    </data>
+  <data name="EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>{0} - Epizodo {1} aldonita al sezono {2}</value>
+        <comment>0 = Series Name, 1 = Episode index, 2 = Season index</comment>
+    </data>
+  <data name="EpisodeAdded" xml:space="preserve">
+        <value>{0} - Epizodo {1} aldonita</value>
+        <comment>0 = Series Name, 1 = Episode index</comment>
+    </data>
+  <data name="EpisodeAddedForSeason" xml:space="preserve">
+        <value>{0} - Epizodo aldonita al sezono {1}</value>
+        <comment>0 = Series Name, 1 = Season index</comment>
+    </data>
+  <data name="TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>{0} - {1} epizodoj aldonitaj al sezono {2}</value>
+        <comment>0 = Series Name, 1 = Episode count, 2 = Season index</comment>
+    </data>
+  <data name="EpisodesAddedToSeries" xml:space="preserve">
+        <value>{0} - {1} epizodoj aldonitaj</value>
+        <comment>0 = Series Name, 1 = Episode count</comment>
+    </data>
+  <!-- endregion ItemAddedEvent -->
+  <data name="NameAndYear" xml:space="preserve">
+        <value>{0} ({1})</value>
+        <comment>0 = Name, 1 = Year</comment>
+    </data>
+  <!-- region Seerr webhook -->
+  <data name="SeerrUnknownMedia" xml:space="preserve">
+        <value>Nekonata aŭdvidaĵo</value>
+    </data>
+  <data name="SeerrUnknownRequester" xml:space="preserve">
+        <value>Iu</value>
+    </data>
+  <data name="SeerrTestTitle" xml:space="preserve">
+        <value>Seerr estas konektita</value>
+    </data>
+  <data name="SeerrTestBody" xml:space="preserve">
+        <value>Ĉi tio estas la prova sciigo de via Seerr-servilo</value>
+    </data>
+  <data name="SeerrRequestPendingTitle" xml:space="preserve">
+        <value>Nova peto pri aŭdvidaĵo</value>
+    </data>
+  <data name="SeerrRequestPendingBody" xml:space="preserve">
+        <value>{0} petis: {1}</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestAutoApprovedTitle" xml:space="preserve">
+        <value>Peto aŭtomate aprobita</value>
+    </data>
+  <data name="SeerrRequestAutoApprovedBody" xml:space="preserve">
+        <value>{0} petis: {1}. La peto estis aŭtomate aprobita</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestFailedTitle" xml:space="preserve">
+        <value>Peto malsukcesis</value>
+    </data>
+  <data name="SeerrRequestFailedBody" xml:space="preserve">
+        <value>Ne eblis trakti la peton de {0}: {1}</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestApprovedTitle" xml:space="preserve">
+        <value>Peto aprobita</value>
+    </data>
+  <data name="SeerrRequestApprovedBody" xml:space="preserve">
+        <value>Via peto pri {1} estis aprobita</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestDeclinedTitle" xml:space="preserve">
+        <value>Peto rifuzita</value>
+    </data>
+  <data name="SeerrRequestDeclinedBody" xml:space="preserve">
+        <value>Via peto pri {1} estis rifuzita</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestAvailableTitle" xml:space="preserve">
+        <value>Preta por spekti</value>
+    </data>
+  <data name="SeerrRequestAvailableBody" xml:space="preserve">
+        <value>{1} nun estas disponebla</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <!-- endregion Seerr webhook -->
+  <!-- region Admin events -->
+  <data name="TaskFailedTitle" xml:space="preserve">
+        <value>Planita tasko malsukcesis</value>
+    </data>
+  <data name="TaskFailed" xml:space="preserve">
+        <value>{0} malsukcesis</value>
+        <comment>0 = Task name</comment>
+    </data>
+  <data name="TaskFailedWithReason" xml:space="preserve">
+        <value>{0} malsukcesis: {1}</value>
+        <comment>0 = Task name, 1 = What the task said went wrong</comment>
+    </data>
+  <data name="PluginInstalledTitle" xml:space="preserve">
+        <value>Kromprogramo instalita</value>
+    </data>
+  <data name="PluginUpdatedTitle" xml:space="preserve">
+        <value>Kromprogramo ĝisdatigita</value>
+    </data>
+  <data name="PluginUninstalledTitle" xml:space="preserve">
+        <value>Kromprogramo malinstalita</value>
+    </data>
+  <data name="PluginInstalled" xml:space="preserve">
+        <value>{0} estis instalita</value>
+        <comment>0 = Plugin name</comment>
+    </data>
+  <data name="PluginInstalledVersion" xml:space="preserve">
+        <value>{0} {1} estis instalita</value>
+        <comment>0 = Plugin name, 1 = Version</comment>
+    </data>
+  <data name="PluginUpdated" xml:space="preserve">
+        <value>{0} estis ĝisdatigita</value>
+        <comment>0 = Plugin name</comment>
+    </data>
+  <data name="PluginUpdatedVersion" xml:space="preserve">
+        <value>{0} estis ĝisdatigita al {1}</value>
+        <comment>0 = Plugin name, 1 = Version</comment>
+    </data>
+  <data name="PluginUninstalled" xml:space="preserve">
+        <value>{0} estis malinstalita</value>
+        <comment>0 = Plugin name</comment>
+    </data>
+  <data name="PluginUninstalledVersion" xml:space="preserve">
+        <value>{0} {1} estis malinstalita</value>
+        <comment>0 = Plugin name, 1 = Version</comment>
+    </data>
+  <data name="SignInFailedTitle" xml:space="preserve">
+        <value>Malsukcesa ensaluto</value>
+    </data>
+  <data name="SignInFailed" xml:space="preserve">
+        <value>{0} ne povis ensaluti</value>
+        <comment>0 = Username that was tried</comment>
+    </data>
+  <data name="SignInFailedFrom" xml:space="preserve">
+        <value>{0} ne povis ensaluti de {1}</value>
+        <comment>0 = Username that was tried, 1 = Address it came from</comment>
+    </data>
+  <data name="SignInFailedUnnamed" xml:space="preserve">
+        <value>Ensaluto estis rifuzita</value>
+    </data>
+  <data name="SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>Ensaluto de {0} estis rifuzita</value>
+        <comment>0 = Address it came from</comment>
+    </data>
+  <!-- endregion Admin events -->
+</root>

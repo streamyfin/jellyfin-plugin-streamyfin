@@ -1,0 +1,1424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by PageTextsTests from what the server describes to the admin pages. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="category.Home and appearance" xml:space="preserve">
+        <value>首頁與外觀</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Home screen" xml:space="preserve">
+        <value>首頁</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="home.title" xml:space="preserve">
+        <value>首頁檢視</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="home.description" xml:space="preserve">
+        <value>自訂應用程式首頁的外觀</value>
+        <comment>Application and Targeting tabs, help text under "Home view".</comment>
+    </data>
+  <data name="showHomeBackdrop.title" xml:space="preserve">
+        <value>顯示首頁背景</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHomeBackdrop.description" xml:space="preserve">
+        <value>僅限 Apple TV 和 Android TV。在首頁後方顯示背景圖片</value>
+        <comment>Application and Targeting tabs, help text under "Show the home backdrop".</comment>
+    </data>
+  <data name="showUpcomingOnHome.title" xml:space="preserve">
+        <value>在首頁顯示即將播出的集數</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showUpcomingOnHome.description" xml:space="preserve">
+        <value>在首頁新增一列，顯示影集媒體庫中即將播出的集數</value>
+        <comment>Application and Targeting tabs, help text under "Upcoming episodes on home".</comment>
+    </data>
+  <data name="group.Hero carousel" xml:space="preserve">
+        <value>主打輪播</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showHeroCarousel.title" xml:space="preserve">
+        <value>顯示主打輪播</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showHeroCarousel.description" xml:space="preserve">
+        <value>在首頁頂端顯示大型輪播</value>
+        <comment>Application and Targeting tabs, help text under "Show the hero carousel".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.title" xml:space="preserve">
+        <value>隱藏的主打輪播區塊</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.description" xml:space="preserve">
+        <value>不在主打輪播中顯示的區塊</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroSections.option.continueWatching" xml:space="preserve">
+        <value>繼續觀看</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero sections".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.title" xml:space="preserve">
+        <value>隱藏的主打輪播媒體類型</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.description" xml:space="preserve">
+        <value>不在主打輪播中顯示的媒體類型</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.movie" xml:space="preserve">
+        <value>電影</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="hiddenHomeHeroMediaTypes.option.tv" xml:space="preserve">
+        <value>影集</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.title" xml:space="preserve">
+        <value>合併「接下來」和「繼續觀看」</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mergeNextUpAndContinueWatching.description" xml:space="preserve">
+        <value>將兩者顯示在同一列，而不是分成兩列</value>
+        <comment>Application and Targeting tabs, help text under "Merge Next Up and Continue Watching".</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.title" xml:space="preserve">
+        <value>在「接下來」中使用單集圖片</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useEpisodeImagesForNextUp.description" xml:space="preserve">
+        <value>顯示單集本身的圖片，而不是影集海報</value>
+        <comment>Application and Targeting tabs, help text under "Use episode images in Next Up".</comment>
+    </data>
+  <data name="group.TV" xml:space="preserve">
+        <value>電視</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.title" xml:space="preserve">
+        <value>在單集上顯示影集海報</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showSeriesPosterOnEpisode.description" xml:space="preserve">
+        <value>僅限 Apple TV 和 Android TV。在單集頁面上使用影集海報，而不是單集圖片</value>
+        <comment>Application and Targeting tabs, help text under "Show the series poster on an episode".</comment>
+    </data>
+  <data name="category.Playback controls" xml:space="preserve">
+        <value>播放與控制</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Skip and seek" xml:space="preserve">
+        <value>略過與快轉倒轉</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="forwardSkipTime.title" xml:space="preserve">
+        <value>快進秒數</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="forwardSkipTime.description" xml:space="preserve">
+        <value>播放期間每次快進的秒數</value>
+        <comment>Application and Targeting tabs, help text under "Forward skip time".</comment>
+    </data>
+  <data name="rewindSkipTime.title" xml:space="preserve">
+        <value>倒帶秒數</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rewindSkipTime.description" xml:space="preserve">
+        <value>播放期間每次倒帶的秒數</value>
+        <comment>Application and Targeting tabs, help text under "Rewind skip time".</comment>
+    </data>
+  <data name="category.Media segment skip" xml:space="preserve">
+        <value>略過媒體片段</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="skipIntro.title" xml:space="preserve">
+        <value>略過片頭</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipIntro.description" xml:space="preserve">
+        <value>播放期間自動略過片頭：none、ask 或 auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.auto" xml:space="preserve">
+        <value>自動略過</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.ask" xml:space="preserve">
+        <value>詢問是否略過</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipIntro.option.none" xml:space="preserve">
+        <value>不略過</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+  <data name="skipOutro.title" xml:space="preserve">
+        <value>略過片尾</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipOutro.description" xml:space="preserve">
+        <value>播放期間自動略過片尾/演職員名單：none、ask 或 auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip outro".</comment>
+    </data>
+  <data name="skipRecap.title" xml:space="preserve">
+        <value>略過前情提要</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipRecap.description" xml:space="preserve">
+        <value>播放期間自動略過前情提要：none、ask 或 auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip recap".</comment>
+    </data>
+  <data name="skipCommercial.title" xml:space="preserve">
+        <value>略過廣告</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipCommercial.description" xml:space="preserve">
+        <value>播放期間自動略過廣告：none、ask 或 auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip commercial".</comment>
+    </data>
+  <data name="skipPreview.title" xml:space="preserve">
+        <value>略過預告</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="skipPreview.description" xml:space="preserve">
+        <value>播放期間自動略過預告：none、ask 或 auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip preview".</comment>
+    </data>
+  <data name="category.Audio and subtitles" xml:space="preserve">
+        <value>音訊與字幕</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Audio" xml:space="preserve">
+        <value>音訊</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="rememberAudioSelections.title" xml:space="preserve">
+        <value>記住音訊選擇</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberAudioSelections.description" xml:space="preserve">
+        <value>沿用上一個播放項目的音訊語言</value>
+        <comment>Application and Targeting tabs, help text under "Remember audio selection".</comment>
+    </data>
+  <data name="category.Music" xml:space="preserve">
+        <value>音樂</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="preferLocalAudio.title" xml:space="preserve">
+        <value>優先使用本機音訊</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferLocalAudio.description" xml:space="preserve">
+        <value>有已下載的音訊時，優先使用它而不是串流</value>
+        <comment>Application and Targeting tabs, help text under "Prefer local audio".</comment>
+    </data>
+  <data name="musicNormalizationMode.title" xml:space="preserve">
+        <value>音量標準化</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="musicNormalizationMode.description" xml:space="preserve">
+        <value>以一致的響度播放歌曲：off、track 或 album</value>
+        <comment>Application and Targeting tabs, help text under "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.track" xml:space="preserve">
+        <value>曲目</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="musicNormalizationMode.option.album" xml:space="preserve">
+        <value>專輯</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+  <data name="audioLookaheadEnabled.title" xml:space="preserve">
+        <value>音訊預先快取</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadEnabled.description" xml:space="preserve">
+        <value>預先快取接下來的曲目，讓音樂無間斷播放</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead caching".</comment>
+    </data>
+  <data name="audioLookaheadCount.title" xml:space="preserve">
+        <value>音訊預先快取數量</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioLookaheadCount.description" xml:space="preserve">
+        <value>要預先快取的後續曲目數量</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead count".</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.title" xml:space="preserve">
+        <value>音訊最大快取大小（MB）</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioMaxCacheSizeMB.description" xml:space="preserve">
+        <value>音訊預先快取可使用的最大磁碟空間</value>
+        <comment>Application and Targeting tabs, help text under "Audio max cache size (MB)".</comment>
+    </data>
+  <data name="category.Audiobooks" xml:space="preserve">
+        <value>有聲書</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Playback" xml:space="preserve">
+        <value>播放</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.title" xml:space="preserve">
+        <value>倒轉</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipBackSeconds.description" xml:space="preserve">
+        <value>有聲書中倒轉按鈕每次倒轉的秒數，在鎖定畫面和耳機上同樣適用。應用程式提供 5、10、15、30、45 和 60，也接受任何其他數值</value>
+        <comment>Application and Targeting tabs, help text under "Skip back".</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.title" xml:space="preserve">
+        <value>快轉</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookSkipForwardSeconds.description" xml:space="preserve">
+        <value>有聲書中快轉按鈕每次快轉的秒數，在鎖定畫面和耳機上同樣適用。應用程式提供 5、10、15、30、45 和 60，也接受任何其他數值</value>
+        <comment>Application and Targeting tabs, help text under "Skip forward".</comment>
+    </data>
+  <data name="audiobookPlaybackRate.title" xml:space="preserve">
+        <value>播放速度</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookPlaybackRate.description" xml:space="preserve">
+        <value>有聲書的播放速度。應用程式提供從 0.5 到 3 的 14 種速度，也接受任何其他數值。鎖定後，播放器的速度選單仍可變更速度，但不會將其儲存到設定中</value>
+        <comment>Application and Targeting tabs, help text under "Playback speed".</comment>
+    </data>
+  <data name="audiobookAutoRewind.title" xml:space="preserve">
+        <value>繼續播放時倒轉</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookAutoRewind.description" xml:space="preserve">
+        <value>繼續播放有聲書時倒轉幾秒，暫停時間越長，倒轉越多</value>
+        <comment>Application and Targeting tabs, help text under "Rewind on resume".</comment>
+    </data>
+  <data name="group.Downloads and cache" xml:space="preserve">
+        <value>下載與快取</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.title" xml:space="preserve">
+        <value>快取下一部分</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audiobookCacheNextPart.description" xml:space="preserve">
+        <value>對於由多個檔案組成的有聲書，提前取得下一部分，存入與音樂共用的音訊快取。僅限不超過 200 MB 且不超過音訊快取一半的部分，並且僅在連線時進行</value>
+        <comment>Application and Targeting tabs, help text under "Cache the next part".</comment>
+    </data>
+  <data name="category.Downloads" xml:space="preserve">
+        <value>下載</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="group.Next episodes" xml:space="preserve">
+        <value>後續單集</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.title" xml:space="preserve">
+        <value>保留的集數</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>從現在起開啟此功能的影集，一開始會保留接下來多少個未觀看的單集。已開啟的影集維持各自的數量；無論是否鎖定，使用者都可以在影集的下載面板中為其選擇其他數量。目前尚無已發布的應用程式版本讀取此設定</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.title" xml:space="preserve">
+        <value>下載所用網路</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>後續單集可以透過哪種連線下載。「僅限家用網路」只使用在應用程式的「網路」中設定的伺服器本機位址，絕不使用遠端位址；沒有在那裡設定本機位址的裝置不會下載後續單集。目前尚無已發布的應用程式版本讀取此設定</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
+        <value>任何網路</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.wifi" xml:space="preserve">
+        <value>僅限 Wi-Fi</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesNetwork.option.home" xml:space="preserve">
+        <value>僅限家用網路</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
+        <value>刪除所有已觀看的下載</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>當影集刪除其已觀看的單集時，也一併刪除手動下載的單集，而不只是自動下載的單集。目前尚無已發布的應用程式版本讀取此設定</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
+    </data>
+  <data name="defaultAudioLanguage.title" xml:space="preserve">
+        <value>預設音訊語言</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultAudioLanguage.description" xml:space="preserve">
+        <value>作品提供該語言時自動選擇的音訊語言</value>
+        <comment>Application and Targeting tabs, help text under "Default audio language".</comment>
+    </data>
+  <data name="group.Subtitles" xml:space="preserve">
+        <value>字幕</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.title" xml:space="preserve">
+        <value>預設字幕語言</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultSubtitleLanguage.description" xml:space="preserve">
+        <value>作品提供該語言時自動選擇的字幕語言</value>
+        <comment>Application and Targeting tabs, help text under "Default subtitle language".</comment>
+    </data>
+  <data name="subtitleMode.title" xml:space="preserve">
+        <value>字幕播放模式</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMode.description" xml:space="preserve">
+        <value>影片播放期間字幕何時自動開啟</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Default" xml:space="preserve">
+        <value>預設</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Smart" xml:space="preserve">
+        <value>智慧</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.OnlyForced" xml:space="preserve">
+        <value>僅強制字幕</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="subtitleMode.option.Always" xml:space="preserve">
+        <value>總是</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+  <data name="rememberSubtitleSelections.title" xml:space="preserve">
+        <value>記住字幕選擇</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="rememberSubtitleSelections.description" xml:space="preserve">
+        <value>沿用上一個播放項目的字幕語言</value>
+        <comment>Application and Targeting tabs, help text under "Remember subtitle selection".</comment>
+    </data>
+  <data name="subtitlesOnMute.title" xml:space="preserve">
+        <value>靜音時開啟字幕</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMute.description" xml:space="preserve">
+        <value>靜音時自動開啟字幕，聲音恢復後再自動關閉</value>
+        <comment>Application and Targeting tabs, help text under "Subtitles when muted".</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.title" xml:space="preserve">
+        <value>允許為靜音時的字幕重新啟動播放</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitlesOnMuteAllowRestart.description" xml:space="preserve">
+        <value>某些字幕格式需要伺服器重新處理串流才能開啟，這會使播放短暫中斷</value>
+        <comment>Application and Targeting tabs, help text under "Allow restarting playback for subtitles when muted".</comment>
+    </data>
+  <data name="group.Subtitle appearance" xml:space="preserve">
+        <value>字幕外觀</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="subtitleSize.title" xml:space="preserve">
+        <value>字幕縮放大小</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleSize.description" xml:space="preserve">
+        <value>影片播放期間的字幕大小，以百分比表示：100 為應用程式本身的大小</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle scale size".</comment>
+    </data>
+  <data name="subtitleFont.title" xml:space="preserve">
+        <value>字幕字型</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleFont.description" xml:space="preserve">
+        <value>用於顯示字幕的字型家族</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle font".</comment>
+    </data>
+  <data name="subtitleColor.title" xml:space="preserve">
+        <value>字幕顏色</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleColor.description" xml:space="preserve">
+        <value>字幕文字的顏色，以十六進位值表示，例如 #FFFFFF</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle colour".</comment>
+    </data>
+  <data name="subtitleBackground.title" xml:space="preserve">
+        <value>字幕背景</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackground.description" xml:space="preserve">
+        <value>在字幕後方繪製底框</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background".</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.title" xml:space="preserve">
+        <value>字幕背景不透明度</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundOpacity.description" xml:space="preserve">
+        <value>字幕背景的不透明程度，從 0 到 100</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background opacity".</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.title" xml:space="preserve">
+        <value>字幕背景內距</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleBackgroundPadding.description" xml:space="preserve">
+        <value>字幕文字與其背景邊緣之間的間距</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background padding".</comment>
+    </data>
+  <data name="subtitleMarginY.title" xml:space="preserve">
+        <value>字幕垂直邊距</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleMarginY.description" xml:space="preserve">
+        <value>字幕與影片邊緣之間的距離</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical margin".</comment>
+    </data>
+  <data name="subtitleAlignX.title" xml:space="preserve">
+        <value>字幕水平對齊</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignX.description" xml:space="preserve">
+        <value>left、center 或 right</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.left" xml:space="preserve">
+        <value>靠左對齊</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.center" xml:space="preserve">
+        <value>置中</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignX.option.right" xml:space="preserve">
+        <value>靠右對齊</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.title" xml:space="preserve">
+        <value>字幕垂直對齊</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="subtitleAlignY.description" xml:space="preserve">
+        <value>top、center 或 bottom</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.top" xml:space="preserve">
+        <value>頂端</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="subtitleAlignY.option.bottom" xml:space="preserve">
+        <value>底部</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+  <data name="group.Quality" xml:space="preserve">
+        <value>畫質</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="defaultVideoOrientation.title" xml:space="preserve">
+        <value>預設影片方向</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultVideoOrientation.description" xml:space="preserve">
+        <value>影片播放期間鎖定方向</value>
+        <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
+        <value>跟隨裝置方向</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
+        <value>直向向上</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.Landscape" xml:space="preserve">
+        <value>橫向（自動）</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeLeft" xml:space="preserve">
+        <value>橫向左</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="defaultVideoOrientation.option.LandscapeRight" xml:space="preserve">
+        <value>橫向右</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+  <data name="group.Gestures" xml:space="preserve">
+        <value>手勢</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="enablePlayerGestures.title" xml:space="preserve">
+        <value>播放器手勢</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>關閉後，播放器中的所有滑動、長按、雙指縮放和輕點兩下手勢都會停用。輕點仍會顯示控制項。目前尚無已發布的應用程式版本讀取此設定</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
+        <value>影片控制項中的安全區域</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="safeAreaInControlsEnabled.description" xml:space="preserve">
+        <value>啟用或停用影片控制項的安全區域</value>
+        <comment>Application and Targeting tabs, help text under "Safe area in video controls".</comment>
+    </data>
+  <data name="group.App" xml:space="preserve">
+        <value>應用程式</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="showCustomMenuLinks.title" xml:space="preserve">
+        <value>顯示自訂選單連結</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showCustomMenuLinks.description" xml:space="preserve">
+        <value>顯示 Jellyfin 網頁組態中的自訂選單連結</value>
+        <comment>Application and Targeting tabs, help text under "Show custom menu links".</comment>
+    </data>
+  <data name="hiddenLibraries.title" xml:space="preserve">
+        <value>隱藏的媒體庫</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hiddenLibraries.description" xml:space="preserve">
+        <value>要對使用者隱藏的媒體庫</value>
+        <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
+    </data>
+  <data name="disableHapticFeedback.title" xml:space="preserve">
+        <value>停用觸覺回饋</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.title" xml:space="preserve">
+        <value>預設播放畫質</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultBitrate.option.none" xml:space="preserve">
+        <value>自動</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="defaultBitrate.option.Max" xml:space="preserve">
+        <value>Max</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+  <data name="neverTranscodeAtMax.title" xml:space="preserve">
+        <value>選擇 Max 時一律不轉碼</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>僅限 Max。無論裝置支援什麼格式，都播放原始檔案：不會退回轉碼，因此某些檔案可能無法播放。「自動」、其他畫質、電視直播、投射和下載不受影響。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
+  <data name="autoBitrateRatio.title" xml:space="preserve">
+        <value>占測得速度的比例</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>僅限「自動」。串流最多可占用「自動」所測得的伺服器連線速度的多少，從 0.1 到 1。應用程式提供 0.5 到 0.9。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
+        <value>重新測量間隔</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>僅限「自動」。一次測量結果在「自動」重新測量之前可使用多久，以分鐘為單位。應用程式提供 15、30、60、240 和 1440。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
+        <value>伺服器所在網路中的最低值</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>僅限「自動」。裝置與伺服器位於同一網路時串流的最低位元率，以位元/秒為單位：140000000 即 140 Mb/s，0 表示不設最低值。短時間的測量在區域網路達到全速之前就已結束。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
+    </data>
+  <data name="autoBitrateAdapt.title" xml:space="preserve">
+        <value>播放期間自動調整</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>僅限「自動」。串流停頓時降低畫質，連線狀況允許後再恢復。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
+  <data name="remotePlaybackQuality.title" xml:space="preserve">
+        <value>Chromecast 畫質</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>所有裝置投射到 Chromecast 時使用的畫質，以其鍵名表示：Auto、Max，或 8 Mb/s 之類的上限。僅在鎖定時生效：鎖定後，會忽略每台裝置自己的選擇（包括針對各接收端的選擇），直到解除鎖定；未鎖定時，應用程式會忽略此設定。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
+    </data>
+  <data name="group.Autoplay and resume" xml:space="preserve">
+        <value>自動播放與繼續播放</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.title" xml:space="preserve">
+        <value>自動播放集數上限</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>適用於 0.56 之前的應用程式：可連續自動播放多少集，最多 7 集，0 或 -1 表示不限。要關閉自動播放，請使用「自動播放下一集」。0.56 版應用程式會將此值解讀為第一個至少允許這麼多集的「您還在觀看嗎？」預設組合，0 或 -1 則視為「已停用」；如果此設定已鎖定，則優先於未鎖定的「您還在觀看嗎？」預設組合</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
+  <data name="stillWatchingPreset.title" xml:space="preserve">
+        <value>詢問「您還在觀看嗎？」</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>在自動播放下一集之前，詢問是否還有人在觀看。觀看時間達到預設組合的分鐘數後，應用程式會在連續播放達到其集數時詢問，或在同樣長的分鐘數內無人操作時詢問：「短」為 60 分鐘和 2 集，「預設」為 90 分鐘和 3 集，「長」為 150 分鐘和 5 集，「很長」為 240 分鐘和 8 集。由 0.56 及更新版本的應用程式讀取，並在其中取代自動播放集數上限；如果該上限已鎖定，則優先於未鎖定的此設定</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
+        <value>已停用</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.short" xml:space="preserve">
+        <value>短</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.long" xml:space="preserve">
+        <value>長</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="stillWatchingPreset.option.veryLong" xml:space="preserve">
+        <value>很長</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.title" xml:space="preserve">
+        <value>在 SyncPlay 中不等待此裝置</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="syncPlayIgnoreWait.description" xml:space="preserve">
+        <value>開啟後，裝置每次加入 SyncPlay 群組時都會開啟「不等待此裝置」，這樣群組不必等待它就能開始和繼續播放。使用者仍可在播放器中變更，因此鎖定只決定每次加入時的初始狀態。如果對所有人開啟，則不會等待任何裝置</value>
+        <comment>Application and Targeting tabs, help text under "Don't wait for this device in SyncPlay".</comment>
+    </data>
+  <data name="autoPlayNextEpisode.title" xml:space="preserve">
+        <value>自動播放下一集</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoPlayNextEpisode.description" xml:space="preserve">
+        <value>一集結束後自動開始播放下一集</value>
+        <comment>Application and Targeting tabs, help text under "Auto play next episode".</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.title" xml:space="preserve">
+        <value>預設播放速度</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="defaultPlaybackSpeed.description" xml:space="preserve">
+        <value>影片的預設播放速度倍數</value>
+        <comment>Application and Targeting tabs, help text under "Default playback speed".</comment>
+    </data>
+  <data name="enableHorizontalSwipeSkip.title" xml:space="preserve">
+        <value>左右滑動快轉或倒轉</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableLeftSideBrightnessSwipe.title" xml:space="preserve">
+        <value>左側亮度控制</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableRightSideVolumeSwipe.title" xml:space="preserve">
+        <value>右側音量控制</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.title" xml:space="preserve">
+        <value>隱藏音量滑桿</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideVolumeSlider.description" xml:space="preserve">
+        <value>在影片控制項中隱藏音量滑桿</value>
+        <comment>Application and Targeting tabs, help text under "Hide volume slider".</comment>
+    </data>
+  <data name="hideBrightnessSlider.title" xml:space="preserve">
+        <value>隱藏亮度滑桿</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideBrightnessSlider.description" xml:space="preserve">
+        <value>在影片控制項中隱藏亮度滑桿</value>
+        <comment>Application and Targeting tabs, help text under "Hide brightness slider".</comment>
+    </data>
+  <data name="enableDoubleTapToSeek.title" xml:space="preserve">
+        <value>輕點兩下快轉或倒轉</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableHoldToSpeed.title" xml:space="preserve">
+        <value>長按加速播放</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.title" xml:space="preserve">
+        <value>長按速度</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="holdToSpeedRate.description" xml:space="preserve">
+        <value>長按螢幕時的播放速度倍數</value>
+        <comment>Application and Targeting tabs, help text under "Hold to speed rate".</comment>
+    </data>
+  <data name="enablePinchToZoom.title" xml:space="preserve">
+        <value>雙指縮放</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.title" xml:space="preserve">
+        <value>繼續播放前詢問</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showResumeDialog.description" xml:space="preserve">
+        <value>詢問繼續播放還是從頭開始，而不是直接繼續播放</value>
+        <comment>Application and Targeting tabs, help text under "Ask before resuming".</comment>
+    </data>
+  <data name="playDefaultAudioTrack.title" xml:space="preserve">
+        <value>播放預設音軌</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="playDefaultAudioTrack.description" xml:space="preserve">
+        <value>播放伺服器標記為預設的音軌，而不是上次選擇的音軌</value>
+        <comment>Application and Targeting tabs, help text under "Play the default audio track".</comment>
+    </data>
+  <data name="audioTranscodeMode.title" xml:space="preserve">
+        <value>音訊轉碼模式</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="audioTranscodeMode.description" xml:space="preserve">
+        <value>環繞音效的處理方式：auto、stereo、5.1 或 passthrough</value>
+        <comment>Application and Targeting tabs, help text under "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.stereo" xml:space="preserve">
+        <value>強制立體聲</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.5.1" xml:space="preserve">
+        <value>允許 5.1</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="audioTranscodeMode.option.passthrough" xml:space="preserve">
+        <value>直通</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+  <data name="category.Plugins" xml:space="preserve">
+        <value>外掛程式</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.title" xml:space="preserve">
+        <value>Seerr 伺服器網址</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrServerUrl.description" xml:space="preserve">
+        <value>輸入您的 Seerr 伺服器網址，該專案原名 Jellyseerr。**必須使用 Jellyfin 驗證**</value>
+        <comment>Application and Targeting tabs, help text under "Seerr server URL". Keep the ** around the words in bold as written.</comment>
+    </data>
+  <data name="jellyseerrApiKey.title" xml:space="preserve">
+        <value>Seerr API 金鑰</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="jellyseerrApiKey.description" xml:space="preserve">
+        <value>Seerr 管理員 API 金鑰（Seerr 設定 &gt; 一般）。讓 Streamyfin 不需密碼即可為每位使用者登入 Seerr。**警告：此伺服器上每位通過驗證的 Jellyfin 使用者都能讀取此金鑰，而它授予 Seerr API 的完整管理員權限。只有在您信任所有使用者時才設定它。** 需要包含 /user/jellyfin/{id} 路由的 Seerr 版本。</value>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+    </data>
+  <data name="group.Marlin search" xml:space="preserve">
+        <value>Marlin 搜尋</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="searchEngine.title" xml:space="preserve">
+        <value>預設搜尋引擎</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="searchEngine.description" xml:space="preserve">
+        <value>應用程式使用哪種搜尋。Streamystats 和 Marlin 都需要在下方填寫各自的伺服器網址；若未填寫，應用程式會使用 Jellyfin 搜尋，而不是一個無法回應的搜尋</value>
+        <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
+    </data>
+  <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>Marlin 伺服器網址</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>輸入您的 Marlin 伺服器網址。僅設定網址不會變更搜尋引擎：由上方的設定決定</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
+    </data>
+  <data name="streamyStatsServerUrl.title" xml:space="preserve">
+        <value>Streamystats 伺服器網址</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsServerUrl.description" xml:space="preserve">
+        <value>輸入您的 Streamystats 伺服器網址。僅設定網址不會變更搜尋引擎：由上方的設定決定</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats server URL".</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.title" xml:space="preserve">
+        <value>Streamystats 電影推薦</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsMovieRecommendations.description" xml:space="preserve">
+        <value>允許 Streamystats 根據您的觀看記錄提供電影推薦</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats movie recommendations".</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.title" xml:space="preserve">
+        <value>Streamystats 影集推薦</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsSeriesRecommendations.description" xml:space="preserve">
+        <value>允許 Streamystats 根據您的觀看記錄提供影集推薦</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats series recommendations".</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.title" xml:space="preserve">
+        <value>Streamystats 推廣的觀看清單</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="streamyStatsPromotedWatchlists.description" xml:space="preserve">
+        <value>允許 Streamystats 根據您的觀看記錄推廣觀看清單</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats promoted watchlists".</comment>
+    </data>
+  <data name="hideWatchlistsTab.title" xml:space="preserve">
+        <value>隱藏觀看清單分頁</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="hideWatchlistsTab.description" xml:space="preserve">
+        <value>在應用程式中隱藏 Streamystats 觀看清單分頁</value>
+        <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+  <data name="useKefinTweaks.title" xml:space="preserve">
+        <value>KefinTweaks 觀看清單整合</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="useKefinTweaks.description" xml:space="preserve">
+        <value>啟用 KefinTweaks 觀看清單整合</value>
+        <comment>Application and Targeting tabs, help text under "KefinTweaks watchlist integration".</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.title" xml:space="preserve">
+        <value>來自 Wikidata 的獎項</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="wikidataAwardsEnabled.description" xml:space="preserve">
+        <value>在作品頁面上顯示從 Wikidata 取得的獎項</value>
+        <comment>Application and Targeting tabs, help text under "Awards from Wikidata".</comment>
+    </data>
+  <data name="openSubtitlesEnabled.description" xml:space="preserve">
+        <value>允許在播放期間透過 OpenSubtitles 搜尋字幕</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles".</comment>
+    </data>
+  <data name="autoLoginJellyseerr.title" xml:space="preserve">
+        <value>自動登入 Seerr</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoLoginJellyseerr.description" xml:space="preserve">
+        <value>在伺服器允許的情況下，直接為使用者登入 Seerr，不需詢問</value>
+        <comment>Application and Targeting tabs, help text under "Sign in to Seerr automatically".</comment>
+    </data>
+  <data name="preferedLanguage.title" xml:space="preserve">
+        <value>應用程式語言</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="preferedLanguage.description" xml:space="preserve">
+        <value>應用程式文字的顯示語言。「裝置語言」會跟隨每台裝置所設定的語言</value>
+        <comment>Application and Targeting tabs, help text under "App language".</comment>
+    </data>
+  <data name="preferedLanguage.option.none" xml:space="preserve">
+        <value>裝置語言</value>
+        <comment>Application and Targeting tabs, choice of "App language".</comment>
+    </data>
+  <data name="showDownloadLiveActivity.title" xml:space="preserve">
+        <value>下載即時動態</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="showDownloadLiveActivity.description" xml:space="preserve">
+        <value>在鎖定畫面上顯示下載進度</value>
+        <comment>Application and Targeting tabs, help text under "Download live activity".</comment>
+    </data>
+  <data name="enableH265ForChromecast.title" xml:space="preserve">
+        <value>Chromecast 使用 HEVC</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>適用於 0.56 之前的應用程式：向 Chromecast 提供 HEVC，但只有部分機型能夠解碼。0.56 版應用程式透過 Jellyfin 本身的接收端投射，由它判斷每台 Chromecast 能播放什麼，因此不再讀取此設定</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
+  <data name="group.Cast" xml:space="preserve">
+        <value>投射</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="castReceiverChannel.title" xml:space="preserve">
+        <value>投射接收端</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="castReceiverChannel.description" xml:space="preserve">
+        <value>投射時啟動的 Streamyfin 接收端。「測試版」會最先獲得所有變更，但可能發生故障。留空時，每台裝置使用其應用程式版本所指定的接收端</value>
+        <comment>Application and Targeting tabs, help text under "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.stable" xml:space="preserve">
+        <value>穩定版</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="castReceiverChannel.option.beta" xml:space="preserve">
+        <value>測試版</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+  <data name="mpvCacheEnabled.title" xml:space="preserve">
+        <value>mpv 快取</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheEnabled.description" xml:space="preserve">
+        <value>mpv 是否預先快取：auto、yes 或 no</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheEnabled.option.yes" xml:space="preserve">
+        <value>已啟用</value>
+        <comment>Application and Targeting tabs, choice of "mpv cache".</comment>
+    </data>
+  <data name="mpvCacheSeconds.title" xml:space="preserve">
+        <value>mpv 快取秒數</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvCacheSeconds.description" xml:space="preserve">
+        <value>mpv 預先快取多少秒</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache seconds".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.title" xml:space="preserve">
+        <value>mpv 解多工器緩衝區（MB）</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBytes.description" xml:space="preserve">
+        <value>預讀緩衝區的大小。應用程式在手機上預設為 150 MB，在 Android TV 上預設為 75 MB，因此在這裡填寫的數值會同時套用於兩者</value>
+        <comment>Application and Targeting tabs, help text under "mpv demuxer buffer (MB)".</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.title" xml:space="preserve">
+        <value>mpv 回溯緩衝區（MB）</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvDemuxerMaxBackBytes.description" xml:space="preserve">
+        <value>mpv 保留多少已播放的資料。應用程式在手機上預設為 50 MB，在 Android TV 上預設為 30 MB</value>
+        <comment>Application and Targeting tabs, help text under "mpv back buffer (MB)".</comment>
+    </data>
+  <data name="mpvVoDriver.title" xml:space="preserve">
+        <value>mpv 視訊輸出驅動程式</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="mpvVoDriver.description" xml:space="preserve">
+        <value>gpu-next 或 gpu。在 gpu-next 運作異常的裝置上，可改用 gpu</value>
+        <comment>Application and Targeting tabs, help text under "mpv video output driver".</comment>
+    </data>
+  <data name="mpvVoDriver.option.gpu-next" xml:space="preserve">
+        <value>gpu-next（推薦）</value>
+        <comment>Application and Targeting tabs, choice of "mpv video output driver".</comment>
+    </data>
+  <data name="group.Diagnostics" xml:space="preserve">
+        <value>診斷</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="sentryEnabled.title" xml:space="preserve">
+        <value>當機報告</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="sentryEnabled.description" xml:space="preserve">
+        <value>應用程式是否傳送當機報告。為所有人關閉是合理的做法；為所有人開啟則會剝奪使用者自行決定是否同意的權利</value>
+        <comment>Application and Targeting tabs, help text under "Crash reporting".</comment>
+    </data>
+  <data name="openSubtitlesApiKey.title" xml:space="preserve">
+        <value>OpenSubtitles API 金鑰</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="openSubtitlesApiKey.description" xml:space="preserve">
+        <value>供此伺服器上所有使用者使用的 OpenSubtitles 金鑰。設定後會覆寫使用者自己輸入的金鑰，而那可能是他們付費取得的</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
+    </data>
+  <data name="category.Advanced" xml:space="preserve">
+        <value>進階設定</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="libraryOptions.title" xml:space="preserve">
+        <value>媒體庫選項</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="libraryOptions.description" xml:space="preserve">
+        <value>應用程式的媒體庫分頁如何顯示項目</value>
+        <comment>Application and Targeting tabs, help text under "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.title" xml:space="preserve">
+        <value>顯示</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.row" xml:space="preserve">
+        <value>列</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.display.option.list" xml:space="preserve">
+        <value>清單</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.title" xml:space="preserve">
+        <value>圖片樣式</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.poster" xml:space="preserve">
+        <value>海報</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.imageStyle.option.cover" xml:space="preserve">
+        <value>封面</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showTitles.title" xml:space="preserve">
+        <value>顯示標題</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="libraryOptions.showStats.title" xml:space="preserve">
+        <value>顯示統計</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+  <data name="tvTypographyScale.title" xml:space="preserve">
+        <value>電視文字大小</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvTypographyScale.description" xml:space="preserve">
+        <value>電視應用程式中的文字大小：small、default、large 或 extraLarge</value>
+        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.small" xml:space="preserve">
+        <value>小</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.large" xml:space="preserve">
+        <value>大</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvTypographyScale.option.extraLarge" xml:space="preserve">
+        <value>特大</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.title" xml:space="preserve">
+        <value>電視主題音樂</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tvThemeMusicEnabled.description" xml:space="preserve">
+        <value>僅限 Apple TV 和 Android TV。瀏覽影集時播放其主題音樂</value>
+        <comment>Application and Targeting tabs, help text under "TV theme music".</comment>
+    </data>
+  <data name="hideRemoteSessionButton.title" xml:space="preserve">
+        <value>隱藏遠端工作階段按鈕</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="category.Security" xml:space="preserve">
+        <value>安全性</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+  <data name="inactivityTimeout.title" xml:space="preserve">
+        <value>閒置逾時</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="inactivityTimeout.description" xml:space="preserve">
+        <value>閒置達到此時間後，登出電視應用程式</value>
+        <comment>Application and Targeting tabs, help text under "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneMinute" xml:space="preserve">
+        <value>1 分鐘</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FiveMinutes" xml:space="preserve">
+        <value>5 分鐘</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FifteenMinutes" xml:space="preserve">
+        <value>15 分鐘</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.ThirtyMinutes" xml:space="preserve">
+        <value>30 分鐘</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.OneHour" xml:space="preserve">
+        <value>1 小時</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.FourHours" xml:space="preserve">
+        <value>4 小時</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="inactivityTimeout.option.TwentyFourHours" xml:space="preserve">
+        <value>24 小時</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+  <data name="group.Video player" xml:space="preserve">
+        <value>影片播放器</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.title" xml:space="preserve">
+        <value>Apple TV 上的原生播放器</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerTV.description" xml:space="preserve">
+        <value>適用於執行 tvOS 26 或更新版本的 Apple TV。預設開啟：Apple TV 使用原生控制項播放。關閉後使用先前的播放器。</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Apple TV".</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.title" xml:space="preserve">
+        <value>Android TV 上的原生播放器</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nativeVideoPlayerAndroidTV.description" xml:space="preserve">
+        <value>僅限 Android TV。預設關閉：開啟後使用原生控制項。播放仍使用每台裝置所設定的引擎，即 MPV 或 ExoPlayer。</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Android TV".</comment>
+    </data>
+  <data name="matchRefreshRate.title" xml:space="preserve">
+        <value>配合顯示器更新率</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>僅限 Android TV，且需使用原生播放器。將顯示器切換到影片的影格率。預設關閉：大多數螢幕在更新率改變時會短暫黑屏。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
+        <value>停止播放前先確認</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>僅限 Apple TV 和 Android TV。按返回鍵離開播放器之前詢問「停止播放？」，而不是直接停止。由 0.56 及更新版本的應用程式讀取；更早的版本一律會詢問</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
+    </data>
+  <data name="category.Session started" xml:space="preserve">
+        <value>工作階段已開始</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="sessionStarted.enabled.description" xml:space="preserve">
+        <value>當 Jellyfin 使用者上線時，管理員會收到通知。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.title" xml:space="preserve">
+        <value>重複事件間隔</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="sessionStarted.recentEventThreshold.description" xml:space="preserve">
+        <value>同一事件再次傳送通知之前需要等待的時間，以秒為單位。</value>
+        <comment>Notifications tab, help text under "Recent event threshold".</comment>
+    </data>
+  <data name="category.Playback started" xml:space="preserve">
+        <value>播放已開始</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="playbackStarted.enabled.description" xml:space="preserve">
+        <value>當 Jellyfin 使用者開始播放內容時，管理員會收到通知。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.User locked out" xml:space="preserve">
+        <value>使用者已鎖定</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="userLockedOut.enabled.description" xml:space="preserve">
+        <value>當 Jellyfin 鎖定某個帳號時，管理員和該使用者本人會收到通知。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Item added" xml:space="preserve">
+        <value>已新增項目</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="itemAdded.enabled.description" xml:space="preserve">
+        <value>當 Jellyfin 新增電影或單集時收到通知。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.title" xml:space="preserve">
+        <value>啟用的媒體庫</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.enabledLibraries.description" xml:space="preserve">
+        <value>要通知其新項目的媒體庫。全部不選則通知所有媒體庫。</value>
+        <comment>Notifications tab, help text under "Enabled libraries".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.title" xml:space="preserve">
+        <value>等待作品的中繼資料</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleMetadata.description" xml:space="preserve">
+        <value>新電影的訊息，或新影集一批單集的訊息，在其一分鐘之後再等待多久（以秒為單位），讓 Jellyfin 的中繼資料提供作品的名稱、海報和分級。這些資訊一到齊就會傳送。0 表示不等待。留空時為一分鐘，最長十分鐘。</value>
+        <comment>Notifications tab, help text under "Wait for the title's metadata".</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.title" xml:space="preserve">
+        <value>等待作品的 ID 或分級</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.waitForTitleId.description" xml:space="preserve">
+        <value>新作品的訊息為兩件事等待多久，以秒為單位。如果有人正在等待某部作品，訊息會等 Jellyfin 的中繼資料找到其 TMDB 或 TVDB ID，這樣等待該作品的使用者只會收到「等待的作品」訊息。此外，對於啟用家長監護的帳號，只有在新作品或新單集的中繼資料到達後才會通知，因為中繼資料會說明該帳號是否可以開啟它們：如果中繼資料沒有及時到達，則不會通知該帳號。0 表示兩者都不等待。留空時為十分鐘，最長一小時。</value>
+        <comment>Notifications tab, help text under "Wait for the title's id or rating".</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.title" xml:space="preserve">
+        <value>作品副本的時間範圍</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+  <data name="itemAdded.copiesWithin.description" xml:space="preserve">
+        <value>在使用者收到某部電影或其等待的作品已到達的通知後，多久之內（以秒為單位）該作品的副本不會再向他們傳送新項目訊息：例如另一個媒體庫中的副本、主要版本之外的 4K 版本，或被 Jellyfin 新增兩次的同一檔案。0 表示一律傳送。留空時為一小時，最長一天。</value>
+        <comment>Notifications tab, help text under "Copies of a title within".</comment>
+    </data>
+  <data name="category.Awaited title" xml:space="preserve">
+        <value>等待的作品</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="awaitedTitle.enabled.description" xml:space="preserve">
+        <value>當使用者要求通知的作品到達時，他們會收到通知，即使新項目通知或其所在的媒體庫已關閉也一樣，除非他們暫停了通知。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Scheduled task failed" xml:space="preserve">
+        <value>排程工作失敗</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="taskFailed.enabled.description" xml:space="preserve">
+        <value>當伺服器的某個排程工作失敗時，管理員會收到通知，其中包含該工作提供的原因。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Plugin changed" xml:space="preserve">
+        <value>外掛程式已變更</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="pluginChanged.enabled.description" xml:space="preserve">
+        <value>當外掛程式安裝、更新或解除安裝時，管理員會收到通知。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="category.Failed sign in" xml:space="preserve">
+        <value>登入失敗</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+  <data name="signInFailed.enabled.description" xml:space="preserve">
+        <value>當登入遭到拒絕時，管理員會收到通知，其中包含嘗試使用的名稱及其來源。預設情況下，關於同一位址的通知會間隔五分鐘。</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+  <data name="sentence.UserWatching" xml:space="preserve">
+        <value>0 = 使用者名稱</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} watching".</comment>
+    </data>
+  <data name="sentence.SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>0 = 名稱，1 = 季編號，2 = 集編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, S{1}E{2}".</comment>
+    </data>
+  <data name="sentence.SeriesSeason" xml:space="preserve">
+        <value>0 = 名稱，1 = 季編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Season {1}".</comment>
+    </data>
+  <data name="sentence.Series Episode" xml:space="preserve">
+        <value>0 = 名稱，1 = 集編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Episode {1}".</comment>
+    </data>
+  <data name="sentence.ItemAddedTitle" xml:space="preserve">
+        <value>0 = 媒體類型</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} added".</comment>
+    </data>
+  <data name="sentence.ItemUpdatedTitle" xml:space="preserve">
+        <value>0 = 媒體類型；取代用的檔案已到達</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} updated".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>通知的標題，關於使用者要求通知的電影或影集</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "Now on the server".</comment>
+    </data>
+  <data name="sentence.AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>0 = 電影或影集的名稱，附年份</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, which you were waiting for, is here.".</comment>
+    </data>
+  <data name="sentence.EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>0 = 影集名稱，1 = 集編號，2 = 季編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodeAdded" xml:space="preserve">
+        <value>0 = 影集名稱，1 = 集編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added".</comment>
+    </data>
+  <data name="sentence.EpisodeAddedForSeason" xml:space="preserve">
+        <value>0 = 影集名稱，1 = 季編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode added for Season {1}".</comment>
+    </data>
+  <data name="sentence.TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>0 = 影集名稱，1 = 單集數量，2 = 季編號</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added for Season {2}".</comment>
+    </data>
+  <data name="sentence.EpisodesAddedToSeries" xml:space="preserve">
+        <value>0 = 影集名稱，1 = 單集數量</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added".</comment>
+    </data>
+  <data name="sentence.NameAndYear" xml:space="preserve">
+        <value>0 = 名稱，1 = 年份</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} ({1})".</comment>
+    </data>
+  <data name="sentence.SeerrRequestPendingBody" xml:space="preserve">
+        <value>0 = 請求者，1 = 媒體名稱</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} requested {1}".</comment>
+    </data>
+  <data name="sentence.TaskFailed" xml:space="preserve">
+        <value>0 = 工作名稱</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed".</comment>
+    </data>
+  <data name="sentence.TaskFailedWithReason" xml:space="preserve">
+        <value>0 = 工作名稱，1 = 工作回報的錯誤原因</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed: {1}".</comment>
+    </data>
+  <data name="sentence.PluginInstalled" xml:space="preserve">
+        <value>0 = 外掛程式名稱</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} was installed".</comment>
+    </data>
+  <data name="sentence.PluginInstalledVersion" xml:space="preserve">
+        <value>0 = 外掛程式名稱，1 = 版本</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} {1} was installed".</comment>
+    </data>
+  <data name="sentence.SignInFailed" xml:space="preserve">
+        <value>0 = 嘗試使用的使用者名稱</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in".</comment>
+    </data>
+  <data name="sentence.SignInFailedFrom" xml:space="preserve">
+        <value>0 = 嘗試使用的使用者名稱，1 = 來源位址</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in from {1}".</comment>
+    </data>
+  <data name="sentence.SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>0 = 來源位址</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "A sign in from {0} was refused".</comment>
+    </data>
+  <data name="home.Items.sortBy.title" xml:space="preserve">
+        <value>排序依據</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.sortOrder.title" xml:space="preserve">
+        <value>排序順序</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.genres.title" xml:space="preserve">
+        <value>類型</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.parentId.title" xml:space="preserve">
+        <value>上層 ID</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.filters.title" xml:space="preserve">
+        <value>篩選條件</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.includeItemTypes.title" xml:space="preserve">
+        <value>包含的項目類型</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Items.limit.title" xml:space="preserve">
+        <value>每頁數量上限</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableResumable.title" xml:space="preserve">
+        <value>包含可繼續播放的項目</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.NextUp.enableRewatching.title" xml:space="preserve">
+        <value>包含重複觀看</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.groupItems.title" xml:space="preserve">
+        <value>將項目分組</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.Latest.isPlayed.title" xml:space="preserve">
+        <value>已播放</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.headers.title" xml:space="preserve">
+        <value>要求標頭</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+  <data name="home.CustomEndpoint.query.title" xml:space="preserve">
+        <value>查詢參數</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+</root>

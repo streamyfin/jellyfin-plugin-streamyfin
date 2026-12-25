@@ -9,31 +9,44 @@
 // rather than a second list written here that would drift the first time a payload
 // gained a field.
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
+// A text written here and translated where it is shown, since this runs before the texts are read.
+const later = (text) => text;
+
 /// The kinds, in the order the editor offers them.
 export const KINDS = ["items", "nextUp", "latest", "upcoming", "custom"];
 
 /// What each kind fills its row with, said for an administrator rather than a developer.
 export const KIND_LABELS = {
-    items: "Items you choose",
-    nextUp: "Next up",
-    latest: "Recently added",
-    upcoming: "Upcoming episodes",
-    custom: "An endpoint",
+    items: later("Items you choose"),
+    nextUp: later("Next up"),
+    latest: later("Recently added"),
+    upcoming: later("Upcoming episodes"),
+    custom: later("An endpoint"),
 };
 
 export const KIND_HELP = {
-    items: "Movies, shows or episodes picked by type, filters and an order, from every library or one.",
-    nextUp: "The next episode of each show somebody is watching.",
-    latest: "What arrived most recently, newest first.",
-    upcoming: "The episodes about to air, soonest first. Read by the app 0.56 and later.",
-    custom: "Whatever an address of the server answers, such as the plugin's My media and For you rows.",
+    items: later("Movies, shows or episodes picked by type, filters and an order, from every library or one."),
+    nextUp: later("The next episode of each show somebody is watching."),
+    latest: later("What arrived most recently, newest first."),
+    upcoming: later("The episodes about to air, soonest first. Read by the app 0.56 and later."),
+    custom: later("Whatever an address of the server answers, such as the plugin's My media and For you rows."),
 };
+
+/// The same in the dashboard's language, and a kind this page does not know as it is written.
+export const kindLabel = (kind) => (KIND_LABELS[kind] ? t(KIND_LABELS[kind]) : kind);
+export const kindHelp = (kind) => (KIND_HELP[kind] ? t(KIND_HELP[kind]) : null);
 
 /// Every row scrolls sideways in the app; the orientation is the shape of its cards.
 export const ORIENTATION_LABELS = {
-    vertical: "Posters (portrait)",
-    horizontal: "Wide (16:9)",
+    vertical: later("Posters (portrait)"),
+    horizontal: later("Wide (16:9)"),
 };
+
+export const orientationLabel = (shape) => (ORIENTATION_LABELS[shape] ? t(ORIENTATION_LABELS[shape]) : shape);
 
 /// The shape the app gives a section that names none.
 export const DEFAULT_ORIENTATION = "vertical";
@@ -47,9 +60,8 @@ const NOT_OFFERED = {
 // The plugin leaves a section out for anyone who cannot open the library it names. Filling
 // the row from it is the app's part, which it only does for Next up and Recently added since
 // 0.56. The schema has nothing to say about either.
-const HIDDEN_WITHOUT_IT = "People who cannot open it do not see the row.";
-const FILLED_FROM = `The library the row is filled from. ${HIDDEN_WITHOUT_IT}`;
-const FILLED_FROM_SINCE = `The library the row is filled from, by the app 0.56 and later. ${HIDDEN_WITHOUT_IT}`;
+const FILLED_FROM = later("The library the row is filled from. People who cannot open it do not see the row.");
+const FILLED_FROM_SINCE = later("The library the row is filled from, by the app 0.56 and later. People who cannot open it do not see the row.");
 const DESCRIBED = {
     items: { parentId: FILLED_FROM },
     upcoming: { parentId: FILLED_FROM },
@@ -113,6 +125,8 @@ const controlFor = (schema, property) => {
     return null;
 };
 
+const describe = (text) => (text ? t(text) : null);
+
 /// The fields a kind's payload has, in the order the payload declares them. With the
 /// server's libraries, a library is picked by name rather than typed as an id.
 export const fieldsFor = (schema, kind, libraries = []) => {
@@ -122,13 +136,13 @@ export const fieldsFor = (schema, kind, libraries = []) => {
     return Object.entries(payload.properties).flatMap(([key, property]) => {
         if (NOT_OFFERED[kind]?.includes(key)) return [];
         const control = key === "parentId" && libraries.length
-            ? { control: "Library", options: libraries, empty: "Every library" }
+            ? { control: "Library", options: libraries, empty: t("Every library") }
             : controlFor(schema, property);
         if (!control) return [];
         return [{
             key,
-            title: control.control === "Library" ? "Library" : property.title ?? key,
-            description: DESCRIBED[kind]?.[key] ?? property.description ?? null,
+            title: control.control === "Library" ? t("Library") : t(property.title ?? key),
+            description: describe(DESCRIBED[kind]?.[key] ?? property.description),
             ...control,
         }];
     });
@@ -139,7 +153,7 @@ export const orientations = (schema) => definitions(schema).SectionOrientation?.
 
 /// A section of this kind, with nothing filled in but what it needs to exist.
 export const blank = (kind) => ({
-    title: "New section",
+    title: t("New section"),
     kind,
     orientation: "horizontal",
     [kind]: kind === "custom" ? { endpoint: "" } : {},
@@ -195,19 +209,19 @@ export const kindOf = (section) => {
 /// What a section's card says under its title: the kind, and what the payload narrows.
 export const summarise = (section) => {
     const kind = kindOf(section);
-    if (!kind) return "No kind, and nothing to imply one";
+    if (!kind) return t("No kind, and nothing to imply one");
 
     const payload = section?.[kind] ?? {};
     const said = [];
 
     // Only Recently added stops at its limit. The app asks for the others a page of that
     // many at a time, and asks again while the row is scrolled.
-    if (payload.limit) said.push(kind === "latest" ? `${payload.limit} at most` : `${payload.limit} at a time`);
+    if (payload.limit) said.push(kind === "latest" ? t("{count} at most", { count: payload.limit }) : t("{count} at a time", { count: payload.limit }));
     if (payload.includeItemTypes?.length) said.push(payload.includeItemTypes.join(", "));
     if (payload.filters?.length) said.push(payload.filters.join(", "));
     if (payload.endpoint) said.push(payload.endpoint);
 
-    const named = KIND_LABELS[kind] ?? kind;
+    const named = kindLabel(kind);
     return said.length ? `${named} · ${said.join(" · ")}` : named;
 };
 
@@ -216,10 +230,9 @@ export const summarise = (section) => {
 export const preview = (sections) => inOrder(sections).map((section) => {
     const kind = kindOf(section);
     return {
-        title: section?.title || "Untitled",
+        title: section?.title || t("Untitled"),
         orientation: section?.orientation === "horizontal" ? "horizontal" : DEFAULT_ORIENTATION,
-        // A kind this page does not know is named as it is written, as summarise() does.
-        filledBy: kind ? (KIND_LABELS[kind] ?? kind) : "Nothing yet",
+        filledBy: kind ? kindLabel(kind) : t("Nothing yet"),
     };
 });
 
@@ -227,5 +240,10 @@ export const preview = (sections) => inOrder(sections).map((section) => {
 /// of their own so the server's tests can hold each one to the schema a save is held to.
 export const EXAMPLES_PAGE = "home-examples.json";
 
-/// An example's sections, numbered and copied so editing them leaves the example alone.
-export const fromExample = (example) => renumber(structuredClone(example?.sections ?? []));
+/// An example as the picker shows it.
+export const exampleInWords = (example) => ({ name: t(example?.name ?? ""), description: t(example?.description ?? "") });
+
+/// An example's sections, numbered and copied so editing them leaves the example alone. Their
+/// titles are what the app shows above each row, so they start in the administrator's language.
+export const fromExample = (example) => renumber(structuredClone(example?.sections ?? []))
+    .map((section) => (section.title ? { ...section, title: t(section.title) } : section));

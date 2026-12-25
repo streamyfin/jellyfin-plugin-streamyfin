@@ -6,6 +6,7 @@
 {"route":"GET v1/config/schema","expect":{"anonymous":200,"user":200,"limited":200,"disabled":200,"admin":200,"key":200}},
 {"route":"GET config/schema","expect":{"anonymous":200,"user":200,"limited":200,"disabled":200,"admin":200,"key":200}},
 {"route":"GET v1/settings/form","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
+{"route":"GET v1/texts","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/notifications/form","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/notifications/events","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},
 {"route":"GET v1/notifications/sentences","expect":{"anonymous":401,"user":403,"limited":403,"disabled":401,"admin":200,"key":200}},

@@ -1,0 +1,1425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by PageTextsTests from what the server describes to the admin pages. -->
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+    </resheader>
+
+    <data name="category.Home and appearance" xml:space="preserve">
+        <value>Home and appearance</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="group.Home screen" xml:space="preserve">
+        <value>Home screen</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="home.title" xml:space="preserve">
+        <value>Home view</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="home.description" xml:space="preserve">
+        <value>Customize the appearance of the app's home page</value>
+        <comment>Application and Targeting tabs, help text under "Home view".</comment>
+    </data>
+    <data name="showHomeBackdrop.title" xml:space="preserve">
+        <value>Show the home backdrop</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showHomeBackdrop.description" xml:space="preserve">
+        <value>Apple TV and Android TV only. Show a backdrop image behind the home screen</value>
+        <comment>Application and Targeting tabs, help text under "Show the home backdrop".</comment>
+    </data>
+    <data name="showUpcomingOnHome.title" xml:space="preserve">
+        <value>Upcoming episodes on home</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showUpcomingOnHome.description" xml:space="preserve">
+        <value>Add a home row with the episodes about to air in the TV libraries</value>
+        <comment>Application and Targeting tabs, help text under "Upcoming episodes on home".</comment>
+    </data>
+    <data name="group.Hero carousel" xml:space="preserve">
+        <value>Hero carousel</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="showHeroCarousel.title" xml:space="preserve">
+        <value>Show the hero carousel</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showHeroCarousel.description" xml:space="preserve">
+        <value>Show the large rotating carousel at the top of the home screen</value>
+        <comment>Application and Targeting tabs, help text under "Show the hero carousel".</comment>
+    </data>
+    <data name="hiddenHomeHeroSections.title" xml:space="preserve">
+        <value>Hidden hero sections</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hiddenHomeHeroSections.description" xml:space="preserve">
+        <value>The groups to keep out of the hero carousel</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero sections".</comment>
+    </data>
+    <data name="hiddenHomeHeroSections.option.continueWatching" xml:space="preserve">
+        <value>Continue watching</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero sections".</comment>
+    </data>
+    <data name="hiddenHomeHeroMediaTypes.title" xml:space="preserve">
+        <value>Hidden hero media types</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hiddenHomeHeroMediaTypes.description" xml:space="preserve">
+        <value>The kinds of media to keep out of the hero carousel</value>
+        <comment>Application and Targeting tabs, help text under "Hidden hero media types".</comment>
+    </data>
+    <data name="hiddenHomeHeroMediaTypes.option.movie" xml:space="preserve">
+        <value>Movies</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+    <data name="hiddenHomeHeroMediaTypes.option.tv" xml:space="preserve">
+        <value>TV shows</value>
+        <comment>Application and Targeting tabs, choice of "Hidden hero media types".</comment>
+    </data>
+    <data name="mergeNextUpAndContinueWatching.title" xml:space="preserve">
+        <value>Merge Next Up and Continue Watching</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="mergeNextUpAndContinueWatching.description" xml:space="preserve">
+        <value>Show both in a single row instead of two</value>
+        <comment>Application and Targeting tabs, help text under "Merge Next Up and Continue Watching".</comment>
+    </data>
+    <data name="useEpisodeImagesForNextUp.title" xml:space="preserve">
+        <value>Use episode images in Next Up</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="useEpisodeImagesForNextUp.description" xml:space="preserve">
+        <value>Show the episode's own image rather than the series poster</value>
+        <comment>Application and Targeting tabs, help text under "Use episode images in Next Up".</comment>
+    </data>
+    <data name="group.TV" xml:space="preserve">
+        <value>TV</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="showSeriesPosterOnEpisode.title" xml:space="preserve">
+        <value>Show the series poster on an episode</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showSeriesPosterOnEpisode.description" xml:space="preserve">
+        <value>Apple TV and Android TV only. Use the series poster rather than the episode image on an episode page</value>
+        <comment>Application and Targeting tabs, help text under "Show the series poster on an episode".</comment>
+    </data>
+    <data name="category.Playback controls" xml:space="preserve">
+        <value>Playback controls</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="group.Skip and seek" xml:space="preserve">
+        <value>Skip and seek</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="forwardSkipTime.title" xml:space="preserve">
+        <value>Forward skip time</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="forwardSkipTime.description" xml:space="preserve">
+        <value>The amount of time in seconds you want to be able to skip forward during playback</value>
+        <comment>Application and Targeting tabs, help text under "Forward skip time".</comment>
+    </data>
+    <data name="rewindSkipTime.title" xml:space="preserve">
+        <value>Rewind skip time</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="rewindSkipTime.description" xml:space="preserve">
+        <value>The amount of time in seconds you want to be able to rewind during playback</value>
+        <comment>Application and Targeting tabs, help text under "Rewind skip time".</comment>
+    </data>
+    <data name="category.Media segment skip" xml:space="preserve">
+        <value>Media segment skip</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="skipIntro.title" xml:space="preserve">
+        <value>Skip intro</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="skipIntro.description" xml:space="preserve">
+        <value>Automatically skip intros during playback: none, ask, or auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip intro".</comment>
+    </data>
+    <data name="skipIntro.option.auto" xml:space="preserve">
+        <value>Skip</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+    <data name="skipIntro.option.ask" xml:space="preserve">
+        <value>Ask to skip</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+    <data name="skipIntro.option.none" xml:space="preserve">
+        <value>None</value>
+        <comment>Application and Targeting tabs, choice of "Skip intro".</comment>
+    </data>
+    <data name="skipOutro.title" xml:space="preserve">
+        <value>Skip outro</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="skipOutro.description" xml:space="preserve">
+        <value>Automatically skip outros/credits during playback: none, ask, or auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip outro".</comment>
+    </data>
+    <data name="skipRecap.title" xml:space="preserve">
+        <value>Skip recap</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="skipRecap.description" xml:space="preserve">
+        <value>Automatically skip recaps during playback: none, ask, or auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip recap".</comment>
+    </data>
+    <data name="skipCommercial.title" xml:space="preserve">
+        <value>Skip commercial</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="skipCommercial.description" xml:space="preserve">
+        <value>Automatically skip commercials during playback: none, ask, or auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip commercial".</comment>
+    </data>
+    <data name="skipPreview.title" xml:space="preserve">
+        <value>Skip preview</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="skipPreview.description" xml:space="preserve">
+        <value>Automatically skip previews during playback: none, ask, or auto</value>
+        <comment>Application and Targeting tabs, help text under "Skip preview".</comment>
+    </data>
+    <data name="category.Audio and subtitles" xml:space="preserve">
+        <value>Audio and subtitles</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="group.Audio" xml:space="preserve">
+        <value>Audio</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="rememberAudioSelections.title" xml:space="preserve">
+        <value>Remember audio selection</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="rememberAudioSelections.description" xml:space="preserve">
+        <value>Reuse the audio language of the previously played item</value>
+        <comment>Application and Targeting tabs, help text under "Remember audio selection".</comment>
+    </data>
+    <data name="category.Music" xml:space="preserve">
+        <value>Music</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="preferLocalAudio.title" xml:space="preserve">
+        <value>Prefer local audio</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="preferLocalAudio.description" xml:space="preserve">
+        <value>Prefer downloaded audio over streaming when it is available</value>
+        <comment>Application and Targeting tabs, help text under "Prefer local audio".</comment>
+    </data>
+    <data name="musicNormalizationMode.title" xml:space="preserve">
+        <value>Volume normalization</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="musicNormalizationMode.description" xml:space="preserve">
+        <value>Plays songs at a matched loudness: off, track or album</value>
+        <comment>Application and Targeting tabs, help text under "Volume normalization".</comment>
+    </data>
+    <data name="musicNormalizationMode.option.track" xml:space="preserve">
+        <value>Track</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+    <data name="musicNormalizationMode.option.album" xml:space="preserve">
+        <value>Album</value>
+        <comment>Application and Targeting tabs, choice of "Volume normalization".</comment>
+    </data>
+    <data name="audioLookaheadEnabled.title" xml:space="preserve">
+        <value>Audio look-ahead caching</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audioLookaheadEnabled.description" xml:space="preserve">
+        <value>Pre-cache upcoming tracks for gapless music playback</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead caching".</comment>
+    </data>
+    <data name="audioLookaheadCount.title" xml:space="preserve">
+        <value>Audio look-ahead count</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audioLookaheadCount.description" xml:space="preserve">
+        <value>How many upcoming tracks to pre-cache</value>
+        <comment>Application and Targeting tabs, help text under "Audio look-ahead count".</comment>
+    </data>
+    <data name="audioMaxCacheSizeMB.title" xml:space="preserve">
+        <value>Audio max cache size (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audioMaxCacheSizeMB.description" xml:space="preserve">
+        <value>Maximum disk space used for audio look-ahead caching</value>
+        <comment>Application and Targeting tabs, help text under "Audio max cache size (MB)".</comment>
+    </data>
+    <data name="category.Audiobooks" xml:space="preserve">
+        <value>Audiobooks</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="group.Playback" xml:space="preserve">
+        <value>Playback</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="audiobookSkipBackSeconds.title" xml:space="preserve">
+        <value>Skip back</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audiobookSkipBackSeconds.description" xml:space="preserve">
+        <value>Seconds the skip back button goes back in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other</value>
+        <comment>Application and Targeting tabs, help text under "Skip back".</comment>
+    </data>
+    <data name="audiobookSkipForwardSeconds.title" xml:space="preserve">
+        <value>Skip forward</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audiobookSkipForwardSeconds.description" xml:space="preserve">
+        <value>Seconds the skip forward button goes ahead in a book, from the lock screen and headphones too. The app offers 5, 10, 15, 30, 45 and 60, and takes any other</value>
+        <comment>Application and Targeting tabs, help text under "Skip forward".</comment>
+    </data>
+    <data name="audiobookPlaybackRate.title" xml:space="preserve">
+        <value>Playback speed</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audiobookPlaybackRate.description" xml:space="preserve">
+        <value>The speed books play at. The app offers 14 speeds from 0.5 to 3, and takes any other. Locked, the player's speed menu still changes the speed, without keeping it in the settings</value>
+        <comment>Application and Targeting tabs, help text under "Playback speed".</comment>
+    </data>
+    <data name="audiobookAutoRewind.title" xml:space="preserve">
+        <value>Rewind on resume</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audiobookAutoRewind.description" xml:space="preserve">
+        <value>Go back a few seconds when a book resumes, more the longer the pause was</value>
+        <comment>Application and Targeting tabs, help text under "Rewind on resume".</comment>
+    </data>
+    <data name="group.Downloads and cache" xml:space="preserve">
+        <value>Downloads and cache</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="audiobookCacheNextPart.title" xml:space="preserve">
+        <value>Cache the next part</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audiobookCacheNextPart.description" xml:space="preserve">
+        <value>Fetch the next part of a book in several files ahead, into the audio cache shared with music. Only a part of at most 200 MB and half of the audio cache, and only online</value>
+        <comment>Application and Targeting tabs, help text under "Cache the next part".</comment>
+    </data>
+    <data name="category.Downloads" xml:space="preserve">
+        <value>Downloads</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="group.Next episodes" xml:space="preserve">
+        <value>Next episodes</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="nextEpisodesDownloadCount.title" xml:space="preserve">
+        <value>Episodes to keep</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>How many of the next unwatched episodes a series turned on from now on starts with. A series already on keeps its own count, and a person can pick another for a series in its download sheet, locked or not. No released app reads it yet</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
+    <data name="nextEpisodesNetwork.title" xml:space="preserve">
+        <value>Download over</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Which connection next episodes may download over. Home network only uses the server's local address set up in the app under Network, never the remote one, and a device with none set up there downloads no next episode. No released app reads it yet</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
+    </data>
+    <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
+        <value>Any network</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+    <data name="nextEpisodesNetwork.option.wifi" xml:space="preserve">
+        <value>Wi-Fi only</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+    <data name="nextEpisodesNetwork.option.home" xml:space="preserve">
+        <value>Home network only</value>
+        <comment>Application and Targeting tabs, choice of "Download over".</comment>
+    </data>
+    <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
+        <value>Delete any watched download</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>When a series deletes its watched episodes, also delete the ones downloaded by hand, not only those it downloaded itself. No released app reads it yet</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
+    </data>
+    <data name="defaultAudioLanguage.title" xml:space="preserve">
+        <value>Default audio language</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="defaultAudioLanguage.description" xml:space="preserve">
+        <value>Language to pick automatically when a title offers it</value>
+        <comment>Application and Targeting tabs, help text under "Default audio language".</comment>
+    </data>
+    <data name="group.Subtitles" xml:space="preserve">
+        <value>Subtitles</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="defaultSubtitleLanguage.title" xml:space="preserve">
+        <value>Default subtitle language</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="defaultSubtitleLanguage.description" xml:space="preserve">
+        <value>Subtitle language to pick automatically when a title offers it</value>
+        <comment>Application and Targeting tabs, help text under "Default subtitle language".</comment>
+    </data>
+    <data name="subtitleMode.title" xml:space="preserve">
+        <value>Subtitle playback mode</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleMode.description" xml:space="preserve">
+        <value>When subtitles turn on by themselves during video playback</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle playback mode".</comment>
+    </data>
+    <data name="subtitleMode.option.Default" xml:space="preserve">
+        <value>Default</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+    <data name="subtitleMode.option.Smart" xml:space="preserve">
+        <value>Smart</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+    <data name="subtitleMode.option.OnlyForced" xml:space="preserve">
+        <value>Only forced</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+    <data name="subtitleMode.option.Always" xml:space="preserve">
+        <value>Always</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle playback mode".</comment>
+    </data>
+    <data name="rememberSubtitleSelections.title" xml:space="preserve">
+        <value>Remember subtitle selection</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="rememberSubtitleSelections.description" xml:space="preserve">
+        <value>Reuse the subtitle language of the previously played item</value>
+        <comment>Application and Targeting tabs, help text under "Remember subtitle selection".</comment>
+    </data>
+    <data name="subtitlesOnMute.title" xml:space="preserve">
+        <value>Subtitles when muted</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitlesOnMute.description" xml:space="preserve">
+        <value>Turn subtitles on automatically while the sound is off, and turn them back off when it returns</value>
+        <comment>Application and Targeting tabs, help text under "Subtitles when muted".</comment>
+    </data>
+    <data name="subtitlesOnMuteAllowRestart.title" xml:space="preserve">
+        <value>Allow restarting playback for subtitles when muted</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitlesOnMuteAllowRestart.description" xml:space="preserve">
+        <value>Some subtitle formats cannot be turned on without the server re-processing the stream, which briefly interrupts playback</value>
+        <comment>Application and Targeting tabs, help text under "Allow restarting playback for subtitles when muted".</comment>
+    </data>
+    <data name="group.Subtitle appearance" xml:space="preserve">
+        <value>Subtitle appearance</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="subtitleSize.title" xml:space="preserve">
+        <value>Subtitle scale size</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleSize.description" xml:space="preserve">
+        <value>The subtitle size during video playback, as a percentage: 100 is the app's own size</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle scale size".</comment>
+    </data>
+    <data name="subtitleFont.title" xml:space="preserve">
+        <value>Subtitle font</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleFont.description" xml:space="preserve">
+        <value>Font family used to render subtitles</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle font".</comment>
+    </data>
+    <data name="subtitleColor.title" xml:space="preserve">
+        <value>Subtitle colour</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleColor.description" xml:space="preserve">
+        <value>Subtitle text colour, as a hex value such as #FFFFFF</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle colour".</comment>
+    </data>
+    <data name="subtitleBackground.title" xml:space="preserve">
+        <value>Subtitle background</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleBackground.description" xml:space="preserve">
+        <value>Draw a box behind the subtitles</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background".</comment>
+    </data>
+    <data name="subtitleBackgroundOpacity.title" xml:space="preserve">
+        <value>Subtitle background opacity</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleBackgroundOpacity.description" xml:space="preserve">
+        <value>How opaque the subtitle background is, from 0 to 100</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background opacity".</comment>
+    </data>
+    <data name="subtitleBackgroundPadding.title" xml:space="preserve">
+        <value>Subtitle background padding</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleBackgroundPadding.description" xml:space="preserve">
+        <value>Space between the subtitle text and the edge of its background</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle background padding".</comment>
+    </data>
+    <data name="subtitleMarginY.title" xml:space="preserve">
+        <value>Subtitle vertical margin</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleMarginY.description" xml:space="preserve">
+        <value>Distance between the subtitles and the edge of the video</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical margin".</comment>
+    </data>
+    <data name="subtitleAlignX.title" xml:space="preserve">
+        <value>Subtitle horizontal alignment</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleAlignX.description" xml:space="preserve">
+        <value>left, center or right</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle horizontal alignment".</comment>
+    </data>
+    <data name="subtitleAlignX.option.left" xml:space="preserve">
+        <value>Left</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+    <data name="subtitleAlignX.option.center" xml:space="preserve">
+        <value>Center</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+    <data name="subtitleAlignX.option.right" xml:space="preserve">
+        <value>Right</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle horizontal alignment".</comment>
+    </data>
+    <data name="subtitleAlignY.title" xml:space="preserve">
+        <value>Subtitle vertical alignment</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="subtitleAlignY.description" xml:space="preserve">
+        <value>top, center or bottom</value>
+        <comment>Application and Targeting tabs, help text under "Subtitle vertical alignment".</comment>
+    </data>
+    <data name="subtitleAlignY.option.top" xml:space="preserve">
+        <value>Top</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+    <data name="subtitleAlignY.option.bottom" xml:space="preserve">
+        <value>Bottom</value>
+        <comment>Application and Targeting tabs, choice of "Subtitle vertical alignment".</comment>
+    </data>
+    <data name="group.Quality" xml:space="preserve">
+        <value>Quality</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="defaultVideoOrientation.title" xml:space="preserve">
+        <value>Default video orientation</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="defaultVideoOrientation.description" xml:space="preserve">
+        <value>Lock orientation during video playback</value>
+        <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
+    </data>
+    <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
+        <value>Follow device orientation</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+    <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
+        <value>Portrait up</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+    <data name="defaultVideoOrientation.option.Landscape" xml:space="preserve">
+        <value>Landscape auto</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+    <data name="defaultVideoOrientation.option.LandscapeLeft" xml:space="preserve">
+        <value>Landscape left</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+    <data name="defaultVideoOrientation.option.LandscapeRight" xml:space="preserve">
+        <value>Landscape right</value>
+        <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
+    </data>
+    <data name="group.Gestures" xml:space="preserve">
+        <value>Gestures</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="enablePlayerGestures.title" xml:space="preserve">
+        <value>Player gestures</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. No released app reads it yet</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
+    <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
+        <value>Safe area in video controls</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="safeAreaInControlsEnabled.description" xml:space="preserve">
+        <value>Enable or disable the safe area for video controls</value>
+        <comment>Application and Targeting tabs, help text under "Safe area in video controls".</comment>
+    </data>
+    <data name="group.App" xml:space="preserve">
+        <value>App</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="showCustomMenuLinks.title" xml:space="preserve">
+        <value>Show custom menu links</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showCustomMenuLinks.description" xml:space="preserve">
+        <value>Show custom menu links in Jellyfin's web configuration</value>
+        <comment>Application and Targeting tabs, help text under "Show custom menu links".</comment>
+    </data>
+    <data name="hiddenLibraries.title" xml:space="preserve">
+        <value>Hidden libraries</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hiddenLibraries.description" xml:space="preserve">
+        <value>The libraries to hide from users</value>
+        <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
+    </data>
+    <data name="disableHapticFeedback.title" xml:space="preserve">
+        <value>Disable haptic feedback</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="defaultBitrate.title" xml:space="preserve">
+        <value>Default playback quality</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="defaultBitrate.option.none" xml:space="preserve">
+        <value>Auto</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+    <data name="defaultBitrate.option.Max" xml:space="preserve">
+        <value>Max</value>
+        <comment>Application and Targeting tabs, choice of "Default playback quality".</comment>
+    </data>
+    <data name="neverTranscodeAtMax.title" xml:space="preserve">
+        <value>Never transcode at Max</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Max only. Plays the original file, whatever the device supports: nothing falls back to a transcode, so some files may not play. Auto, the other qualities, live TV, casting and downloads do not change. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
+    <data name="autoBitrateRatio.title" xml:space="preserve">
+        <value>Share of the measured speed</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Auto only. How much of the speed Auto measures to the server a stream may take, from 0.1 to 1. The app offers 0.5 to 0.9. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
+    </data>
+    <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
+        <value>Measure again after</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Auto only. How long a measure is used before Auto measures again, in minutes. The app offers 15, 30, 60, 240 and 1440. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
+    <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
+        <value>Minimum in the server's network</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Auto only. The least a stream gets when the device is on the server's network, in bits per second: 140000000 is 140 Mb/s, 0 is none. A short measure ends before a local network is up to speed. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
+    </data>
+    <data name="autoBitrateAdapt.title" xml:space="preserve">
+        <value>Adapt during playback</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Auto only. Steps the quality down when a stream stalls, and back up once the connection allows. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
+    <data name="remotePlaybackQuality.title" xml:space="preserve">
+        <value>Chromecast quality</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
+    </data>
+    <data name="group.Autoplay and resume" xml:space="preserve">
+        <value>Autoplay and resume</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="maxAutoPlayEpisodeCount.title" xml:space="preserve">
+        <value>Max auto play episode count</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>For the app before 0.56: how many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. The app 0.56 reads this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
+    <data name="stillWatchingPreset.title" xml:space="preserve">
+        <value>Ask "Are you still watching?"</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Before the next episode plays on its own, ask whether someone is still watching. Once a session has lasted the preset's minutes, the app asks after its number of episodes in a row, or after as many minutes without a touch: short 60 minutes and 2 episodes, default 90 and 3, long 150 and 5, very long 240 and 8. Read by the app 0.56 and later, where it replaces the max auto play episode count; a lock on that count wins over this one left unlocked</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
+    </data>
+    <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
+        <value>Disabled</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+    <data name="stillWatchingPreset.option.short" xml:space="preserve">
+        <value>Short</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+    <data name="stillWatchingPreset.option.long" xml:space="preserve">
+        <value>Long</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+    <data name="stillWatchingPreset.option.veryLong" xml:space="preserve">
+        <value>Very long</value>
+        <comment>Application and Targeting tabs, choice of "Ask "Are you still watching?"".</comment>
+    </data>
+    <data name="syncPlayIgnoreWait.title" xml:space="preserve">
+        <value>Don't wait for this device in SyncPlay</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="syncPlayIgnoreWait.description" xml:space="preserve">
+        <value>On, a device turns on Don't wait for this device each time it joins a SyncPlay group, so the group starts and resumes without waiting for it. People can still change it in the player, so a lock only decides how each join starts. On for everyone, no device is waited for</value>
+        <comment>Application and Targeting tabs, help text under "Don't wait for this device in SyncPlay".</comment>
+    </data>
+    <data name="autoPlayNextEpisode.title" xml:space="preserve">
+        <value>Auto play next episode</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="autoPlayNextEpisode.description" xml:space="preserve">
+        <value>Automatically start the next episode when one finishes</value>
+        <comment>Application and Targeting tabs, help text under "Auto play next episode".</comment>
+    </data>
+    <data name="defaultPlaybackSpeed.title" xml:space="preserve">
+        <value>Default playback speed</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="defaultPlaybackSpeed.description" xml:space="preserve">
+        <value>The default video playback speed multiplier</value>
+        <comment>Application and Targeting tabs, help text under "Default playback speed".</comment>
+    </data>
+    <data name="enableHorizontalSwipeSkip.title" xml:space="preserve">
+        <value>Horizontal swipe to skip</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="enableLeftSideBrightnessSwipe.title" xml:space="preserve">
+        <value>Left side brightness control</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="enableRightSideVolumeSwipe.title" xml:space="preserve">
+        <value>Right side volume control</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hideVolumeSlider.title" xml:space="preserve">
+        <value>Hide volume slider</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hideVolumeSlider.description" xml:space="preserve">
+        <value>Hide the volume slider in the video controls</value>
+        <comment>Application and Targeting tabs, help text under "Hide volume slider".</comment>
+    </data>
+    <data name="hideBrightnessSlider.title" xml:space="preserve">
+        <value>Hide brightness slider</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hideBrightnessSlider.description" xml:space="preserve">
+        <value>Hide the brightness slider in the video controls</value>
+        <comment>Application and Targeting tabs, help text under "Hide brightness slider".</comment>
+    </data>
+    <data name="enableDoubleTapToSeek.title" xml:space="preserve">
+        <value>Double tap to seek</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="enableHoldToSpeed.title" xml:space="preserve">
+        <value>Hold to speed up</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="holdToSpeedRate.title" xml:space="preserve">
+        <value>Hold to speed rate</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="holdToSpeedRate.description" xml:space="preserve">
+        <value>Playback speed multiplier while the screen is held</value>
+        <comment>Application and Targeting tabs, help text under "Hold to speed rate".</comment>
+    </data>
+    <data name="enablePinchToZoom.title" xml:space="preserve">
+        <value>Pinch to zoom</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showResumeDialog.title" xml:space="preserve">
+        <value>Ask before resuming</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showResumeDialog.description" xml:space="preserve">
+        <value>Ask whether to resume or start over instead of resuming straight away</value>
+        <comment>Application and Targeting tabs, help text under "Ask before resuming".</comment>
+    </data>
+    <data name="playDefaultAudioTrack.title" xml:space="preserve">
+        <value>Play the default audio track</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="playDefaultAudioTrack.description" xml:space="preserve">
+        <value>Play the track the server marks as default rather than the last one chosen</value>
+        <comment>Application and Targeting tabs, help text under "Play the default audio track".</comment>
+    </data>
+    <data name="audioTranscodeMode.title" xml:space="preserve">
+        <value>Audio transcoding mode</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="audioTranscodeMode.description" xml:space="preserve">
+        <value>How surround audio is handled: auto, stereo, 5.1 or passthrough</value>
+        <comment>Application and Targeting tabs, help text under "Audio transcoding mode".</comment>
+    </data>
+    <data name="audioTranscodeMode.option.stereo" xml:space="preserve">
+        <value>Force stereo</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+    <data name="audioTranscodeMode.option.5.1" xml:space="preserve">
+        <value>Allow 5.1</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+    <data name="audioTranscodeMode.option.passthrough" xml:space="preserve">
+        <value>Passthrough</value>
+        <comment>Application and Targeting tabs, choice of "Audio transcoding mode".</comment>
+    </data>
+    <data name="category.Plugins" xml:space="preserve">
+        <value>Plugins</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="jellyseerrServerUrl.title" xml:space="preserve">
+        <value>Seerr server URL</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="jellyseerrServerUrl.description" xml:space="preserve">
+        <value>Enter the URL for your Seerr server, the project formerly called Jellyseerr. **Jellyfin authentication is required**</value>
+        <comment>Application and Targeting tabs, help text under "Seerr server URL". Keep the ** around the words in bold as written.</comment>
+    </data>
+    <data name="jellyseerrApiKey.title" xml:space="preserve">
+        <value>Seerr API key</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="jellyseerrApiKey.description" xml:space="preserve">
+        <value>Seerr admin API key (Seerr Settings &gt; General). Lets Streamyfin sign each user in to Seerr without a password. **Warning: every authenticated Jellyfin user on this server can read this key and it grants full admin access to the Seerr API. Only set it if you trust all of your users.** Requires a Seerr version with the /user/jellyfin/{id} route.</value>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
+    </data>
+    <data name="group.Marlin search" xml:space="preserve">
+        <value>Marlin search</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="searchEngine.title" xml:space="preserve">
+        <value>Default search engine</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="searchEngine.description" xml:space="preserve">
+        <value>Which search the app uses. Streamystats and Marlin each need their server URL below; without it the app is given Jellyfin search rather than one that cannot answer</value>
+        <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
+    </data>
+    <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>Marlin server URL</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>Enter the URL for your Marlin server. Setting it does not change the search engine on its own: the setting above decides</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
+    </data>
+    <data name="streamyStatsServerUrl.title" xml:space="preserve">
+        <value>Streamystats server URL</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="streamyStatsServerUrl.description" xml:space="preserve">
+        <value>Enter the URL for your Streamystats server. Setting it does not change the search engine on its own: the setting above decides</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats server URL".</comment>
+    </data>
+    <data name="streamyStatsMovieRecommendations.title" xml:space="preserve">
+        <value>Streamystats movie recommendations</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="streamyStatsMovieRecommendations.description" xml:space="preserve">
+        <value>Allow Streamystats to provide movie recommendations using your watch history</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats movie recommendations".</comment>
+    </data>
+    <data name="streamyStatsSeriesRecommendations.title" xml:space="preserve">
+        <value>Streamystats series recommendations</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="streamyStatsSeriesRecommendations.description" xml:space="preserve">
+        <value>Allow Streamystats to provide series recommendations using your watch history</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats series recommendations".</comment>
+    </data>
+    <data name="streamyStatsPromotedWatchlists.title" xml:space="preserve">
+        <value>Streamystats promoted watchlists</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="streamyStatsPromotedWatchlists.description" xml:space="preserve">
+        <value>Allow Streamystats to promote watchlists using your watch history</value>
+        <comment>Application and Targeting tabs, help text under "Streamystats promoted watchlists".</comment>
+    </data>
+    <data name="hideWatchlistsTab.title" xml:space="preserve">
+        <value>Hide watchlists tab</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="hideWatchlistsTab.description" xml:space="preserve">
+        <value>Hide the Streamystats watchlists tab in the app</value>
+        <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+    <data name="useKefinTweaks.title" xml:space="preserve">
+        <value>KefinTweaks watchlist integration</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="useKefinTweaks.description" xml:space="preserve">
+        <value>Enable the KefinTweaks watchlist integration</value>
+        <comment>Application and Targeting tabs, help text under "KefinTweaks watchlist integration".</comment>
+    </data>
+    <data name="wikidataAwardsEnabled.title" xml:space="preserve">
+        <value>Awards from Wikidata</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="wikidataAwardsEnabled.description" xml:space="preserve">
+        <value>Show awards fetched from Wikidata on a title's page</value>
+        <comment>Application and Targeting tabs, help text under "Awards from Wikidata".</comment>
+    </data>
+    <data name="openSubtitlesEnabled.description" xml:space="preserve">
+        <value>Allow searching OpenSubtitles for subtitles during playback</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles".</comment>
+    </data>
+    <data name="autoLoginJellyseerr.title" xml:space="preserve">
+        <value>Sign in to Seerr automatically</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="autoLoginJellyseerr.description" xml:space="preserve">
+        <value>Sign the user in to Seerr without asking, when the server allows it</value>
+        <comment>Application and Targeting tabs, help text under "Sign in to Seerr automatically".</comment>
+    </data>
+    <data name="preferedLanguage.title" xml:space="preserve">
+        <value>App language</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="preferedLanguage.description" xml:space="preserve">
+        <value>The language the app's text is shown in. Device language follows the language each device is set to</value>
+        <comment>Application and Targeting tabs, help text under "App language".</comment>
+    </data>
+    <data name="preferedLanguage.option.none" xml:space="preserve">
+        <value>Device language</value>
+        <comment>Application and Targeting tabs, choice of "App language".</comment>
+    </data>
+    <data name="showDownloadLiveActivity.title" xml:space="preserve">
+        <value>Download live activity</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="showDownloadLiveActivity.description" xml:space="preserve">
+        <value>Show download progress on the lock screen</value>
+        <comment>Application and Targeting tabs, help text under "Download live activity".</comment>
+    </data>
+    <data name="enableH265ForChromecast.title" xml:space="preserve">
+        <value>HEVC for Chromecast</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>For the app before 0.56: offer HEVC to a Chromecast, which only some models decode. The app 0.56 casts through Jellyfin's own receiver, which works out what each Chromecast can play, and no longer reads this</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
+    <data name="group.Cast" xml:space="preserve">
+        <value>Cast</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="castReceiverChannel.title" xml:space="preserve">
+        <value>Cast receiver</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="castReceiverChannel.description" xml:space="preserve">
+        <value>The Streamyfin receiver a cast launches. Beta gets every change first and can break. Left empty, each device follows the receiver its app version names</value>
+        <comment>Application and Targeting tabs, help text under "Cast receiver".</comment>
+    </data>
+    <data name="castReceiverChannel.option.stable" xml:space="preserve">
+        <value>Stable</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+    <data name="castReceiverChannel.option.beta" xml:space="preserve">
+        <value>Beta</value>
+        <comment>Application and Targeting tabs, choice of "Cast receiver".</comment>
+    </data>
+    <data name="mpvCacheEnabled.title" xml:space="preserve">
+        <value>mpv cache</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="mpvCacheEnabled.description" xml:space="preserve">
+        <value>Whether mpv caches ahead: auto, yes or no</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache".</comment>
+    </data>
+    <data name="mpvCacheEnabled.option.yes" xml:space="preserve">
+        <value>Enabled</value>
+        <comment>Application and Targeting tabs, choice of "mpv cache".</comment>
+    </data>
+    <data name="mpvCacheSeconds.title" xml:space="preserve">
+        <value>mpv cache seconds</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="mpvCacheSeconds.description" xml:space="preserve">
+        <value>How many seconds mpv caches ahead</value>
+        <comment>Application and Targeting tabs, help text under "mpv cache seconds".</comment>
+    </data>
+    <data name="mpvDemuxerMaxBytes.title" xml:space="preserve">
+        <value>mpv demuxer buffer (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="mpvDemuxerMaxBytes.description" xml:space="preserve">
+        <value>Read-ahead buffer size. The app defaults to 150 MB on a phone and 75 MB on Android TV, so one number here applies to both</value>
+        <comment>Application and Targeting tabs, help text under "mpv demuxer buffer (MB)".</comment>
+    </data>
+    <data name="mpvDemuxerMaxBackBytes.title" xml:space="preserve">
+        <value>mpv back buffer (MB)</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="mpvDemuxerMaxBackBytes.description" xml:space="preserve">
+        <value>How much already-played data mpv keeps. The app defaults to 50 MB on a phone and 30 MB on Android TV</value>
+        <comment>Application and Targeting tabs, help text under "mpv back buffer (MB)".</comment>
+    </data>
+    <data name="mpvVoDriver.title" xml:space="preserve">
+        <value>mpv video output driver</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="mpvVoDriver.description" xml:space="preserve">
+        <value>gpu-next or gpu. gpu is the fallback for devices where gpu-next misbehaves</value>
+        <comment>Application and Targeting tabs, help text under "mpv video output driver".</comment>
+    </data>
+    <data name="mpvVoDriver.option.gpu-next" xml:space="preserve">
+        <value>gpu-next (Recommended)</value>
+        <comment>Application and Targeting tabs, choice of "mpv video output driver".</comment>
+    </data>
+    <data name="group.Diagnostics" xml:space="preserve">
+        <value>Diagnostics</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="sentryEnabled.title" xml:space="preserve">
+        <value>Crash reporting</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="sentryEnabled.description" xml:space="preserve">
+        <value>Whether the app sends crash reports. Turning it off for everyone is a reasonable policy; turning it on takes a consent decision away from the user</value>
+        <comment>Application and Targeting tabs, help text under "Crash reporting".</comment>
+    </data>
+    <data name="openSubtitlesApiKey.title" xml:space="preserve">
+        <value>OpenSubtitles API key</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="openSubtitlesApiKey.description" xml:space="preserve">
+        <value>An OpenSubtitles key for every user on this server. Setting it overwrites the key a user entered themselves, which may be one they pay for</value>
+        <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
+    </data>
+    <data name="category.Advanced" xml:space="preserve">
+        <value>Advanced</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="libraryOptions.title" xml:space="preserve">
+        <value>Library options</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="libraryOptions.description" xml:space="preserve">
+        <value>How the app's library tab shows its items</value>
+        <comment>Application and Targeting tabs, help text under "Library options".</comment>
+    </data>
+    <data name="libraryOptions.display.title" xml:space="preserve">
+        <value>Display</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+    <data name="libraryOptions.display.option.row" xml:space="preserve">
+        <value>Row</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+    <data name="libraryOptions.display.option.list" xml:space="preserve">
+        <value>List</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
+    <data name="libraryOptions.imageStyle.title" xml:space="preserve">
+        <value>Image style</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+    <data name="libraryOptions.imageStyle.option.poster" xml:space="preserve">
+        <value>Poster</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+    <data name="libraryOptions.imageStyle.option.cover" xml:space="preserve">
+        <value>Cover</value>
+        <comment>Application and Targeting tabs, choice of "Image style" in "Library options".</comment>
+    </data>
+    <data name="libraryOptions.showTitles.title" xml:space="preserve">
+        <value>Show titles</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+    <data name="libraryOptions.showStats.title" xml:space="preserve">
+        <value>Show stats</value>
+        <comment>Application and Targeting tabs, a part of "Library options".</comment>
+    </data>
+    <data name="tvTypographyScale.title" xml:space="preserve">
+        <value>TV typography scale</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="tvTypographyScale.description" xml:space="preserve">
+        <value>Text size on the TV app: small, default, large or extraLarge</value>
+        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
+    </data>
+    <data name="tvTypographyScale.option.small" xml:space="preserve">
+        <value>Small</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+    <data name="tvTypographyScale.option.large" xml:space="preserve">
+        <value>Large</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+    <data name="tvTypographyScale.option.extraLarge" xml:space="preserve">
+        <value>Extra large</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+    <data name="tvThemeMusicEnabled.title" xml:space="preserve">
+        <value>TV theme music</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="tvThemeMusicEnabled.description" xml:space="preserve">
+        <value>Apple TV and Android TV only. Play a series theme music while browsing it</value>
+        <comment>Application and Targeting tabs, help text under "TV theme music".</comment>
+    </data>
+    <data name="hideRemoteSessionButton.title" xml:space="preserve">
+        <value>Hide the remote session button</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="category.Security" xml:space="preserve">
+        <value>Security</value>
+        <comment>Application and Targeting tabs, heading of a part of the tab.</comment>
+    </data>
+    <data name="inactivityTimeout.title" xml:space="preserve">
+        <value>Inactivity timeout</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="inactivityTimeout.description" xml:space="preserve">
+        <value>Sign out of the TV app after this long with no activity</value>
+        <comment>Application and Targeting tabs, help text under "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.OneMinute" xml:space="preserve">
+        <value>1 minute</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.FiveMinutes" xml:space="preserve">
+        <value>5 minutes</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.FifteenMinutes" xml:space="preserve">
+        <value>15 minutes</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.ThirtyMinutes" xml:space="preserve">
+        <value>30 minutes</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.OneHour" xml:space="preserve">
+        <value>1 hour</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.FourHours" xml:space="preserve">
+        <value>4 hours</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="inactivityTimeout.option.TwentyFourHours" xml:space="preserve">
+        <value>24 hours</value>
+        <comment>Application and Targeting tabs, choice of "Inactivity timeout".</comment>
+    </data>
+    <data name="group.Video player" xml:space="preserve">
+        <value>Video player</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="nativeVideoPlayerTV.title" xml:space="preserve">
+        <value>Native player on Apple TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="nativeVideoPlayerTV.description" xml:space="preserve">
+        <value>Apple TV on tvOS 26 or newer. On by default: Apple TV plays with the native controls. Turn it off for the previous player.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Apple TV".</comment>
+    </data>
+    <data name="nativeVideoPlayerAndroidTV.title" xml:space="preserve">
+        <value>Native player on Android TV</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="nativeVideoPlayerAndroidTV.description" xml:space="preserve">
+        <value>Android TV only. Off by default: turn it on for the native controls. Playback keeps the engine each device is set to, MPV or ExoPlayer.</value>
+        <comment>Application and Targeting tabs, help text under "Native player on Android TV".</comment>
+    </data>
+    <data name="matchRefreshRate.title" xml:space="preserve">
+        <value>Match display refresh rate</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Android TV only, with the native player. Switches the display to the video's frame rate. Off by default: most screens go black for a moment when the rate changes. Read by the app 0.56 and later</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
+    <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
+        <value>Confirm before stopping playback</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Apple TV and Android TV only. Ask "Stop playback?" before Back leaves the player, rather than stopping straight away. Read by the app 0.56 and later; the apps before it always ask</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
+    </data>
+    <data name="category.Session started" xml:space="preserve">
+        <value>Session started</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="sessionStarted.enabled.description" xml:space="preserve">
+        <value>Admins get notified when a Jellyfin user comes online.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="sessionStarted.recentEventThreshold.title" xml:space="preserve">
+        <value>Recent event threshold</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+    <data name="sessionStarted.recentEventThreshold.description" xml:space="preserve">
+        <value>How long to wait, in seconds, before the same event can notify again.</value>
+        <comment>Notifications tab, help text under "Recent event threshold".</comment>
+    </data>
+    <data name="category.Playback started" xml:space="preserve">
+        <value>Playback started</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="playbackStarted.enabled.description" xml:space="preserve">
+        <value>Admins get notified when a Jellyfin user starts playing something.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="category.User locked out" xml:space="preserve">
+        <value>User locked out</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="userLockedOut.enabled.description" xml:space="preserve">
+        <value>Admins, and the user themselves, get notified when Jellyfin locks an account.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="category.Item added" xml:space="preserve">
+        <value>Item added</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="itemAdded.enabled.description" xml:space="preserve">
+        <value>Get notified when Jellyfin adds new movies or episodes.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="itemAdded.enabledLibraries.title" xml:space="preserve">
+        <value>Enabled libraries</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+    <data name="itemAdded.enabledLibraries.description" xml:space="preserve">
+        <value>The libraries whose new items get announced. Leave them all out to announce every library.</value>
+        <comment>Notifications tab, help text under "Enabled libraries".</comment>
+    </data>
+    <data name="itemAdded.waitForTitleMetadata.title" xml:space="preserve">
+        <value>Wait for the title's metadata</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+    <data name="itemAdded.waitForTitleMetadata.description" xml:space="preserve">
+        <value>How long, in seconds, a new movie's message, or a new show's batch of episodes, waits after its minute for Jellyfin's metadata to bring the title's name, poster and rating. It goes as soon as they are there. 0 does not wait for them. A minute when left empty, ten minutes at most.</value>
+        <comment>Notifications tab, help text under "Wait for the title's metadata".</comment>
+    </data>
+    <data name="itemAdded.waitForTitleId.title" xml:space="preserve">
+        <value>Wait for the title's id or rating</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+    <data name="itemAdded.waitForTitleId.description" xml:space="preserve">
+        <value>How long, in seconds, a new title's message waits for two things. While somebody waits for a title, it waits for Jellyfin's metadata to find its TMDB or TVDB id, so the people who waited for that title get only the awaited title message. And an account with parental control is told about a new title, or new episodes, only once their metadata came, which says whether it may open them: if the metadata does not come in time, it is not told. 0 waits for neither. Ten minutes when left empty, an hour at most.</value>
+        <comment>Notifications tab, help text under "Wait for the title's id or rating".</comment>
+    </data>
+    <data name="itemAdded.copiesWithin.title" xml:space="preserve">
+        <value>Copies of a title within</value>
+        <comment>Notifications tab, name of a setting.</comment>
+    </data>
+    <data name="itemAdded.copiesWithin.description" xml:space="preserve">
+        <value>How long, in seconds, after people were told a movie arrived, or a title they waited for, a copy of it leaves them out of its new item message: one in another library, a 4K one beside the main one, or the same file Jellyfin adds twice. 0 never does. An hour when left empty, a day at most.</value>
+        <comment>Notifications tab, help text under "Copies of a title within".</comment>
+    </data>
+    <data name="category.Awaited title" xml:space="preserve">
+        <value>Awaited title</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="awaitedTitle.enabled.description" xml:space="preserve">
+        <value>People get notified when a title they asked to be told about arrives, even with new items or its library turned off, unless they paused their notifications.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="category.Scheduled task failed" xml:space="preserve">
+        <value>Scheduled task failed</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="taskFailed.enabled.description" xml:space="preserve">
+        <value>Admins get notified when one of the server's scheduled tasks fails, with the reason it gave.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="category.Plugin changed" xml:space="preserve">
+        <value>Plugin changed</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="pluginChanged.enabled.description" xml:space="preserve">
+        <value>Admins get notified when a plugin is installed, updated or uninstalled.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="category.Failed sign in" xml:space="preserve">
+        <value>Failed sign in</value>
+        <comment>Notifications tab, heading of a part of the tab.</comment>
+    </data>
+    <data name="signInFailed.enabled.description" xml:space="preserve">
+        <value>Admins get notified when a sign in is refused, with the name that was tried and where it came from. Notifications about the same address wait five minutes by default.</value>
+        <comment>Notifications tab, help text under "Enabled".</comment>
+    </data>
+    <data name="sentence.UserWatching" xml:space="preserve">
+        <value>0 = Username</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} watching".</comment>
+    </data>
+    <data name="sentence.SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>0 = Name, 1 = Season index number, 2 = Episode index number</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, S{1}E{2}".</comment>
+    </data>
+    <data name="sentence.SeriesSeason" xml:space="preserve">
+        <value>0 = Name, 1 = Season index number</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Season {1}".</comment>
+    </data>
+    <data name="sentence.Series Episode" xml:space="preserve">
+        <value>0 = Name, 1 = Episode index number</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, Episode {1}".</comment>
+    </data>
+    <data name="sentence.ItemAddedTitle" xml:space="preserve">
+        <value>0 = Media type</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} added".</comment>
+    </data>
+    <data name="sentence.ItemUpdatedTitle" xml:space="preserve">
+        <value>0 = Media type; a replacement file arrived</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} updated".</comment>
+    </data>
+    <data name="sentence.AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>Title of the notification about a movie or a show the person asked to be told about</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "Now on the server".</comment>
+    </data>
+    <data name="sentence.AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>0 = Name of the movie or the show, with its year</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0}, which you were waiting for, is here.".</comment>
+    </data>
+    <data name="sentence.EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>0 = Series Name, 1 = Episode index, 2 = Season index</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added for Season {2}".</comment>
+    </data>
+    <data name="sentence.EpisodeAdded" xml:space="preserve">
+        <value>0 = Series Name, 1 = Episode index</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode {1} added".</comment>
+    </data>
+    <data name="sentence.EpisodeAddedForSeason" xml:space="preserve">
+        <value>0 = Series Name, 1 = Season index</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - Episode added for Season {1}".</comment>
+    </data>
+    <data name="sentence.TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>0 = Series Name, 1 = Episode count, 2 = Season index</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added for Season {2}".</comment>
+    </data>
+    <data name="sentence.EpisodesAddedToSeries" xml:space="preserve">
+        <value>0 = Series Name, 1 = Episode count</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} - {1} episodes added".</comment>
+    </data>
+    <data name="sentence.NameAndYear" xml:space="preserve">
+        <value>0 = Name, 1 = Year</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} ({1})".</comment>
+    </data>
+    <data name="sentence.SeerrRequestPendingBody" xml:space="preserve">
+        <value>0 = Requester, 1 = Media name</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} requested {1}".</comment>
+    </data>
+    <data name="sentence.TaskFailed" xml:space="preserve">
+        <value>0 = Task name</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed".</comment>
+    </data>
+    <data name="sentence.TaskFailedWithReason" xml:space="preserve">
+        <value>0 = Task name, 1 = What the task said went wrong</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} failed: {1}".</comment>
+    </data>
+    <data name="sentence.PluginInstalled" xml:space="preserve">
+        <value>0 = Plugin name</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} was installed".</comment>
+    </data>
+    <data name="sentence.PluginInstalledVersion" xml:space="preserve">
+        <value>0 = Plugin name, 1 = Version</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} {1} was installed".</comment>
+    </data>
+    <data name="sentence.SignInFailed" xml:space="preserve">
+        <value>0 = Username that was tried</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in".</comment>
+    </data>
+    <data name="sentence.SignInFailedFrom" xml:space="preserve">
+        <value>0 = Username that was tried, 1 = Address it came from</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "{0} could not sign in from {1}".</comment>
+    </data>
+    <data name="sentence.SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>0 = Address it came from</value>
+        <comment>Notifications tab, Wording card, what {0} and the others stand for in "A sign in from {0} was refused".</comment>
+    </data>
+    <data name="home.Items.sortBy.title" xml:space="preserve">
+        <value>Sort by</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Items.sortOrder.title" xml:space="preserve">
+        <value>Sort order</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Items.genres.title" xml:space="preserve">
+        <value>Genres</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Items.parentId.title" xml:space="preserve">
+        <value>Parent id</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Items.filters.title" xml:space="preserve">
+        <value>Filters</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Items.includeItemTypes.title" xml:space="preserve">
+        <value>Include item types</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Items.limit.title" xml:space="preserve">
+        <value>Page limit</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.NextUp.enableResumable.title" xml:space="preserve">
+        <value>Enable resumable</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.NextUp.enableRewatching.title" xml:space="preserve">
+        <value>Enable rewatching</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Latest.groupItems.title" xml:space="preserve">
+        <value>Group items</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.Latest.isPlayed.title" xml:space="preserve">
+        <value>Is played</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.CustomEndpoint.headers.title" xml:space="preserve">
+        <value>Request headers</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+    <data name="home.CustomEndpoint.query.title" xml:space="preserve">
+        <value>Query parameters</value>
+        <comment>Home tab, name of a field of a section.</comment>
+    </data>
+</root>
