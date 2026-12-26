@@ -534,7 +534,7 @@
         <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
-        <value>ברירת מחדל</value>
+        <value>לפי כיוון המכשיר</value>
         <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>מפתח ה-API של מנהל Seerr (ב-Seerr: Settings &gt; General). מאפשר ל-Streamyfin לחבר כל משתמש ל-Seerr בלי סיסמה. **אזהרה: כל משתמש Jellyfin מאומת בשרת הזה יכול לקרוא את המפתח, והוא מעניק גישת ניהול מלאה ל-API של Seerr. הגדירו אותו רק אם אתם סומכים על כל המשתמשים שלכם.** נדרשת גרסה של Seerr עם הנתיב /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>חיפוש Marlin</value>

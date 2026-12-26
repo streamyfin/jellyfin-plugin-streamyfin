@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Den Administrateurs-API-Schlëssel vu Seerr (Seerr-Astellungen &gt; Allgemeng). Domat mellt Streamyfin all Benotzer ouni Passwuert bei Seerr un. **Opgepasst: all ugemellte Jellyfin-Benotzer op dësem Server kann dëse Schlëssel liesen, an e gëtt vollen Administrateurszougang zu der Seerr-API. Setz en nëmmen, wann s du all denge Benotzer vertraus.** Brauch eng Seerr-Versioun mat der Route /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Marlin-Sich</value>

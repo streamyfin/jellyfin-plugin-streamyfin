@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Seerr 管理員 API 金鑰（Seerr 設定 &gt; 一般）。讓 Streamyfin 不需密碼即可為每位使用者登入 Seerr。**警告：此伺服器上每位通過驗證的 Jellyfin 使用者都能讀取此金鑰，而它授予 Seerr API 的完整管理員權限。只有在您信任所有使用者時才設定它。** 需要包含 /user/jellyfin/{id} 路由的 Seerr 版本。</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Marlin 搜尋</value>

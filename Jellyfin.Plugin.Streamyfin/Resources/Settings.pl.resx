@@ -534,7 +534,7 @@
         <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
-        <value>Domyślna</value>
+        <value>Zgodnie z orientacją urządzenia</value>
         <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Klucz API administratora Seerr (w Seerr Settings &gt; General). Pozwala Streamyfin zalogować każdego użytkownika do Seerr bez hasła. **Ostrzeżenie: każdy zalogowany użytkownik Jellyfin na tym serwerze może odczytać ten klucz, a daje on pełny dostęp administratora do API Seerr. Ustaw go tylko wtedy, gdy ufasz wszystkim swoim użytkownikom.** Wymaga wersji Seerr ze ścieżką /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Wyszukiwanie Marlin</value>

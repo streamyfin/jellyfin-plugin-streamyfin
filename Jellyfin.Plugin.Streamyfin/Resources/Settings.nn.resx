@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>API-nøkkel for administrasjon av Seerr (Seerr Settings &gt; General). Lèt Streamyfin logga kvar brukar inn på Seerr utan passord. **Åtvaring: alle autentiserte Jellyfin-brukarar på denne serveren kan lesa nøkkelen, og han gir full administratortilgang til API-et til Seerr. Legg han berre inn om du stoler på alle brukarane dine.** Krev ein versjon av Seerr med ruta /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Marlin-søk</value>

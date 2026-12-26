@@ -534,7 +534,7 @@
         <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
-        <value>Προεπιλογή</value>
+        <value>Σύμφωνα με τη συσκευή</value>
         <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Κλειδί API διαχειριστή του Seerr (στο Seerr: Settings &gt; General). Επιτρέπει στο Streamyfin να συνδέει κάθε χρήστη στο Seerr χωρίς κωδικό πρόσβασης. **Προειδοποίηση: κάθε συνδεδεμένος χρήστης Jellyfin σε αυτόν τον διακομιστή μπορεί να διαβάσει αυτό το κλειδί, το οποίο δίνει πλήρη πρόσβαση διαχειριστή στο API του Seerr. Ορίστε το μόνο αν εμπιστεύεστε όλους τους χρήστες σας.** Απαιτείται έκδοση του Seerr με τη διαδρομή /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Αναζήτηση Marlin</value>

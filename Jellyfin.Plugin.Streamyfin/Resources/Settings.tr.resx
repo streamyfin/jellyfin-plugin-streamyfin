@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Seerr yönetici API anahtarı (Seerr Settings &gt; General). Streamyfin'in her kullanıcının Seerr oturumunu parola olmadan açmasını sağlar. **Uyarı: bu sunucuda oturum açmış her Jellyfin kullanıcısı bu anahtarı okuyabilir ve anahtar Seerr API'sine tam yönetici erişimi verir. Yalnızca tüm kullanıcılarınıza güveniyorsanız ayarlayın.** /user/jellyfin/{id} yolunu içeren bir Seerr sürümü gerektirir.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Marlin arama</value>

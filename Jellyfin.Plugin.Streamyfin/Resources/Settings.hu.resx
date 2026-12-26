@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>A Seerr rendszergazdai API-kulcsa (a Seerr felületén: Beállítások &gt; Általános). Lehetővé teszi, hogy a Streamyfin jelszó nélkül jelentkeztesse be a felhasználókat a Seerr szolgáltatásba. **Figyelem: ezen a szerveren minden hitelesített Jellyfin-felhasználó el tudja olvasni ezt a kulcsot, amely teljes rendszergazdai hozzáférést ad a Seerr API-hoz. Csak akkor add meg, ha minden felhasználódban megbízol.** Olyan Seerr-verziót igényel, amelyben megvan a /user/jellyfin/{id} útvonal.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Marlin-keresés</value>
