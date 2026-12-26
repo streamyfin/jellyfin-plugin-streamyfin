@@ -174,7 +174,7 @@ SyncPlay in the native players (streamyfin#2201). All four are declared without 
 so the app keeps its own until an administrator sets one. `stillWatchingPreset` replaces
 `maxAutoPlayEpisodeCount`, which the app now reads only to carry it over to the first preset
 that allows at least as many episodes, so the plugin keeps declaring it for the 0.55 apps
-in the field, in `KeptForAppsInTheField`, with their default of 3 for Reset. 0 or -1 sets no
+in the field, among the app's retired settings, with their default of 3 for Reset. 0 or -1 sets no
 limit there and reads as Disabled in 0.56, and a lock on the count wins over a preset left
 unlocked, which both descriptions say. `autoPlayEpisodeCount` left the app at the same time,
 and its entry in `NotDeclared` went with it, leaving five.
@@ -185,9 +185,9 @@ Two more changes reached the app's develop before 0.56 shipped, and the weekly A
 and Android TV; the apps before it always ask. It is declared without a default, like the four
 above. `enableH265ForChromecast` left the app with its two Chromecast device profiles when casting
 moved to Jellyfin's own receiver (streamyfin#2075), which runs the playback negotiation itself. The
-0.55 apps in the field still pick their profile from it, so it joins `maxAutoPlayEpisodeCount` in
-`KeptForAppsInTheField`. Unlike that one it has a declared default, their `false`, which the manifest
-no longer checks, so a test holds it to the one `AppDefaults` keeps for them.
+0.55 apps in the field still pick their profile from it, so it joins `maxAutoPlayEpisodeCount` among
+the retired settings. Unlike that one it has a declared default, their `false`, which the manifest
+no longer checks, so a test holds it to the one the app gives for them.
 
 **Auto's rows and the refresh rate, app 0.56.** `autoBitrateRatio`, `autoBitrateTtlMinutes`,
 `autoBitrateInNetworkMin` and `autoBitrateAdapt` came with Auto (streamyfin#2388, #2482), the four
@@ -223,13 +223,12 @@ turned on from now on starts with, and a series keeps its own after that, locked
 only is the network's member 0, the app's default, so a lock written without a value is that
 one. Once the app reads the keys, the parity tests ask for the entry to go.
 
-**Ahead of the app: the player gestures master switch.** `enablePlayerGestures` is declared
-for streamyfin#2440, which adds a switch above the six gesture switches, before the app reads it,
-so it is in `DeclaredAheadOfTheApp` under that pull request and ships no default, like the next
-episodes keys. Locked off, it stops every gesture whatever their own switches say, and the app
-keeps those switches' values for when it is turned back on. It completes the gestures declared
-above rather than replacing them: an administrator who locks the six on still needs this one
-locked too, or a user can turn every gesture off with it.
+**The player gestures master switch, app 0.56.** `enablePlayerGestures` came with streamyfin#2440,
+which puts a switch above the six gesture switches. It was declared here first, and has no default,
+like the other keys of the app 0.56. Locked off, it stops every gesture whatever their own switches
+say, and the app keeps those switches' values for when it is turned back on. It completes the
+gestures declared above rather than replacing them: an administrator who locks the six on still
+needs this one locked too, or a user can turn every gesture off with it.
 
 **Never transcode at Max, app 0.56.** `neverTranscodeAtMax` came with streamyfin#2744, which puts
 the switch under the default quality. It was declared here first, and has no default, like the
@@ -287,6 +286,10 @@ file byte for byte, so a change to the other fields leaves it as it is.
    them against the app's TypeScript, read as described below. Where the two disagree,
    the run stops with one line per setting and field, such as
    `rewindSkipTime.default: 10 in the manifest, 15 in the TypeScript`, and writes nothing.
+   The lists the app picks a setting from are compared too, but not the screens that offer
+   them: the app can replace a settings screen without stopping the run. A list written in
+   the screen itself, as the Cast receiver's is, goes with it: the manifest's is taken, and
+   the run says which list it could not compare.
 2. **The manifest, and a `utils/atoms/settings.ts` that no longer holds the settings**
    (no `type Settings = { ... }`, or no `defaultValues` object), or none at all: the
    manifest alone. The app moves both into its registry before this script drops the
@@ -346,27 +349,41 @@ written under another name is reported as stale.
 The day the app stops reading the jellyseerr keys, they leave the manifest and a
 plugin still declaring them fails the third rule below. That is not the day they can
 go: copies of the app from before the block read nothing else. The answer then is an
-entry in `KeptForAppsInTheField`, which dies once the plugin stops declaring the key
+entry in the app's `RETIRED_SETTINGS`, which dies once the plugin stops declaring the key
 or the app reads it again.
+
+**A setting only older apps read.** The app lists the ones it retired, each with the
+default those apps use and why it was dropped, and the script writes them to
+`AppRetiredSettings.json`, next to the manifest. The plugin takes Reset's value for them
+from there, and has no list of its own. The tests refuse one the plugin no longer declares,
+one declared with another default, and one whose description does not start with "For the
+app before", which is how the dashboard says that a lock on it does nothing in newer apps.
 
 **A setting the app picks from a list of its own.** The app language is a string the
 app's pickers choose from `APP_LANGUAGES` in `i18n.ts`, and the Application tab offers
 the same list rather than free text, so the plugin keeps a copy of it, `AppLanguages`.
 The manifest records the app's list as the setting's `options`, read from `i18n.ts` the
-way a default is, and the run stops if either picker no longer imports the list or no
-longer writes the setting. It is sorted by value, because the app sorts by label in each
-device's own collation, which is no one order. Two tests read it beside the rules below:
-the plugin offers the app's list value for value and label for label, and offers no list
-the manifest does not record.
+way a default is, and where the app has no manifest of its own, the run stops if either
+picker no longer imports the list or no longer writes the setting. It is sorted by
+value, because the app sorts by label in each device's own collation, which is no one
+order. Two tests read it beside the rules below: the plugin offers the app's list value
+for value and label for label, and offers no list the manifest does not record.
 
-The hero carousel's two filters, `hiddenHomeHeroSections` and `hiddenHomeHeroMediaTypes`,
-come the same way from another kind of list: a record in `HomeHeroCarousel.tsx`
-(`SECTION_LABEL_KEYS`, `MEDIA_LABEL_KEYS`) from each value to the translation key of its
-label, which the generator reads with `translated` and labels with the app's English from
-`translations/en.json`. A run stops when that file has no string for a key, or when the
-carousel no longer writes the setting. The plugin's copies are `HomeHeroSections` and
+The hero carousel's two filters, `hiddenHomeHeroSections` and
+`hiddenHomeHeroMediaTypes`, come the same way from another kind of list: a record in
+`HomeHeroCarousel.tsx` (`SECTION_LABEL_KEYS`, `MEDIA_LABEL_KEYS`) from each value to the
+translation key of its label, which the generator reads with `translated` and labels
+with the app's English from `translations/en.json`. A run stops when that file has no
+string for a key and, where the app has no manifest of its own, when the carousel no
+longer writes the setting. The plugin's copies are `HomeHeroSections` and
 `HomeHeroMediaTypes`, and the schema the Yaml tab reads names their values, which the
 form shows as boxes under the labels.
+
+**A setting the app types as an enum.** The manifest records its `values`, taken from the
+app's own manifest without the ones its screen never offers, such as the orientations only
+the system reports. The plugin's enum has the same ones, written the way the app compares
+them, so a value the app adds or drops fails the test. The two qualities are left out: the
+app stores each as an object, and its manifest does not list what it offers.
 
 Three rules read it. The rest of the tests in the file refuse an excuse that has
 outlived either the setting it names or the reason it was written for, from
