@@ -470,6 +470,21 @@ public class StreamyfinController : ControllerBase
     new JsonResult(SettingsForm.Describe(Libraries()));
 
   /// <summary>
+  /// The admin pages' texts in one language.
+  /// </summary>
+  /// <param name="language">The dashboard's language, as the browser names it.</param>
+  /// <returns>Each English text that has a translation, with it.</returns>
+  /// <remarks>
+  /// Jellyfin gives a plugin's page no way to its own translations, so the pages ask for
+  /// theirs here. An unknown language answers nothing, and the pages stay in English.
+  /// </remarks>
+  [HttpGet("v1/texts")]
+  [Authorize(Policy = Policies.RequiresElevation)]
+  [ProducesResponseType(StatusCodes.Status200OK)]
+  public ActionResult<IReadOnlyDictionary<string, string>> GetPageTexts([FromQuery] string? language) =>
+    new JsonResult(PageTexts.For(language));
+
+  /// <summary>
   /// The notification events, as the admin page needs them.
   /// </summary>
   /// <returns>One field per property of every declared event.</returns>

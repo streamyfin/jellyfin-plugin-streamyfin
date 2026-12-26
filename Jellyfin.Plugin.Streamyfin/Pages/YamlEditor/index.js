@@ -2,6 +2,10 @@
 // an element with the same id. Everything here is looked up inside this view.
 let page = null;
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
 // The three workers the bundle asks for, by the label it asks with. Each one is a page
 // resource the plugin already serves.
 const WORKERS = {
@@ -77,7 +81,7 @@ const refreshDock = (text = shownText) => {
     const edited = text !== drawnText;
     if (!edited) under.taken();
     page.querySelector('#sf-dot').hidden = !edited;
-    page.querySelector('#sf-dock-summary').textContent = edited ? 'Edited, not saved' : 'Nothing to save';
+    page.querySelector('#sf-dock-summary').textContent = edited ? t('Edited, not saved') : t('Nothing to save');
     saveBtn().disabled = !edited || sending !== undefined;
 };
 
@@ -92,8 +96,10 @@ export default function (view, params) {
 
     // init code here
     view.addEventListener('viewshow', (e) => {
-        import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then((shared) => {
+        import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (shared) => {
+            await shared.followLanguage?.();
             shared.setPage("Yaml");
+            shared.translateView?.(view);
             page = view;
             under ??= shared.flag();
             return shared;
@@ -169,17 +175,17 @@ export default function (view, params) {
                         const libSuggestions = libraries
                             .filter(i => i?.Id && i?.Name)
                             .map(i => ({
-                                label: { label: i.Name, description: 'Library' },
+                                label: { label: i.Name, description: t('Library') },
                                 filterText: `${i.Name} ${i.Id}`,
                                 kind: monaco.languages.CompletionItemKind.Value,
                                 insertText: i.Id,
-                                documentation: i.Path ? `Path: ${i.Path}` : undefined
+                                documentation: i.Path ? t('Path: {path}', { path: i.Path }) : undefined
                             }));
 
                         const colSuggestions = collections
                             .filter(i => i?.Id && i?.Name)
                             .map(i => ({
-                                label: { label: i.Name, description: 'Collection, for an items section only' },
+                                label: { label: i.Name, description: t('Collection, for an items section only') },
                                 filterText: `${i.Name} ${i.Id}`,
                                 kind: monaco.languages.CompletionItemKind.Value,
                                 insertText: i.Id,

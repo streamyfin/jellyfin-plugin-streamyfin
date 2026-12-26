@@ -1,0 +1,1200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/page-texts.js from the admin pages. Change the page, then run it with write. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <data name="Descriptions" xml:space="preserve">
+        <value>Описания</value>
+        <comment>Application tab, button; Notifications tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="ON" xml:space="preserve">
+        <value>ВКЛ</value>
+        <comment>Application tab, button; Home tab, button; Notifications tab, button; Targeting tab, button; every tab.</comment>
+    </data>
+  <data name="Keys" xml:space="preserve">
+        <value>Ключи</value>
+        <comment>Application tab, button; Notifications tab, button; Targeting tab, button. The names of the settings in the Yaml file, not the keys of a keyboard.</comment>
+    </data>
+  <data name="OFF" xml:space="preserve">
+        <value>ВЫКЛ</value>
+        <comment>Application tab, button; Notifications tab, button; Targeting tab, button; every tab.</comment>
+    </data>
+  <data name="Legend" xml:space="preserve">
+        <value>Легенда</value>
+        <comment>Application tab, button; Home tab, button; Notifications tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="Show" xml:space="preserve">
+        <value>Показать</value>
+        <comment>Application tab, read by screen readers; the settings, on the Application and Targeting tabs, button; the settings, on the Application and Targeting tabs. Before a choice among all, set or locked, and on the button that shows a hidden password.</comment>
+    </data>
+  <data name="All" xml:space="preserve">
+        <value>Все</value>
+        <comment>Application tab, button. Every setting.</comment>
+    </data>
+  <data name="Set" xml:space="preserve">
+        <value>Задано</value>
+        <comment>Application tab, button; the settings, on the Application and Targeting tabs, button. A setting the administrator gave a value to.</comment>
+    </data>
+  <data name="Locked" xml:space="preserve">
+        <value>Закреплено</value>
+        <comment>Application tab, button; the settings, on the Application and Targeting tabs; every tab. The state of a setting users cannot change.</comment>
+    </data>
+  <data name="SearchAllSettings" xml:space="preserve">
+        <value>Поиск по всем настройкам</value>
+        <comment>Application tab, read by screen readers.</comment>
+    </data>
+  <data name="SearchSettings" xml:space="preserve">
+        <value>Поиск настроек</value>
+        <comment>Application tab, example in an empty field.</comment>
+    </data>
+  <data name="SettingCategories" xml:space="preserve">
+        <value>Категории настроек</value>
+        <comment>Application tab, read by screen readers.</comment>
+    </data>
+  <data name="HideTheLegend" xml:space="preserve">
+        <value>Скрыть легенду</value>
+        <comment>Application tab, read by screen readers; Home tab, read by screen readers; Notifications tab, read by screen readers; Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="LoadingTheSettings" xml:space="preserve">
+        <value>Загрузка настроек…</value>
+        <comment>Application tab, help text; Application tab.</comment>
+    </data>
+  <data name="NothingToSave" xml:space="preserve">
+        <value>Нечего сохранять</value>
+        <comment>Application tab, help text; Application tab; Home tab, help text; Notifications tab, help text; Notifications tab; Other tab, help text; Other tab; Targeting tab, help text; Targeting tab; Yaml Editor tab, help text; Yaml Editor tab.</comment>
+    </data>
+  <data name="ShowMe" xml:space="preserve">
+        <value>Перейти</value>
+        <comment>Application tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="Discard" xml:space="preserve">
+        <value>Отменить</value>
+        <comment>Application tab, button; Home tab, button; Targeting tab, button.</comment>
+    </data>
+  <data name="SaveChanges" xml:space="preserve">
+        <value>Сохранить изменения</value>
+        <comment>Application tab, button; Home tab, button; Notifications tab, button; Other tab, button; Targeting tab, button; Yaml Editor tab, button.</comment>
+    </data>
+  <data name="PathAnsweredStatus" xml:space="preserve">
+        <value>Ответ {path}: {status}.</value>
+        <comment>Application tab; Targeting tab. Keep {path} {status} as written.</comment>
+    </data>
+  <data name="TheServerAnsweredStatus" xml:space="preserve">
+        <value>Сервер ответил: {status}.</value>
+        <comment>Application tab; Targeting tab. Keep {status} as written.</comment>
+    </data>
+  <data name="TheServerLogHasTheReason" xml:space="preserve">
+        <value>Причина указана в журнале сервера.</value>
+        <comment>Application tab; Targeting tab.</comment>
+    </data>
+  <data name="TheBrowserCouldNotReadA" xml:space="preserve">
+        <value>браузер не смог прочитать скрипт или ответ ({reason}). Так бывает с устаревшим браузером, а также с прокси, который отвечает собственной страницей.</value>
+        <comment>Application tab; Targeting tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="TheBrowserSConsoleHasMore" xml:space="preserve">
+        <value>Подробности в консоли браузера.</value>
+        <comment>Application tab; Targeting tab.</comment>
+    </data>
+  <data name="CountUnsaved" xml:space="preserve">
+        <value>Не сохранено: {count}</value>
+        <comment>Application tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="CountToFix" xml:space="preserve">
+        <value>Исправить: {count}</value>
+        <comment>Application tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="CountSet" xml:space="preserve">
+        <value>Задано: {count}</value>
+        <comment>Application tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheConfigurationOrTheDefaultsDid" xml:space="preserve">
+        <value>Не удалось загрузить конфигурацию или значения по умолчанию</value>
+        <comment>Application tab.</comment>
+    </data>
+  <data name="CountSettings" xml:space="preserve">
+        <value>Настроек: {count}</value>
+        <comment>Application tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheSettingsCouldNotBeLoaded" xml:space="preserve">
+        <value>Не удалось загрузить настройки: {reason}</value>
+        <comment>Application tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="TheRowsOfTheAppS" xml:space="preserve">
+        <value>Ряды главного экрана приложения, для всех, в порядке показа. После сохранения они &lt;1&gt;заменяют&lt;/1&gt; собственный главный экран приложения: его ряды «Продолжить просмотр», «Далее» и ряды библиотек показываются, только пока здесь ничего не задано.</value>
+        <comment>Home tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Home" xml:space="preserve">
+        <value>Главная</value>
+        <comment>Home tab, help text; the settings, on the Application and Targeting tabs; every tab.</comment>
+    </data>
+  <data name="Add" xml:space="preserve">
+        <value>Добавить</value>
+        <comment>Home tab, label.</comment>
+    </data>
+  <data name="WhatFillsTheNewSection" xml:space="preserve">
+        <value>Чем заполнить новый раздел</value>
+        <comment>Home tab, read by screen readers.</comment>
+    </data>
+  <data name="AddASection" xml:space="preserve">
+        <value>Добавить раздел</value>
+        <comment>Home tab, button.</comment>
+    </data>
+  <data name="EachSectionIsOneRowThat" xml:space="preserve">
+        <value>Каждый раздел представляет собой один ряд с горизонтальной прокруткой и одним источником: выбранные вами элементы, следующие серии, недавно добавленное или адрес сервера, например ряды плагина «Мои библиотеки» и «Для вас». Форма определяет вид карточек: постеры или широкие изображения 16:9. Чтобы переместить раздел, перетащите его за маркер или используйте стрелки.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="AGroupOrOnePersonCan" xml:space="preserve">
+        <value>У группы или у отдельного человека может быть свой главный экран, который важнее этого. В панели управления такие экраны пока не создать, но это можно сделать через API или файл резервной копии. Заголовки и параметры запроса для адреса указываются на вкладке Yaml.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="StartFromAnExample" xml:space="preserve">
+        <value>Начать с примера</value>
+        <comment>Home tab, label.</comment>
+    </data>
+  <data name="LoadIt" xml:space="preserve">
+        <value>Загрузить</value>
+        <comment>Home tab, button.</comment>
+    </data>
+  <data name="LoadingTheHomeScreen" xml:space="preserve">
+        <value>Загрузка главного экрана…</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="PreviewOfTheHomeScreen" xml:space="preserve">
+        <value>Предпросмотр главного экрана</value>
+        <comment>Home tab, read by screen readers.</comment>
+    </data>
+  <data name="HowTheAppDrawsIt" xml:space="preserve">
+        <value>Как это выглядит в приложении</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="1Section" xml:space="preserve">
+        <value>1 раздел</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="CountSections" xml:space="preserve">
+        <value>Разделов: {count}</value>
+        <comment>Home tab. Keep {count} as written.</comment>
+    </data>
+  <data name="NothingSetHereTheAppDraws" xml:space="preserve">
+        <value>Здесь ничего не задано: приложение показывает собственный главный экран.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="SectionsNotSaved" xml:space="preserve">
+        <value>{sections}, не сохранено</value>
+        <comment>Home tab. Keep {sections} as written.</comment>
+    </data>
+  <data name="SectionMovedToPlacePlaceOf" xml:space="preserve">
+        <value>Раздел «{section}» перемещён на место {place} из {total}.</value>
+        <comment>Home tab. Keep {section} {place} {total} as written.</comment>
+    </data>
+  <data name="OnePerLine" xml:space="preserve">
+        <value>По одному в строке</value>
+        <comment>Home tab, example in an empty field; Notifications tab, example in an empty field; the settings, on the Application and Targeting tabs, example in an empty field.</comment>
+    </data>
+  <data name="NothingChosen" xml:space="preserve">
+        <value>Ничего не выбрано</value>
+        <comment>Home tab, label; Home tab; Home tab, choice in a list.</comment>
+    </data>
+  <data name="OtherValue" xml:space="preserve">
+        <value>Другое ({value})</value>
+        <comment>Home tab, choice in a list; the settings, on the Application and Targeting tabs; the settings, on the Application and Targeting tabs, choice in a list. Keep {value} as written.</comment>
+    </data>
+  <data name="WrittenInTheYamlTab" xml:space="preserve">
+        <value>Указывается на вкладке Yaml</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="SectionTitle" xml:space="preserve">
+        <value>Название раздела</value>
+        <comment>Home tab, read by screen readers.</comment>
+    </data>
+  <data name="DragToMove" xml:space="preserve">
+        <value>Перетащите, чтобы переместить</value>
+        <comment>Home tab, tooltip.</comment>
+    </data>
+  <data name="TheSection" xml:space="preserve">
+        <value>Раздел</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="ThisSection" xml:space="preserve">
+        <value>этот раздел</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="MoveUp" xml:space="preserve">
+        <value>Переместить вверх</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="MoveDown" xml:space="preserve">
+        <value>Переместить вниз</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="RemoveThisSection" xml:space="preserve">
+        <value>Удалить этот раздел</value>
+        <comment>Home tab, tooltip.</comment>
+    </data>
+  <data name="RemoveSectionFromTheHomeScreen" xml:space="preserve">
+        <value>Удалить «{section}» с главного экрана?</value>
+        <comment>Home tab, message box. Keep {section} as written.</comment>
+    </data>
+  <data name="RemoveThisSectionFromTheHome" xml:space="preserve">
+        <value>Удалить этот раздел с главного экрана?</value>
+        <comment>Home tab, message box.</comment>
+    </data>
+  <data name="ShapeOfTheCards" xml:space="preserve">
+        <value>Форма карточек</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheRowScrollsSidewaysEitherWay" xml:space="preserve">
+        <value>Ряд в любом случае прокручивается по горизонтали</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NoSectionsYetTheAppFalls" xml:space="preserve">
+        <value>Разделов пока нет. Приложение показывает собственный главный экран.</value>
+        <comment>Home tab, help text.</comment>
+    </data>
+  <data name="ReplaceTheSectionWithExampleNothing" xml:space="preserve">
+        <value>Заменить раздел примером «{example}»? Ничего не сохранится, пока вы сами не сохраните.</value>
+        <comment>Home tab, message box. Keep {example} as written.</comment>
+    </data>
+  <data name="ReplaceTheCountSectionsWithExample" xml:space="preserve">
+        <value>Заменить разделы ({count}) примером «{example}»? Ничего не сохранится, пока вы сами не сохраните.</value>
+        <comment>Home tab, message box. Keep {count} {example} as written.</comment>
+    </data>
+  <data name="TheseAreJellyfinSOwnEvents" xml:space="preserve">
+        <value>Это события самого Jellyfin, которые отправляются на телефоны и планшеты, где выполнен вход на этот сервер. Уведомление может отправить и другая программа, это описано в &lt;1&gt;NOTIFICATIONS.md&lt;/1&gt;.</value>
+        <comment>Notifications tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Notifications" xml:space="preserve">
+        <value>Уведомления</value>
+        <comment>Notifications tab, help text; every tab.</comment>
+    </data>
+  <data name="Endpoint" xml:space="preserve">
+        <value>Адрес API</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="LoadingTheEvents" xml:space="preserve">
+        <value>Загрузка событий…</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="ValueByDefault" xml:space="preserve">
+        <value>По умолчанию: {value}</value>
+        <comment>Notifications tab, example in an empty field. Keep {value} as written.</comment>
+    </data>
+  <data name="WriteItDifferently" xml:space="preserve">
+        <value>Изменить текст</value>
+        <comment>Notifications tab, button.</comment>
+    </data>
+  <data name="Wording" xml:space="preserve">
+        <value>Формулировки</value>
+        <comment>Notifications tab, heading. The card where the administrator writes the notifications differently.</comment>
+    </data>
+  <data name="SayAnyOfTheseDifferentlyIn" xml:space="preserve">
+        <value>Любую из этих фраз можно сформулировать иначе, на одном языке или на всех сразу. Сохраняйте подстановки, которые есть во фразе: плагин выжидает и группирует события, поэтому заполнить их чем-то другим нельзя.</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="Remove" xml:space="preserve">
+        <value>Удалить</value>
+        <comment>Notifications tab, button.</comment>
+    </data>
+  <data name="CountPlaceholderS" xml:space="preserve">
+        <value>Подстановок: {count}</value>
+        <comment>Notifications tab. Keep {count} as written.</comment>
+    </data>
+  <data name="EveryLanguage" xml:space="preserve">
+        <value>все языки</value>
+        <comment>Notifications tab, example in an empty field.</comment>
+    </data>
+  <data name="LanguageForSentence" xml:space="preserve">
+        <value>Язык для фразы «{sentence}»</value>
+        <comment>Notifications tab, read by screen readers. Keep {sentence} as written.</comment>
+    </data>
+  <data name="WordingForSentence" xml:space="preserve">
+        <value>Формулировка для фразы «{sentence}»</value>
+        <comment>Notifications tab, read by screen readers. Keep {sentence} as written.</comment>
+    </data>
+  <data name="TodaySentence" xml:space="preserve">
+        <value>Сейчас: {sentence}</value>
+        <comment>Notifications tab, help text. Keep {sentence} as written.</comment>
+    </data>
+  <data name="NothingHereEveryNotificationIsWritten" xml:space="preserve">
+        <value>Здесь пусто: все уведомления используют формулировки плагина.</value>
+        <comment>Notifications tab, help text.</comment>
+    </data>
+  <data name="1ChangeToSave" xml:space="preserve">
+        <value>1 изменение не сохранено</value>
+        <comment>Notifications tab.</comment>
+    </data>
+  <data name="CountChangesToSave" xml:space="preserve">
+        <value>Несохранённых изменений: {count}</value>
+        <comment>Notifications tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
+        <value>Конфигурация, группы и их участники, а также настройки, заданные отдельным пользователям. Собственная резервная копия Jellyfin не содержит групп и настроек отдельных пользователей. &lt;1&gt;В файле есть ключ API Seerr, поэтому обращайтесь с файлом так же осторожно, как с самим ключом.&lt;/1&gt;</value>
+        <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Other" xml:space="preserve">
+        <value>Другое</value>
+        <comment>Other tab, help text; every tab.</comment>
+    </data>
+  <data name="StartPage" xml:space="preserve">
+        <value>Начальная страница</value>
+        <comment>Other tab, heading.</comment>
+    </data>
+  <data name="OpenThisTabFirst" xml:space="preserve">
+        <value>Сначала открывать эту вкладку</value>
+        <comment>Other tab, label.</comment>
+    </data>
+  <data name="WhereThePluginLandsWhenIt" xml:space="preserve">
+        <value>Что открывается первым при переходе к плагину из панели управления.</value>
+        <comment>Other tab, help text.</comment>
+    </data>
+  <data name="Backup" xml:space="preserve">
+        <value>Резервная копия</value>
+        <comment>Other tab, heading.</comment>
+    </data>
+  <data name="OneFileForAllOfIt" xml:space="preserve">
+        <value>Всё в одном файле</value>
+        <comment>Other tab, help text.</comment>
+    </data>
+  <data name="DownloadABackup" xml:space="preserve">
+        <value>Скачать резервную копию</value>
+        <comment>Other tab, button.</comment>
+    </data>
+  <data name="RestoreFromAFile" xml:space="preserve">
+        <value>Восстановить из файла</value>
+        <comment>Other tab, button.</comment>
+    </data>
+  <data name="StartPageChanged" xml:space="preserve">
+        <value>Начальная страница изменена</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheConfiguration" xml:space="preserve">
+        <value>конфигурация</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="1Group" xml:space="preserve">
+        <value>1 группа</value>
+        <comment>Other tab; Targeting tab.</comment>
+    </data>
+  <data name="CountGroups" xml:space="preserve">
+        <value>группы: {count}</value>
+        <comment>Other tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="1User" xml:space="preserve">
+        <value>1 пользователь</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="CountUsers" xml:space="preserve">
+        <value>пользователи: {count}</value>
+        <comment>Other tab; Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="TheNotificationChoicesOf1Person" xml:space="preserve">
+        <value>выбор уведомлений 1 человека</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheNotificationChoicesOfCountPeople" xml:space="preserve">
+        <value>выбор уведомлений (людей: {count})</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="The1TitlePeopleWaitFor" xml:space="preserve">
+        <value>1 ожидаемая новинка</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheCountTitlesPeopleWaitFor" xml:space="preserve">
+        <value>ожидаемые новинки: {count}</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="RestoredParts" xml:space="preserve">
+        <value>Восстановлено: {parts}.</value>
+        <comment>Other tab. Keep {parts} as written.</comment>
+    </data>
+  <data name="ThatFileHadNothingInIt" xml:space="preserve">
+        <value>В этом файле ничего не было.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="1GroupMember" xml:space="preserve">
+        <value>1 участник группы</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="CountGroupMembers" xml:space="preserve">
+        <value>участники групп: {count}</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="1UserItTargets" xml:space="preserve">
+        <value>1 пользователь с собственными настройками</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="CountUsersItTargets" xml:space="preserve">
+        <value>пользователи с собственными настройками: {count}</value>
+        <comment>Other tab. Keep {count} as written.</comment>
+    </data>
+  <data name="MissingAreNotOnThisServer" xml:space="preserve">
+        <value>Нет на этом сервере, поэтому пропущено: {missing}.</value>
+        <comment>Other tab. Keep {missing} as written.</comment>
+    </data>
+  <data name="FirstAndSecond" xml:space="preserve">
+        <value>{first} и {second}</value>
+        <comment>Other tab. Two things a file held, such as 2 group members and 1 user it targets. Keep {first} {second} as written.</comment>
+    </data>
+  <data name="Collecting" xml:space="preserve">
+        <value>Сбор данных…</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="Downloaded" xml:space="preserve">
+        <value>Скачано.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheBackupCouldNotBeSaved" xml:space="preserve">
+        <value>Этот браузер не смог сохранить резервную копию.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="TheServerCouldNotBeAsked" xml:space="preserve">
+        <value>Не удалось запросить резервную копию у сервера.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="RestoringReplacesTheConfigurationAndEvery" xml:space="preserve">
+        <value>Восстановление заменит конфигурацию и все настройки групп и пользователей на этом сервере. Текущие данные не сохранятся. Продолжить?</value>
+        <comment>Other tab, message box.</comment>
+    </data>
+  <data name="Restoring" xml:space="preserve">
+        <value>Восстановление…</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="ReloadThePageToSeeIt" xml:space="preserve">
+        <value>Обновите страницу, чтобы увидеть результат.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="ThatFileCouldNotBeRestored" xml:space="preserve">
+        <value>Не удалось восстановить данные из этого файла.</value>
+        <comment>Other tab.</comment>
+    </data>
+  <data name="EachEventFollowsTheLevelAbove" xml:space="preserve">
+        <value>Каждое событие следует уровню выше, если на этом уровне не указано иное. Событие с пометкой &lt;1&gt;называет другого человека&lt;/1&gt; содержит имя чужой учётной записи, а иногда и адрес, с которого оно пришло.</value>
+        <comment>Targeting tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
+    </data>
+  <data name="Targeting" xml:space="preserve">
+        <value>Нацеливание</value>
+        <comment>Targeting tab, heading; every tab. The tab that gives settings to a group of users or to one user.</comment>
+    </data>
+  <data name="SearchThisLevelSOverrides" xml:space="preserve">
+        <value>Поиск исключений этого уровня</value>
+        <comment>Targeting tab, example in an empty field.</comment>
+    </data>
+  <data name="WhichUsersTheseSettingsReach" xml:space="preserve">
+        <value>На каких пользователей действуют эти настройки</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="AppliesTo" xml:space="preserve">
+        <value>Применяется к</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="Everyone" xml:space="preserve">
+        <value>Все</value>
+        <comment>Targeting tab, link.</comment>
+    </data>
+  <data name="Group" xml:space="preserve">
+        <value>+ Группа</value>
+        <comment>Targeting tab, button. Adds a group.</comment>
+    </data>
+  <data name="OneUser" xml:space="preserve">
+        <value>Один пользователь</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="SettingsForOneUser" xml:space="preserve">
+        <value>Настройки для одного пользователя</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="LoadingTheGroups" xml:space="preserve">
+        <value>Загрузка групп…</value>
+        <comment>Targeting tab, help text; Targeting tab.</comment>
+    </data>
+  <data name="Name" xml:space="preserve">
+        <value>Название</value>
+        <comment>Targeting tab, label.</comment>
+    </data>
+  <data name="GroupName" xml:space="preserve">
+        <value>Название группы</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="Priority" xml:space="preserve">
+        <value>Приоритет</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="WhenAUserIsInMore" xml:space="preserve">
+        <value>Если пользователь состоит в нескольких группах, действует группа с более высоким приоритетом.</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="FindAUser" xml:space="preserve">
+        <value>Найти пользователя</value>
+        <comment>Targeting tab, example in an empty field.</comment>
+    </data>
+  <data name="DeleteThisGroup" xml:space="preserve">
+        <value>Удалить эту группу</value>
+        <comment>Targeting tab, button.</comment>
+    </data>
+  <data name="WhatThesePeopleAreTold" xml:space="preserve">
+        <value>О чём уведомлять этих людей</value>
+        <comment>Targeting tab, heading.</comment>
+    </data>
+  <data name="CurrentOverrides" xml:space="preserve">
+        <value>Текущие исключения</value>
+        <comment>Targeting tab, heading.</comment>
+    </data>
+  <data name="ThisLevelChangesNothingYet" xml:space="preserve">
+        <value>Этот уровень пока ничего не меняет</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="ItsUsersGetWhatEveryoneGets" xml:space="preserve">
+        <value>У его пользователей всё как у остальных. Добавьте исключение, чтобы изменить настройку только для них.</value>
+        <comment>Targeting tab, help text.</comment>
+    </data>
+  <data name="SettingToOverride" xml:space="preserve">
+        <value>Настройка для исключения</value>
+        <comment>Targeting tab, read by screen readers.</comment>
+    </data>
+  <data name="AddAnOverride" xml:space="preserve">
+        <value>Добавить исключение</value>
+        <comment>Targeting tab, button.</comment>
+    </data>
+  <data name="StreamyfinCouldNotSaveThatThe" xml:space="preserve">
+        <value>Streamyfin не удалось это сохранить. Причина указана в журнале сервера.</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="NothingSet" xml:space="preserve">
+        <value>ничего не задано</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="CountChanged" xml:space="preserve">
+        <value>изменено: {count}</value>
+        <comment>Targeting tab. Keep {count} as written.</comment>
+    </data>
+  <data name="NamesSomebodyElse" xml:space="preserve">
+        <value>называет другого человека</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="WhoGetsEvent" xml:space="preserve">
+        <value>Кто получает «{event}»</value>
+        <comment>Targeting tab, read by screen readers. Keep {event} as written.</comment>
+    </data>
+  <data name="FollowsTheLevelAbove" xml:space="preserve">
+        <value>Как на уровне выше</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="SendItToThem" xml:space="preserve">
+        <value>Отправлять</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="DoNotSendIt" xml:space="preserve">
+        <value>Не отправлять</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="EventNamesOtherPeopleSendIt" xml:space="preserve">
+        <value>Событие «{event}» называет других людей. Отправлять его пользователю {name}, который не администрирует этот сервер?</value>
+        <comment>Targeting tab. Keep {event} {name} as written.</comment>
+    </data>
+  <data name="EventNamesOtherPeopleSendIt2" xml:space="preserve">
+        <value>Событие «{event}» называет других людей. Отправлять его учётным записям, которые не администрируют этот сервер ({count})?</value>
+        <comment>Targeting tab. Keep {event} {count} as written.</comment>
+    </data>
+  <data name="NoMembersYet" xml:space="preserve">
+        <value>Участников пока нет</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="1MemberOfTotal" xml:space="preserve">
+        <value>1 участник из {total}</value>
+        <comment>Targeting tab. Keep {total} as written.</comment>
+    </data>
+  <data name="CountMembersOfTotal" xml:space="preserve">
+        <value>Участников: {count} из {total}</value>
+        <comment>Targeting tab. Keep {count} {total} as written.</comment>
+    </data>
+  <data name="CountOfTotal" xml:space="preserve">
+        <value>{count} из {total}</value>
+        <comment>Targeting tab. Keep {count} {total} as written.</comment>
+    </data>
+  <data name="NewGroup" xml:space="preserve">
+        <value>Новая группа</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ThisUser" xml:space="preserve">
+        <value>Этот пользователь</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="AGroupNeedsANameBefore" xml:space="preserve">
+        <value>Чтобы сохранить группу, дайте ей название.</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearEverySettingAimedAtThis" xml:space="preserve">
+        <value>Удалить все настройки, заданные этому пользователю?</value>
+        <comment>Targeting tab, message box.</comment>
+    </data>
+  <data name="DeleteTheGroupNameAndEveryone" xml:space="preserve">
+        <value>Удалить группу «{name}» и исключить из неё всех участников?</value>
+        <comment>Targeting tab, message box. Keep {name} as written.</comment>
+    </data>
+  <data name="TheServerConfigurationDidNotLoad" xml:space="preserve">
+        <value>Не удалось загрузить конфигурацию сервера</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="TheTargetingScreenCouldNotBe" xml:space="preserve">
+        <value>Не удалось загрузить экран нацеливания: {reason}</value>
+        <comment>Targeting tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="YamlEditor" xml:space="preserve">
+        <value>Редактор Yaml</value>
+        <comment>Yaml Editor tab, help text.</comment>
+    </data>
+  <data name="Help" xml:space="preserve">
+        <value>Справка</value>
+        <comment>Yaml Editor tab, link.</comment>
+    </data>
+  <data name="Examples" xml:space="preserve">
+        <value>Примеры</value>
+        <comment>Yaml Editor tab, link.</comment>
+    </data>
+  <data name="LoadAnExample" xml:space="preserve">
+        <value>Загрузить пример</value>
+        <comment>Yaml Editor tab, button.</comment>
+    </data>
+  <data name="TheWholeConfigurationAsOneFile" xml:space="preserve">
+        <value>Вся конфигурация одним файлом, в том виде, в каком её хранит сервер. Другие вкладки записывают то же самое, а здесь можно добраться до настройки, которую они не показывают, или вставить конфигурацию целиком.</value>
+        <comment>Yaml Editor tab, help text.</comment>
+    </data>
+  <data name="EditedNotSaved" xml:space="preserve">
+        <value>Изменено, не сохранено</value>
+        <comment>Yaml Editor tab.</comment>
+    </data>
+  <data name="Library" xml:space="preserve">
+        <value>Библиотека</value>
+        <comment>Yaml Editor tab; Home tab.</comment>
+    </data>
+  <data name="PathPath" xml:space="preserve">
+        <value>Путь: {path}</value>
+        <comment>Yaml Editor tab. Keep {path} as written.</comment>
+    </data>
+  <data name="CollectionForAnItemsSectionOnly" xml:space="preserve">
+        <value>Коллекция, только для раздела с элементами</value>
+        <comment>Yaml Editor tab.</comment>
+    </data>
+  <data name="ItemsYouChoose" xml:space="preserve">
+        <value>Выбранные вами элементы</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NextUp" xml:space="preserve">
+        <value>Далее</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="RecentlyAdded" xml:space="preserve">
+        <value>Недавно добавлено</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="UpcomingEpisodes" xml:space="preserve">
+        <value>Ближайшие серии</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="AnEndpoint" xml:space="preserve">
+        <value>Адрес API</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="MoviesShowsOrEpisodesPickedBy" xml:space="preserve">
+        <value>Фильмы, сериалы или серии, отобранные по типу, фильтрам и порядку, из всех библиотек или из одной.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheNextEpisodeOfEachShow" xml:space="preserve">
+        <value>Следующая серия каждого сериала, который человек смотрит.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="WhatArrivedMostRecentlyNewestFirst" xml:space="preserve">
+        <value>Недавние поступления, сначала новые.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
+        <value>Серии, которые скоро выйдут, сначала ближайшие. Учитывается приложением с версии 0.56.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
+        <value>Всё, что отвечает адрес сервера, например ряды плагина «Мои библиотеки» и «Для вас».</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="PostersPortrait" xml:space="preserve">
+        <value>Постеры (вертикальные)</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="Wide169" xml:space="preserve">
+        <value>Широкие (16:9)</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
+        <value>Библиотека, из которой заполняется ряд. Те, у кого нет к ней доступа, ряд не видят.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
+        <value>Библиотека, из которой заполняется ряд, в приложении с версии 0.56. Те, у кого нет к ней доступа, ряд не видят.</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="EveryLibrary" xml:space="preserve">
+        <value>Все библиотеки</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NewSection" xml:space="preserve">
+        <value>Новый раздел</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NoKindAndNothingToImply" xml:space="preserve">
+        <value>Тип не указан, и определить его не по чему</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="CountAtMost" xml:space="preserve">
+        <value>не более {count}</value>
+        <comment>Home tab. Keep {count} as written.</comment>
+    </data>
+  <data name="CountAtATime" xml:space="preserve">
+        <value>по {count} за раз</value>
+        <comment>Home tab. Keep {count} as written.</comment>
+    </data>
+  <data name="Untitled" xml:space="preserve">
+        <value>Без названия</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="NothingYet" xml:space="preserve">
+        <value>Пока ничего</value>
+        <comment>Home tab.</comment>
+    </data>
+  <data name="WatchingThenNew" xml:space="preserve">
+        <value>Сначала начатое, потом новое</value>
+        <comment>Home tab, an example of a home screen, its name.</comment>
+    </data>
+  <data name="WhatPeopleArePartWayThrough" xml:space="preserve">
+        <value>То, что люди не досмотрели, следующие серии, а затем недавние поступления.</value>
+        <comment>Home tab, an example of a home screen, what it holds.</comment>
+    </data>
+  <data name="ContinueWatching" xml:space="preserve">
+        <value>Продолжить просмотр</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="NextUp2" xml:space="preserve">
+        <value>Далее</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="LatestMovies" xml:space="preserve">
+        <value>Новые фильмы</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="LatestEpisodes" xml:space="preserve">
+        <value>Новые серии</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="LibrariesFirst" xml:space="preserve">
+        <value>Сначала библиотеки</value>
+        <comment>Home tab, an example of a home screen, its name.</comment>
+    </data>
+  <data name="TheLibrariesEachPersonCanOpen" xml:space="preserve">
+        <value>Библиотеки, доступные каждому человеку, затем то, что он смотрит, и новинки.</value>
+        <comment>Home tab, an example of a home screen, what it holds.</comment>
+    </data>
+  <data name="MyMedia" xml:space="preserve">
+        <value>Мои библиотеки</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="RecentlyAddedMovies" xml:space="preserve">
+        <value>Недавно добавленные фильмы</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="RecentlyAddedEpisodes" xml:space="preserve">
+        <value>Недавно добавленные серии</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="AMovieNight" xml:space="preserve">
+        <value>Вечер кино</value>
+        <comment>Home tab, an example of a home screen, its name.</comment>
+    </data>
+  <data name="UnwatchedFilmsNewestFirstAndSuggestions" xml:space="preserve">
+        <value>Непросмотренные фильмы, сначала новые, и рекомендации на основе того, что смотрел каждый человек.</value>
+        <comment>Home tab, an example of a home screen, what it holds.</comment>
+    </data>
+  <data name="UnwatchedMovies" xml:space="preserve">
+        <value>Непросмотренные фильмы</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="ForYou" xml:space="preserve">
+        <value>Для вас</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="Favorites" xml:space="preserve">
+        <value>Избранное</value>
+        <comment>Home tab, an example of a home screen, title of a row.</comment>
+    </data>
+  <data name="SeerrRequestsTheyMade" xml:space="preserve">
+        <value>свои запросы Seerr</value>
+        <comment>Targeting tab, what a person chose for themselves.</comment>
+    </data>
+  <data name="SeerrRequestsToApprove" xml:space="preserve">
+        <value>запросы Seerr на одобрение</value>
+        <comment>Targeting tab, what a person chose for themselves.</comment>
+    </data>
+  <data name="PausedUntilTheyTurnItBack" xml:space="preserve">
+        <value>приостановлено до включения вручную</value>
+        <comment>Targeting tab, what a person chose for themselves.</comment>
+    </data>
+  <data name="PausedUntilWhen" xml:space="preserve">
+        <value>приостановлено до {when}</value>
+        <comment>Targeting tab, what a person chose for themselves. Keep {when} as written.</comment>
+    </data>
+  <data name="OffForNames" xml:space="preserve">
+        <value>выключено для: {names}</value>
+        <comment>Targeting tab, what a person chose for themselves. Keep {names} as written.</comment>
+    </data>
+  <data name="TheirOwnChoicesChoices" xml:space="preserve">
+        <value>Собственный выбор: {choices}.</value>
+        <comment>Targeting tab, what a person chose for themselves. Keep {choices} as written.</comment>
+    </data>
+  <data name="Free" xml:space="preserve">
+        <value>Свободно</value>
+        <comment>the settings, on the Application and Targeting tabs; every tab. The state of a setting left to each user, not a price.</comment>
+    </data>
+  <data name="Suggested" xml:space="preserve">
+        <value>Предложено</value>
+        <comment>the settings, on the Application and Targeting tabs; every tab. The state of a setting whose value each user starts from and can change.</comment>
+    </data>
+  <data name="TheServerCouldNotBeAsked2" xml:space="preserve">
+        <value>Не удалось обратиться к серверу.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="Answered" xml:space="preserve">
+        <value>Ответ получен.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="SomethingAnsweredAndNothingThereSays" xml:space="preserve">
+        <value>Ответ получен, но по нему не понять, что это за сервис.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="NothingToTryYet" xml:space="preserve">
+        <value>Пока нечего проверять.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="ThatIsNotAnAddressThe" xml:space="preserve">
+        <value>Сервер не станет открывать такой адрес.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="SomethingAnsweredButNotThisService" xml:space="preserve">
+        <value>Ответ получен, но не от этого сервиса.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="TheServiceAnsweredThatItIs" xml:space="preserve">
+        <value>Сервис ответил, что он не работает.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="NothingAnsweredAtThatAddress" xml:space="preserve">
+        <value>По этому адресу никто не ответил.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="TheServerGaveAnAnswerThis" xml:space="preserve">
+        <value>Сервер дал ответ, который эта страница не понимает.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="TheServerGaveNoAnswer" xml:space="preserve">
+        <value>Сервер не ответил.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="AnsweredRunningVersion" xml:space="preserve">
+        <value>Ответ получен, версия {version}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {version} as written.</comment>
+    </data>
+  <data name="MinValue" xml:space="preserve">
+        <value>мин. {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="MaxValue" xml:space="preserve">
+        <value>макс. {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="StepValue" xml:space="preserve">
+        <value>шаг {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="ChooseALanguage" xml:space="preserve">
+        <value>Выберите язык</value>
+        <comment>the settings, on the Application and Targeting tabs, choice in a list.</comment>
+    </data>
+  <data name="AppDefault" xml:space="preserve">
+        <value>По умолчанию в приложении</value>
+        <comment>the settings, on the Application and Targeting tabs, choice in a list; the settings, on the Application and Targeting tabs, example in an empty field.</comment>
+    </data>
+  <data name="OnlyMattersWhilePartIsValue" xml:space="preserve">
+        <value>Имеет значение, только если {part}: {value}</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip. Keep {part} {value} as written.</comment>
+    </data>
+  <data name="TheAppDecidesUntilYouSet" xml:space="preserve">
+        <value>Пока вы не зададите значение, решает приложение</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip.</comment>
+    </data>
+  <data name="EnterANumber" xml:space="preserve">
+        <value>Введите число.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterAWholeNumber" xml:space="preserve">
+        <value>Введите целое число.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterANumberBetweenLowAnd" xml:space="preserve">
+        <value>Введите число от {low} до {high}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {low} {high} as written.</comment>
+    </data>
+  <data name="EnterANumberOfAtLeast" xml:space="preserve">
+        <value>Введите число не меньше {low}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {low} as written.</comment>
+    </data>
+  <data name="EnterANumberOfAtMost" xml:space="preserve">
+        <value>Введите число не больше {high}.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {high} as written.</comment>
+    </data>
+  <data name="ChooseAValue" xml:space="preserve">
+        <value>Выберите значение.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterAValue" xml:space="preserve">
+        <value>Введите значение.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EnterAWholeAddressStartingWith" xml:space="preserve">
+        <value>Введите полный адрес, начиная с http:// или https://.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="ChooseALanguage2" xml:space="preserve">
+        <value>Выберите язык.</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="SettingIsLockedOffHereSo" xml:space="preserve">
+        <value>Настройка «{setting}» здесь выключена и закреплена, поэтому это ничего не меняет.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {setting} as written.</comment>
+    </data>
+  <data name="OnlyMattersWhileSettingIsOn" xml:space="preserve">
+        <value>Имеет значение, только если включена настройка «{setting}».</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {setting} as written.</comment>
+    </data>
+  <data name="TheAppSDefault" xml:space="preserve">
+        <value>значение приложения по умолчанию</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="On2" xml:space="preserve">
+        <value>вкл.</value>
+        <comment>the settings, on the Application and Targeting tabs. A value, as in Reset to on.</comment>
+    </data>
+  <data name="Off2" xml:space="preserve">
+        <value>выкл.</value>
+        <comment>the settings, on the Application and Targeting tabs. A value, as in Reset to off.</comment>
+    </data>
+  <data name="Nothing" xml:space="preserve">
+        <value>ничего</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="Reset" xml:space="preserve">
+        <value>Сбросить</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="ResetToValue" xml:space="preserve">
+        <value>Сбросить на {value}</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {value} as written.</comment>
+    </data>
+  <data name="HowThisSettingReachesUsers" xml:space="preserve">
+        <value>Как эта настройка действует на пользователей</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers.</comment>
+    </data>
+  <data name="PutBackTheAppSDefault" xml:space="preserve">
+        <value>Вернуть значение приложения по умолчанию: {value}</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip. Keep {value} as written.</comment>
+    </data>
+  <data name="PutBackTheAppSDefault2" xml:space="preserve">
+        <value>Вернуть значение приложения по умолчанию для «{setting}»</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers. Keep {setting} as written.</comment>
+    </data>
+  <data name="StopOverridingThisSetting" xml:space="preserve">
+        <value>Убрать исключение для этой настройки</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip.</comment>
+    </data>
+  <data name="StopOverridingSetting" xml:space="preserve">
+        <value>Убрать исключение для «{setting}»</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers. Keep {setting} as written.</comment>
+    </data>
+  <data name="YamlEditor2" xml:space="preserve">
+        <value>Редактор Yaml</value>
+        <comment>the settings, on the Application and Targeting tabs; every tab.</comment>
+    </data>
+  <data name="SetThroughTheAPITheTab" xml:space="preserve">
+        <value>Задано через API. На вкладке «{tab}» изменяется значение сервера, а не это.</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {tab} as written.</comment>
+    </data>
+  <data name="EditedOnTheTabTab" xml:space="preserve">
+        <value>Изменяется на вкладке «{tab}».</value>
+        <comment>the settings, on the Application and Targeting tabs. Keep {tab} as written.</comment>
+    </data>
+  <data name="OpenTheTabTab" xml:space="preserve">
+        <value>Открыть вкладку «{tab}»</value>
+        <comment>the settings, on the Application and Targeting tabs, link. Keep {tab} as written.</comment>
+    </data>
+  <data name="Hide" xml:space="preserve">
+        <value>Скрыть</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="Test" xml:space="preserve">
+        <value>Проверить</value>
+        <comment>the settings, on the Application and Targeting tabs, button.</comment>
+    </data>
+  <data name="TestSetting" xml:space="preserve">
+        <value>Проверить «{setting}»</value>
+        <comment>the settings, on the Application and Targeting tabs, read by screen readers. Keep {setting} as written.</comment>
+    </data>
+  <data name="AskingTheServer" xml:space="preserve">
+        <value>Запрос к серверу…</value>
+        <comment>the settings, on the Application and Targeting tabs.</comment>
+    </data>
+  <data name="EveryoneGetsValue" xml:space="preserve">
+        <value>у всех: {value}</value>
+        <comment>the settings, on the Application and Targeting tabs, help text. Keep {value} as written.</comment>
+    </data>
+  <data name="On3" xml:space="preserve">
+        <value>Вкл.</value>
+        <comment>every tab. A ticked box.</comment>
+    </data>
+  <data name="Off3" xml:space="preserve">
+        <value>Выкл.</value>
+        <comment>every tab. A box that is not ticked.</comment>
+    </data>
+  <data name="HowASettingReachesUsers" xml:space="preserve">
+        <value>Как настройка действует на пользователей</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="EachUserDecides" xml:space="preserve">
+        <value>каждый пользователь решает сам</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="YourValueSetOnceAsEach" xml:space="preserve">
+        <value>ваше значение, задаётся один раз как начальное для каждого пользователя</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="YourValueAndUsersCannotChange" xml:space="preserve">
+        <value>ваше значение, и пользователи не могут его изменить</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="WhatABoxSays" xml:space="preserve">
+        <value>Что означает флажок</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NotSet" xml:space="preserve">
+        <value>Не задано</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="TheAppUsesItsOwnDefault" xml:space="preserve">
+        <value>приложение использует своё значение по умолчанию</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="OnlyWhatYouSetHereTravels" xml:space="preserve">
+        <value>Передаётся только то, что задано здесь. Для всего остального действуют значения приложения по умолчанию.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="HowThisLevelReachesItsUsers" xml:space="preserve">
+        <value>Как этот уровень действует на своих пользователей</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="ThisLevelSValueSetOnce" xml:space="preserve">
+        <value>значение этого уровня, задаётся один раз как начальное для каждого пользователя</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="ThisLevelSValueAndUsers" xml:space="preserve">
+        <value>значение этого уровня, и пользователи не могут его изменить</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NotListed" xml:space="preserve">
+        <value>Нет в списке</value>
+        <comment>every tab. The setting is not in this group's list.</comment>
+    </data>
+  <data name="TheLevelAboveDecides" xml:space="preserve">
+        <value>решает уровень выше</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="WhatTheBoxesAndStatesMean" xml:space="preserve">
+        <value>Что означают флажки и состояния</value>
+        <comment>every tab, read by screen readers.</comment>
+    </data>
+  <data name="WhatTheBoxesMean" xml:space="preserve">
+        <value>Что означают флажки</value>
+        <comment>every tab, read by screen readers.</comment>
+    </data>
+  <data name="NothingWasSavedTheConfigurationCould" xml:space="preserve">
+        <value>Ничего не сохранено: не удалось прочитать конфигурацию с сервера. Обновите страницу, чтобы повторить попытку.</value>
+        <comment>every tab, message box.</comment>
+    </data>
+  <data name="NothingWasSavedTheConfigurationWas" xml:space="preserve">
+        <value>Ничего не сохранено: с момента загрузки этой страницы конфигурацию изменили и сохранили в другом месте. Теперь страница показывает новую версию, ваши изменения остались на месте. Сохраните ещё раз, чтобы записать их.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedWhatYouChanged" xml:space="preserve">
+        <value>Ничего не сохранено: то, что вы изменили здесь, тем временем изменили и сохранили в другом месте. Ваше изменение осталось на этой странице. Сохраните ещё раз, чтобы заменить им чужое.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedTheConfigurationWas2" xml:space="preserve">
+        <value>Ничего не сохранено: с момента загрузки этого текста конфигурацию изменили и сохранили в другом месте. Ваш текст остался здесь. Сохраните ещё раз, чтобы заменить им то, что сейчас хранится на сервере.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="TheServerDidNotAnswerSo" xml:space="preserve">
+        <value>Сервер не ответил, поэтому страница не знает, сохранились ли изменения. Она заново прочитала конфигурацию: всё, что ещё помечено как изменённое, не записано.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedAsFarAs" xml:space="preserve">
+        <value>Судя по всему, ничего не сохранено: сервер недоступен. Ваши изменения остались здесь.</value>
+        <comment>every tab.</comment>
+    </data>
+  <data name="NothingWasSavedTheYamlCannot" xml:space="preserve">
+        <value>Ничего не сохранено: не удалось прочитать Yaml, строка {line}, столбец {column} ({reason}).</value>
+        <comment>every tab. Keep {line} {column} {reason} as written.</comment>
+    </data>
+  <data name="NothingWasSavedTheYamlCannot2" xml:space="preserve">
+        <value>Ничего не сохранено: не удалось прочитать Yaml ({reason}).</value>
+        <comment>every tab. Keep {reason} as written.</comment>
+    </data>
+  <data name="Application" xml:space="preserve">
+        <value>Приложение</value>
+        <comment>every tab. The tab with the settings of the Streamyfin app.</comment>
+    </data>
+  <data name="ThisServerDoesNotWriteThat" xml:space="preserve">
+        <value>Этот сервер не использует такую фразу.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="EmptySoThePluginSOwn" xml:space="preserve">
+        <value>Пусто, поэтому используется формулировка плагина.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="ThatSentenceNamesNothingSoIt" xml:space="preserve">
+        <value>В этой фразе ничего не подставляется, поэтому подстановок в ней нет.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="ThatSentenceNamesCountThingS" xml:space="preserve">
+        <value>Подстановок в этой фразе: {count}, поэтому для {placeholder} нет значения.</value>
+        <comment>Notifications tab, Wording card. Keep {count} {placeholder} as written.</comment>
+    </data>
+  <data name="AnotherRowAlreadyCoversThatSentence" xml:space="preserve">
+        <value>Для этой фразы и этого языка уже есть другая строка.</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="ThePluginSOwnWording" xml:space="preserve">
+        <value>Формулировка плагина</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="1SentenceWrittenDifferently" xml:space="preserve">
+        <value>1 фраза изменена</value>
+        <comment>Notifications tab, Wording card.</comment>
+    </data>
+  <data name="CountSentencesWrittenDifferently" xml:space="preserve">
+        <value>Изменено фраз: {count}</value>
+        <comment>Notifications tab, Wording card. Keep {count} as written.</comment>
+    </data>
+</root>

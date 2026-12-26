@@ -62,6 +62,24 @@
         <value>Προστέθηκε {0}</value>
         <comment>0 = Media type</comment>
     </data>
+  <data name="ItemUpdatedTitle" xml:space="preserve">
+        <value>Ενημερώθηκε {0}</value>
+        <comment>0 = Media type; a replacement file arrived</comment>
+    </data>
+  <data name="EpisodeUpdatedTitle" xml:space="preserve">
+        <value>Ενημερώθηκε επεισόδιο</value>
+    </data>
+  <data name="EpisodesUpdatedTitle" xml:space="preserve">
+        <value>Ενημερώθηκαν επεισόδια</value>
+    </data>
+  <data name="AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>Τώρα στον διακομιστή</value>
+        <comment>Title of the notification about a movie or a show the person asked to be told about</comment>
+    </data>
+  <data name="AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>Αυτό που περιμένατε είναι εδώ: {0}.</value>
+        <comment>0 = Name of the movie or the show, with its year</comment>
+    </data>
   <data name="EpisodeAddedTitle" xml:space="preserve">
         <value>Προστέθηκε επεισόδιο</value>
     </data>

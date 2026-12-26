@@ -167,6 +167,9 @@
 .sf-page .sf-row[data-key] > .sf-head { flex-wrap: wrap; row-gap: 0.5rem; }
 .sf-page .sf-lead { display: flex; align-items: center; gap: 0.8rem; flex: 1 1 auto; width: min-content; min-width: 0; }
 .sf-page .sf-lead > .sf-name { overflow-wrap: break-word; }
+/* The same on the Home tab, whose rows have a name and no box beside it. */
+.sf-page .sf-home .sf-row > .sf-head { flex-wrap: wrap; row-gap: 0.5rem; }
+.sf-page .sf-home .sf-row > .sf-head > .sf-name { width: min-content; overflow-wrap: break-word; }
 .sf-page .sf-key { display: block; font-style: normal; font-size: 0.76rem; color: var(--sf-key); font-weight: 400; font-family: var(--sf-mono); margin-top: 0.1rem; }
 .sf-page .is-keyless .sf-key:not(.sf-keep) { display: none; }
 .sf-page .sf-banner .sf-key { overflow-wrap: anywhere; }
@@ -496,5 +499,14 @@
 .sf-page .sf-card.is-dragging { opacity: 0.45; }
 .sf-page .sf-card.is-drop-target { outline: 2px dashed var(--sf-ac); outline-offset: 2px; }
 .sf-page .sf-kind-help { column-span: all; margin: 0 0 0.6rem; }
+/* On a phone, what an event does goes under its name, and what fills a section under its title:
+   beside them, a list and two arrows left a word or a letter of either in view. */
+@container (max-width: 34em) {
+    .sf-page .sf-event { flex-wrap: wrap; }
+    .sf-page .sf-event .sf-event-text { flex-basis: 100%; }
+    .sf-page .sf-home .sf-card > header { flex-wrap: wrap; }
+    .sf-page .sf-home .sf-card > header .sf-text { flex-basis: 6rem; }
+    .sf-page .sf-home .sf-card > header .sf-count { order: 1; flex-basis: 100%; margin-left: 0; }
+}
 /* Read out, not shown. */
 .sf-page .sf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

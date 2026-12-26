@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Required headers -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral</value>
+  </resheader>
+  <!-- region MediaTypes -->
+  <data name="MovieMediaType" xml:space="preserve">
+        <value>Film</value>
+    </data>
+  <!-- endregion MediaTypes -->
+  <!-- region PlaybackStartEvent -->
+  <data name="PlaybackStartTitle" xml:space="preserve">
+        <value>Avspeling starta</value>
+    </data>
+  <data name="UserWatching" xml:space="preserve">
+        <value>{0} ser på</value>
+        <comment>0 = Username</comment>
+    </data>
+  <data name="SeriesSeasonAndEpisode" xml:space="preserve">
+        <value>{0}, S{1}E{2}</value>
+        <comment>0 = Name, 1 = Season index number, 2 = Episode index number</comment>
+    </data>
+  <data name="SeriesSeason" xml:space="preserve">
+        <value>{0}, sesong {1}</value>
+        <comment>0 = Name, 1 = Season index number</comment>
+    </data>
+  <data name="Series Episode" xml:space="preserve">
+        <value>{0}, episode {1}</value>
+        <comment>0 = Name, 1 = Episode index number</comment>
+    </data>
+  <!-- endregion PlaybackStartEvent -->
+  <!-- region SessionStartEvent -->
+  <data name="SessionStartTitle" xml:space="preserve">
+        <value>Økt starta</value>
+    </data>
+  <data name="UserNowOnline" xml:space="preserve">
+        <value>{0} er på nett no</value>
+        <comment>0 = Username</comment>
+    </data>
+  <!-- endregion SessionStartEvent -->
+  <!-- region UserLockedOutEvent -->
+  <data name="UserLockedOutTitle" xml:space="preserve">
+        <value>Brukar utestengd</value>
+    </data>
+  <data name="UserHasBeenLockedOut" xml:space="preserve">
+        <value>{0} er utestengd</value>
+        <comment>0 = Username</comment>
+    </data>
+  <!-- endregion UserLockedOutEvent -->
+  <!-- region ItemAddedEvent -->
+  <data name="ItemAddedTitle" xml:space="preserve">
+        <value>{0} lagt til</value>
+        <comment>0 = Media type</comment>
+    </data>
+  <data name="ItemUpdatedTitle" xml:space="preserve">
+        <value>{0} oppdatert</value>
+        <comment>0 = Media type; a replacement file arrived</comment>
+    </data>
+  <data name="EpisodeUpdatedTitle" xml:space="preserve">
+        <value>Episode oppdatert</value>
+    </data>
+  <data name="EpisodesUpdatedTitle" xml:space="preserve">
+        <value>Episodar oppdaterte</value>
+    </data>
+  <data name="AwaitedTitleArrivedTitle" xml:space="preserve">
+        <value>No på serveren</value>
+        <comment>Title of the notification about a movie or a show the person asked to be told about</comment>
+    </data>
+  <data name="AwaitedTitleArrivedBody" xml:space="preserve">
+        <value>{0}, som du venta på, er her.</value>
+        <comment>0 = Name of the movie or the show, with its year</comment>
+    </data>
+  <data name="EpisodeAddedTitle" xml:space="preserve">
+        <value>Episode lagt til</value>
+    </data>
+  <data name="EpisodesAddedTitle" xml:space="preserve">
+        <value>Episodar lagde til</value>
+    </data>
+  <data name="EpisodeNumberAddedForSeason" xml:space="preserve">
+        <value>{0} - Episode {1} lagt til i sesong {2}</value>
+        <comment>0 = Series Name, 1 = Episode index, 2 = Season index</comment>
+    </data>
+  <data name="EpisodeAdded" xml:space="preserve">
+        <value>{0} - Episode {1} lagt til</value>
+        <comment>0 = Series Name, 1 = Episode index</comment>
+    </data>
+  <data name="EpisodeAddedForSeason" xml:space="preserve">
+        <value>{0} - Episode lagt til i sesong {1}</value>
+        <comment>0 = Series Name, 1 = Season index</comment>
+    </data>
+  <data name="TotalEpisodesAddedForSeason" xml:space="preserve">
+        <value>{0} - {1} episodar lagde til i sesong {2}</value>
+        <comment>0 = Series Name, 1 = Episode count, 2 = Season index</comment>
+    </data>
+  <data name="EpisodesAddedToSeries" xml:space="preserve">
+        <value>{0} - {1} episodar lagde til</value>
+        <comment>0 = Series Name, 1 = Episode count</comment>
+    </data>
+  <!-- endregion ItemAddedEvent -->
+  <data name="NameAndYear" xml:space="preserve">
+        <value>{0} ({1})</value>
+        <comment>0 = Name, 1 = Year</comment>
+    </data>
+  <!-- region Seerr webhook -->
+  <data name="SeerrUnknownMedia" xml:space="preserve">
+        <value>Ukjend tittel</value>
+    </data>
+  <data name="SeerrUnknownRequester" xml:space="preserve">
+        <value>Nokon</value>
+    </data>
+  <data name="SeerrTestTitle" xml:space="preserve">
+        <value>Seerr er kopla til</value>
+    </data>
+  <data name="SeerrTestBody" xml:space="preserve">
+        <value>Dette er testvarselet frå Seerr-serveren din</value>
+    </data>
+  <data name="SeerrRequestPendingTitle" xml:space="preserve">
+        <value>Ny medieførespurnad</value>
+    </data>
+  <data name="SeerrRequestPendingBody" xml:space="preserve">
+        <value>{0} bad om {1}</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestAutoApprovedTitle" xml:space="preserve">
+        <value>Førespurnaden vart godkjend automatisk</value>
+    </data>
+  <data name="SeerrRequestAutoApprovedBody" xml:space="preserve">
+        <value>{0} bad om {1}, og det vart godkjent automatisk</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestFailedTitle" xml:space="preserve">
+        <value>Førespurnaden feila</value>
+    </data>
+  <data name="SeerrRequestFailedBody" xml:space="preserve">
+        <value>{1}, som {0} bad om, kunne ikkje handsamast</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestApprovedTitle" xml:space="preserve">
+        <value>Førespurnaden er godkjend</value>
+    </data>
+  <data name="SeerrRequestApprovedBody" xml:space="preserve">
+        <value>Førespurnaden din om {1} vart godkjend</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestDeclinedTitle" xml:space="preserve">
+        <value>Førespurnaden er avslått</value>
+    </data>
+  <data name="SeerrRequestDeclinedBody" xml:space="preserve">
+        <value>Førespurnaden din om {1} vart avslått</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <data name="SeerrRequestAvailableTitle" xml:space="preserve">
+        <value>Klar til å sjå</value>
+    </data>
+  <data name="SeerrRequestAvailableBody" xml:space="preserve">
+        <value>{1} er tilgjengeleg no</value>
+        <comment>0 = Requester, 1 = Media name</comment>
+    </data>
+  <!-- endregion Seerr webhook -->
+  <!-- region Admin events -->
+  <data name="TaskFailedTitle" xml:space="preserve">
+        <value>Planlagd oppgåve feila</value>
+    </data>
+  <data name="TaskFailed" xml:space="preserve">
+        <value>{0} feila</value>
+        <comment>0 = Task name</comment>
+    </data>
+  <data name="TaskFailedWithReason" xml:space="preserve">
+        <value>{0} feila: {1}</value>
+        <comment>0 = Task name, 1 = What the task said went wrong</comment>
+    </data>
+  <data name="PluginInstalledTitle" xml:space="preserve">
+        <value>Tillegg installert</value>
+    </data>
+  <data name="PluginUpdatedTitle" xml:space="preserve">
+        <value>Tillegg oppdatert</value>
+    </data>
+  <data name="PluginUninstalledTitle" xml:space="preserve">
+        <value>Tillegg avinstallert</value>
+    </data>
+  <data name="PluginInstalled" xml:space="preserve">
+        <value>{0} vart installert</value>
+        <comment>0 = Plugin name</comment>
+    </data>
+  <data name="PluginInstalledVersion" xml:space="preserve">
+        <value>{0} {1} vart installert</value>
+        <comment>0 = Plugin name, 1 = Version</comment>
+    </data>
+  <data name="PluginUpdated" xml:space="preserve">
+        <value>{0} vart oppdatert</value>
+        <comment>0 = Plugin name</comment>
+    </data>
+  <data name="PluginUpdatedVersion" xml:space="preserve">
+        <value>{0} vart oppdatert til {1}</value>
+        <comment>0 = Plugin name, 1 = Version</comment>
+    </data>
+  <data name="PluginUninstalled" xml:space="preserve">
+        <value>{0} vart avinstallert</value>
+        <comment>0 = Plugin name</comment>
+    </data>
+  <data name="PluginUninstalledVersion" xml:space="preserve">
+        <value>{0} {1} vart avinstallert</value>
+        <comment>0 = Plugin name, 1 = Version</comment>
+    </data>
+  <data name="SignInFailedTitle" xml:space="preserve">
+        <value>Mislukka innlogging</value>
+    </data>
+  <data name="SignInFailed" xml:space="preserve">
+        <value>{0} kunne ikkje logga inn</value>
+        <comment>0 = Username that was tried</comment>
+    </data>
+  <data name="SignInFailedFrom" xml:space="preserve">
+        <value>{0} kunne ikkje logga inn frå {1}</value>
+        <comment>0 = Username that was tried, 1 = Address it came from</comment>
+    </data>
+  <data name="SignInFailedUnnamed" xml:space="preserve">
+        <value>Ei innlogging vart avvist</value>
+    </data>
+  <data name="SignInFailedUnnamedFrom" xml:space="preserve">
+        <value>Ei innlogging frå {0} vart avvist</value>
+        <comment>0 = Address it came from</comment>
+    </data>
+  <!-- endregion Admin events -->
+</root>

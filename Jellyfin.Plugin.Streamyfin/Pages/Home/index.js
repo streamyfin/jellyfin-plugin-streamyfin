@@ -5,6 +5,10 @@
 // four fields in the right place. What can be decided without a browser lives in
 // home-editor.js and is tested there; this draws it.
 
+// In the dashboard's language once shared.js has read the texts, in English until then.
+const t = (text, values = {}) => (window.Streamyfin?.translate?.(text) ?? text)
+    .replace(/\{(\w+)\}/g, (left, name) => values[name] ?? left);
+
 export default function (view, params) {
     let drawn = false;
     let loading = false;
@@ -12,7 +16,9 @@ export default function (view, params) {
 
     view.addEventListener("viewshow", () => {
         import(window.ApiClient.getUrl("web/configurationpage?name=shared.js")).then(async (shared) => {
+            await shared.followLanguage?.();
             shared.setPage("Home");
+            shared.translateView?.(view);
 
             const find = (id) => view.querySelector(`#${id}`);
             const status = find("sf-status");
@@ -110,7 +116,7 @@ export default function (view, params) {
 
             const said = () => {
                 const count = sections.length;
-                return count === 1 ? "1 section" : `${count} sections`;
+                return count === 1 ? t("1 section") : t("{count} sections", { count });
             };
 
             // The phone on the right: each row as the app draws it, cards shaped as its
@@ -118,7 +124,7 @@ export default function (view, params) {
             const drawPreview = () => {
                 const rows = home.preview(sections);
                 if (!rows.length) {
-                    previewBox.replaceChildren(el("p", "sf-preview-empty", "Nothing set here: the app draws its own home screen."));
+                    previewBox.replaceChildren(el("p", "sf-preview-empty", t("Nothing set here: the app draws its own home screen.")));
                     return;
                 }
                 previewBox.replaceChildren(...rows.map((one) => {
@@ -140,7 +146,7 @@ export default function (view, params) {
             const touched = () => {
                 dirty = true;
                 dot.hidden = false;
-                summary.textContent = `${said()}, not saved`;
+                summary.textContent = t("{sections}, not saved", { sections: said() });
                 saveBtn.disabled = sending !== null;
                 discardBtn.disabled = false;
             };
@@ -175,7 +181,7 @@ export default function (view, params) {
             // A move made with the arrows is said, as a drag's is, and the arrow that made
             // it keeps the focus once the list is drawn again.
             const placed = (to, title, arrow) => {
-                moved.textContent = `${title} moved to place ${to + 1} of ${sections.length}.`;
+                moved.textContent = t("{section} moved to place {place} of {total}.", { section: title, place: to + 1, total: sections.length });
                 if (!arrow) return;
                 const card = editor.querySelectorAll(".sf-card")[to];
                 const again = card?.querySelector(`[data-move="${arrow}"]`);
@@ -209,7 +215,7 @@ export default function (view, params) {
                     case "List": {
                         const list = el("textarea", "sf-list");
                         list.rows = 2;
-                        list.placeholder = "One per line";
+                        list.placeholder = t("One per line");
                         list.value = (value ?? []).join("\n");
                         list.addEventListener("change", () => {
                             const lines = list.value.split("\n").map((line) => line.trim()).filter(Boolean);
@@ -222,7 +228,7 @@ export default function (view, params) {
                     case "Choices": {
                         const chosen = new Set(value ?? []);
                         const box = el("details", "sf-people");
-                        const head = el("summary", null, chosen.size ? [...chosen].join(", ") : "Nothing chosen");
+                        const head = el("summary", null, chosen.size ? [...chosen].join(", ") : t("Nothing chosen"));
                         const list = el("div", "sf-checks");
 
                         for (const option of field.options) {
@@ -233,7 +239,7 @@ export default function (view, params) {
                             tick.checked = chosen.has(option);
                             tick.addEventListener("change", () => {
                                 if (tick.checked) chosen.add(option); else chosen.delete(option);
-                                head.textContent = chosen.size ? [...chosen].join(", ") : "Nothing chosen";
+                                head.textContent = chosen.size ? [...chosen].join(", ") : t("Nothing chosen");
                                 onChange(chosen.size ? [...chosen] : null);
                             });
                             line.append(tick, el("span", null, option));
@@ -256,7 +262,7 @@ export default function (view, params) {
                             select.appendChild(node);
                         }
                         if (value && !field.options.some((option) => option.value === value)) {
-                            const other = el("option", null, `Other (${value})`);
+                            const other = el("option", null, t("Other ({value})", { value }));
                             other.value = value;
                             select.appendChild(other);
                         }
@@ -266,7 +272,7 @@ export default function (view, params) {
                     }
                     case "Select": {
                         const select = el("select", "sf-select");
-                        const blankOption = el("option", null, "Nothing chosen");
+                        const blankOption = el("option", null, t("Nothing chosen"));
                         blankOption.value = "";
                         select.appendChild(blankOption);
                         for (const option of field.options) {
@@ -279,7 +285,7 @@ export default function (view, params) {
                         return select;
                     }
                     default:
-                        return el("span", "sf-note", "Written in the Yaml tab");
+                        return el("span", "sf-note", t("Written in the Yaml tab"));
                 }
             };
 
@@ -305,7 +311,7 @@ export default function (view, params) {
                 const title = el("input", "sf-text");
                 title.type = "text";
                 title.value = section.title ?? "";
-                title.setAttribute("aria-label", "Section title");
+                title.setAttribute("aria-label", t("Section title"));
                 title.addEventListener("change", () => {
                     section.title = title.value;
                     // The arrows name the section they move, so they follow its title.
@@ -320,7 +326,7 @@ export default function (view, params) {
                 // Drag by the handle, which is the only thing that drags, so the title and
                 // the fields keep selecting text. The arrows stay for the keyboard.
                 const grip = el("span", "sf-grip", "⋮⋮");
-                grip.title = "Drag to move";
+                grip.title = t("Drag to move");
                 grip.draggable = true;
                 grip.setAttribute("aria-hidden", "true");
                 grip.addEventListener("dragstart", (event) => {
@@ -351,7 +357,7 @@ export default function (view, params) {
                     const from = dragging;
                     dragging = null;
                     if (from === index) return;
-                    const moving = sections[from]?.title || "The section";
+                    const moving = sections[from]?.title || t("The section");
                     sections = home.moveTo(sections, from, index);
                     touched();
                     redraw();
@@ -359,7 +365,7 @@ export default function (view, params) {
                 });
                 header.insertBefore(grip, title);
 
-                const named = (label) => `${label}: ${section.title || "this section"}`;
+                const named = (label) => `${label}: ${section.title || t("this section")}`;
                 const arrow = (direction, label, by) => {
                     const button = el("button", "sf-btn", direction === "up" ? "↑" : "↓");
                     button.type = "button";
@@ -368,7 +374,7 @@ export default function (view, params) {
                     button.dataset.move = direction;
                     button.disabled = direction === "up" ? index === 0 : index === sections.length - 1;
                     button.addEventListener("click", () => {
-                        const moving = section.title || "The section";
+                        const moving = section.title || t("The section");
                         sections = home.move(sections, index, by);
                         touched();
                         redraw();
@@ -376,14 +382,16 @@ export default function (view, params) {
                     });
                     return button;
                 };
-                const up = arrow("up", "Move up", -1);
-                const down = arrow("down", "Move down", 1);
+                const up = arrow("up", t("Move up"), -1);
+                const down = arrow("down", t("Move down"), 1);
 
                 const drop = el("button", "sf-drop", "×");
                 drop.type = "button";
-                drop.title = "Remove this section";
+                drop.title = t("Remove this section");
                 drop.addEventListener("click", async () => {
-                    const sure = await shared.confirmed(`Remove “${section.title || "this section"}” from the home screen?`);
+                    const sure = await shared.confirmed(section.title
+                        ? t("Remove “{section}” from the home screen?", { section: section.title })
+                        : t("Remove this section from the home screen?"));
                     if (!sure) return;
                     sections = home.remove(sections, index);
                     touched();
@@ -397,7 +405,7 @@ export default function (view, params) {
 
                 const orientation = el("select", "sf-select");
                 for (const option of home.orientations(schema)) {
-                    const node = el("option", null, home.ORIENTATION_LABELS[option] ?? option);
+                    const node = el("option", null, home.orientationLabel(option));
                     node.value = option;
                     orientation.appendChild(node);
                 }
@@ -406,9 +414,9 @@ export default function (view, params) {
                     section.orientation = orientation.value;
                     edited();
                 });
-                body.appendChild(row("Shape of the cards", orientation, "The row scrolls sideways either way"));
+                body.appendChild(row(t("Shape of the cards"), orientation, t("The row scrolls sideways either way")));
                 // A kind written in YAML that the dashboard does not know has no words to show.
-                if (home.KIND_HELP[kind]) body.appendChild(el("p", "sf-desc sf-kind-help", `${home.KIND_LABELS[kind]}: ${home.KIND_HELP[kind]}`));
+                if (home.KIND_HELP[kind]) body.appendChild(el("p", "sf-desc sf-kind-help", `${home.kindLabel(kind)} · ${home.kindHelp(kind)}`));
 
                 for (const field of home.fieldsFor(schema, kind, libraries)) {
                     const node = control(field, payload[field.key], (value) => {
@@ -428,27 +436,27 @@ export default function (view, params) {
                 const grid = el("div", "sf-grid sf-grid--one");
                 sections.forEach((section, index) => grid.appendChild(card(section, index)));
                 if (!sections.length) {
-                    grid.appendChild(el("p", "sf-status", "No sections yet. The app falls back to its own home screen."));
+                    grid.appendChild(el("p", "sf-status", t("No sections yet. The app falls back to its own home screen.")));
                 }
                 editor.replaceChildren(grid);
                 drawPreview();
             };
 
             for (const kind of home.KINDS) {
-                const option = el("option", null, home.KIND_LABELS[kind]);
+                const option = el("option", null, home.kindLabel(kind));
                 option.value = kind;
-                option.title = home.KIND_HELP[kind];
+                option.title = home.kindHelp(kind);
                 kindPicker.appendChild(option);
             }
 
             for (const [at, example] of examples.entries()) {
-                const option = el("option", null, example.name);
+                const option = el("option", null, home.exampleInWords(example).name);
                 option.value = String(at);
                 examplePicker.appendChild(option);
             }
             examplePicker.closest(".sf-examples").hidden = examples.length === 0;
             const sayExample = () => {
-                exampleAbout.textContent = examples[Number(examplePicker.value)]?.description ?? "";
+                exampleAbout.textContent = home.exampleInWords(examples[Number(examplePicker.value)]).description;
             };
             sayExample();
             examplePicker.addEventListener("change", sayExample);
@@ -456,7 +464,10 @@ export default function (view, params) {
             loadExample.addEventListener("click", async () => {
                 const example = examples[Number(examplePicker.value)];
                 if (!example) return;
-                if (sections.length && !await shared.confirmed(`Replace the ${said()} with “${example.name}”? Nothing is saved until you save.`)) return;
+                if (sections.length && !await shared.confirmed(sections.length === 1
+                    ? t("Replace the section with “{example}”? Nothing is saved until you save.", { example: home.exampleInWords(example).name })
+                    : t("Replace the {count} sections with “{example}”? Nothing is saved until you save.",
+                        { count: sections.length, example: home.exampleInWords(example).name }))) return;
                 sections = home.fromExample(example);
                 touched();
                 redraw();

@@ -48,6 +48,30 @@ describe("a setting's row on a phone", () => {
     });
 });
 
+describe("the Targeting and Home tabs on a phone", () => {
+    const narrow = [...rules].filter((r) => r.conditionText === "(max-width: 34em)" || r.containerQuery === "(max-width: 34em)")
+        .flatMap((r) => [...r.cssRules]);
+    const onPhone = (selector) => narrow.find((r) => r.selectorText === selector)?.style;
+
+    // The list beside it left an event's name and description 61 pixels, and one more word than
+    // English has put the name under the list.
+    test("puts who gets an event under what the event is", () => {
+        expect(onPhone(".sf-page .sf-event")?.getPropertyValue("flex-wrap")).toBe("wrap");
+        expect(onPhone(".sf-page .sf-event .sf-event-text")?.getPropertyValue("flex-basis")).toBe("100%");
+    });
+
+    // The title was a field of two letters between the handle and what fills the section.
+    test("puts what fills a section under its title", () => {
+        expect(onPhone(".sf-page .sf-home .sf-card > header")?.getPropertyValue("flex-wrap")).toBe("wrap");
+        expect(onPhone(".sf-page .sf-home .sf-card > header .sf-count")?.getPropertyValue("flex-basis")).toBe("100%");
+    });
+
+    test("moves a section's list to a second line rather than over its name", () => {
+        expect(rule(".sf-page .sf-home .sf-row > .sf-head")?.style.getPropertyValue("flex-wrap")).toBe("wrap");
+        expect(rule(".sf-page .sf-home .sf-row > .sf-head > .sf-name")?.style.getPropertyValue("width")).toBe("min-content");
+    });
+});
+
 describe("the save dock on a phone", () => {
     // With a value to fix it holds three buttons, and Save changes was half off the screen.
     test("goes to a second line rather than past its edge", () => {

@@ -16,7 +16,7 @@ test("the file is written the way a seen row is printed, one row a line", () => 
     const rows = load(text);
 
     expect(text).toBe(`[\n${rows.map((one) => JSON.stringify(one)).join(",\n")}\n]\n`);
-    expect(rows).toHaveLength(58);
+    expect(rows).toHaveLength(59);
 });
 
 test.each([

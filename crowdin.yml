@@ -5,6 +5,8 @@ preserve_hierarchy: 1
 files:
   # The plugin shares the app's Crowdin project, https://crowdin.com/project/streamyfin,
   # under a folder of its own.
+  # Strings is what the notifications say. Pages and Settings are what the admin pages say, and
+  # the settings and events the server describes to them.
   - source: Jellyfin.Plugin.Streamyfin/Resources/Strings.resx
     dest: /jellyfin-plugin-streamyfin/Strings.resx
     # %locale% keeps every language apart on Crowdin's side: %two_letters_code% gives zh-CN
@@ -13,7 +15,7 @@ files:
     # fr-CA or es-MX, since the resource manager falls back from a culture to its parent,
     # and it is what a device sending a bare "fr" or "es" reaches.
     translation: Jellyfin.Plugin.Streamyfin/Resources/Strings.%locale%.resx
-    languages_mapping:
+    languages_mapping: &languages
       locale:
         ar: ar
         ca: ca
@@ -21,6 +23,7 @@ files:
         da: da
         de: de
         el: el
+        eo: eo
         es-ES: es
         fi: fi
         fr: fr
@@ -31,6 +34,7 @@ files:
         ko: ko
         lb: lb
         nl: nl
+        nn-NO: nn
         # Crowdin's Norwegian is Bokmål. .NET resolves "no" and "nb" to nb-NO, whose parent is nb.
         "no": nb
         pl: pl
@@ -39,6 +43,7 @@ files:
         pt-PT: pt
         ro: ro
         ru: ru
+        sq: sq
         sv-SE: sv
         th: th
         tr: tr
@@ -49,10 +54,28 @@ files:
         zh-CN: zh
         zh-TW: zh-Hant
     # .NET has no Klingon culture: a Strings.tlh-AA.resx would not build as a satellite.
-    excluded_target_languages:
+    excluded_target_languages: &excluded
       - tlh-AA
     # A sentence not translated yet is left out of the language's file, and the resource
     # manager falls back to the English one for that sentence alone.
+    skip_untranslated_strings: true
+    skip_untranslated_files: false
+    export_only_approved: false
+
+  - source: Jellyfin.Plugin.Streamyfin/Resources/Pages.resx
+    dest: /jellyfin-plugin-streamyfin/Pages.resx
+    translation: Jellyfin.Plugin.Streamyfin/Resources/Pages.%locale%.resx
+    languages_mapping: *languages
+    excluded_target_languages: *excluded
+    skip_untranslated_strings: true
+    skip_untranslated_files: false
+    export_only_approved: false
+
+  - source: Jellyfin.Plugin.Streamyfin/Resources/Settings.resx
+    dest: /jellyfin-plugin-streamyfin/Settings.resx
+    translation: Jellyfin.Plugin.Streamyfin/Resources/Settings.%locale%.resx
+    languages_mapping: *languages
+    excluded_target_languages: *excluded
     skip_untranslated_strings: true
     skip_untranslated_files: false
     export_only_approved: false
