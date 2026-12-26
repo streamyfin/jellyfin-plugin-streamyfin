@@ -8,6 +8,63 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-26, the admin pages in the dashboard's language
+
+#382, on Crowdin's own pull request. The pages stay written in English; each text is looked up by its English in what
+the new administrator route `v1/texts` gives for the dashboard's language. Jellyfin gives a plugin's page no way to its
+own translations, which is why there is a route. The English goes to Crowdin in two more files. `Pages.resx` is written
+by `scripts/page-texts.js`, which reads the scripts with TypeScript's parser and the HTML with the very function that
+translates it. `Settings.resx` is written by `PageTextsTests` from what the server describes. A translation that lost
+a `{placeholder}`, a link or a word in bold is left out, and the page shows the English. One whose English was reworded
+keeps its old wording until Crowdin's next sync, as the notifications do.
+
+The dashboard changes its language without a reload, and the Home and Notifications tabs keep what they drew. Drawing
+them again would lose what was typed or mix two languages, so a tab shown after a change reloads the dashboard.
+
+Found with a build whose French was every English text between two marks, on Jellyfin 12.4 and 10.11: whatever a page
+showed without the marks had been forgotten. Left in English on purpose: the server's own refusals, and Jellyfin's
+values (`DateCreated`, `Movie`), which the pages show as they are in English too.
+
+## 2026-12-26, the trial asks GitHub again
+
+#386. "keeps its data through an update" failed twice on develop, after #383 and #381, because GitHub answered 503 to
+the catalogue. A 5xx is now asked again after 5, 10 and 20 seconds; anything else is taken the first time.
+
+## 2026-12-26, the player gestures switch is read from the app
+
+#385. streamyfin/streamyfin#2440 landed, so `enablePlayerGestures` is in the manifest and no longer declared ahead of
+the app. The dashboard says the app 0.56 and later read it, and can put its default back. A lock set before the update
+is kept.
+
+## 2026-12-26, the catalog shows the shared Streamyfin image
+
+#373. `logo.png` is the image of the new Streamyfin identity. Both manifests read it from `main`, so Jellyfin's
+catalog shows it once develop reaches `main`.
+
+## 2026-12-25, the app replaced its settings screens
+
+#381. streamyfin/streamyfin#2804 deleted `settings.tv.tsx`, one of the screens the generator read to see that a list is
+still offered. With the app's manifest in the checkout it now reads only the list, which still has to agree with the
+manifest. A screen that held its own list can go with it: the manifest's list is taken, and the run says it was not
+compared. A folder that cannot be opened stops the run, rather than pass for a deleted screen. App parity was run by
+hand right after, on the app's develop with every new settings page in: nothing moved.
+
+## 2026-12-25, two more things read from the app's settings manifest
+
+#383, for #265 and #304. streamyfin/streamyfin#2742 landed: the app commits one file that describes every setting, and
+the plugin takes two more things from it. `AppSettingsManifest.json` now holds the values the app offers for each
+setting it types as an enum, and a test compares the plugin's enum with them. The settings only older apps read were
+listed by hand in two places. The app lists the ones it retired with the default those apps use, and the generator
+writes them to `AppRetiredSettings.json`. The app's latest release tag is not read, as #304 suggested, since the app
+keeps that list itself. The settings form answers the same bytes as before on Jellyfin 12.4 and 10.11.
+
+## 2026-12-24, the app fills two rows from their library
+
+#372. streamyfin/streamyfin#2726 landed: from 0.56, the app fills a Next up or a Recently added section from the
+library picked on it. The Home tab said the app does not narrow these rows, it now says it does and since which
+version, and the empty choice is "Every library" for every kind of section. What the plugin stores and serves is the
+same.
+
 ## 2026-12-23, the app reads never transcode at Max
 
 #378. streamyfin/streamyfin#2744 landed, so `neverTranscodeAtMax` is in the manifest and no longer declared ahead of the
