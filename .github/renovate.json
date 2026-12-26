@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", ":dependencyDashboard", ":semanticCommits"],
+  "extends": ["github>streamyfin/.github//renovate-presets/default", ":semanticCommits"],
   "timezone": "Europe/Paris",
   "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
@@ -13,6 +13,11 @@
     {
       "description": "EF Core follows the server's own pin, not the newest release: the host provides the runtime assembly, and a plugin ahead of it fails to load.",
       "matchPackageNames": ["Microsoft.EntityFrameworkCore**"],
+      "enabled": false
+    },
+    {
+      "description": "The server provides these two as well, and they are not in ShippedPackages, so not in the zip: a plugin compiled against a newer version than the server's may fail to load.",
+      "matchPackageNames": ["Newtonsoft.Json", "SQLitePCLRaw.bundle_e_sqlite3"],
       "enabled": false
     },
     {
