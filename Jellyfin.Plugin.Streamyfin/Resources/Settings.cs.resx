@@ -534,7 +534,7 @@
         <comment>Application and Targeting tabs, help text under "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.Default" xml:space="preserve">
-        <value>Výchozí</value>
+        <value>Podle orientace zařízení</value>
         <comment>Application and Targeting tabs, choice of "Default video orientation".</comment>
     </data>
   <data name="defaultVideoOrientation.option.PortraitUp" xml:space="preserve">
@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Klíč API správce Seerr (v Seerr Settings &gt; General). Umožní Streamyfinu přihlásit každého uživatele k Seerr bez hesla. **Upozornění: tento klíč může přečíst každý přihlášený uživatel Jellyfinu na tomto serveru a klíč dává plný přístup správce k API Seerr. Nastavte ho, jen pokud všem svým uživatelům důvěřujete.** Vyžaduje verzi Seerr s cestou /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Vyhledávání Marlin</value>

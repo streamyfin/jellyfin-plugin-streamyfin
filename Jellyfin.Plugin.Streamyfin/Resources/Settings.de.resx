@@ -819,7 +819,7 @@
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
         <value>Administrator-API-Schlüssel von Seerr (in Seerr: Settings &gt; General). Damit kann Streamyfin jeden Benutzer ohne Passwort bei Seerr anmelden. **Warnung: Jeder angemeldete Jellyfin-Benutzer dieses Servers kann diesen Schlüssel lesen, und er gewährt vollen Administratorzugriff auf die Seerr-API. Nur setzen, wenn alle Benutzer vertrauenswürdig sind.** Erfordert eine Seerr-Version mit der Route /user/jellyfin/{id}.</value>
-        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep {id} the ** around the words in bold as written.</comment>
+        <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
         <value>Marlin-Suche</value>

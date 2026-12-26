@@ -846,7 +846,7 @@
         <comment>Targeting tab, what a person chose for themselves.</comment>
     </data>
   <data name="PausedUntilWhen" xml:space="preserve">
-        <value>in pausa fino al {when}</value>
+        <value>in pausa fino a: {when}</value>
         <comment>Targeting tab, what a person chose for themselves. Keep {when} as written.</comment>
     </data>
   <data name="OffForNames" xml:space="preserve">
