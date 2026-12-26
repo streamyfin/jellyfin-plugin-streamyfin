@@ -16,6 +16,11 @@
       "enabled": false
     },
     {
+      "description": "The server provides these two as well, and they are not in ShippedPackages, so not in the zip: a plugin compiled against a newer version than the server's may fail to load.",
+      "matchPackageNames": ["Newtonsoft.Json", "SQLitePCLRaw.bundle_e_sqlite3"],
+      "enabled": false
+    },
+    {
       "description": "Everything else that is only a build or test dependency can travel together.",
       "matchDepTypes": ["devDependencies"],
       "groupName": "test and build tooling"
