@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Kikapcsolva a lejátszó minden húzást, nyomva tartást, csippentést és dupla koppintást figyelmen kívül hagy. A koppintás továbbra is megjeleníti a vezérlőket. Még egyetlen kiadott alkalmazásverzió sem olvassa</value>
+        <value>Kikapcsolva a lejátszó minden húzást, nyomva tartást, csippentést és dupla koppintást figyelmen kívül hagy. A koppintás továbbra is megjeleníti a vezérlőket. Az alkalmazás 0.56 és újabb verziói olvassák</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

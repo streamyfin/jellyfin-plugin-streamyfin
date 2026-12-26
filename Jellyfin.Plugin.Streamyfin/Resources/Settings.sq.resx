@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Çaktivizojeni për të ndaluar çdo rrëshqitje, mbajtje shtypur, gjest me dy gishta dhe prekje të dyfishtë në luajtës. Një prekje i shfaq ende kontrollet. Asnjë version i publikuar i aplikacionit nuk e lexon ende</value>
+        <value>Çaktivizojeni për të ndaluar çdo rrëshqitje, mbajtje shtypur, gjest me dy gishta dhe prekje të dyfishtë në luajtës. Një prekje i shfaq ende kontrollet. E lexon aplikacioni 0.56 e më i ri</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

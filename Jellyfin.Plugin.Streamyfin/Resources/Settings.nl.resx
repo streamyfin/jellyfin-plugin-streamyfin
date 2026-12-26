@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Schakel dit uit om alle gebaren in de speler te stoppen: vegen, ingedrukt houden, knijpen en dubbeltikken. Eén keer tikken toont nog steeds de bediening. Nog geen uitgebrachte app leest dit</value>
+        <value>Schakel dit uit om alle gebaren in de speler te stoppen: vegen, ingedrukt houden, knijpen en dubbeltikken. Eén keer tikken toont nog steeds de bediening. Wordt gelezen door de app vanaf versie 0.56</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

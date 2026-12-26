@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Desactívalo para anular todos los deslizamientos, pulsaciones largas, pellizcos y dobles toques en el reproductor. Al tocar la pantalla se siguen mostrando los controles. Ninguna versión publicada de la app lo tiene en cuenta todavía</value>
+        <value>Desactívalo para anular todos los deslizamientos, pulsaciones largas, pellizcos y dobles toques en el reproductor. Al tocar la pantalla se siguen mostrando los controles. La app lo tiene en cuenta a partir de la versión 0.56</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Slå av for å stoppe alle sveip, hold, knip og dobbelttrykk i spilleren. Et trykk viser fortsatt kontrollene. Ingen utgitt versjon av appen bruker det ennå</value>
+        <value>Slå av for å stoppe alle sveip, hold, knip og dobbelttrykk i spilleren. Et trykk viser fortsatt kontrollene. Brukes av appen fra versjon 0.56</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

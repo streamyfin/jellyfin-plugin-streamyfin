@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Απενεργοποιήστε το για να σταματήσει κάθε σάρωση, παρατεταμένο πάτημα, τσίμπημα και διπλό πάτημα στο πρόγραμμα αναπαραγωγής. Το απλό πάτημα εξακολουθεί να εμφανίζει τα χειριστήρια. Καμία δημοσιευμένη εφαρμογή δεν το διαβάζει ακόμη</value>
+        <value>Απενεργοποιήστε το για να σταματήσει κάθε σάρωση, παρατεταμένο πάτημα, τσίμπημα και διπλό πάτημα στο πρόγραμμα αναπαραγωγής. Το απλό πάτημα εξακολουθεί να εμφανίζει τα χειριστήρια. Διαβάζεται από την εφαρμογή 0.56 και νεότερη</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

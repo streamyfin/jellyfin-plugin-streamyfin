@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Tắt để ngừng mọi thao tác vuốt, giữ, chụm và nhấn đúp trong trình phát. Nhấn một lần vẫn hiện các nút điều khiển. Chưa có bản ứng dụng phát hành nào dùng</value>
+        <value>Tắt để ngừng mọi thao tác vuốt, giữ, chụm và nhấn đúp trong trình phát. Nhấn một lần vẫn hiện các nút điều khiển. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

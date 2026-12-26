@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Malŝaltu por ĉesigi ĉiun ŝovon, tenon, pinĉon kaj dufojan tuŝon en la ludilo. Unu tuŝo plu montras la regilojn. Ankoraŭ neniu publikigita aplikaĵo legas ĝin</value>
+        <value>Malŝaltu por ĉesigi ĉiun ŝovon, tenon, pinĉon kaj dufojan tuŝon en la ludilo. Unu tuŝo plu montras la regilojn. Legata de la aplikaĵo ekde versio 0.56</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

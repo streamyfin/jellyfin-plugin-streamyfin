@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>關閉後，播放器中的所有滑動、長按、雙指縮放和輕點兩下手勢都會停用。輕點仍會顯示控制項。目前尚無已發布的應用程式版本讀取此設定</value>
+        <value>關閉後，播放器中的所有滑動、長按、雙指縮放和輕點兩下手勢都會停用。輕點仍會顯示控制項。由 0.56 及更新版本的應用程式讀取</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

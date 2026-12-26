@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Disattiva per bloccare ogni scorrimento, pressione prolungata, pizzico e doppio tocco nel lettore. Un tocco mostra comunque i controlli. Nessuna versione pubblicata dell'app lo legge ancora</value>
+        <value>Disattiva per bloccare ogni scorrimento, pressione prolungata, pizzico e doppio tocco nel lettore. Un tocco mostra comunque i controlli. Letto dall'app 0.56 e successive</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>כבו כדי לעצור כל החלקה, לחיצה ארוכה, צביטה והקשה כפולה בנגן. הקשה עדיין מציגה את הפקדים. אף גרסה שפורסמה של האפליקציה עדיין לא קוראת זאת</value>
+        <value>כבו כדי לעצור כל החלקה, לחיצה ארוכה, צביטה והקשה כפולה בנגן. הקשה עדיין מציגה את הפקדים. נקרא באפליקציה מגרסה 0.56 ואילך</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

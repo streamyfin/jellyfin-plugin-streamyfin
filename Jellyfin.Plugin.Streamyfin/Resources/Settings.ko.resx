@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>끄면 플레이어에서 스와이프, 길게 누르기, 두 손가락 확대/축소, 두 번 탭하기가 모두 작동하지 않습니다. 탭하면 컨트롤은 계속 표시됩니다. 아직 출시된 앱에서는 지원되지 않습니다</value>
+        <value>끄면 플레이어에서 스와이프, 길게 누르기, 두 손가락 확대/축소, 두 번 탭하기가 모두 작동하지 않습니다. 탭하면 컨트롤은 계속 표시됩니다. 앱 0.56 이상에서 지원됩니다</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">

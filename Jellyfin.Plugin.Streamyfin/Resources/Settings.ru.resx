@@ -562,7 +562,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Выключите, чтобы отключить в плеере все проведения, удержания, щипки и двойные касания. Обычное касание по-прежнему показывает элементы управления. Пока не учитывается ни одной выпущенной версией приложения</value>
+        <value>Выключите, чтобы отключить в плеере все проведения, удержания, щипки и двойные касания. Обычное касание по-прежнему показывает элементы управления. Учитывается приложением с версии 0.56</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
