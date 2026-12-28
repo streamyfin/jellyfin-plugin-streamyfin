@@ -3,7 +3,7 @@ using System;
 namespace Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 
 /// <summary>
-/// Offers a list of library ids as the server's libraries, by name.
+/// Offers a library id, or a list of them, as the server's libraries, by name.
 /// </summary>
 /// <remarks>
 /// The app compares ids, and nobody knows one by heart: the field asked an administrator
@@ -15,4 +15,8 @@ namespace Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class LibrariesAttribute : Attribute
 {
+    /// <summary>
+    /// Gets the choice of a setting that holds one library and may hold none. It stores nothing.
+    /// </summary>
+    public static SettingsChoice NoLibrary { get; } = new(null, "None");
 }

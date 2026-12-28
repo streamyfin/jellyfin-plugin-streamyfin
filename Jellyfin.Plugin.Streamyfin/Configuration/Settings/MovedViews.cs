@@ -6,7 +6,7 @@ using System.Linq;
 namespace Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 
 /// <summary>
-/// The views Jellyfin 12 gave another id, which the libraries to hide still name by the former one
+/// The views Jellyfin 12 gave another id, which the settings naming a library still name by the former one
 /// (#255).
 /// </summary>
 /// <remarks>
@@ -67,7 +67,7 @@ public static class MovedViews
     }
 
     /// <summary>
-    /// Names the views to hide by the ids they have now.
+    /// Names the views to hide, and the one in the tab bar, by the ids they have now.
     /// </summary>
     /// <param name="settings">The server's, a group's or a person's settings.</param>
     /// <param name="moved">The ids of now, by the former ones.</param>
@@ -76,17 +76,18 @@ public static class MovedViews
     {
         ArgumentNullException.ThrowIfNull(moved);
 
-        if (settings?.hiddenLibraries is not { value: { } stored } hidden)
+        // Both, whether or not the first one changed.
+        return FollowHidden(settings?.hiddenLibraries, moved) | FollowTab(settings?.tabBarLibrary, moved);
+    }
+
+    private static bool FollowHidden(Lockable<string[]>? hidden, IReadOnlyDictionary<Guid, Guid> moved)
+    {
+        if (hidden?.value is not { } stored)
         {
             return false;
         }
 
-        // Jellyfin and the app write an id with or without its dashes: it stays as it was written.
-        var now = stored
-            .Select(id => Guid.TryParse(id, out var former) && moved.TryGetValue(former, out var current)
-                ? current.ToString(id.Contains('-', StringComparison.Ordinal) ? "D" : "N", CultureInfo.InvariantCulture)
-                : id)
-            .ToArray();
+        var now = stored.Select(id => IdNow(id, moved)).ToArray();
         if (now.SequenceEqual(stored, StringComparer.Ordinal))
         {
             return false;
@@ -96,4 +97,21 @@ public static class MovedViews
         hidden.value = now.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
         return true;
     }
+
+    private static bool FollowTab(Lockable<string>? tab, IReadOnlyDictionary<Guid, Guid> moved)
+    {
+        if (tab?.value is not { } stored || IdNow(stored, moved) is var now && now == stored)
+        {
+            return false;
+        }
+
+        tab.value = now;
+        return true;
+    }
+
+    // Jellyfin and the app write an id with or without its dashes: it stays as it was written.
+    private static string IdNow(string id, IReadOnlyDictionary<Guid, Guid> moved) =>
+        Guid.TryParse(id, out var former) && moved.TryGetValue(former, out var current)
+            ? current.ToString(id.Contains('-', StringComparison.Ordinal) ? "D" : "N", CultureInfo.InvariantCulture)
+            : id;
 }

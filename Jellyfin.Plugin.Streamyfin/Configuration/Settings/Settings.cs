@@ -587,6 +587,15 @@ public class Settings
     [Libraries]
     public Lockable<string[]>? hiddenLibraries { get; set; } // = [];
 
+    // One library, streamyfin/streamyfin#2890: the phone's tab bar has room for no more. The app
+    // keeps the library's name and type as well and finds them by this id, so the id is all that
+    // is sent. No default, as for the other keys of the app 0.56.
+    [NotNull]
+    [Display(Name = "Library in the tab bar", Description = "Gives one library, such as music or audiobooks, a tab of its own on phones. Someone without access to the library gets no tab. Read by the app 0.56 and later")]
+    [SettingScope("Home and appearance", Group = "App")]
+    [Libraries]
+    public Lockable<string>? tabBarLibrary { get; set; } // = null;
+
     [NotNull]
     [Display(Name = "Disable haptic feedback")]
     [SettingScope("Playback controls", Group = "Gestures")]

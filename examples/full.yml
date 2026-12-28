@@ -226,6 +226,12 @@ settings:
     locked: false
     value:
       []  # Array of library IDs to hide from users
+
+  # Optional: a library with a tab of its own in the phone's tab bar, by its ID, app 0.56.
+  # Locked without a value, nobody gets the tab.
+  # tabBarLibrary:
+  #   locked: false
+  #   value: f137a2dd21bbc1b99aa5c0f6bf02a805
   
   libraryOptions:
     locked: false
