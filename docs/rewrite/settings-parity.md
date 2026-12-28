@@ -230,6 +230,13 @@ say, and the app keeps those switches' values for when it is turned back on. It 
 gestures declared above rather than replacing them: an administrator who locks the six on still
 needs this one locked too, or a user can turn every gesture off with it.
 
+**The library in the tab bar, app 0.56.** `tabBarLibrary` came with streamyfin#2890, which gives one
+library a tab of its own on phones. The app keeps that library's id, name and type; the plugin sends
+the id alone, a string like each of `hiddenLibraries`, and the app finds the rest in the server's
+list. It has no default, like the other keys of the app 0.56. The dashboard offers None first: locked,
+it keeps the tab from everyone. Someone without access to the library gets no tab, so a group can be
+given another one.
+
 **Never transcode at Max, app 0.56.** `neverTranscodeAtMax` came with streamyfin#2744, which puts
 the switch under the default quality. It was declared here first, and has no default, like the
 other keys of the app 0.56. On, a stream asked for at

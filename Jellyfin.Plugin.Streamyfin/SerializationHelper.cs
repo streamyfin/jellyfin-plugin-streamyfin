@@ -263,7 +263,7 @@ public class SerializationHelper
 
     /// <summary>
     /// Says, in the description the Yaml tab shows, the values a setting picked from a
-    /// list of the app's takes, or that a list of libraries takes their ids.
+    /// list of the app's takes, or that a library is named by its id.
     /// </summary>
     /// <remarks>
     /// The form offers those as a dropdown or as boxes, under the app's labels or the
@@ -284,7 +284,8 @@ public class SerializationHelper
                 var listed = descriptor.Property.GetCustomAttribute<ChoicesAttribute>();
                 var values = listed is not null
                     ? string.Join(", ", listed.Choices.Select(choice => choice.Value).OfType<string>())
-                    : descriptor.Property.GetCustomAttribute<LibrariesAttribute>() is not null ? "library ids" : null;
+                    : descriptor.Property.GetCustomAttribute<LibrariesAttribute>() is null ? null
+                    : descriptor.ValueType.IsArray ? "library ids" : "a library id";
                 if (values is null)
                 {
                     continue;

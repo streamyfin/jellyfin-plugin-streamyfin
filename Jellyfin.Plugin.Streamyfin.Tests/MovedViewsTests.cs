@@ -115,6 +115,30 @@ public class MovedViewsTests : IDisposable
     }
 
     /// <summary>
+    /// The library in the tab bar follows as the hidden ones do, alone or beside them.
+    /// </summary>
+    [Fact]
+    public void TheLibraryInTheTabBarFollows()
+    {
+        var before = IdOf(LiveTv + "_namedview_Live TV");
+        var after = IdOf(LiveTv + "_namedview_livetv");
+        var alone = new Settings { tabBarLibrary = new Lockable<string> { locked = true, value = before.ToString("D") } };
+        var beside = Hiding(false, before.ToString("N"));
+        beside.tabBarLibrary = new Lockable<string> { value = before.ToString("N") };
+        var other = new Settings { tabBarLibrary = new Lockable<string> { value = Movies.ToString("N") } };
+
+        Assert.True(MovedViews.Follow(alone, Moved()));
+        Assert.True(MovedViews.Follow(beside, Moved()));
+        Assert.False(MovedViews.Follow(other, Moved()));
+
+        Assert.Equal(after.ToString("D"), alone.tabBarLibrary.value);
+        Assert.True(alone.tabBarLibrary.locked);
+        Assert.Equal(after.ToString("N"), beside.tabBarLibrary.value);
+        Assert.Equal(new[] { after.ToString("N") }, beside.hiddenLibraries!.value);
+        Assert.Equal(Movies.ToString("N"), other.tabBarLibrary.value);
+    }
+
+    /// <summary>
     /// Nothing to change is said, so nothing is written on the next starts.
     /// </summary>
     [Fact]

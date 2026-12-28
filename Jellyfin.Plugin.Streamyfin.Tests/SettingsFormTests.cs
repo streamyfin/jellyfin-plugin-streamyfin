@@ -58,6 +58,7 @@ public class SettingsFormTests
     // A string, offered as the app's own list of languages rather than as free text.
     [InlineData("preferedLanguage", SettingsControl.Select)]
     [InlineData("hiddenLibraries", SettingsControl.List)]
+    [InlineData("tabBarLibrary", SettingsControl.Select)]
     [InlineData("defaultAudioLanguage", SettingsControl.Language)]
     [InlineData("home", SettingsControl.Composite)]
     [InlineData("remotePlaybackQuality", SettingsControl.Fields)]
@@ -148,6 +149,21 @@ public class SettingsFormTests
 
         Assert.Equal(SettingsControl.List, field.Control);
         Assert.Empty(field.Options);
+    }
+
+    /// <summary>
+    /// The library in the tab bar is one of the server's libraries, or none: a lock on none keeps
+    /// the tab from everyone.
+    /// </summary>
+    [Fact]
+    public void TheLibraryInTheTabBarIsOneOfTheServersOrNone()
+    {
+        var music = new SettingsChoice("f137a2dd21bbc1b99aa5c0f6bf02a805", "Music");
+
+        var field = SettingsForm.Describe([music]).Single(f => f.Key == "tabBarLibrary");
+
+        Assert.Equal(SettingsControl.Select, field.Control);
+        Assert.Equal([new SettingsChoice(null, "None"), music], field.Options);
     }
 
     /// <summary>

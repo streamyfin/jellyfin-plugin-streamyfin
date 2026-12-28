@@ -139,7 +139,8 @@ public static class SettingsForm
         var type = descriptor.ValueType;
         var enumType = EnumTypeOf(type);
         var listed = descriptor.Property.GetCustomAttribute<ChoicesAttribute>()?.Choices
-            ?? (descriptor.Property.GetCustomAttribute<LibrariesAttribute>() is null ? null : libraries ?? _noOptions);
+            ?? (descriptor.Property.GetCustomAttribute<LibrariesAttribute>() is null ? null
+                : type.IsArray ? libraries ?? _noOptions : [LibrariesAttribute.NoLibrary, .. libraries ?? _noOptions]);
         // A list of values the app knows becomes boxes to tick, a single one a dropdown.
         var control = listed is null
             ? ControlFor(descriptor, type, enumType)
