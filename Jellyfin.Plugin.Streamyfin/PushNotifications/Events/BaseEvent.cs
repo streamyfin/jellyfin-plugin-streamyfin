@@ -110,6 +110,16 @@ public abstract class BaseEvent
     }
     
     /// <summary>
+    /// Whether the event still waits, from memory and without claiming anything: for an event that
+    /// can come in bursts, before anything is read for it.
+    /// </summary>
+    /// <param name="sessionKey">What waits as one.</param>
+    /// <returns>Whether it would be told that it is recent.</returns>
+    protected bool IsWaiting(string sessionKey) =>
+        RecentEvents.TryGetValue(sessionKey, out var last)
+        && _time.GetUtcNow().UtcDateTime - last.Last < GetRecentEventThreshold();
+
+    /// <summary>
     /// Forgets the events nobody waits on any more, at most once a minute.
     /// </summary>
     /// <remarks>

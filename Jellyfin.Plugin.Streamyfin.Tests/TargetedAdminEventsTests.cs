@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -23,6 +24,7 @@ using MediaBrowser.Controller.Library;
 using MediaBrowser.Model.Plugins;
 using MediaBrowser.Model.Serialization;
 using MediaBrowser.Model.Tasks;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -122,6 +124,34 @@ public sealed class TargetedAdminEventsTests : IDisposable
         AliceSays(eventKey, true);
         await Raise(eventKey);
         Assert.Contains(AlicesPhone, await _expo.First(TimeSpan.FromSeconds(10)), StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// A machine trying passwords gets there at every one: while the event waits, the targeting is
+    /// not read again. Its table is gone after the first one, so a read would throw.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task ARefusedSignInThatWaitsDoesNotReadTheTargeting()
+    {
+        var config = _plugin.Settings.Current;
+        config.notifications!.SignInFailed = new NotificationConfiguration { Enabled = true };
+        _plugin.Settings.Save(config);
+        await Raise("signInFailed");
+        await _expo.First(TimeSpan.FromSeconds(10));
+
+        await using (var database = new SqliteConnection($"Data Source={Directory.GetFiles(_directory, "streamyfin.db", SearchOption.AllDirectories).Single()}"))
+        {
+            await database.OpenAsync();
+            await using var drop = database.CreateCommand();
+            drop.CommandText = "DROP TABLE SettingsGroupMembers; DROP TABLE SettingsGroups;";
+            await drop.ExecuteNonQueryAsync();
+        }
+
+        Assert.Throws<SqliteException>(() => _plugin.Database.NotificationLevels());
+        await Raise("signInFailed");
+
+        Assert.Single(_expo.Sent);
     }
 
     /// <inheritdoc />
