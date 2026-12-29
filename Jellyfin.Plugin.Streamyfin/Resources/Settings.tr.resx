@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Seerr yönetici API anahtarı (Seerr Settings &gt; General). Streamyfin'in her kullanıcının Seerr oturumunu parola olmadan açmasını sağlar. **Uyarı: bu sunucuda oturum açmış her Jellyfin kullanıcısı bu anahtarı okuyabilir ve anahtar Seerr API'sine tam yönetici erişimi verir. Yalnızca tüm kullanıcılarınıza güveniyorsanız ayarlayın.** /user/jellyfin/{id} yolunu içeren bir Seerr sürümü gerektirir.</value>
+        <value>Seerr yönetici API anahtarı (Seerr Settings &gt; General). Jellyfin yöneticilerinin Seerr oturumunu parola olmadan açar. **Seerr API'sine tam yönetici erişimi verir, bu yüzden onu yalnızca yöneticiler alır: diğer herkes kendi parolasıyla oturum açar.** /user/jellyfin/{id} yolunu içeren bir Seerr sürümü gerektirir.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Bu sunucudaki her kullanıcı için bir OpenSubtitles anahtarı. Ayarlamak, kullanıcının kendi girdiği anahtarın üzerine yazar; bu, ücretini ödediği bir anahtar olabilir</value>
+        <value>Bu sunucunun yöneticileri için bir OpenSubtitles anahtarı; onu alan tek hesaplar onlarınkidir. Ayarlamak, kendi girdikleri anahtarın üzerine yazar; bu, ücretini ödedikleri bir anahtar olabilir</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

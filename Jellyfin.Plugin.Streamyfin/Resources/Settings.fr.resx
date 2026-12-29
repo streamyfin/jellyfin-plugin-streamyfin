@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>La clé API d'administration de Seerr (dans Seerr, Paramètres &gt; Général). Permet à Streamyfin de connecter chaque utilisateur à Seerr sans mot de passe. **Attention : tout utilisateur Jellyfin connecté à ce serveur peut lire cette clé, et elle donne un accès administrateur complet à l'API de Seerr. Ne la définissez que si vous faites confiance à tous vos utilisateurs.** Nécessite une version de Seerr qui a la route /user/jellyfin/{id}.</value>
+        <value>La clé API d'administration de Seerr (dans Seerr, Paramètres &gt; Général). Connecte les administrateurs Jellyfin à Seerr sans mot de passe. **Elle donne un accès administrateur complet à l'API de Seerr, donc seuls les administrateurs la reçoivent : les autres se connectent avec leur mot de passe.** Nécessite une version de Seerr qui a la route /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Une clé OpenSubtitles pour tous les utilisateurs de ce serveur. La définir remplace la clé qu'un utilisateur a saisie lui-même, et qu'il paie peut-être</value>
+        <value>Une clé OpenSubtitles pour les administrateurs de ce serveur, les seuls comptes qui la reçoivent. La définir remplace la clé qu'ils ont saisie eux-mêmes, et qu'ils paient peut-être</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

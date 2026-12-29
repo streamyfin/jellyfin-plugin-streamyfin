@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Çelësi API i administratorit të Seerr (Seerr Settings &gt; General). I lejon Streamyfin të lidhë çdo përdorues me Seerr pa fjalëkalim. **Kujdes: çdo përdorues i identifikuar i Jellyfin në këtë server mund ta lexojë këtë çelës, dhe ai jep qasje të plotë administratori në API-në e Seerr. Vendoseni vetëm nëse u besoni të gjithë përdoruesve tuaj.** Kërkon një version të Seerr me rrugën /user/jellyfin/{id}.</value>
+        <value>Çelësi API i administratorit të Seerr (Seerr Settings &gt; General). Lidh administratorët e Jellyfin me Seerr pa fjalëkalim. **Ai jep qasje të plotë administratori në API-në e Seerr, prandaj e marrin vetëm administratorët: të gjithë të tjerët hyjnë me fjalëkalimin e tyre.** Kërkon një version të Seerr me rrugën /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Një çelës OpenSubtitles për çdo përdorues në këtë server. Vendosja e tij mbishkruan çelësin që një përdorues e ka shkruar vetë dhe për të cilin mund të paguajë</value>
+        <value>Një çelës OpenSubtitles për administratorët e këtij serveri, të vetmet llogari që e marrin. Vendosja e tij mbishkruan çelësin që ata e kanë shkruar vetë dhe për të cilin mund të paguajnë</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

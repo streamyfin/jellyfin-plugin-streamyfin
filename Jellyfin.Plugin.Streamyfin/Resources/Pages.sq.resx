@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>Konfigurimi, grupet dhe anëtarët e tyre, si dhe cilësimet që synojnë një përdorues të vetëm. Kopja rezervë e vetë Jellyfin nuk i përfshin dy të fundit. &lt;1&gt;Skedari përmban çelësin API të Seerr, prandaj trajtojeni me të njëjtin kujdes si atë çelës.&lt;/1&gt;</value>
+        <value>Konfigurimi, grupet dhe anëtarët e tyre, si dhe cilësimet që synojnë një përdorues të vetëm. Kopja rezervë e vetë Jellyfin nuk përfshin asgjë nga këto. &lt;1&gt;Skedari përmban çelësin API të Seerr, prandaj trajtojeni me të njëjtin kujdes si atë çelës.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Fshi këtë grup</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>Për çfarë njoftohen këta persona</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>Ky përdorues</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Hiq cilësimet e këtij përdoruesi</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Cheia API de administrator Seerr (în Seerr, Settings &gt; General). Îi permite aplicației Streamyfin să autentifice fiecare utilizator în Seerr fără parolă. **Atenție: orice utilizator Jellyfin autentificat pe acest server poate citi această cheie, iar ea oferă acces complet de administrator la API-ul Seerr. Seteaz-o doar dacă ai încredere în toți utilizatorii tăi.** Necesită o versiune Seerr cu ruta /user/jellyfin/{id}.</value>
+        <value>Cheia API de administrator Seerr (în Seerr, Settings &gt; General). Autentifică administratorii Jellyfin în Seerr fără parolă. **Oferă acces complet de administrator la API-ul Seerr, așa că doar administratorii o primesc: toți ceilalți se autentifică cu parola lor.** Necesită o versiune Seerr cu ruta /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>O cheie OpenSubtitles pentru toți utilizatorii acestui server. Setarea ei înlocuiește cheia introdusă de un utilizator, care poate fi una plătită de el</value>
+        <value>O cheie OpenSubtitles pentru administratorii acestui server, singurele conturi care o primesc. Setarea ei înlocuiește cheia introdusă chiar de ei, care poate fi una plătită de ei</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

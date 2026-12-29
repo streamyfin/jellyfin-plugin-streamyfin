@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Den Administrateurs-API-Schlëssel vu Seerr (Seerr-Astellungen &gt; Allgemeng). Domat mellt Streamyfin all Benotzer ouni Passwuert bei Seerr un. **Opgepasst: all ugemellte Jellyfin-Benotzer op dësem Server kann dëse Schlëssel liesen, an e gëtt vollen Administrateurszougang zu der Seerr-API. Setz en nëmmen, wann s du all denge Benotzer vertraus.** Brauch eng Seerr-Versioun mat der Route /user/jellyfin/{id}.</value>
+        <value>Den Administrateurs-API-Schlëssel vu Seerr (Seerr-Astellungen &gt; Allgemeng). Mellt d'Jellyfin-Administrateuren ouni Passwuert bei Seerr un. **E gëtt vollen Administrateurszougang zu der Seerr-API, dofir kréien en nëmmen d'Administrateuren: all déi aner melle sech mat hirem Passwuert un.** Brauch eng Seerr-Versioun mat der Route /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>En OpenSubtitles-Schlëssel fir all Benotzer op dësem Server. Wann s du e setz, iwwerschreift en de Schlëssel, deen e Benotzer selwer aginn huet an dee vläicht bezuelt ass</value>
+        <value>En OpenSubtitles-Schlëssel fir d'Administrateure vun dësem Server, déi eenzeg Konten, déi e kréien. Wann s du e setz, iwwerschreift en de Schlëssel, dee si selwer aginn hunn an dee vläicht bezuelt ass</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

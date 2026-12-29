@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>La agordaro, la grupoj kun siaj anoj, kaj la agordoj por unuopaj uzantoj. La propra sekurkopio de Jellyfin ne enhavas la du lastajn. &lt;1&gt;La dosiero enhavas la API-ŝlosilon de Seerr, do protektu ĝin same kiel tiun ŝlosilon.&lt;/1&gt;</value>
+        <value>La agordaro, la grupoj kun siaj anoj, kaj la agordoj por unuopaj uzantoj. La propra sekurkopio de Jellyfin enhavas nenion el tio. &lt;1&gt;La dosiero enhavas la API-ŝlosilon de Seerr, do protektu ĝin same kiel tiun ŝlosilon.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Forigi ĉi tiun grupon</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>Pri kio ĉi tiuj personoj estas sciigataj</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>Ĉi tiu uzanto</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Forigi la agordojn de ĉi tiu uzanto</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>Η διαμόρφωση, οι ομάδες με τα μέλη τους και οι ρυθμίσεις που αφορούν έναν μόνο χρήστη. Το αντίγραφο ασφαλείας του ίδιου του Jellyfin δεν περιλαμβάνει τα δύο τελευταία. &lt;1&gt;Το αρχείο περιέχει το κλειδί API του Seerr, γι' αυτό προστατέψτε το όπως προστατεύετε αυτό το κλειδί.&lt;/1&gt;</value>
+        <value>Η διαμόρφωση, οι ομάδες με τα μέλη τους και οι ρυθμίσεις που αφορούν έναν μόνο χρήστη. Το αντίγραφο ασφαλείας του ίδιου του Jellyfin δεν περιλαμβάνει τίποτα από αυτά. &lt;1&gt;Το αρχείο περιέχει το κλειδί API του Seerr, γι' αυτό προστατέψτε το όπως προστατεύετε αυτό το κλειδί.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Διαγραφή αυτής της ομάδας</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>Για τι ειδοποιούνται αυτά τα άτομα</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>Αυτός ο χρήστης</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Διαγραφή των ρυθμίσεων αυτού του χρήστη</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

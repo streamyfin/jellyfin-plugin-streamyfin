@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>Configurația, grupurile cu membrii lor și setările destinate unui singur utilizator. Backupul propriu al Jellyfin nu le include pe ultimele două. &lt;1&gt;Fișierul conține cheia API Seerr, așa că păstrează-l cu aceeași grijă ca pe cheie.&lt;/1&gt;</value>
+        <value>Configurația, grupurile cu membrii lor și setările destinate unui singur utilizator. Backupul propriu al Jellyfin nu include nimic din toate acestea. &lt;1&gt;Fișierul conține cheia API Seerr, așa că păstrează-l cu aceeași grijă ca pe cheie.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Șterge acest grup</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>Ce notificări primesc aceste persoane</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>Acest utilizator</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Șterge setările acestui utilizator</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>คีย์ API ผู้ดูแลของ Seerr (ใน Seerr: Settings &gt; General) ช่วยให้ Streamyfin นำผู้ใช้แต่ละคนเข้าสู่ระบบ Seerr ได้โดยไม่ต้องใช้รหัสผ่าน **คำเตือน: ผู้ใช้ Jellyfin ทุกคนที่เข้าสู่ระบบบนเซิร์ฟเวอร์นี้อ่านคีย์นี้ได้ และคีย์นี้ให้สิทธิ์ผู้ดูแลเต็มรูปแบบใน API ของ Seerr ตั้งค่าเฉพาะเมื่อคุณเชื่อใจผู้ใช้ทุกคนเท่านั้น** ต้องใช้ Seerr เวอร์ชันที่มีเส้นทาง /user/jellyfin/{id}</value>
+        <value>คีย์ API ผู้ดูแลของ Seerr (ใน Seerr: Settings &gt; General) นำผู้ดูแลของ Jellyfin เข้าสู่ระบบ Seerr โดยไม่ต้องใช้รหัสผ่าน **คีย์นี้ให้สิทธิ์ผู้ดูแลเต็มรูปแบบใน API ของ Seerr จึงส่งให้เฉพาะผู้ดูแลเท่านั้น ส่วนคนอื่นทั้งหมดเข้าสู่ระบบด้วยรหัสผ่านของตนเอง** ต้องใช้ Seerr เวอร์ชันที่มีเส้นทาง /user/jellyfin/{id}</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>คีย์ OpenSubtitles สำหรับผู้ใช้ทุกคนบนเซิร์ฟเวอร์นี้ เมื่อตั้งค่าแล้วจะเขียนทับคีย์ที่ผู้ใช้ใส่ไว้เอง ซึ่งอาจเป็นคีย์ที่ผู้ใช้จ่ายเงินซื้อ</value>
+        <value>คีย์ OpenSubtitles สำหรับผู้ดูแลของเซิร์ฟเวอร์นี้ ซึ่งเป็นบัญชีกลุ่มเดียวที่ได้รับคีย์นี้ เมื่อตั้งค่าแล้วจะเขียนทับคีย์ที่ผู้ดูแลใส่ไว้เอง ซึ่งอาจเป็นคีย์ที่จ่ายเงินซื้อ</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

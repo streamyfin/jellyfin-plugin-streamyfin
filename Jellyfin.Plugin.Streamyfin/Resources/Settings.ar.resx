@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>مفتاح API للمسؤول في Seerr (في Seerr: Settings &gt; General). يتيح لتطبيق Streamyfin تسجيل دخول كل مستخدم إلى Seerr دون كلمة مرور. **تحذير: يمكن لكل مستخدم Jellyfin مسجّل الدخول على هذا الخادم قراءة هذا المفتاح، وهو يمنح وصولًا إداريًا كاملًا إلى API الخاص بـ Seerr. لا تضبطه إلا إذا كنت تثق بجميع مستخدميك.** يتطلب إصدارًا من Seerr يتضمن المسار /user/jellyfin/{id}.</value>
+        <value>مفتاح API للمسؤول في Seerr (في Seerr: Settings &gt; General). يسجّل دخول مسؤولي Jellyfin إلى Seerr دون كلمة مرور. **يمنح وصولًا إداريًا كاملًا إلى API الخاص بـ Seerr، لذلك لا يتلقاه إلا المسؤولون: أما الآخرون فيسجّلون الدخول بكلمة مرورهم.** يتطلب إصدارًا من Seerr يتضمن المسار /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>مفتاح OpenSubtitles لجميع مستخدمي هذا الخادم. ضبطه يستبدل المفتاح الذي أدخله المستخدم بنفسه، وقد يكون مفتاحًا يدفع مقابله</value>
+        <value>مفتاح OpenSubtitles لمسؤولي هذا الخادم، وهم الحسابات الوحيدة التي تتلقاه. ضبطه يستبدل المفتاح الذي أدخلوه بأنفسهم، وقد يكون مفتاحًا يدفعون مقابله</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

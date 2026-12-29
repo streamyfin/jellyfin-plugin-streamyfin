@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Κλειδί API διαχειριστή του Seerr (στο Seerr: Settings &gt; General). Επιτρέπει στο Streamyfin να συνδέει κάθε χρήστη στο Seerr χωρίς κωδικό πρόσβασης. **Προειδοποίηση: κάθε συνδεδεμένος χρήστης Jellyfin σε αυτόν τον διακομιστή μπορεί να διαβάσει αυτό το κλειδί, το οποίο δίνει πλήρη πρόσβαση διαχειριστή στο API του Seerr. Ορίστε το μόνο αν εμπιστεύεστε όλους τους χρήστες σας.** Απαιτείται έκδοση του Seerr με τη διαδρομή /user/jellyfin/{id}.</value>
+        <value>Κλειδί API διαχειριστή του Seerr (στο Seerr: Settings &gt; General). Συνδέει τους διαχειριστές του Jellyfin στο Seerr χωρίς κωδικό πρόσβασης. **Δίνει πλήρη πρόσβαση διαχειριστή στο API του Seerr, γι' αυτό το λαμβάνουν μόνο οι διαχειριστές: όλοι οι άλλοι συνδέονται με τον κωδικό πρόσβασής τους.** Απαιτείται έκδοση του Seerr με τη διαδρομή /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Ένα κλειδί OpenSubtitles για όλους τους χρήστες αυτού του διακομιστή. Αν το ορίσετε, αντικαθιστά το κλειδί που έχει εισαγάγει ο ίδιος ο χρήστης και για το οποίο ίσως πληρώνει</value>
+        <value>Ένα κλειδί OpenSubtitles για τους διαχειριστές αυτού του διακομιστή, τους μόνους λογαριασμούς που το λαμβάνουν. Αν το ορίσετε, αντικαθιστά το κλειδί που έχουν εισαγάγει οι ίδιοι και για το οποίο ίσως πληρώνουν</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">
