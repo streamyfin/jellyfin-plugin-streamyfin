@@ -102,7 +102,8 @@ internal sealed class HeldMessages : IDisposable
             }
 
             _nextSweep = now + TimeSpan.FromMinutes(1);
-            foreach (var old in _new.Where(pair => now - pair.Value >= NewFor).Select(pair => pair.Key).ToArray())
+            // Kept twice as long: a message that came in time can still have to ask.
+            foreach (var old in _new.Where(pair => now - pair.Value >= NewFor * 2).Select(pair => pair.Key).ToArray())
             {
                 _new.Remove(old);
             }
@@ -404,7 +405,7 @@ internal sealed class HeldMessages : IDisposable
 
         var title = titles[0];
         // Asked of each before any is judged: the asking is what keeps a title new to the message.
-        var fresh = titles.Where(read => IsNew(message, read.Id, now)).ToList();
+        var fresh = titles.Where(read => IsNew(message, read.Id)).ToList();
         var settled = fresh.All(TitleMetadata.Came);
         var last = message.Entered + (message.MetadataWait > message.RatingWait ? message.MetadataWait : message.RatingWait);
 
@@ -432,25 +433,9 @@ internal sealed class HeldMessages : IDisposable
             return null;
         }
 
-        // Counted before the send: a count that fails after it would have the look send it again.
-        message.Accounts = _withParentalControl();
         Send(message, titles, Recipients.WithoutParentalControl);
         message.FirstWent = true;
-        if (message.Accounts == 0)
-        {
-            return null;
-        }
-
-        var over = stopping || now >= last;
-        if (!over)
-        {
-            _logger.LogInformation(
-                "The metadata of {Title} has not come yet, so its message waits for it before it goes to {Accounts} account(s) with parental control",
-                settled ? $"the new episodes of {title.Name.ForLog()}" : title.Name.ForLog(),
-                message.Accounts);
-        }
-
-        return LookAtTheirs(message, titles, settled, last, over);
+        return LookAtTheirs(message, titles, settled, last, stopping || now >= last);
     }
 
     // Whether the metadata of every episode still there came. Only the one it stopped at wakes the
@@ -489,6 +474,24 @@ internal sealed class HeldMessages : IDisposable
     // from them: the message leaves it out.
     private TimeSpan? LookAtTheirs(Message message, List<BaseItem> titles, bool settled, TimeSpan last, bool over)
     {
+        // Counted once the first copy went, so a count that fails is asked again and sends nothing twice.
+        if (message.Accounts is null)
+        {
+            message.Accounts = _withParentalControl();
+            if (message.Accounts > 0 && !over)
+            {
+                _logger.LogInformation(
+                    "The metadata of {Title} has not come yet, so its message waits for it before it goes to {Accounts} account(s) with parental control",
+                    settled ? $"the new episodes of {titles[0].Name.ForLog()}" : titles[0].Name.ForLog(),
+                    message.Accounts);
+            }
+        }
+
+        if (message.Accounts == 0)
+        {
+            return null;
+        }
+
         if (settled && (over || EpisodesCame(message)))
         {
             Send(message, titles, Recipients.WithParentalControl);
@@ -531,15 +534,16 @@ internal sealed class HeldMessages : IDisposable
         return main != Guid.Empty && _read(main) is { } mainMovie ? [title, mainMovie] : [title];
     }
 
-    // Whether the title came in the last two hours. One not seen arriving counts as come at the
-    // start, the latest it can have: Jellyfin's own date added is its folder's, which can be years
-    // old (#395). Once new to a message, a title stays new to it: its two hours running out during
-    // the wait would pass for its metadata, and tell the accounts with parental control in doubt.
-    private bool IsNew(Message message, Guid title, TimeSpan now)
+    // Whether the title came in the two hours before the message did. One not seen arriving counts as
+    // come at the start, the latest it can have: Jellyfin's own date added is its folder's, which can
+    // be years old (#395). Never counted to the look: two hours running out during the wait, or
+    // between two tries, would pass for its metadata, and tell the accounts with parental control in
+    // doubt. Once new to a message, a title stays new to it, also when it is removed and added again.
+    private bool IsNew(Message message, Guid title)
     {
         lock (_gate)
         {
-            if (now - _new.GetValueOrDefault(title, TimeSpan.Zero) < NewFor)
+            if (message.Entered - _new.GetValueOrDefault(title, TimeSpan.Zero) < NewFor)
             {
                 message.New.Add(title);
             }
@@ -678,8 +682,8 @@ internal sealed class HeldMessages : IDisposable
         // It went to everyone but the accounts with parental control.
         public bool FirstWent { get; set; }
 
-        // How many accounts with parental control had a device then.
-        public int Accounts { get; set; }
+        // How many accounts with parental control had a device then, or null before they are counted.
+        public int? Accounts { get; set; }
 
         // Its last send, which never fails.
         public Task Sending { get; set; } = Task.CompletedTask;

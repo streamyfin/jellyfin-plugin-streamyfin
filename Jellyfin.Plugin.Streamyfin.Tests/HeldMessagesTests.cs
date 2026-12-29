@@ -971,8 +971,39 @@ public sealed class HeldMessagesTests : IDisposable
     }
 
     /// <summary>
-    /// The accounts with parental control are counted before the first copy goes, so a count that
-    /// fails is tried again without telling everyone else twice.
+    /// A title is as old as when its message came, not as when a look at last works: two hours that
+    /// run out between two tries would tell the accounts with parental control about a title nobody
+    /// rated (#395).
+    /// </summary>
+    /// <param name="seen">Whether the queue saw the title arrive, or it was there at the start.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ATitleStaysNewWhileItsLooksFail(bool seen)
+    {
+        // Far from the start, which a title seen arriving does not count from.
+        _clock.Advance(seen ? HeldMessages.NewFor * 3 : TimeSpan.Zero);
+        var title = seen ? NewMovie() : AlreadyThere(new Movie());
+        _clock.Advance(HeldMessages.NewFor - TimeSpan.FromSeconds(5));
+        _broken = title.Id;
+        Add(title);
+
+        // Another title comes meanwhile, which sweeps the titles no longer new.
+        _clock.Advance(TimeSpan.FromSeconds(6));
+        NewMovie("PG");
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(4));
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal([(title.Id, Recipients.WithoutParentalControl)], _sent);
+    }
+
+    /// <summary>
+    /// A count of the accounts with parental control that fails is tried again without telling
+    /// everyone else twice.
     /// </summary>
     [Fact]
     public void ACountThatFailsTellsNobodyTwice()
@@ -981,14 +1012,36 @@ public sealed class HeldMessagesTests : IDisposable
         _countFails = true;
         Add(movie, metadataWait: TimeSpan.Zero);
 
-        Assert.Empty(_sent);
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
 
         _countFails = false;
         _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.True(Logged(HeldBack));
+
         Rate(movie, "G");
         _clock.Advance(TimeSpan.Zero);
 
         Assert.Equal([(movie.Id, Recipients.WithoutParentalControl), (movie.Id, Recipients.WithParentalControl)], _sent);
+    }
+
+    /// <summary>
+    /// As the server stops, a count of the accounts with parental control that fails is reported, and
+    /// does not keep the message from everyone else.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task StoppingWithACountThatFailsStillTellsEveryoneElse()
+    {
+        var movie = NewMovie();
+        Add(movie);
+        _countFails = true;
+
+        await _held.SendAll();
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
+        Assert.Single(_failures);
+        Assert.Empty(_gone);
     }
 
     /// <summary>
