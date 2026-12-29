@@ -17,8 +17,8 @@ lives only in a comment thread is a decision nobody will find.
 #391, by Fredrik. streamyfin/streamyfin#2890 gives one library a tab on phones, and streamyfin/streamyfin#2920 lets the
 plugin choose it: `tabBarLibrary` can be suggested or locked, for everyone, a group or one person. Both are in the app's
 develop, for 0.56. The plugin sends the library's id alone and the app finds its name and type. "None" stores nothing;
-locked, it keeps the tab from everyone. An id Jellyfin 12 changed is followed, as for the hidden libraries. Neither pull
-request was tried on a phone.
+locked, it keeps the tab from everyone it applies to, and a group or a person can still be given a library. An id
+Jellyfin 12 changed is followed, as for the hidden libraries. Neither pull request was tried on a phone.
 
 ## 2026-12-26, six translations corrected
 
