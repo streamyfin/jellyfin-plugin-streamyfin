@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>API-sleutel van de Seerr-beheerder (in Seerr: Settings &gt; General). Hiermee kan Streamyfin elke gebruiker zonder wachtwoord bij Seerr aanmelden. **Waarschuwing: elke aangemelde Jellyfin-gebruiker op deze server kan deze sleutel lezen, en die geeft volledige beheerderstoegang tot de Seerr-API. Stel hem alleen in als je al je gebruikers vertrouwt.** Vereist een Seerr-versie met de route /user/jellyfin/{id}.</value>
+        <value>API-sleutel van de Seerr-beheerder (in Seerr: Settings &gt; General). Meldt Jellyfin-beheerders zonder wachtwoord aan bij Seerr. **De sleutel geeft volledige beheerderstoegang tot de Seerr-API, dus alleen beheerders krijgen hem: alle anderen melden zich aan met hun wachtwoord.** Vereist een Seerr-versie met de route /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Een OpenSubtitles-sleutel voor alle gebruikers op deze server. Deze overschrijft de sleutel die een gebruiker zelf heeft ingevoerd en waarvoor die misschien betaalt</value>
+        <value>Een OpenSubtitles-sleutel voor de beheerders van deze server, de enige accounts die hem krijgen. Deze overschrijft de sleutel die ze zelf hebben ingevoerd en waarvoor ze misschien betalen</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

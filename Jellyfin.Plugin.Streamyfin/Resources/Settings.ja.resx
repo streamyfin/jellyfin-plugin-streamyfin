@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Seerrの管理者APIキー（Seerrの「設定」&gt;「一般」）。Streamyfinが各ユーザーをパスワードなしでSeerrにログインさせるために使います。 **警告: このサーバーで認証されたJellyfinユーザーは全員このキーを読み取ることができ、キーがあればSeerr APIに完全な管理者権限でアクセスできます。すべてのユーザーを信頼できる場合にのみ設定してください。** /user/jellyfin/{id} ルートに対応したバージョンのSeerrが必要です。</value>
+        <value>Seerrの管理者APIキー（Seerrの「設定」&gt;「一般」）。Jellyfinの管理者をパスワードなしでSeerrにログインさせます。 **Seerr APIに完全な管理者権限でアクセスできるキーのため、管理者だけに渡されます。ほかのユーザーは自分のパスワードでログインします。** /user/jellyfin/{id} ルートに対応したバージョンのSeerrが必要です。</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>このサーバーの全ユーザーが使うOpenSubtitlesのキー。設定すると、ユーザーが自分で入力したキーが上書きされます。有料で契約しているキーの場合もあります</value>
+        <value>このサーバーの管理者用のOpenSubtitlesキー。管理者のアカウントだけに渡されます。設定すると、管理者が自分で入力したキーが上書きされます。有料で契約しているキーの場合もあります</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

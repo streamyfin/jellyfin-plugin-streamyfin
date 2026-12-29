@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Seerr 관리자 API 키(Seerr의 ‘설정’ &gt; ‘일반’). Streamyfin이 비밀번호 없이 각 사용자를 Seerr에 로그인시킬 수 있게 합니다. **경고: 이 서버에서 인증된 모든 Jellyfin 사용자가 이 키를 읽을 수 있으며, 이 키는 Seerr API에 대한 전체 관리자 권한을 부여합니다. 모든 사용자를 신뢰하는 경우에만 설정하세요.** /user/jellyfin/{id} 경로를 지원하는 Seerr 버전이 필요합니다.</value>
+        <value>Seerr 관리자 API 키(Seerr의 ‘설정’ &gt; ‘일반’). Jellyfin 관리자를 비밀번호 없이 Seerr에 로그인시킵니다. **이 키는 Seerr API에 대한 전체 관리자 권한을 부여하므로 관리자에게만 전달됩니다. 다른 사용자는 모두 자신의 비밀번호로 로그인합니다.** /user/jellyfin/{id} 경로를 지원하는 Seerr 버전이 필요합니다.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>이 서버의 모든 사용자가 사용할 OpenSubtitles 키. 설정하면 사용자가 직접 입력한 키를 덮어쓰며, 그 키는 사용자가 요금을 내고 쓰는 키일 수도 있습니다</value>
+        <value>이 서버의 관리자가 사용할 OpenSubtitles 키. 관리자 계정에만 전달됩니다. 설정하면 관리자가 직접 입력한 키를 덮어쓰며, 그 키는 요금을 내고 쓰는 키일 수도 있습니다</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

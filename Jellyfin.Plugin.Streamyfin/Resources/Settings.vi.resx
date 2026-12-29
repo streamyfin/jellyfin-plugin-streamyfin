@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Khóa API quản trị của Seerr (trong Seerr: Settings &gt; General). Cho phép Streamyfin đăng nhập từng người dùng vào Seerr mà không cần mật khẩu. **Cảnh báo: mọi người dùng Jellyfin đã xác thực trên máy chủ này đều đọc được khóa này, và khóa cho toàn quyền quản trị API Seerr. Chỉ đặt khóa nếu bạn tin tưởng tất cả người dùng của mình.** Cần phiên bản Seerr có route /user/jellyfin/{id}.</value>
+        <value>Khóa API quản trị của Seerr (trong Seerr: Settings &gt; General). Đăng nhập quản trị viên Jellyfin vào Seerr mà không cần mật khẩu. **Khóa cho toàn quyền quản trị API Seerr, nên chỉ quản trị viên nhận được: mọi người khác đăng nhập bằng mật khẩu của mình.** Cần phiên bản Seerr có route /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Một khóa OpenSubtitles cho mọi người dùng trên máy chủ này. Khi đặt, nó ghi đè khóa mà người dùng tự nhập, có thể là khóa họ đang trả tiền</value>
+        <value>Một khóa OpenSubtitles cho các quản trị viên của máy chủ này, những tài khoản duy nhất nhận được khóa. Khi đặt, nó ghi đè khóa mà họ tự nhập, có thể là khóa họ đang trả tiền</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

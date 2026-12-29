@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Clau API d'administrador de Seerr (a Seerr, Settings > General). Permet que Streamyfin iniciï la sessió de cada usuari a Seerr sense contrasenya. **Advertència: qualsevol usuari de Jellyfin autenticat en aquest servidor pot llegir aquesta clau, que dona accés complet d'administrador a l'API de Seerr. Defineix-la només si confies en tots els teus usuaris.** Cal una versió de Seerr amb la ruta /user/jellyfin/{id}.</value>
+        <value>Clau API d'administrador de Seerr (a Seerr, Settings &gt; General). Inicia la sessió dels administradors de Jellyfin a Seerr sense contrasenya. **Dona accés complet d'administrador a l'API de Seerr, per això només la reben els administradors: la resta inicia la sessió amb la seva contrasenya.** Cal una versió de Seerr amb la ruta /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>Una clau d'OpenSubtitles per a tots els usuaris d'aquest servidor. En definir-la se sobreescriu la clau que hagi introduït un usuari, que pot ser una de pagament</value>
+        <value>Una clau d'OpenSubtitles per als administradors d'aquest servidor, els únics comptes que la reben. En definir-la se sobreescriu la clau que hagin introduït ells mateixos, que pot ser una de pagament</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

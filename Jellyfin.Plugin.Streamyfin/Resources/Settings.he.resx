@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>מפתח ה-API של מנהל Seerr (ב-Seerr: Settings &gt; General). מאפשר ל-Streamyfin לחבר כל משתמש ל-Seerr בלי סיסמה. **אזהרה: כל משתמש Jellyfin מאומת בשרת הזה יכול לקרוא את המפתח, והוא מעניק גישת ניהול מלאה ל-API של Seerr. הגדירו אותו רק אם אתם סומכים על כל המשתמשים שלכם.** נדרשת גרסה של Seerr עם הנתיב /user/jellyfin/{id}.</value>
+        <value>מפתח ה-API של מנהל Seerr (ב-Seerr: Settings &gt; General). מחבר את מנהלי Jellyfin ל-Seerr בלי סיסמה. **הוא מעניק גישת ניהול מלאה ל-API של Seerr, ולכן רק מנהלים מקבלים אותו: כל השאר מתחברים עם הסיסמה שלהם.** נדרשת גרסה של Seerr עם הנתיב /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>מפתח OpenSubtitles לכל המשתמשים בשרת הזה. הגדרתו מחליפה את המפתח שהמשתמש הזין בעצמו, וייתכן שהוא משלם עליו</value>
+        <value>מפתח OpenSubtitles למנהלי השרת הזה, החשבונות היחידים שמקבלים אותו. הגדרתו מחליפה את המפתח שהם הזינו בעצמם, וייתכן שהם משלמים עליו</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

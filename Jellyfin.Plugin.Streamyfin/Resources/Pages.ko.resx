@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>구성, 그룹과 그 구성원, 개별 사용자 대상 설정이 포함됩니다. 뒤의 두 가지는 Jellyfin 자체 백업에 포함되지 않습니다. &lt;1&gt;이 파일에는 Seerr API 키가 들어 있으므로 키와 똑같이 주의해서 다루세요.&lt;/1&gt;</value>
+        <value>구성, 그룹과 그 구성원, 개별 사용자 대상 설정이 포함됩니다. Jellyfin 자체 백업에는 이 중 어느 것도 포함되지 않습니다. &lt;1&gt;이 파일에는 Seerr API 키가 들어 있으므로 키와 똑같이 주의해서 다루세요.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>이 그룹 삭제</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>이 사용자에게 보내는 알림</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>이 사용자</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>이 사용자의 설정 지우기</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

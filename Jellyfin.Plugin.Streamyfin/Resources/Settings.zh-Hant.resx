@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Seerr 管理員 API 金鑰（Seerr 設定 &gt; 一般）。讓 Streamyfin 不需密碼即可為每位使用者登入 Seerr。**警告：此伺服器上每位通過驗證的 Jellyfin 使用者都能讀取此金鑰，而它授予 Seerr API 的完整管理員權限。只有在您信任所有使用者時才設定它。** 需要包含 /user/jellyfin/{id} 路由的 Seerr 版本。</value>
+        <value>Seerr 管理員 API 金鑰（Seerr 設定 &gt; 一般）。讓 Jellyfin 管理員不需密碼即可登入 Seerr。**它授予 Seerr API 的完整管理員權限，因此只有管理員會收到：其他人一律以自己的密碼登入。** 需要包含 /user/jellyfin/{id} 路由的 Seerr 版本。</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>供此伺服器上所有使用者使用的 OpenSubtitles 金鑰。設定後會覆寫使用者自己輸入的金鑰，而那可能是他們付費取得的</value>
+        <value>供此伺服器管理員使用的 OpenSubtitles 金鑰，只有管理員帳號會收到。設定後會覆寫他們自己輸入的金鑰，而那可能是他們付費取得的</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

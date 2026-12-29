@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>包含組態、群組及其成員，以及針對單一使用者的設定。Jellyfin 本身的備份不含後兩項。&lt;1&gt;此檔案含有 Seerr API 金鑰，請比照該金鑰妥善保管。&lt;/1&gt;</value>
+        <value>包含組態、群組及其成員，以及針對單一使用者的設定。Jellyfin 本身的備份完全不含這些內容。&lt;1&gt;此檔案含有 Seerr API 金鑰，請比照該金鑰妥善保管。&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>刪除此群組</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>這些使用者會收到的通知</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>這位使用者</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>清除這位使用者的設定</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

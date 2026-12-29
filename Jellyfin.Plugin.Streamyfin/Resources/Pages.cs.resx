@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>Konfigurace, skupiny a jejich členové a nastavení určená jednotlivým uživatelům. Poslední dvě vlastní záloha Jellyfinu neobsahuje. &lt;1&gt;Soubor obsahuje klíč API Seerr, zacházejte s ním tedy stejně jako s tímto klíčem.&lt;/1&gt;</value>
+        <value>Konfigurace, skupiny a jejich členové a nastavení určená jednotlivým uživatelům. Vlastní záloha Jellyfinu nic z toho neobsahuje. &lt;1&gt;Soubor obsahuje klíč API Seerr, zacházejte s ním tedy stejně jako s tímto klíčem.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Vymazat tuto skupinu</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>Co se těmto lidem oznamuje</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>Tento uživatel</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Smazat nastavení tohoto uživatele</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

@@ -338,7 +338,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
   <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>A configuração, os grupos com seus membros e as configurações destinadas a um só usuário. O backup do próprio Jellyfin não inclui os dois últimos. &lt;1&gt;O arquivo contém a chave de API do Seerr, então tenha com ele o mesmo cuidado que tem com essa chave.&lt;/1&gt;</value>
+        <value>A configuração, os grupos com seus membros e as configurações destinadas a um só usuário. O backup do próprio Jellyfin não inclui nada disso. &lt;1&gt;O arquivo contém a chave de API do Seerr, então tenha com ele o mesmo cuidado que tem com essa chave.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
   <data name="Other" xml:space="preserve">
@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Excluir este grupo</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>O que estas pessoas recebem</value>
@@ -627,6 +627,10 @@
     </data>
   <data name="ThisUser" xml:space="preserve">
         <value>Este usuário</value>
+        <comment>Targeting tab.</comment>
+    </data>
+  <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Apagar as configurações deste usuário</value>
         <comment>Targeting tab.</comment>
     </data>
   <data name="AGroupNeedsANameBefore" xml:space="preserve">

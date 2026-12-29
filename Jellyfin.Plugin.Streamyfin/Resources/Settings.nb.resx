@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>API-nøkkel for administrasjon av Seerr (Seerr Settings &gt; General). Lar Streamyfin logge hver bruker inn på Seerr uten passord. **Advarsel: alle autentiserte Jellyfin-brukere på denne serveren kan lese nøkkelen, og den gir full administratortilgang til Seerrs API. Angi den bare hvis du stoler på alle brukerne dine.** Krever en versjon av Seerr med ruten /user/jellyfin/{id}.</value>
+        <value>API-nøkkel for administrasjon av Seerr (Seerr Settings &gt; General). Logger Jellyfin-administratorer inn på Seerr uten passord. **Den gir full administratortilgang til Seerrs API, så bare administratorer får den: alle andre logger inn med passordet sitt.** Krever en versjon av Seerr med ruten /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>En OpenSubtitles-nøkkel for alle brukere på denne serveren. Den overskriver nøkkelen en bruker selv har skrevet inn, og som brukeren kanskje betaler for</value>
+        <value>En OpenSubtitles-nøkkel for administratorene av denne serveren, de eneste kontoene som får den. Den overskriver nøkkelen de selv har skrevet inn, og som de kanskje betaler for</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">

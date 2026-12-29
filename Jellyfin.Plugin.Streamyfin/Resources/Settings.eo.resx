@@ -826,7 +826,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="jellyseerrApiKey.description" xml:space="preserve">
-        <value>Administranta API-ŝlosilo de Seerr (en Seerr: Settings &gt; General). Ebligas al Streamyfin ensalutigi ĉiun uzanton en Seerr sen pasvorto. **Averto: ĉiu aŭtentigita Jellyfin-uzanto de ĉi tiu servilo povas legi ĉi tiun ŝlosilon, kaj ĝi donas plenan administran aliron al la API de Seerr. Difinu ĝin nur, se vi fidas ĉiujn viajn uzantojn.** Bezonas version de Seerr kun la vojo /user/jellyfin/{id}.</value>
+        <value>Administranta API-ŝlosilo de Seerr (en Seerr: Settings &gt; General). Ensalutigas la administrantojn de Jellyfin en Seerr sen pasvorto. **Ĝi donas plenan administran aliron al la API de Seerr, do nur administrantoj ricevas ĝin: ĉiuj aliaj ensalutas per sia pasvorto.** Bezonas version de Seerr kun la vojo /user/jellyfin/{id}.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
   <data name="group.Marlin search" xml:space="preserve">
@@ -1030,7 +1030,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
   <data name="openSubtitlesApiKey.description" xml:space="preserve">
-        <value>OpenSubtitles-ŝlosilo por ĉiu uzanto de ĉi tiu servilo. Difini ĝin anstataŭigas la ŝlosilon, kiun uzanto mem enigis kaj por kiu tiu eble pagas</value>
+        <value>OpenSubtitles-ŝlosilo por la administrantoj de ĉi tiu servilo, la solaj kontoj, kiuj ricevas ĝin. Difini ĝin anstataŭigas la ŝlosilon, kiun ili mem enigis kaj por kiu ili eble pagas</value>
         <comment>Application and Targeting tabs, help text under "OpenSubtitles API key".</comment>
     </data>
   <data name="category.Advanced" xml:space="preserve">
