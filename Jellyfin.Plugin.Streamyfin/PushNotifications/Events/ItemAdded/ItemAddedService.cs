@@ -595,7 +595,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             send: (titles, to) => SendEpisodes(seasonId, ids, first, titles[0], since, to, updated ??= TakeUpdated(ids)),
             gone: () =>
             {
-                // Gone, or its look failed, which the queue reports for itself.
+                // Gone, or its looks kept failing, which the queue reports for itself.
                 _logger.LogInformation("The show of season {Season} could not be read back, so nothing was sent for its {Count} episode(s)", seasonId, ids.Count);
                 TakeUpdated(ids);
             });
@@ -609,6 +609,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
     // held for the show's metadata, an episode may have gone meanwhile, and the message names how
     // many arrived and, for a single one, its number and its id. The show is the one the queue
     // read from the database.
+    // Not async, on purpose: a read that fails throws before anything goes, and the queue tries again.
     private Task SendEpisodes(Guid seasonId, List<Guid> gathered, Episode first, BaseItem series, DateTime since, Recipients to, HashSet<Guid> updated)
     {
         // Only logged: the message writes the name for itself, per language.

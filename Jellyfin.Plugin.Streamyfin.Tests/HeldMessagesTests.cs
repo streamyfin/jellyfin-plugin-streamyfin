@@ -49,11 +49,20 @@ public sealed class HeldMessagesTests : IDisposable
     // How many times the queue asked the database for an item.
     private int _reads;
 
-    // A title the database fails to read.
+    // A title the database fails to read, and how many times it did.
     private Guid _broken;
+    private int _failedReads;
+
+    // Whether counting the accounts with parental control fails.
+    private bool _countFails;
 
     public HeldMessagesTests() =>
-        _held = new HeldMessages(_clock, Read, () => _parental, _log, _failures.Add);
+        _held = new HeldMessages(
+            _clock,
+            Read,
+            () => _countFails ? throw new InvalidOperationException("database is locked") : _parental,
+            _log,
+            _failures.Add);
 
     public void Dispose() => _held.Dispose();
 
@@ -62,7 +71,8 @@ public sealed class HeldMessagesTests : IDisposable
         // Jellyfin's own read throws on an empty id, so the queue must never ask for one.
         if (id == _broken)
         {
-            throw new InvalidOperationException("the database is closing");
+            _failedReads++;
+            throw new InvalidOperationException("database is locked");
         }
 
         _reads++;
@@ -688,39 +698,229 @@ public sealed class HeldMessagesTests : IDisposable
     }
 
     /// <summary>
-    /// A look that fails is reported, its message leaves and gives back what it held, and the
-    /// next message still goes.
+    /// One failed read, a locked database, does not lose the message: it is looked at again ten
+    /// seconds later (#395). The next message does not wait for it.
     /// </summary>
     [Fact]
-    public void ALookThatFailsIsReportedAndTheNextMessageStillGoes()
+    public void ALookThatFailsIsTriedAgainAndTheNextMessageStillGoes()
     {
-        var unreadable = NewMovie();
+        var unreadable = NewMovie("PG");
         var fine = NewMovie("PG");
         _broken = unreadable.Id;
 
         Add(unreadable);
         Add(fine);
 
-        Assert.Single(_failures);
-        Assert.Equal([unreadable.Id], _gone);
         Assert.Equal([(fine.Id, Recipients.Everyone)], _sent);
+        Assert.True(Logged("tried again in 10 seconds"));
+
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(9));
+
+        Assert.Single(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Equal([(fine.Id, Recipients.Everyone), (unreadable.Id, Recipients.Everyone)], _sent);
+        Assert.Empty(_failures);
+        Assert.Empty(_gone);
+
+        _clock.Advance(TenMinutes * 2);
+
+        Assert.Equal(2, _sent.Count);
         Assert.Equal(0, _clock.Armed);
     }
 
     /// <summary>
-    /// A send that throws, one that fails and one that ends canceled are each reported, and
-    /// stop nothing.
+    /// A title that can never be read is given up after a last try: reported once, with what its
+    /// message held given back.
     /// </summary>
     [Fact]
-    public void ASendThatFailsIsReportedAndStopsNothing()
+    public void AMessageWhoseLooksKeepFailingIsGivenUp()
     {
-        Add(NewMovie("PG"), send: (_, _) => throw new InvalidOperationException("the movie is gone"));
+        var unreadable = NewMovie("PG");
+        _broken = unreadable.Id;
+
+        Add(unreadable);
+        _clock.Advance(TimeSpan.FromSeconds(219));
+
+        Assert.Equal(4, _failedReads);
+        Assert.Empty(_failures);
+        Assert.Empty(_gone);
+
+        _clock.Advance(Second);
+
+        Assert.Equal(5, _failedReads);
+        Assert.Single(_failures);
+        Assert.Equal([unreadable.Id], _gone);
+        Assert.Empty(_sent);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A scan saves a title several times in a second. Those updates do not use up the tries of a
+    /// message whose look failed.
+    /// </summary>
+    [Fact]
+    public void UpdatesDoNotHastenTheNextTry()
+    {
+        var unreadable = NewMovie("PG");
+        _broken = unreadable.Id;
+        Add(unreadable);
+
+        for (var update = 0; update < 10; update++)
+        {
+            _held.Updated(unreadable.Id);
+            _clock.Advance(TimeSpan.Zero);
+        }
+
+        Assert.Equal(1, _failedReads);
+
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.Equal([(unreadable.Id, Recipients.Everyone)], _sent);
+    }
+
+    /// <summary>Only failures in a row count: a look that works gives the message all its tries back.</summary>
+    [Fact]
+    public void ALookThatWorksGivesTheTriesBack()
+    {
+        var movie = NewMovie();
+
+        for (var round = 0; round < 3; round++)
+        {
+            _broken = movie.Id;
+            if (round == 0)
+            {
+                Add(movie, metadataWait: TenMinutes * 3, ratingWait: TenMinutes * 3);
+            }
+            else
+            {
+                _held.Updated(movie.Id);
+            }
+
+            _clock.Advance(TimeSpan.FromSeconds(100));
+            _broken = default;
+            _clock.Advance(TimeSpan.FromSeconds(120));
+        }
+
+        Assert.Equal(12, _failedReads);
+        Assert.Empty(_failures);
+
+        Rate(movie);
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.Everyone)], _sent);
+    }
+
+    /// <summary>
+    /// The copy of the accounts with parental control is tried again too, and nobody told before
+    /// is told twice.
+    /// </summary>
+    [Fact]
+    public void ACopyWhoseLookFailsIsTriedAgainWithoutTellingAnybodyTwice()
+    {
+        var movie = NewMovie();
+        Add(movie);
+        _clock.Advance(Minute);
+
+        _broken = movie.Id;
+        Rate(movie, "G");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
+
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl), (movie.Id, Recipients.WithParentalControl)], _sent);
+
+        _clock.Advance(TenMinutes * 2);
+
+        Assert.Equal(2, _sent.Count);
+        Assert.Empty(_failures);
+    }
+
+    /// <summary>
+    /// The accounts with parental control are counted before the first copy goes, so a count that
+    /// fails is tried again without telling everyone else twice.
+    /// </summary>
+    [Fact]
+    public void ACountThatFailsTellsNobodyTwice()
+    {
+        var movie = NewMovie();
+        _countFails = true;
+        Add(movie, metadataWait: TimeSpan.Zero);
+
+        Assert.Empty(_sent);
+
+        _countFails = false;
+        _clock.Advance(TimeSpan.FromSeconds(10));
+        Rate(movie, "G");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl), (movie.Id, Recipients.WithParentalControl)], _sent);
+    }
+
+    /// <summary>
+    /// As the server stops there is no later: a message between two tries has its last look then,
+    /// and one that still cannot be read is reported.
+    /// </summary>
+    /// <param name="readable">Whether the title can be read by then.</param>
+    /// <returns>A task.</returns>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task StoppingIsTheLastTryOfAMessage(bool readable)
+    {
+        var movie = NewMovie("PG");
+        _broken = movie.Id;
+        Add(movie);
+        _broken = readable ? default : movie.Id;
+
+        await _held.SendAll();
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal(readable ? 1 : 0, _sent.Count);
+        Assert.Equal(readable ? 0 : 1, _failures.Count);
+        Assert.Equal(readable ? 0 : 1, _gone.Count);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A send that throws read something back and sent nothing: tried again like a look that
+    /// failed. One that fails or ends canceled may have reached somebody: reported, and not sent
+    /// again. None stops the others.
+    /// </summary>
+    [Fact]
+    public void ASendThatFailsIsReportedAndOnlyOneThatThrowsIsTriedAgain()
+    {
+        var movie = NewMovie("PG");
+        var tries = 0;
+        Add(movie, send: (titles, to) =>
+        {
+            if (++tries == 1)
+            {
+                throw new InvalidOperationException("database is locked");
+            }
+
+            _sent.Add((titles[0].Id, to));
+            return Task.CompletedTask;
+        });
         Add(NewMovie("PG"), send: (_, _) => Task.FromException(new InvalidOperationException("Expo is down")));
         Add(NewMovie("PG"), send: (_, _) => Task.FromCanceled(new CancellationToken(canceled: true)));
         Add(NewMovie("PG"));
 
-        Assert.Equal(3, _failures.Count);
+        Assert.Equal(2, _failures.Count);
         Assert.Single(_sent);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal(2, tries);
+        Assert.Equal(2, _failures.Count);
+        Assert.Equal(2, _sent.Count);
+        Assert.Equal((movie.Id, Recipients.Everyone), _sent[1]);
         Assert.Equal(0, _clock.Armed);
     }
 
