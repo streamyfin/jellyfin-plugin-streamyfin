@@ -27,14 +27,22 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// </remarks>
 internal sealed class HeldMessages : IDisposable
 {
-    /// <summary>How long a title counts as new after Jellyfin added it.</summary>
+    /// <summary>
+    /// How long a title counts as new after Jellyfin added it, or after the start for one not seen
+    /// arriving, which can have come just before (#395).
+    /// </summary>
     internal static readonly TimeSpan NewFor = TimeSpan.FromHours(2);
+
+    // How long after a look that failed the next one comes, for each in a row. After the last one
+    // the message is given up (#395).
+    private static readonly TimeSpan[] _tryAgainAfter =
+        [TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(30), TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(2)];
 
     // Held for the length of one look, so no two looks ever meet. Taken before the gate.
     private readonly object _turn = new();
     // Guards the fields below, for a moment only: Jellyfin's own threads wait on it.
     private readonly object _gate = new();
-    // When each new title was added.
+    // When each new title was added. In memory only: one missing counts from the start.
     private readonly Dictionary<Guid, TimeSpan> _new = [];
     // Every message, by its title, its main movie and the episode it waits for, also while it is
     // looked at.
@@ -65,8 +73,8 @@ internal sealed class HeldMessages : IDisposable
     /// <param name="time">The clock the waits are counted on.</param>
     /// <param name="read">A title as Jellyfin's database has it now, or null when it is gone.</param>
     /// <param name="withParentalControl">How many accounts with parental control have a device.</param>
-    /// <param name="logger">Hears of a copy held back, and of one that never went.</param>
-    /// <param name="failed">Hears of a look or a send that failed.</param>
+    /// <param name="logger">Hears of a copy held back, of one that never went, and of a look to try again.</param>
+    /// <param name="failed">Hears of a message given up, and of a send that failed.</param>
     public HeldMessages(TimeProvider time, Func<Guid, BaseItem?> read, Func<int> withParentalControl, ILogger logger, Action<Exception> failed)
     {
         _time = time;
@@ -94,7 +102,8 @@ internal sealed class HeldMessages : IDisposable
             }
 
             _nextSweep = now + TimeSpan.FromMinutes(1);
-            foreach (var old in _new.Where(pair => now - pair.Value >= NewFor).Select(pair => pair.Key).ToArray())
+            // Kept twice as long: a message that came in time can still have to ask.
+            foreach (var old in _new.Where(pair => now - pair.Value >= NewFor * 2).Select(pair => pair.Key).ToArray())
             {
                 _new.Remove(old);
             }
@@ -145,10 +154,11 @@ internal sealed class HeldMessages : IDisposable
     /// <param name="send">
     /// Sends the message, about the title as the database has it, followed by its main movie when
     /// it is another version of one, to the people it is handed. The accounts with parental
-    /// control can be handed a batch with episodes not described yet, which it leaves out.
+    /// control can be handed a batch with episodes not described yet, which it leaves out. One that
+    /// throws has sent nothing, and is called again; one that hands back a failed task is not.
     /// </param>
     /// <param name="gone">
-    /// Called when the message leaves with nothing sent: its title is gone, or its look failed.
+    /// Called when the message leaves with nothing sent: its title is gone, or its looks kept failing.
     /// </param>
     /// <returns>A finished task, or, once the server stopped, the send of its one look.</returns>
     public Task Add(
@@ -255,13 +265,21 @@ internal sealed class HeldMessages : IDisposable
         foreach (var message in messages.Where(which))
         {
             // Being looked at, perhaps on what was there before this update: looked at again.
-            if (!_waiting.Remove(message))
+            if (!_waiting.Contains(message))
             {
                 message.Woken = true;
                 continue;
             }
 
-            message.Due = message.Due < now ? message.Due : now;
+            // After a look that failed it keeps its pause: a scan saves a title several times in a
+            // second, which would use up its tries. The next one reads what this update brought.
+            if (message.Failures > 0 || message.Due <= now)
+            {
+                continue;
+            }
+
+            _waiting.Remove(message);
+            message.Due = now;
             _waiting.Add(message);
         }
 
@@ -345,6 +363,14 @@ internal sealed class HeldMessages : IDisposable
         try
         {
             again = Look(message, Now(), stopping);
+            message.Failures = 0;
+        }
+        catch (Exception e) when (!stopping && message.Failures < _tryAgainAfter.Length)
+        {
+            // What this look was to send has not gone, and what went before it is not sent again.
+            var pause = _tryAgainAfter[message.Failures++];
+            again = Now() + pause;
+            _logger.LogWarning(e, "Could not look at a new item message, tried again in {Seconds} seconds", pause.TotalSeconds);
         }
         catch (Exception e)
         {
@@ -362,7 +388,7 @@ internal sealed class HeldMessages : IDisposable
                 return;
             }
 
-            message.Due = message.Woken ? Now() : due;
+            message.Due = message.Woken && message.Failures == 0 ? Now() : due;
             message.Woken = false;
             _waiting.Add(message);
         }
@@ -379,7 +405,7 @@ internal sealed class HeldMessages : IDisposable
 
         var title = titles[0];
         // Asked of each before any is judged: the asking is what keeps a title new to the message.
-        var fresh = titles.Where(read => IsNew(message, read.Id, now)).ToList();
+        var fresh = titles.Where(read => IsNew(message, read.Id)).ToList();
         var settled = fresh.All(TitleMetadata.Came);
         var last = message.Entered + (message.MetadataWait > message.RatingWait ? message.MetadataWait : message.RatingWait);
 
@@ -409,22 +435,7 @@ internal sealed class HeldMessages : IDisposable
 
         Send(message, titles, Recipients.WithoutParentalControl);
         message.FirstWent = true;
-        message.Accounts = _withParentalControl();
-        if (message.Accounts == 0)
-        {
-            return null;
-        }
-
-        var over = stopping || now >= last;
-        if (!over)
-        {
-            _logger.LogInformation(
-                "The metadata of {Title} has not come yet, so its message waits for it before it goes to {Accounts} account(s) with parental control",
-                settled ? $"the new episodes of {title.Name.ForLog()}" : title.Name.ForLog(),
-                message.Accounts);
-        }
-
-        return LookAtTheirs(message, titles, settled, last, over);
+        return LookAtTheirs(message, titles, settled, last, stopping || now >= last);
     }
 
     // Whether the metadata of every episode still there came. Only the one it stopped at wakes the
@@ -463,6 +474,24 @@ internal sealed class HeldMessages : IDisposable
     // from them: the message leaves it out.
     private TimeSpan? LookAtTheirs(Message message, List<BaseItem> titles, bool settled, TimeSpan last, bool over)
     {
+        // Counted once the first copy went, so a count that fails is asked again and sends nothing twice.
+        if (message.Accounts is null)
+        {
+            message.Accounts = _withParentalControl();
+            if (message.Accounts > 0 && !over)
+            {
+                _logger.LogInformation(
+                    "The metadata of {Title} has not come yet, so its message waits for it before it goes to {Accounts} account(s) with parental control",
+                    settled ? $"the new episodes of {titles[0].Name.ForLog()}" : titles[0].Name.ForLog(),
+                    message.Accounts);
+            }
+        }
+
+        if (message.Accounts == 0)
+        {
+            return null;
+        }
+
         if (settled && (over || EpisodesCame(message)))
         {
             Send(message, titles, Recipients.WithParentalControl);
@@ -505,13 +534,16 @@ internal sealed class HeldMessages : IDisposable
         return main != Guid.Empty && _read(main) is { } mainMovie ? [title, mainMovie] : [title];
     }
 
-    // Once new to a message, a title stays new to it: its two hours running out during the wait
-    // would pass for its metadata, and tell the accounts with parental control in doubt.
-    private bool IsNew(Message message, Guid title, TimeSpan now)
+    // Whether the title came in the two hours before the message did. One not seen arriving counts as
+    // come at the start, the latest it can have: Jellyfin's own date added is its folder's, which can
+    // be years old (#395). Never counted to the look: two hours running out during the wait, or
+    // between two tries, would pass for its metadata, and tell the accounts with parental control in
+    // doubt. Once new to a message, a title stays new to it, also when it is removed and added again.
+    private bool IsNew(Message message, Guid title)
     {
         lock (_gate)
         {
-            if (_new.TryGetValue(title, out var added) && now - added < NewFor)
+            if (message.Entered - _new.GetValueOrDefault(title, TimeSpan.Zero) < NewFor)
             {
                 message.New.Add(title);
             }
@@ -644,11 +676,14 @@ internal sealed class HeldMessages : IDisposable
         // An update came while it was looked at.
         public bool Woken { get; set; }
 
+        // How many of its looks failed in a row.
+        public int Failures { get; set; }
+
         // It went to everyone but the accounts with parental control.
         public bool FirstWent { get; set; }
 
-        // How many accounts with parental control had a device then.
-        public int Accounts { get; set; }
+        // How many accounts with parental control had a device then, or null before they are counted.
+        public int? Accounts { get; set; }
 
         // Its last send, which never fails.
         public Task Sending { get; set; } = Task.CompletedTask;
