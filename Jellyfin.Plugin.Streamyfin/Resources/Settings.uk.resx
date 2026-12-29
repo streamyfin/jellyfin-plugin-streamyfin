@@ -593,6 +593,14 @@
         <value>Медіатеки, які слід приховати від користувачів</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Медіатека на панелі вкладок</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Надає одній медіатеці, наприклад з музикою чи аудіокнигами, власну вкладку на телефонах. Хто не має доступу до медіатеки, не побачить вкладки. Враховується застосунком від версії 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Вимкнути тактильний зворотний зв'язок</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

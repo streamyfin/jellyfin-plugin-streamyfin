@@ -593,6 +593,14 @@
         <value>Bibliotekat që u fshihen përdoruesve</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Biblioteka në shiritin e skedave</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>I jep një biblioteke, si muzika ose librat audio, një skedë të vetën në telefona. Kush nuk ka qasje në bibliotekë nuk e sheh skedën. E lexon aplikacioni 0.56 e më i ri</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Çaktivizo reagimin haptik</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

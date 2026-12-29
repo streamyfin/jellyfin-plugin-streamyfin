@@ -593,6 +593,14 @@
         <value>D'Bibliothéiken, déi virun de Benotzer verstoppt ginn</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Bibliothéik an der Tableescht</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Gëtt enger Bibliothéik, wéi Musek oder Hörbicher, um Handy en eegenen Tab. Wie keen Zougrëff op d'Bibliothéik huet, kritt keen Tab. Vun der App gelies ab Versioun 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Haptesche Feedback desaktivéieren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

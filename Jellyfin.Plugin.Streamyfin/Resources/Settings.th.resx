@@ -593,6 +593,14 @@
         <value>ไลบรารีที่ต้องการซ่อนจากผู้ใช้</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>ไลบรารีในแถบแท็บ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>ให้ไลบรารีหนึ่งรายการ เช่น เพลงหรือหนังสือเสียง มีแท็บของตัวเองบนโทรศัพท์ ผู้ที่ไม่มีสิทธิ์เข้าถึงไลบรารีจะไม่เห็นแท็บ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>ปิดการตอบสนองแบบสัมผัส</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

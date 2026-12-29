@@ -593,6 +593,14 @@
         <value>Bibliotecile pe care utilizatorii nu le văd</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Bibliotecă în bara de file</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Oferă unei biblioteci, de exemplu cea de muzică sau de cărți audio, o filă proprie pe telefoane. Cine nu are acces la bibliotecă nu vede fila. Citit de aplicație începând cu versiunea 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Dezactivează vibrațiile tactile</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
