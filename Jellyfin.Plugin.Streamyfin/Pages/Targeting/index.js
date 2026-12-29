@@ -561,8 +561,7 @@ export default function (view) {
             groups.length === 1 ? t("1 group") : t("{count} groups", { count: groups.length }),
             t("{count} users", { count: users.length }),
         ].join(" · ");
-        el("sf-app").dataset.sfTheme = renderer.themeFromBackground(
-            window.getComputedStyle(document.documentElement).backgroundColor);
+        renderer.applyTheme(el("sf-app"));
 
         renderScope();
         setStatus(null);

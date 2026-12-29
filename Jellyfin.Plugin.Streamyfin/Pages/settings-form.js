@@ -78,8 +78,8 @@ export const sections = (fields) => {
     return out.map(({ category, groups }) => ({ category, groups }));
 };
 
-// The dashboard's theme is a user choice, not the OS's, and the stylesheet it loads sets
-// only a background on <html>. Its luminance says whether the page is light or dark.
+// The dashboard's theme is a user choice, not the OS's, and the stylesheet it loads names
+// no theme, only backgrounds. Their luminance says whether the page is light or dark.
 export const themeFromBackground = (color) => {
     const channels = String(color ?? "").match(/\d+(\.\d+)?/g);
     if (!channels || channels.length < 3) {
@@ -99,8 +99,14 @@ export const themeFromBackground = (color) => {
 export const applyTheme = (element, changed, frames = 90, raf = globalThis.requestAnimationFrame) => {
     if (!element) return () => {};
 
-    const read = () => themeFromBackground(
-        globalThis.getComputedStyle(globalThis.document.documentElement).backgroundColor);
+    // .backgroundContainer is what the theme paints. <html> answers while that one is missing or
+    // transparent, and not before: Jellyfin 10.11 keeps a dark .preload on it under every theme.
+    const background = (from) => from && globalThis.getComputedStyle(from).backgroundColor;
+    const read = () => {
+        const painted = background(globalThis.document.querySelector(".backgroundContainer"));
+        const none = !painted || /^rgba\(.*, 0\)$/.test(painted);
+        return themeFromBackground(none ? background(globalThis.document.documentElement) : painted);
+    };
 
     const settle = () => {
         const theme = read();

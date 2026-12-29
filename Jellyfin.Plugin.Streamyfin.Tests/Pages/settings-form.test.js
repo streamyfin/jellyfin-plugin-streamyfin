@@ -1818,6 +1818,28 @@ describe("applyTheme", () => {
         expect(told).toEqual(["light"]);
     });
 
+    // Jellyfin 10.11 leaves a dark .preload on <html> under every theme (#398).
+    test.each([
+        ["the container's, whatever <html> says", "rgb(242, 242, 242)", "rgb(16, 16, 16)", "light"],
+        ["the container's, on a light <html> too", "rgb(3, 51, 97)", "rgb(242, 242, 242)", "dark"],
+        ["<html>'s while the container is transparent", "rgba(0, 0, 0, 0)", "rgb(242, 242, 242)", "light"],
+        ["<html>'s without a container", null, "rgb(242, 242, 242)", "light"],
+    ])("reads the background that is painted: %s", (_, container, root, theme) => {
+        const element = { dataset: {} };
+        const painted = document.createElement("div");
+        painted.className = "backgroundContainer";
+        if (container) document.body.append(painted);
+        const saved = globalThis.getComputedStyle;
+        globalThis.getComputedStyle = (of) => ({ backgroundColor: of === painted ? container : root });
+        try {
+            applyTheme(element, undefined, 0, undefined)();
+        } finally {
+            globalThis.getComputedStyle = saved;
+            painted.remove();
+        }
+        expect(element.dataset.sfTheme).toBe(theme);
+    });
+
     test("does nothing without an element", () => {
         expect(() => applyTheme(null)).not.toThrow();
     });

@@ -308,9 +308,7 @@ export default function (view) {
         if (!config || !defaults) throw new Error(t("The configuration or the defaults did not load"));
 
         under ??= shared.flag();
-        const app = el("sf-app");
-        app.dataset.sfTheme = renderer.themeFromBackground(
-            window.getComputedStyle(document.documentElement).backgroundColor);
+        renderer.applyTheme(el("sf-app"));
 
         const seen = shared.devicesOf(devices);
         shared.drawSeen(el("sf-seen"), seen);
