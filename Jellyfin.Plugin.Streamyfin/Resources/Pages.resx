@@ -339,7 +339,7 @@
         <comment>Notifications tab. Keep {count} as written.</comment>
     </data>
     <data name="TheConfigurationTheGroupsAndTheir" xml:space="preserve">
-        <value>The configuration, the groups and their members, and the settings aimed at one user. Jellyfin's own backup does not carry the last two. &lt;1&gt;The file contains the Seerr API key, so treat it the way you treat that key.&lt;/1&gt;</value>
+        <value>The configuration, the groups and their members, and the settings aimed at one user. Jellyfin's own backup carries none of it. &lt;1&gt;The file contains the Seerr API key, so treat it the way you treat that key.&lt;/1&gt;</value>
         <comment>Other tab, help text. Keep &lt;1&gt; &lt;/1&gt; as written.</comment>
     </data>
     <data name="Other" xml:space="preserve">
