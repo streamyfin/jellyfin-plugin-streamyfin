@@ -118,8 +118,9 @@ message per language among the devices it is sending to rather than one per devi
 device that says nothing, or something that is not a language tag, is written to in the
 server's language, which is what every device got before.
 
-The plugin carries English, French, Dutch and Spanish (Mexico). A device asking for
-anything else falls back to English, the same way the server does.
+The plugin carries English and the 32 languages of the `Strings.*.resx` files in
+[Resources](Jellyfin.Plugin.Streamyfin/Resources). A device asking for anything else falls
+back to English, the same way the server does.
 
 
 ## Custom Webhook Notifications

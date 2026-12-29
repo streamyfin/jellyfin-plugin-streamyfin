@@ -248,10 +248,10 @@ settings:
   jellyseerrServerUrl:
     locked: false
     value: ""  # e.g., https://jellyseerr.example.com
-  # Optional: Seerr admin API key (Seerr Settings > General). Lets Streamyfin
-  # sign each user in to Seerr without a password (works with Quick Connect).
-  # WARNING: every authenticated Jellyfin user can read this key and it grants
-  # full admin access to the Seerr API. Only set it if you trust all users.
+  # Optional: Seerr admin API key (Seerr Settings > General). Signs Jellyfin
+  # administrators in to Seerr without a password (works with Quick Connect).
+  # It grants full admin access to the Seerr API, so only administrators
+  # receive it: everyone else signs in with their password.
   # jellyseerrApiKey:
   #   locked: true
   #   value: "your-seerr-api-key"
@@ -354,7 +354,8 @@ settings:
     locked: false
     value: true
   
-  # Overwrites the key a user entered themselves, which may be one they pay for.
+  # Only administrators receive it. Overwrites the key they entered themselves,
+  # which may be one they pay for.
   openSubtitlesApiKey:
     locked: false
     value: ""

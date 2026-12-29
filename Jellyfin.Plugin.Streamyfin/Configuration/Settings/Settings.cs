@@ -765,7 +765,7 @@ public class Settings
     public Lockable<string>? jellyseerrServerUrl { get; set; }
 
     [NotNull]
-    [Display(Name = "Seerr API key", Description = "Seerr admin API key (Seerr Settings > General). Lets Streamyfin sign each user in to Seerr without a password. **Warning: every authenticated Jellyfin user on this server can read this key and it grants full admin access to the Seerr API. Only set it if you trust all of your users.** Requires a Seerr version with the /user/jellyfin/{id} route.")]
+    [Display(Name = "Seerr API key", Description = "Seerr admin API key (Seerr Settings > General). Signs Jellyfin administrators in to Seerr without a password. **It grants full admin access to the Seerr API, so only administrators receive it: everyone else signs in with their password.** Requires a Seerr version with the /user/jellyfin/{id} route.")]
     [Secret]
     [SettingScope("Plugins", Group = "Seerr")]
     [AlsoKnownAs("seerrApiKey")]
@@ -906,7 +906,7 @@ public class Settings
     public Lockable<bool>? sentryEnabled { get; set; } // = true;
 
     [NotNull]
-    [Display(Name = "OpenSubtitles API key", Description = "An OpenSubtitles key for every user on this server. Setting it overwrites the key a user entered themselves, which may be one they pay for")]
+    [Display(Name = "OpenSubtitles API key", Description = "An OpenSubtitles key for the administrators of this server, the only accounts that receive it. Setting it overwrites the key they entered themselves, which may be one they pay for")]
     [Secret]
     [SettingScope("Plugins", Group = "OpenSubtitles")]
     public Lockable<string>? openSubtitlesApiKey { get; set; }
