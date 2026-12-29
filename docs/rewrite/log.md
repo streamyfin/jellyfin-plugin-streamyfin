@@ -25,7 +25,7 @@ second.
 drew the card again, field included, so only the first one went in. Typing now updates the count and what is wrong with
 each row, and leaves the rows alone. A second row for a sentence stops being called a duplicate once a language is typed.
 
-## 2026-12-29, a held message survives a failed read, and a restart
+## 2026-12-29, a held message survives a failed read, and a new show stays new after a restart
 
 #402, for #395. A new item message waits for its title's metadata. One failed read of the library lost it: it is now
 tried again four times over about four minutes, then given up with an error in the log. And after a restart, a show
