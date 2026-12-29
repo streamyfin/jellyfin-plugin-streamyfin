@@ -103,7 +103,7 @@ public sealed class NewItemFailedReadTests : IDisposable
     public void AMovieWhoseRecipientsCannotBeReadIsTriedAgain()
     {
         _failing = 0;
-        Added(new OpenMovie { Id = Guid.NewGuid(), Name = "Nosferatu", OfficialRating = "PG", Path = "/movies/Nosferatu/Nosferatu.mkv" });
+        Added(Nosferatu("WEBDL"));
 
         _clock.Advance(TimeSpan.FromSeconds(69));
 
@@ -126,25 +126,11 @@ public sealed class NewItemFailedReadTests : IDisposable
     [Fact]
     public void ABatchWhoseSecondMessageCannotBeWrittenSendsNeitherUntilTheNextTry()
     {
-        var show = Held(new OpenSeries { Id = Guid.NewGuid(), Name = "Frieren", OfficialRating = "TV-PG", Path = "/shows/Frieren" });
-        var season = Held(new OpenSeason { Id = Guid.NewGuid(), Name = "Season 1", IndexNumber = 1, SeriesId = show.Id, SeriesName = show.Name, ParentId = show.Id, Path = "/shows/Frieren/Season 01" });
-        OpenEpisode Numbered(int number, string file) => new()
-        {
-            Id = Guid.NewGuid(),
-            Name = $"Episode {number}",
-            IndexNumber = number,
-            ParentIndexNumber = 1,
-            OfficialRating = "TV-PG",
-            SeasonId = season.Id,
-            SeriesId = show.Id,
-            ParentId = season.Id,
-            Path = $"/shows/Frieren/Season 01/{file}.mkv"
-        };
-
-        _events.Raise(nameof(ILibraryManager.ItemRemoved), Numbered(1, "S01E01 WEBDL"));
+        var season = Frieren();
+        _events.Raise(nameof(ILibraryManager.ItemRemoved), Numbered(season, 1, "S01E01 WEBDL"));
         _failing = 1;
-        Added(Numbered(1, "S01E01 Bluray"));
-        Added(Numbered(2, "S01E02"));
+        Added(Numbered(season, 1, "S01E01 Bluray"));
+        Added(Numbered(season, 2, "S01E02"));
 
         _clock.Advance(TimeSpan.FromSeconds(69));
 
@@ -159,12 +145,84 @@ public sealed class NewItemFailedReadTests : IDisposable
         Assert.Equal(2, _sent.Count);
     }
 
+    /// <summary>
+    /// A movie whose message has not gone yet is news to everybody: replaced by a better file between
+    /// two tries, it is announced as added, not as updated.
+    /// </summary>
+    [Fact]
+    public void AMovieReplacedBetweenTwoTriesIsStillAnnouncedAsAdded()
+    {
+        _failing = 0;
+        var first = Nosferatu("WEBDL");
+        Added(first);
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        Gone(first);
+        Added(Nosferatu("Bluray"));
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        var message = Assert.Single(_sent);
+        Assert.Contains("added", message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("updated", message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>The same for an episode of a batch.</summary>
+    [Fact]
+    public void AnEpisodeReplacedBetweenTwoTriesIsStillAnnouncedAsAdded()
+    {
+        var season = Frieren();
+        _failing = 0;
+        var first = Numbered(season, 1, "S01E01 WEBDL");
+        Added(first);
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        Gone(first);
+        Added(Numbered(season, 1, "S01E01 Bluray"));
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        var message = Assert.Single(_sent);
+        Assert.Contains("added", message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("updated", message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// A movie Jellyfin adds again between two tries, under the same id, still has its one message,
+    /// also where a copy is announced each time.
+    /// </summary>
+    [Fact]
+    public void AMovieAddedAgainBetweenTwoTriesIsAnnouncedOnce()
+    {
+        StreamyfinPlugin.Instance!.Configuration.Config.notifications!.ItemAdded!.CopiesWithin = 0;
+        _failing = 0;
+        var movie = Nosferatu("WEBDL");
+        Added(movie);
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        Added(movie);
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Single(_sent);
+    }
+
+    /// <summary>A file that replaces another is announced as updated, also when its first try failed.</summary>
+    [Fact]
+    public void AReplacementWhoseFirstTryFailedIsStillAnnouncedAsUpdated()
+    {
+        _events.Raise(nameof(ILibraryManager.ItemRemoved), Nosferatu("WEBDL"));
+        _failing = 0;
+        Added(Nosferatu("Bluray"));
+
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Contains("updated", Assert.Single(_sent), StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>A send Expo refuses may have reached somebody: it is not made again.</summary>
     [Fact]
     public void AMessageExpoFailedOnIsNotSentAgain()
     {
         Expo.Fails = true;
-        Added(new OpenMovie { Id = Guid.NewGuid(), Name = "Nosferatu", OfficialRating = "PG", Path = "/movies/Nosferatu/Nosferatu.mkv" });
+        Added(Nosferatu("WEBDL"));
 
         _clock.Advance(TimeSpan.FromMinutes(20));
 
@@ -186,6 +244,41 @@ public sealed class NewItemFailedReadTests : IDisposable
     {
         _library[item.Id] = item;
         return item;
+    }
+
+    private static OpenMovie Nosferatu(string file) => new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Nosferatu",
+        OfficialRating = "PG",
+        Path = $"/movies/Nosferatu/Nosferatu {file}.mkv"
+    };
+
+    // The season of a show the library holds.
+    private OpenSeason Frieren()
+    {
+        var show = Held(new OpenSeries { Id = Guid.NewGuid(), Name = "Frieren", OfficialRating = "TV-PG", Path = "/shows/Frieren" });
+        return Held(new OpenSeason { Id = Guid.NewGuid(), Name = "Season 1", IndexNumber = 1, SeriesId = show.Id, SeriesName = show.Name, ParentId = show.Id, Path = "/shows/Frieren/Season 01" });
+    }
+
+    private static OpenEpisode Numbered(OpenSeason season, int number, string file) => new()
+    {
+        Id = Guid.NewGuid(),
+        Name = $"Episode {number}",
+        IndexNumber = number,
+        ParentIndexNumber = 1,
+        OfficialRating = "TV-PG",
+        SeasonId = season.Id,
+        SeriesId = season.SeriesId,
+        ParentId = season.Id,
+        Path = $"/shows/Frieren/Season 01/{file}.mkv"
+    };
+
+    // Jellyfin found its file gone, and says so.
+    private void Gone(BaseItem item)
+    {
+        _library.Remove(item.Id);
+        _events.Raise(nameof(ILibraryManager.ItemRemoved), item);
     }
 
     // Jellyfin added it, and says so.

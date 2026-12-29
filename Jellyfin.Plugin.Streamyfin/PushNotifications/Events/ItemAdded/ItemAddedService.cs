@@ -392,7 +392,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             {
                 _replacements.LookAgain(movie);
                 var settings = Config?.notifications?.ItemAdded;
-                // Whether it replaces a file: taken by the first send, kept for the second.
+                // Whether it replaces a file: noted as the first send goes, kept for the second.
                 bool? updated = null;
                 return _held.Add(
                     movieId,
@@ -400,7 +400,20 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                     WaitForTitleMetadata(settings?.WaitForTitleMetadata),
                     WaitForTitleId(settings?.WaitForTitleId),
                     mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Movie, title),
-                    send: (titles, to) => SendMovie(titles, to, added, library, updated ??= _replacements.Announced(movieId)),
+                    send: (titles, to) =>
+                    {
+                        var replaces = updated ?? _replacements.Replaces(movieId);
+                        var send = PrepareMovie(titles, to, added, library, replaces);
+                        // Announced only from here: a try that failed told nobody, and a file that
+                        // takes this one's place before the next is still new to everybody.
+                        if (updated is null)
+                        {
+                            updated = replaces;
+                            _replacements.Announced(movieId);
+                        }
+
+                        return send();
+                    },
                     gone: () => _replacements.Announced(movieId));
             }
         }
@@ -417,12 +430,12 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
     // The movie as the database has it now, then its main movie when it is another version of
     // one. Twice for one message at most, each time to other people.
-    // Not async, on purpose: a read that fails throws before anything goes, and the queue tries again.
-    private Task SendMovie(IReadOnlyList<BaseItem> titles, Recipients to, DateTime added, Guid? library, bool updated)
+    // Hands back the send: a read that fails throws here, before anything goes, and the queue tries again.
+    private Func<Task> PrepareMovie(IReadOnlyList<BaseItem> titles, Recipients to, DateTime added, Guid? library, bool updated)
     {
         if (titles[0] is not Movie movie)
         {
-            return Task.CompletedTask;
+            return () => Task.CompletedTask;
         }
 
         // The people who waited for it get the awaited title message instead, settled here
@@ -464,7 +477,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             throw;
         }
 
-        return send is null ? Task.CompletedTask : Deliver(send, undo);
+        return () => send is null ? Task.CompletedTask : Deliver(send, undo);
     }
 
     // Takes back who was told when Expo did not take the message.
@@ -585,7 +598,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         if ((_libraryManager.GetItemById(seasonId) as Season)?.Series is not { } series)
         {
             _logger.LogInformation("The season {Season} has no series any more, so nothing was sent for its {Count} episode(s)", seasonId, episodes.Count);
-            TakeUpdated(episodes.Select(episode => episode.Id));
+            Announced(episodes.Select(episode => episode.Id));
             return Task.CompletedTask;
         }
 
@@ -598,7 +611,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         var ids = episodes.Select(added => added.Id).ToList();
         var first = episodes[0];
         var settings = Config?.notifications?.ItemAdded;
-        // Which episodes replace a file: taken by the first send, kept for the second.
+        // Which episodes replace a file: noted as the first send goes, kept for the second.
         HashSet<Guid>? updated = null;
 
         return _held.Add(
@@ -607,25 +620,42 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             WaitForTitleMetadata(settings?.WaitForTitleMetadata),
             WaitForTitleId(settings?.WaitForTitleId),
             mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Tv, title),
-            send: (titles, to) => SendEpisodes(seasonId, ids, first, titles[0], since, to, updated ??= TakeUpdated(ids)),
+            send: (titles, to) =>
+            {
+                var replace = updated ?? [.. ids.Where(_replacements.Replaces)];
+                var send = PrepareEpisodes(seasonId, ids, first, titles[0], since, to, replace);
+                // Announced only from here, like a movie.
+                if (updated is null)
+                {
+                    updated = replace;
+                    Announced(ids);
+                }
+
+                return send();
+            },
             gone: () =>
             {
                 // Gone, or its looks kept failing, which the queue reports for itself.
                 _logger.LogInformation("The show of season {Season} could not be read back, so nothing was sent for its {Count} episode(s)", seasonId, ids.Count);
-                TakeUpdated(ids);
+                Announced(ids);
             });
     }
 
-    // Their message goes, or never will: which of them replaced a file.
-    private HashSet<Guid> TakeUpdated(IEnumerable<Guid> episodes) =>
-        [.. episodes.Where(_replacements.Announced)];
+    // Their message goes, or never will.
+    private void Announced(IEnumerable<Guid> episodes)
+    {
+        foreach (var episode in episodes)
+        {
+            _replacements.Announced(episode);
+        }
+    }
 
     // Everything is read back here, when the message goes, rather than when the batch closed:
     // held for the show's metadata, an episode may have gone meanwhile, and the message names how
     // many arrived and, for a single one, its number and its id. The show is the one the queue
     // read from the database.
-    // Not async, on purpose: a read that fails throws before anything goes, and the queue tries again.
-    private Task SendEpisodes(Guid seasonId, List<Guid> gathered, Episode first, BaseItem series, DateTime since, Recipients to, HashSet<Guid> updated)
+    // Hands back the send: a read that fails throws here, before anything goes, and the queue tries again.
+    private Func<Task> PrepareEpisodes(Guid seasonId, List<Guid> gathered, Episode first, BaseItem series, DateTime since, Recipients to, HashSet<Guid> updated)
     {
         // Only logged: the message writes the name for itself, per language.
         var name = series.Name.ForLog();
@@ -633,7 +663,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         if (_libraryManager.GetItemById(seasonId) is not Season season)
         {
             _logger.LogInformation("The season {Season} is gone, so nothing was sent for its {Count} episode(s)", seasonId, gathered.Count);
-            return Task.CompletedTask;
+            return () => Task.CompletedTask;
         }
 
         // The episodes the message counts are the ones still there, from the database like the show:
@@ -641,7 +671,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         if (StillThere(season, gathered, _libraryManager.RetrieveItem) is not { } still)
         {
             _logger.LogInformation("None of the {Count} episode(s) added to {Series} is in the library any more, so nothing was sent", gathered.Count, name);
-            return Task.CompletedTask;
+            return () => Task.CompletedTask;
         }
 
         var (named, episodes) = still;
@@ -685,7 +715,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             })
             .ToList();
 
-        return Task.WhenAll(ready.Select(send => send?.Invoke() ?? Task.FromResult<ExpoNotificationResponse?>(null)));
+        return () => Task.WhenAll(ready.Select(send => send?.Invoke() ?? Task.FromResult<ExpoNotificationResponse?>(null)));
     }
 
     /// <summary>

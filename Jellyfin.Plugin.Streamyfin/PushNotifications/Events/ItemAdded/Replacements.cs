@@ -55,6 +55,17 @@ internal sealed class Replacements(TimeProvider time)
         }
     }
 
+    /// <summary>Whether an arrival whose message has not gone replaces a file. Changes nothing.</summary>
+    /// <param name="id">What arrived.</param>
+    /// <returns>Whether it replaces a file.</returns>
+    internal bool Replaces(Guid id)
+    {
+        lock (_gate)
+        {
+            return _arrived.TryGetValue(id, out var arrival) && arrival.Replaces is not null;
+        }
+    }
+
     /// <summary>Takes an arrival off, as its message goes or once it never will.</summary>
     /// <param name="id">What arrived.</param>
     /// <returns>Whether it replaces a file.</returns>
