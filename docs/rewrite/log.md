@@ -8,6 +8,16 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-29, the pages say which app reads a setting, and on how many devices
+
+#394 and #396, for #271. An administrator could lock a setting that no device of theirs reads, and nothing said so. The
+version typed by hand in a description was there for about half of the settings that needed one. It now comes from the
+app's tags, in `AppSettingsVersions.json`, which App parity keeps up to date and which will go red after an app release
+until it is written again. How many devices run such a version comes from Jellyfin's own device list, through
+`GET v1/devices/versions`: counts by account, and no device named. The rules and the limits are in
+[app-versions.md](app-versions.md). "For the app before 0.56" and "No released app reads it yet" are gone from the
+descriptions, and a test refuses a version of the app in any text, in any language.
+
 ## 2026-12-29, the library in the tab bar, in 32 languages
 
 #392, from Crowdin: the title and the help of the setting #391 added.
