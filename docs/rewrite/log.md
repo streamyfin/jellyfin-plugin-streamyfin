@@ -8,6 +8,12 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-29, the descriptions without a version, in 32 languages
+
+#399, from Crowdin: the texts #396 added to the pages and the descriptions it reworded, 29 in each language. The app
+0.56.0 came out the same morning, so the notes of 0.70.0.0 and 0.71.0.0 no longer tell anyone to wait for it, on GitHub
+and here.
+
 ## 2026-12-29, the pages say which app reads a setting, and on how many devices
 
 #394 and #396, for #271. An administrator could lock a setting that no device of theirs reads, and nothing said so. The

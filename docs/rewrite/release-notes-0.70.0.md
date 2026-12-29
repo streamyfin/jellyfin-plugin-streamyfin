@@ -1,4 +1,4 @@
-<!-- The text of the 0.70.0.0 release as it was published on 2026-11-24, with the shorter highlights and the folded list of pull requests it got on 2026-11-25, screenshots of the released build on Jellyfin 12.4 included. -->
+<!-- The text of the 0.70.0.0 release as it was published on 2026-11-24, with the shorter highlights and the folded list of pull requests it got on 2026-11-25, screenshots of the released build on Jellyfin 12.4 included, and the correction of 2026-12-29, once the app 0.56 was out. -->
 
 > [!CAUTION]
 > **Back up everything before you update.** Stop your Jellyfin server and take a full backup of its data and configuration folders first, as Jellyfin asks before every upgrade.
@@ -82,7 +82,7 @@ One plugin repository serves both Jellyfin 10.11 and Jellyfin 12: your server in
 
 <p align="center"><img width="800" alt="Jellyfin 12.4's plugin page with Streamyfin 0.70.0.0 active, installed from the catalogue" src="https://github.com/user-attachments/assets/f5e54a5d-26b7-4012-a581-28cd44948ccf"></p>
 
-Before you move a server to Jellyfin 12, install the Streamyfin app 0.56 on your devices and open it once. It moves saved servers to the address Jellyfin 12 needs, and keeps hidden libraries hidden. Until 0.56 is out, wait before moving a server that the apps reach through `/emby` or `/mediabrowser`.
+Before you move a server to Jellyfin 12, install the Streamyfin app 0.56 on your devices and open it once. It moves saved servers to the address Jellyfin 12 needs, and keeps hidden libraries hidden.
 
 ## Compatibility
 
