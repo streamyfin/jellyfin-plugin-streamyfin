@@ -88,6 +88,21 @@ public class EpisodeTimer
     }
 
     /// <summary>
+    /// Takes an episode it already holds again, and starts the minute again.
+    /// </summary>
+    /// <param name="episode">The episode added again.</param>
+    /// <returns><c>false</c> when the batch is closed or does not hold it: nothing changed.</returns>
+    internal bool AddAgain(Episode episode)
+    {
+        ArgumentNullException.ThrowIfNull(episode);
+
+        lock (_gate)
+        {
+            return !_closed && _episodes.Exists(e => e.Id == episode.Id) && Add(episode);
+        }
+    }
+
+    /// <summary>
     /// Closes the batch: it takes no other episode and its countdown never ends again.
     /// </summary>
     /// <returns>The episodes, in the order they arrived; none when it was closed before.</returns>

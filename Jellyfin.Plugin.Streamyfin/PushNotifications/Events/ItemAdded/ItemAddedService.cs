@@ -331,7 +331,17 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                     return;
                 }
 
-                _replacements.Arrived(episode, NumberOf(episode));
+                if (!_replacements.Arrived(episode, NumberOf(episode)))
+                {
+                    // Added again before its message went. A batch still gathering takes it; once
+                    // that closed, its message counts the episode already.
+                    if (_seasonItems.TryGetValue(seasonId, out var gathering) && gathering.AddAgain(episode))
+                    {
+                        _runs.Add(episode.FindSeriesId(), _time.GetUtcNow().UtcDateTime);
+                    }
+
+                    return;
+                }
 
                 // Counted before the batch: a season the scan reaches minutes into a show's
                 // arrival still belongs to it (#289).
@@ -581,6 +591,22 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
         // Closed, since the scan may still be adding to the countdown.
         var episodes = countdown.Close();
+
+        try
+        {
+            return Hold(seasonId, countdown, episodes);
+        }
+        catch
+        {
+            // Left there, they would not be announced when they come again.
+            Announced(episodes.Select(episode => episode.Id));
+            throw;
+        }
+    }
+
+    // The message of a closed batch enters the queue.
+    private Task Hold(Guid seasonId, EpisodeTimer countdown, IReadOnlyList<Episode> episodes)
+    {
         foreach (var episode in episodes)
         {
             // One that is gone replaces nothing: the message leaves it out, and the file that

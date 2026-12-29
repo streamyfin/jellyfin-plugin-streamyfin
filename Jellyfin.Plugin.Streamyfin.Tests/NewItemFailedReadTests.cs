@@ -51,6 +51,9 @@ public sealed class NewItemFailedReadTests : IDisposable
     private int _failing = -1;
     private int _reads;
 
+    // An item the library fails to read.
+    private Guid _unreadable;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="NewItemFailedReadTests"/> class: a server with
     /// one account and one device.
@@ -68,7 +71,9 @@ public sealed class NewItemFailedReadTests : IDisposable
 
         var library = Proxy<ILibraryManager>((method, args) => method switch
         {
-            nameof(ILibraryManager.GetItemById) or nameof(ILibraryManager.RetrieveItem) => _library.GetValueOrDefault((Guid)args[0]!),
+            nameof(ILibraryManager.GetItemById) or nameof(ILibraryManager.RetrieveItem) => (Guid)args[0]! is var id && id != default && id == _unreadable
+                ? throw new InvalidOperationException("database is locked")
+                : _library.GetValueOrDefault(id),
             nameof(ILibraryManager.GetVirtualFolders) => new List<VirtualFolderInfo>(),
             _ => null
         });
@@ -199,6 +204,66 @@ public sealed class NewItemFailedReadTests : IDisposable
         _clock.Advance(TimeSpan.FromSeconds(65));
 
         Added(movie);
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Single(_sent);
+    }
+
+    /// <summary>
+    /// The same for an episode: once its batch closed, its message counts it already. The next
+    /// episode of the season is a batch of its own.
+    /// </summary>
+    [Fact]
+    public void AnEpisodeAddedAgainBetweenTwoTriesIsAnnouncedOnce()
+    {
+        var season = Frieren();
+        _failing = 0;
+        var episode = Numbered(season, 1, "S01E01");
+        Added(episode);
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        Added(Numbered(season, 2, "S01E02"));
+        Added(episode);
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Equal(2, _sent.Count);
+        Assert.All(_sent, message => Assert.DoesNotContain("2 episodes", message, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>An episode added again while its batch still gathers starts the minute again, as before.</summary>
+    [Fact]
+    public void AnEpisodeAddedAgainWhileItsBatchGathersStartsTheMinuteAgain()
+    {
+        var episode = Numbered(Frieren(), 1, "S01E01");
+        Added(episode);
+        _clock.Advance(TimeSpan.FromSeconds(40));
+        Added(episode);
+        _clock.Advance(TimeSpan.FromSeconds(59));
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Single(_sent);
+    }
+
+    /// <summary>
+    /// A batch that could not be closed has no message, so its episodes are news again when Jellyfin
+    /// adds them again.
+    /// </summary>
+    [Fact]
+    public void AnEpisodeWhoseBatchWasLostIsAnnouncedWhenItComesAgain()
+    {
+        var season = Frieren();
+        var episode = Numbered(season, 1, "S01E01");
+        Added(episode);
+        _unreadable = season.Id;
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        Assert.Empty(_sent);
+
+        _unreadable = default;
+        Added(episode);
         _clock.Advance(TimeSpan.FromMinutes(20));
 
         Assert.Single(_sent);
