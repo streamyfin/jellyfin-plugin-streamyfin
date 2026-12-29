@@ -540,7 +540,7 @@
     </data>
     <data name="DeleteThisGroup" xml:space="preserve">
         <value>Delete this group</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
     <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>What these people are told</value>
@@ -628,6 +628,10 @@
     </data>
     <data name="ThisUser" xml:space="preserve">
         <value>This user</value>
+        <comment>Targeting tab.</comment>
+    </data>
+    <data name="ClearThisUserSSettings" xml:space="preserve">
+        <value>Clear this user's settings</value>
         <comment>Targeting tab.</comment>
     </data>
     <data name="AGroupNeedsANameBefore" xml:space="preserve">

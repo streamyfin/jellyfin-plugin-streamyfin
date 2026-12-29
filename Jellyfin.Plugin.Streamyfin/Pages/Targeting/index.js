@@ -426,6 +426,7 @@ export default function (view) {
         el("sf-level-help").hidden = false;
         el("sf-people").hidden = false;
         el("sf-delete").hidden = !group.id;
+        el("sf-delete").textContent = t("Delete this group");
         el("sf-group-name").value = group.name ?? "";
         el("sf-group-priority").value = group.priority ?? 0;
         renderMembers(group.userIds ?? []);
@@ -448,6 +449,7 @@ export default function (view) {
         el("sf-level-help").hidden = true;
         el("sf-people").hidden = true;
         el("sf-delete").hidden = false;
+        el("sf-delete").textContent = t("Clear this user's settings");
         saidBefore = stored?.notifications ?? {};
         // What the person chose for themselves, which an administrator cannot change but needs
         // to see when somebody says a notification never came.
