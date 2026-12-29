@@ -717,10 +717,6 @@
         <value>Lo que ha llegado más recientemente, lo más nuevo primero.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Los episodios que están a punto de emitirse, los más próximos primero. La app lo tiene en cuenta a partir de la versión 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Lo que responda una dirección del servidor, como las filas Mis medios y Para ti del plugin.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>La biblioteca de la que se llena la fila. Quien no puede abrirla no ve la fila.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>La biblioteca de la que se llena la fila, en la app a partir de la versión 0.56. Quien no puede abrirla no ve la fila.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

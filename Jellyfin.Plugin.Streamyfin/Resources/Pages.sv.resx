@@ -717,10 +717,6 @@
         <value>Det som senast lades till, nyast först.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Avsnitt som snart sänds, de närmaste först. Läses av appen från version 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Det som en adress på servern svarar med, till exempel tilläggets rader Mina medier och För dig.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Biblioteket som raden fylls från. Personer som inte kan öppna det ser inte raden.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Biblioteket som raden fylls från, i appen från version 0.56. Personer som inte kan öppna det ser inte raden.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

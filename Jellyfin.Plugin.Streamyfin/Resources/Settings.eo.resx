@@ -325,17 +325,9 @@
         <value>Epizodoj por teni</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>Per kiom da sekvaj nespektitaj epizodoj komencas serio ŝaltita ekde nun. Jam ŝaltita serio tenas sian propran nombron, kaj ĉiu persono povas elekti alian por serio en ĝia elŝuta panelo, ĉu ŝlosite aŭ ne. Ankoraŭ neniu publikigita aplikaĵo legas ĝin</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Elŝuti per</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>Per kiu konekto la sekvaj epizodoj rajtas elŝutiĝi. Nur hejma reto uzas la lokan adreson de la servilo, difinitan en la aplikaĵo sub Reto, neniam la foran, kaj aparato sen tia adreso elŝutas neniun sekvan epizodon. Ankoraŭ neniu publikigita aplikaĵo legas ĝin</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Ajna reto</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Forigi ĉiujn spektitajn elŝutojn</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>Kiam serio forigas siajn spektitajn epizodojn, forigi ankaŭ la permane elŝutitajn, ne nur tiujn, kiujn ĝi mem elŝutis. Ankoraŭ neniu publikigita aplikaĵo legas ĝin</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Defaŭlta aŭdia lingvo</value>
@@ -561,10 +549,6 @@
         <value>Gestoj en la ludilo</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Malŝaltu por ĉesigi ĉiun ŝovon, tenon, pinĉon kaj dufojan tuŝon en la ludilo. Unu tuŝo plu montras la regilojn. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Sekura areo en la videaj regiloj</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>Biblioteko en la langeta breto</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>Donas al unu biblioteko, ekzemple muziko aŭ sonlibroj, propran langeton en telefonoj. Kiu ne havas aliron al la biblioteko, tiu ne ricevas la langeton. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Malŝalti vibran respondon</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>Neniam transkodi ĉe Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>Nur Max. Ludas la originalan dosieron, kion ajn la aparato subtenas: nenio transiras al transkodado, do iuj dosieroj eble ne ludiĝos. Aŭtomata, la aliaj kvalitoj, rekta televido, elsendado al televidilo kaj elŝutoj ne ŝanĝiĝas. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Parto de la mezurita rapido</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>Nur Aŭtomata. Kiom el la rapido, kiun Aŭtomata mezuras al la servilo, fluo rajtas uzi, de 0.1 ĝis 1. La aplikaĵo proponas de 0.5 ĝis 0.9. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Mezuri denove post</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>Nur Aŭtomata. Kiom longe mezuro estas uzata, antaŭ ol Aŭtomata mezuras denove, en minutoj. La aplikaĵo proponas 15, 30, 60, 240 kaj 1440. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimumo en la reto de la servilo</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>Nur Aŭtomata. La minimumo, kiun fluo ricevas, kiam la aparato estas en la reto de la servilo, en bitoj sekunde: 140000000 estas 140 Mb/s, 0 signifas neniun. Mallonga mezuro finiĝas, antaŭ ol loka reto atingas sian plenan rapidon. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Adapti dum la ludado</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>Nur Aŭtomata. Malaltigas la kvaliton, kiam fluo haltas, kaj realtigas ĝin, kiam la konekto permesas. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Kvalito por Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>La kvalito, per kiu ĉiu aparato elsendas al Chromecast, laŭ ĝia ŝlosilo: Auto, Max, aŭ limo kiel 8 Mb/s. Validas nur, kiam ĝi estas ŝlosita: ŝlosita, ĝi flankenmetas la proprajn elektojn de ĉiu aparato, ankaŭ tiujn por unuopaj riceviloj, ĝis ĝi estos malŝlosita; neŝlosita, ĝi estas ignorata de la aplikaĵo. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Aŭtomata ludado kaj daŭrigo</value>
@@ -673,17 +629,9 @@
         <value>Maksimuma nombro de aŭtomate ludataj epizodoj</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>Por la aplikaĵo antaŭ 0.56: kiom da epizodoj ludiĝas mem unu post la alia, ĝis 7, kaj 0 aŭ -1 por neniu limo. Aŭtomatan ludadon malŝaltas Aŭtomate ludi la sekvan epizodon. La aplikaĵo 0.56 legas ĉi tion kiel la unuan nivelon de “Ĉu vi ankoraŭ spektas?”, kiu permesas almenaŭ tiom da epizodoj, 0 aŭ -1 kiel Malŝaltita, kaj ŝloso ĉi tie superas neŝlositan nivelon de “Ĉu vi ankoraŭ spektas?”</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Demandi "Ĉu vi ankoraŭ spektas?"</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>Antaŭ ol la sekva epizodo ludiĝas mem, demandi, ĉu iu ankoraŭ spektas. Kiam seanco daŭris la minutojn de la elektita nivelo, la aplikaĵo demandas post ĝia nombro da sinsekvaj epizodoj, aŭ post same multaj minutoj sen tuŝo: Mallonga 60 minutoj kaj 2 epizodoj, Defaŭlta 90 kaj 3, Longa 150 kaj 5, Tre longa 240 kaj 8. Legata de la aplikaĵo ekde versio 0.56, kie ĝi anstataŭas la maksimuman nombron de aŭtomate ludataj epizodoj; ŝloso de tiu nombro superas ĉi tiun agordon, se ĉi tiu ne estas ŝlosita</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Malŝaltita</value>
@@ -941,10 +889,6 @@
         <value>HEVC por Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>Por la aplikaĵo antaŭ 0.56: proponi HEVC al Chromecast, kion nur iuj modeloj malkodas. La aplikaĵo 0.56 elsendas per la propra ricevilo de Jellyfin, kiu mem eltrovas, kion ĉiu Chromecast povas ludi, kaj ne plu legas ĉi tion</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Elsendado al televidilo</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>Adapti la refreŝigan frekvencon de la ekrano</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Nur Android TV, kun la denaska ludilo. Ŝaltas la ekranon al la bildfrekvenco de la video. Defaŭlte malŝaltita: plej multaj ekranoj momente nigriĝas, kiam la frekvenco ŝanĝiĝas. Legata de la aplikaĵo ekde versio 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Konfirmi antaŭ ol ĉesigi la ludadon</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Nur Apple TV kaj Android TV. Demandi "Ĉu ĉesigi la ludadon?", antaŭ ol la butono Reen forlasas la ludilon, anstataŭ tuj ĉesigi. Legata de la aplikaĵo ekde versio 0.56; la pli fruaj versioj ĉiam demandas</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Seanco komenciĝis</value>

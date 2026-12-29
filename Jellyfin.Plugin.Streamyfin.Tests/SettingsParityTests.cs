@@ -75,12 +75,6 @@ public class SettingsParityTests
     private const string NextEpisodes =
         "streamyfin/streamyfin#2275 adds Next episodes to the app's Downloads settings and reads it there.";
 
-    // How the dashboard tells an administrator that a setting does nothing yet.
-    private const string NotReadYet = ". No released app reads it yet";
-
-    // And that only the apps before one version read it.
-    private const string ForOlderApps = "For the app before ";
-
     /// <summary>
     /// Keys the plugin still declares for the copies of the app in the field, which the
     /// app's own branch no longer reads: the ones the app lists as retired, with their reasons,
@@ -320,33 +314,12 @@ public class SettingsParityTests
     }
 
     /// <summary>
-    /// A setting declared ahead of the app says so on the dashboard, and only that one.
+    /// The form calls a setting unread for the keys declared ahead of the app, and only those.
     /// </summary>
     /// <remarks>
     /// Locked, it changes nothing on any device until an app reads it, and a lock that looks
-    /// like it works was the mistake of pull request #109. The sentence goes with the entry
-    /// in <see cref="DeclaredAheadOfTheApp"/>, so it leaves when the app catches up.
+    /// like it works was the mistake of pull request #109, so the pages say it.
     /// </remarks>
-    [Fact]
-    public void ASettingDeclaredAheadOfTheAppSaysSo()
-    {
-        var wrong = typeof(Settings)
-            .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(property => DeclaredAheadOfTheApp.ContainsKey(property.Name)
-                != (property.GetCustomAttribute<DisplayAttribute>()?.Description?.EndsWith(NotReadYet, StringComparison.Ordinal) ?? false))
-            .Select(property => property.Name)
-            .Order(StringComparer.Ordinal)
-            .ToArray();
-
-        Assert.True(
-            wrong.Length == 0,
-            "Declared ahead of the app without saying so, or saying so for a key the app reads:\n  "
-            + string.Join("\n  ", wrong));
-    }
-
-    /// <summary>
-    /// The form calls a setting unread for the keys declared ahead of the app, and only those.
-    /// </summary>
     [Fact]
     public void OnlyASettingDeclaredAheadOfTheAppIsUnread() =>
         Assert.Equal(
@@ -713,30 +686,6 @@ public class SettingsParityTests
 
         // The plugin dropped the property.
         Assert.Equal(ahead, StaleExcuses(new Facts(Set(), Set(), Set(), Set()), [], [], ahead, []));
-    }
-
-    /// <summary>
-    /// A key kept for the apps in the field says which apps read it, on the dashboard, and only
-    /// such a key does.
-    /// </summary>
-    /// <remarks>
-    /// Locked, it changes nothing in the app's next release, as a setting declared ahead of the
-    /// app changes nothing in the last one.
-    /// </remarks>
-    [Fact]
-    public void AKeyKeptForTheAppsInTheFieldSaysSo()
-    {
-        var wrong = typeof(Settings)
-            .GetProperties(BindingFlags.Public | BindingFlags.Instance)
-            .Where(property => KeptForAppsInTheField.Contains(property.Name)
-                != (property.GetCustomAttribute<DisplayAttribute>()?.Description?.StartsWith(ForOlderApps, StringComparison.Ordinal) ?? false))
-            .Select(property => property.Name)
-            .ToArray();
-
-        Assert.True(
-            wrong.Length == 0,
-            "Kept for the apps in the field without saying so, or saying so for a key the app reads:\n  "
-            + string.Join("\n  ", wrong));
     }
 
     /// <summary>

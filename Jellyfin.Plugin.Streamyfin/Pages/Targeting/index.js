@@ -87,6 +87,8 @@ export default function (view) {
     // the server's own business, and they are two columns on the level for that reason.
     let events = [];
     let saidBefore = {};
+    // What the server saw of the app, account by account. Null when it did not say.
+    let devices = null;
     // The level being edited: a group, or one user. Never null once the page has loaded,
     // since a server with no group opens on a new one.
     let level = null;
@@ -120,6 +122,13 @@ export default function (view) {
     };
 
     const memberIds = () => [...el("sf-members").querySelectorAll("input:checked")].map((input) => input.value);
+
+    // The devices of the people at this level, counted as the members are ticked.
+    const countDevices = () => {
+        const seen = shared.devicesOf(devices, level.kind === "user" ? [level.userId] : memberIds());
+        shared.drawSeen(el("sf-seen"), seen, level.kind);
+        return (field, state) => shared.appReads(field, state, seen);
+    };
 
     // Who at this level does not administer the server. An event that names somebody else
     // is for administrators by default, and handing one to anybody else tells them about
@@ -263,6 +272,7 @@ export default function (view) {
             input.addEventListener("change", () => {
                 label.classList.toggle("is-in", input.checked);
                 countMembers();
+                form.setReads(countDevices());
                 updateDock();
             }, { signal: showing.signal });
 
@@ -398,6 +408,7 @@ export default function (view) {
             // gets, so it gets the same way to check one. A per group address is the
             // most likely to be internal, which is exactly what a browser cannot reach.
             probe: shared.probeIntegration,
+            reads: countDevices(),
         });
         form.onChange(updateDock);
         el("sf-find").value = "";
@@ -515,11 +526,12 @@ export default function (view) {
         setStatus(t("Loading the groups…"));
         shared.drawLegend(el("sf-legend"), { kind: "level" });
 
-        const [form_, allGroups, allEvents, cultures] = await Promise.all([
+        const [form_, allGroups, allEvents, cultures, seenDevices] = await Promise.all([
             shared.readKept("streamyfin/v1/settings/form"),
             shared.readJson("streamyfin/v1/groups"),
             shared.readKept("streamyfin/v1/notifications/events"),
             window.ApiClient.getCultures().catch(() => []),
+            shared.readDevices(),
         ]);
 
         // Drawing without the server's own settings would claim every level inherits the
@@ -532,6 +544,7 @@ export default function (view) {
         fields = form_;
         groups = allGroups;
         events = allEvents;
+        devices = seenDevices;
         users = await window.ApiClient.getUsers();
         level = { cultures };
 
@@ -578,6 +591,7 @@ export default function (view) {
                 el("sf-group-name").value = level.group.name ?? "";
                 el("sf-group-priority").value = level.group.priority ?? 0;
                 renderMembers(level.group.userIds ?? []);
+                form.setReads(countDevices());
             }
             updateDock();
         });

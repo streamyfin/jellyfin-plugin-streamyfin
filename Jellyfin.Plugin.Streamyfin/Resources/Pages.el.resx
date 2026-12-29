@@ -717,10 +717,6 @@
         <value>Όσα προστέθηκαν τελευταία, με τα νεότερα πρώτα.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Τα επεισόδια που πρόκειται να προβληθούν, με τα πιο κοντινά πρώτα. Διαβάζεται από την εφαρμογή 0.56 και νεότερη.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Ό,τι απαντά μια διεύθυνση του διακομιστή, όπως οι γραμμές «Τα πολυμέσα μου» και «Για εσάς» του πρόσθετου.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Η βιβλιοθήκη από την οποία γεμίζει η γραμμή. Όσοι δεν έχουν πρόσβαση σε αυτήν δεν βλέπουν τη γραμμή.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Η βιβλιοθήκη από την οποία γεμίζει η γραμμή, στην εφαρμογή 0.56 και νεότερη. Όσοι δεν έχουν πρόσβαση σε αυτήν δεν βλέπουν τη γραμμή.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

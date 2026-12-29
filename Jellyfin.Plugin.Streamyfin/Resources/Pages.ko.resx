@@ -717,10 +717,6 @@
         <value>최근에 추가된 항목을 최신순으로 표시합니다.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>곧 방영될 에피소드를 방영일이 가까운 순으로 표시합니다. 앱 0.56 이상에서 지원됩니다.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>서버 주소가 응답하는 내용입니다. 플러그인의 ‘내 미디어’와 ‘맞춤 추천’ 행 등이 있습니다.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>이 행에 표시할 라이브러리입니다. 라이브러리를 열 수 없는 사용자에게는 이 행이 표시되지 않습니다.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>이 행에 표시할 라이브러리입니다(앱 0.56 이상). 라이브러리를 열 수 없는 사용자에게는 이 행이 표시되지 않습니다.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

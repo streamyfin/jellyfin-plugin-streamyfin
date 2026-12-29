@@ -717,10 +717,6 @@
         <value>A legutóbb érkezett tartalmak, a legújabbal kezdve.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>A hamarosan adásba kerülő epizódok, a legkorábbival kezdve. Az alkalmazás 0.56 és újabb verziói olvassák.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Bármi, amit a szerver egyik címe visszaad, például a bővítmény Saját média és Neked sorai.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>A könyvtár, amelyből a sor feltöltődik. Aki nem nyithatja meg, nem látja a sort.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>A könyvtár, amelyből az alkalmazás 0.56 és újabb verziói feltöltik a sort. Aki nem nyithatja meg, nem látja a sort.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

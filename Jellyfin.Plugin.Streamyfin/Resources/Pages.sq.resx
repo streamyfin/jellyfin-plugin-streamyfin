@@ -717,10 +717,6 @@
         <value>Çfarë erdhi së fundmi, më të rejat të parat.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Episodet që do të transmetohen së shpejti, më të afërtat të parat. E lexon aplikacioni 0.56 e më i ri.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Çfarëdo që përgjigjet një adresë e serverit, si rreshtat Media ime dhe Për ju të shtojcës.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Biblioteka nga e cila mbushet rreshti. Kush nuk mund ta hapë, nuk e sheh rreshtin.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Biblioteka nga e cila aplikacioni 0.56 e më i ri e mbush rreshtin. Kush nuk mund ta hapë, nuk e sheh rreshtin.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

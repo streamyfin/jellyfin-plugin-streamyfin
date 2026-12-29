@@ -325,17 +325,9 @@
         <value>保持するエピソード数</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>今後オンにするシリーズで、次の未視聴エピソードを最初に何話ダウンロードしておくか。すでにオンのシリーズの話数は変わりません。ロックの有無にかかわらず、ユーザーはシリーズのダウンロード画面で別の話数を選べます。公開済みのアプリはまだ対応していません</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>ダウンロードに使う接続</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>次のエピソードのダウンロードに使える接続。「ホームネットワークのみ」では、アプリの「ネットワーク」で設定したサーバーのローカルアドレスだけを使い、リモートアドレスは使いません。ローカルアドレスが未設定のデバイスは、次のエピソードをダウンロードしません。公開済みのアプリはまだ対応していません</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>すべてのネットワーク</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>視聴済みのダウンロードをすべて削除</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>シリーズの視聴済みエピソードを削除するとき、自動でダウンロードしたものだけでなく、手動でダウンロードしたものも削除します。公開済みのアプリはまだ対応していません</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>デフォルトのオーディオ言語</value>
@@ -561,10 +549,6 @@
         <value>プレーヤーのジェスチャーコントロール</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>オフにすると、プレーヤーでのスワイプ、長押し、ピンチ、ダブルタップがすべて無効になります。タップでの操作パネルの表示は引き続き使えます。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>コントロールの安全エリア</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>タブバーに表示するライブラリ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>音楽やオーディオブックなど、1つのライブラリにスマートフォンで専用のタブを割り当てます。ライブラリにアクセスできないユーザーにはタブが表示されません。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>触覚フィードバックを無効にする</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>Maxではトランスコードしない</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>「Max」のみ。デバイスの対応状況にかかわらず元のファイルを再生します。トランスコードには切り替わらないため、再生できないファイルもあります。「自動」、ほかの画質、ライブTV、キャスト、ダウンロードには影響しません。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>測定速度に対する割合</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>「自動」のみ。サーバーとの間で測定した速度のうち、ストリームが使える割合を0.1から1で指定します。アプリの選択肢は0.5から0.9です。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>再測定までの時間</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>「自動」のみ。測定結果を使い続け、次に測定し直すまでの時間（分）。アプリの選択肢は15、30、60、240、1440です。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>サーバーと同じネットワークでの下限</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>「自動」のみ。デバイスがサーバーと同じネットワークにあるときにストリームに割り当てる最低値（ビット/秒）。140000000は140 Mb/s、0は下限なしです。短い測定は、ローカルネットワークの速度が上がりきる前に終わるためです。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>再生中に調整する</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>「自動」のみ。ストリームが止まると画質を下げ、接続が回復すると元に戻します。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecastの画質</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>すべてのデバイスがChromecastにキャストするときの画質。「自動」、「Max」、または8 Mb/sなどの上限をキーで指定します。ロックしたときだけ適用されます。ロック中は、レシーバーごとの選択を含む各デバイスの選択が、ロックを解除するまで使われません。ロックしていない場合、アプリはこの設定を無視します。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>自動再生と再開</value>
@@ -673,17 +629,9 @@
         <value>自動再生するエピソードの最大数</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>0.56より前のアプリ用。自動で続けて再生するエピソード数を7まで指定できます。0または-1で無制限になります。自動再生をオフにするには「次のエピソードを自動再生」を使います。アプリ0.56はこの値を、同じ数以上のエピソードを許可する最初の視聴確認プリセットとして扱い、0または-1は「無効」として扱います。この設定をロックすると、ロックされていない視聴確認プリセットより優先されます</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>「まだご覧になっていますか？」と確認する</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>次のエピソードが自動再生される前に、まだ視聴しているかを確認します。視聴時間がプリセットの分数に達すると、指定の話数を連続で再生した後、または同じ分数だけ操作がなかった後に確認します。「短い」は60分と2話、「デフォルト」は90分と3話、「長い」は150分と5話、「とても長い」は240分と8話です。アプリ0.56以降が対応しています。自動再生するエピソードの最大数に代わる設定ですが、最大数の側がロックされ、こちらがロックされていない場合は、最大数が優先されます</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>無効</value>
@@ -941,10 +889,6 @@
         <value>ChromecastでのHEVC</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>0.56より前のアプリ用。一部の機種だけがデコードできるHEVCをChromecastに送れるようにします。アプリ0.56はJellyfin自体のレシーバーでキャストし、各Chromecastで再生できる形式を自動で判別するため、この設定は使いません</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>キャスト</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>画面のリフレッシュレートを合わせる</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Android TVのネイティブプレーヤーのみ。画面を動画のフレームレートに切り替えます。切り替え時にほとんどの画面が一瞬暗くなるため、デフォルトではオフです。アプリ0.56以降が対応しています</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>再生を停止する前に確認する</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Apple TVとAndroid TVのみ。「戻る」でプレーヤーを閉じるとき、すぐに停止せず「再生を停止しますか？」と確認します。アプリ0.56以降が対応しています。それより前のアプリは常に確認します</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>セッションの開始</value>

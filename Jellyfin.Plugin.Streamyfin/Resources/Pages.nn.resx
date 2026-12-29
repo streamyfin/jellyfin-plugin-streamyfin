@@ -717,10 +717,6 @@
         <value>Det som har kome sist, det nyaste først.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Episodane som snart blir sende, dei næraste først. Blir brukt av appen frå versjon 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Det ei adresse på serveren svarar med, til dømes radene Mine medium og For deg frå tillegget.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Biblioteket rada blir fylt frå. Personar som ikkje har tilgang til det, ser ikkje rada.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Biblioteket rada blir fylt frå, i appen frå versjon 0.56. Personar som ikkje har tilgang til det, ser ikkje rada.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

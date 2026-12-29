@@ -363,8 +363,8 @@ or the app reads it again.
 default those apps use and why it was dropped, and the script writes them to
 `AppRetiredSettings.json`, next to the manifest. The plugin takes Reset's value for them
 from there, and has no list of its own. The tests refuse one the plugin no longer declares,
-one declared with another default, and one whose description does not start with "For the
-app before", which is how the dashboard says that a lock on it does nothing in newer apps.
+and one declared with another default. The pages say which apps still read it, from the
+versions below.
 
 **Which version of the app reads a setting.** `AppSettingsVersions.json`, the third file the
 script writes, says it for each key, and nobody types a version. `since` is the first of the

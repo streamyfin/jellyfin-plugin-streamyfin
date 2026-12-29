@@ -327,7 +327,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>How many of the next unwatched episodes a series turned on from now on starts with. A series already on keeps its own count, and a person can pick another for a series in its download sheet, locked or not. No released app reads it yet</value>
+        <value>How many of the next unwatched episodes a series turned on from now on starts with. A series already on keeps its own count, and a person can pick another for a series in its download sheet, locked or not</value>
         <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
     </data>
     <data name="nextEpisodesNetwork.title" xml:space="preserve">
@@ -335,7 +335,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>Which connection next episodes may download over. Home network only uses the server's local address set up in the app under Network, never the remote one, and a device with none set up there downloads no next episode. No released app reads it yet</value>
+        <value>Which connection next episodes may download over. Home network only uses the server's local address set up in the app under Network, never the remote one, and a device with none set up there downloads no next episode</value>
         <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
     <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
@@ -355,7 +355,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>When a series deletes its watched episodes, also delete the ones downloaded by hand, not only those it downloaded itself. No released app reads it yet</value>
+        <value>When a series deletes its watched episodes, also delete the ones downloaded by hand, not only those it downloaded itself</value>
         <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
     <data name="defaultAudioLanguage.title" xml:space="preserve">
@@ -563,7 +563,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. Read by the app 0.56 and later</value>
+        <value>Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls</value>
         <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
     </data>
     <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
@@ -599,7 +599,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>Gives one library, such as music or audiobooks, a tab of its own on phones. Someone without access to the library gets no tab. Read by the app 0.56 and later</value>
+        <value>Gives one library, such as music or audiobooks, a tab of its own on phones. Someone without access to the library gets no tab</value>
         <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
     </data>
     <data name="disableHapticFeedback.title" xml:space="preserve">
@@ -623,7 +623,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>Max only. Plays the original file, whatever the device supports: nothing falls back to a transcode, so some files may not play. Auto, the other qualities, live TV, casting and downloads do not change. Read by the app 0.56 and later</value>
+        <value>Max only. Plays the original file, whatever the device supports: nothing falls back to a transcode, so some files may not play. Auto, the other qualities, live TV, casting and downloads do not change</value>
         <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
     </data>
     <data name="autoBitrateRatio.title" xml:space="preserve">
@@ -631,7 +631,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>Auto only. How much of the speed Auto measures to the server a stream may take, from 0.1 to 1. The app offers 0.5 to 0.9. Read by the app 0.56 and later</value>
+        <value>Auto only. How much of the speed Auto measures to the server a stream may take, from 0.1 to 1. The app offers 0.5 to 0.9</value>
         <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
     <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
@@ -639,7 +639,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>Auto only. How long a measure is used before Auto measures again, in minutes. The app offers 15, 30, 60, 240 and 1440. Read by the app 0.56 and later</value>
+        <value>Auto only. How long a measure is used before Auto measures again, in minutes. The app offers 15, 30, 60, 240 and 1440</value>
         <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
     </data>
     <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
@@ -647,7 +647,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>Auto only. The least a stream gets when the device is on the server's network, in bits per second: 140000000 is 140 Mb/s, 0 is none. A short measure ends before a local network is up to speed. Read by the app 0.56 and later</value>
+        <value>Auto only. The least a stream gets when the device is on the server's network, in bits per second: 140000000 is 140 Mb/s, 0 is none. A short measure ends before a local network is up to speed</value>
         <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
     <data name="autoBitrateAdapt.title" xml:space="preserve">
@@ -655,7 +655,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>Auto only. Steps the quality down when a stream stalls, and back up once the connection allows. Read by the app 0.56 and later</value>
+        <value>Auto only. Steps the quality down when a stream stalls, and back up once the connection allows</value>
         <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
     </data>
     <data name="remotePlaybackQuality.title" xml:space="preserve">
@@ -663,7 +663,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Read by the app 0.56 and later</value>
+        <value>The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it</value>
         <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
     <data name="group.Autoplay and resume" xml:space="preserve">
@@ -675,7 +675,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>For the app before 0.56: how many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. The app 0.56 reads this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked</value>
+        <value>How many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. Newer apps read this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked</value>
         <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
     </data>
     <data name="stillWatchingPreset.title" xml:space="preserve">
@@ -683,7 +683,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>Before the next episode plays on its own, ask whether someone is still watching. Once a session has lasted the preset's minutes, the app asks after its number of episodes in a row, or after as many minutes without a touch: short 60 minutes and 2 episodes, default 90 and 3, long 150 and 5, very long 240 and 8. Read by the app 0.56 and later, where it replaces the max auto play episode count; a lock on that count wins over this one left unlocked</value>
+        <value>Before the next episode plays on its own, ask whether someone is still watching. Once a session has lasted the preset's minutes, the app asks after its number of episodes in a row, or after as many minutes without a touch: short 60 minutes and 2 episodes, default 90 and 3, long 150 and 5, very long 240 and 8. It replaces the max auto play episode count; a lock on that count wins over this one left unlocked</value>
         <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
     <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
@@ -943,7 +943,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>For the app before 0.56: offer HEVC to a Chromecast, which only some models decode. The app 0.56 casts through Jellyfin's own receiver, which works out what each Chromecast can play, and no longer reads this</value>
+        <value>Offer HEVC to a Chromecast, which only some models decode. Newer apps cast through Jellyfin's own receiver, which works out what each Chromecast can play, and no longer read this</value>
         <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
     </data>
     <data name="group.Cast" xml:space="preserve">
@@ -1175,7 +1175,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Android TV only, with the native player. Switches the display to the video's frame rate. Off by default: most screens go black for a moment when the rate changes. Read by the app 0.56 and later</value>
+        <value>Android TV only, with the native player. Switches the display to the video's frame rate. Off by default: most screens go black for a moment when the rate changes</value>
         <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
     </data>
     <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
@@ -1183,7 +1183,7 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Apple TV and Android TV only. Ask "Stop playback?" before Back leaves the player, rather than stopping straight away. Read by the app 0.56 and later; the apps before it always ask</value>
+        <value>Apple TV and Android TV only. Ask "Stop playback?" before Back leaves the player, rather than stopping straight away. Older apps always ask</value>
         <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
     <data name="category.Session started" xml:space="preserve">

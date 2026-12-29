@@ -3,6 +3,7 @@
 // that is what the page reads and getting it wrong draws the wrong control.
 
 import { describe, expect, test } from "bun:test";
+import VERSIONS from "../../Jellyfin.Plugin.Streamyfin/AppSettingsVersions.json";
 import EXAMPLES from "../../Jellyfin.Plugin.Streamyfin/Pages/home-examples.json";
 import {
     DEFAULT_ORIENTATION,
@@ -11,6 +12,7 @@ import {
     KIND_HELP,
     KIND_LABELS,
     ORIENTATION_LABELS,
+    READ_SINCE,
     add,
     blank,
     fieldsFor,
@@ -22,6 +24,7 @@ import {
     moveTo,
     orientations,
     preview,
+    readBy,
     remove,
     renumber,
     summarise,
@@ -94,16 +97,14 @@ describe("fieldsFor", () => {
     });
 
     // The plugin leaves the section out for anyone who cannot open the library named, whatever
-    // the app does of it, and an app before 0.56 fills Next up and Recently added from them all.
-    test("a library says what it does to the row, and since which app", () => {
+    // the app does of it.
+    test("a library says what it does to the row", () => {
         const library = (kind) => fieldsFor(SCHEMA, kind).find((field) => field.key === "parentId").description;
 
         for (const kind of ["items", "nextUp", "latest", "upcoming"]) {
             expect(library(kind)).toContain("filled from");
             expect(library(kind)).toContain("do not see the row");
         }
-        for (const kind of ["nextUp", "latest"]) expect(library(kind)).toContain("0.56");
-        for (const kind of ["items", "upcoming"]) expect(library(kind)).not.toContain("0.56");
     });
 
     test("a list of enums carries what there is to choose", () => {
@@ -411,5 +412,29 @@ describe("the examples", () => {
 
         expect(loaded.map((section) => section.order)).toEqual(EXAMPLES[0].sections.map((_, index) => index));
         expect(EXAMPLES[0].sections[0].title).not.toBe("Changed");
+    });
+});
+
+// The app does not say which version reads a section, so somebody types it here, and these hold them to it.
+describe("the versions of the app that read a section", () => {
+    test("are written for every kind, every version included", () => {
+        for (const kind of KINDS) expect(READ_SINCE).toHaveProperty(kind);
+    });
+
+    test("are versions the app has, for a kind or a field there is", () => {
+        const known = new Set([...Object.values(VERSIONS.since), ...Object.values(VERSIONS.until), null]);
+
+        for (const [key, since] of Object.entries(READ_SINCE)) {
+            expect(known).toContain(since);
+            expect(KINDS).toContain(key.split(".")[0]);
+        }
+    });
+
+    // The plugin leaves the section out for whoever cannot open its library, whatever the app reads.
+    test("say a library is the server's business too", () => {
+        expect(readBy("upcoming")).toEqual({ since: "0.56.0", server: false });
+        expect(readBy("nextUp", "parentId")).toEqual({ since: "0.56.0", server: true });
+        expect(readBy("nextUp", "limit").since).toBeNull();
+        expect(readBy("a kind this page does not know").since).toBeNull();
     });
 });

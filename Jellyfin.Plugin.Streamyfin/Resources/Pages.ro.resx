@@ -717,10 +717,6 @@
         <value>Ce a sosit cel mai recent, începând cu cele mai noi.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Episoadele care urmează să fie difuzate, începând cu cel mai apropiat. Citit de aplicație începând cu versiunea 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Ce răspunde o adresă a serverului, cum ar fi rândurile Conținutul meu și Pentru tine ale pluginului.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Biblioteca din care se umple rândul. Cine nu are acces la ea nu vede rândul.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Biblioteca din care se umple rândul, în aplicație începând cu versiunea 0.56. Cine nu are acces la ea nu vede rândul.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

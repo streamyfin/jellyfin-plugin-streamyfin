@@ -58,6 +58,7 @@ const FOLDERS = [
 ];
 let folders = async () => FOLDERS;
 let examples = async () => [];
+let devices = async () => ({});
 // What holds the configuration, made anew by each test that opens the tab.
 let server;
 
@@ -73,6 +74,7 @@ window.ApiClient = {
         if (String(url).endsWith("config/yaml")) return server.ajax(request);
         if (String(url).includes("Library/VirtualFolders")) return { json: folders };
         if (String(url).includes("home-examples.json")) return { json: examples };
+        if (String(url).endsWith("v1/devices/versions")) return { json: devices };
         return { json: async () => SCHEMA };
     },
 };
@@ -90,6 +92,7 @@ beforeEach(() => {
 afterEach(() => {
     folders = async () => FOLDERS;
     examples = async () => [];
+    devices = async () => ({});
     shared.forgetKept();
     shared.setYamlConfig(undefined);
     shared.tools.jsYaml = yamlBefore;
@@ -521,5 +524,43 @@ describe("saving the layout", () => {
 
         expect(server.posts).toEqual([]);
         expect(alerts).toEqual(["Nothing was saved: the configuration could not be read from the server. Reload the page to try again."]);
+    });
+});
+
+// The same sentence as under a setting, for the sections and the libraries an older app does not read.
+describe("which app reads a section", () => {
+    const seen = (versions) => { devices = async () => ({ days: 30, latest: "0.55.2", users: { someone: versions } }); };
+    const said = (view) => [...view.querySelectorAll(".sf-reads:not([hidden])")].map((line) => line.textContent);
+    const UPCOMING = [{ title: "Soon", kind: "upcoming", orientation: "horizontal", upcoming: {} }];
+    const FROM = "Read by the app 0.56 and later.";
+
+    test("is said under a section no device draws", async () => {
+        seen({ "0.55.2": 3 });
+        const view = await open(structuredClone(UPCOMING));
+
+        expect(said(view)).toEqual([`${FROM} Devices that run it: 0 of 3. It changes nothing for now.`]);
+        expect(view.querySelector(".sf-reads").previousElementSibling.className).toContain("sf-kind-help");
+    });
+
+    test("is said under a library once one is picked, without calling it useless", async () => {
+        seen({ "0.55.2": 2, "0.56.0": 1 });
+        const view = await open(structuredClone(three.slice(0, 1)));
+        expect(said(view)).toEqual([]);
+
+        const library = [...view.querySelectorAll(".sf-card select")].at(-1);
+        library.value = FOLDERS[0].ItemId;
+        library.dispatchEvent(new Event("change"));
+        expect(said(view)).toEqual([`${FROM} Devices that run it: 1 of 3.`]);
+
+        library.value = "";
+        library.dispatchEvent(new Event("change"));
+        expect(said(view)).toEqual([]);
+    });
+
+    test("is not said when the devices are not known, nor when all read it", async () => {
+        expect(said(await open(structuredClone(UPCOMING)))).toEqual([]);
+        shared.forgetKept();
+        seen({ "0.56.0": 3 });
+        expect(said(await open(structuredClone(UPCOMING)))).toEqual([]);
     });
 });

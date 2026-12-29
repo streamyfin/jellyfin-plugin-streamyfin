@@ -717,10 +717,6 @@
         <value>El que ha arribat més recentment, primer el més nou.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Els episodis que estan a punt d'emetre's, primer els més propers. L'aplicació ho té en compte a partir de la versió 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>El que respongui una adreça del servidor, com ara les files Els meus continguts i Per a tu del connector.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>La biblioteca d'on s'omple la fila. Qui no la pot obrir no veu la fila.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>La biblioteca d'on s'omple la fila, a l'aplicació a partir de la versió 0.56. Qui no la pot obrir no veu la fila.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

@@ -325,17 +325,9 @@
         <value>Počet uchovávaných epizod</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>S kolika dalšími nezhlédnutými epizodami začne seriál, u kterého se to od teď zapne. Seriál, u kterého už je to zapnuté, si ponechá vlastní počet a každý si může pro seriál zvolit jiný v jeho nabídce stahování, ať je nastavení zamčené, nebo ne. Žádná vydaná verze aplikace to zatím nepoužívá</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Stahovat přes</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>Přes jaké připojení se smějí další epizody stahovat. Pouze domácí síť používá jen místní adresu serveru nastavenou v aplikaci v části Síť, nikdy vzdálenou, a zařízení, které ji tam nastavenou nemá, žádnou další epizodu nestáhne. Žádná vydaná verze aplikace to zatím nepoužívá</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Jakákoli síť</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Mazat všechny zhlédnuté stažené epizody</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>Když seriál maže své zhlédnuté epizody, smaže i ty stažené ručně, nejen ty, které stáhl sám. Žádná vydaná verze aplikace to zatím nepoužívá</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Výchozí jazyk zvuku</value>
@@ -561,10 +549,6 @@
         <value>Ovládání přehrávače gesty</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Vypnutím zrušíte v přehrávači všechna přejetí, podržení, sevření prstů i dvojitá klepnutí. Klepnutí dál zobrazí ovládání. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Bezpečná oblast v ovládání videa</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>Knihovna na liště záložek</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>Dá jedné knihovně, například s hudbou nebo audioknihami, na telefonech vlastní záložku. Kdo ke knihovně nemá přístup, záložku neuvidí. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Zakázat haptickou zpětnou vazbu</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>V kvalitě Max nikdy netranskódovat</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>Pouze Max. Přehraje původní soubor bez ohledu na to, co zařízení podporuje: k transkódování se nikdy nepřejde, takže některé soubory se nemusí přehrát. Automaticky, ostatní kvality, živé vysílání, odesílání na Chromecast a stahování se nemění. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Podíl naměřené rychlosti</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>Pouze Automaticky. Jakou část rychlosti naměřené k serveru smí stream využít, od 0.1 do 1. Aplikace nabízí 0.5 až 0.9. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Změřit znovu po</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>Pouze Automaticky. Jak dlouho se měření používá, než se rychlost změří znovu, v minutách. Aplikace nabízí 15, 30, 60, 240 a 1440. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum v síti serveru</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>Pouze Automaticky. Nejnižší hodnota, kterou stream dostane, když je zařízení v síti serveru, v bitech za sekundu: 140000000 je 140 Mb/s, 0 znamená žádnou. Krátké měření skončí dřív, než se místní síť rozběhne na plnou rychlost. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Přizpůsobovat při přehrávání</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>Pouze Automaticky. Když se stream zasekává, kvalitu sníží, a jakmile to připojení dovolí, zase ji zvýší. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Kvalita pro Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>Kvalita, ve které všechna zařízení odesílají na Chromecast, podle jejího klíče: Automaticky, Max nebo strop, například 8 Mb/s. Platí jen zamčená: zamčená potlačí vlastní volby každého zařízení, i ty pro jednotlivé přijímače, dokud se neodemkne; odemčenou aplikace ignoruje. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatické přehrávání a pokračování</value>
@@ -673,17 +629,9 @@
         <value>Maximální počet automaticky přehraných epizod</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>Pro aplikaci starší než 0.56: kolik epizod se samo přehraje po sobě, nejvýše 7, a 0 nebo -1 pro neomezený počet. Automatické přehrávání se vypíná nastavením Automaticky přehrát další epizodu. Aplikace 0.56 to chápe jako první předvolbu otázky „Ještě se díváte?“, která dovolí alespoň tolik epizod, 0 nebo -1 jako Vypnuto, a zámek zde má přednost před předvolbou otázky, která zůstala odemčená</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Zeptat se „Ještě se díváte?“</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>Než se další epizoda sama přehraje, zeptá se, zda se ještě někdo dívá. Jakmile sledování trvá tolik minut, kolik určuje předvolba, aplikace se zeptá po daném počtu epizod v řadě nebo po stejném počtu minut bez dotyku: Krátký 60 minut a 2 epizody, Výchozí 90 a 3, Dlouhý 150 a 5, Velmi dlouhý 240 a 8. Platí pro aplikaci 0.56 a novější, kde nahrazuje maximální počet automaticky přehraných epizod; zámek na tomto počtu má přednost, pokud toto nastavení zůstalo odemčené</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Vypnuto</value>
@@ -941,10 +889,6 @@
         <value>HEVC pro Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>Pro aplikaci starší než 0.56: nabídne Chromecastu HEVC, které dekódují jen některé modely. Aplikace 0.56 odesílá přes vlastní přijímač Jellyfinu, který sám zjistí, co který Chromecast umí přehrát, a toto nastavení už nečte</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>Přizpůsobit obnovovací frekvenci</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Pouze Android TV s nativním přehrávačem. Přepne obrazovku na snímkovou frekvenci videa. Ve výchozím stavu vypnuto: většina obrazovek při změně frekvence na okamžik zčerná. Platí pro aplikaci 0.56 a novější</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Potvrdit před zastavením přehrávání</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Pouze Apple TV a Android TV. Než tlačítko Zpět opustí přehrávač, zeptá se „Zastavit přehrávání?“, místo aby přehrávání rovnou zastavilo. Platí pro aplikaci 0.56 a novější; starší verze se ptají vždy</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Relace zahájena</value>

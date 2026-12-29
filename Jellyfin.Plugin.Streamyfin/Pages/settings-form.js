@@ -610,12 +610,40 @@ const problemOf = (row) => {
 // JSON.stringify drops the former, which is what keeps them apart here.
 const snapshot = (row) => JSON.stringify({ state: row.state, value: row.value });
 
+// A small line icon, drawn by the stylesheet of what it sits in.
+const icon = (...paths) => {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    for (const d of paths) {
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", d);
+        svg.appendChild(path);
+    }
+    return svg;
+};
+
+/// The line saying which app reads a setting, given what shared.js's appReads answers.
+export const readsLine = () => {
+    const line = el("p", "sf-reads");
+    const say = (said) => {
+        line.hidden = !said;
+        line.classList.toggle("is-warn", Boolean(said?.warn));
+        line.replaceChildren(
+            ...(said?.warn ? [icon("M12 4 2.5 20h19z", "M12 10v4.5M12 17.4v.2")] : []),
+            el("span", null, said?.text ?? ""));
+    };
+    say(null);
+    return { line, say };
+};
+
 // Two modes. "settings" is the Application tab: every setting, in its category and group,
 // answering "what does this server default to". "overrides" is a level on the Targeting
 // tab, a group or one user: only what the level overrides is listed, in one card, and
 // each override says what it falls through to. In that mode `defaults` is what the level
-// inherits, which for a group is what everyone gets.
-export const createForm = (mount, { fields: described = [], values = {}, defaults = {}, cultures = [], terse = false, keys = true, mode = "settings", probe = null } = {}) => {
+// inherits, which for a group is what everyone gets. `reads` answers which app reads a field
+// in a state, or null when there is nothing to say, and `setReads` replaces it.
+export const createForm = (mount, { fields: described = [], values = {}, defaults = {}, cultures = [], terse = false, keys = true, mode = "settings", probe = null, reads = () => null } = {}) => {
     const fields = described.map(inWords);
     const rows = new Map();
     const cards = [];
@@ -702,8 +730,15 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         if (row.resetLine) row.resetLine.hidden = row.reset.hidden;
     };
 
+    const refreshReads = (row) => {
+        const said = reads(row.field, row.state);
+        row.reads.say(said);
+        row.readsText = said?.text ?? "";
+    };
+
     const refreshRow = (row) => {
         setPressed(row);
+        refreshReads(row);
         // Assigning a control's value fires no input event, so a value put back by
         // Discard would otherwise keep an answer about the one that was there. Pressing
         // Locked on an address that did not move keeps its answer. An object rather than
@@ -786,18 +821,6 @@ export const createForm = (mount, { fields: described = [], values = {}, default
     const resetLabel = (field, value) => {
         const said = valueText(field, value);
         return field.control === "List" || field.control === "Fields" || said.length > 18 ? t("Reset") : t("Reset to {value}", { value: said });
-    };
-
-    const resetArrow = () => {
-        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-        svg.setAttribute("viewBox", "0 0 24 24");
-        svg.setAttribute("aria-hidden", "true");
-        for (const d of ["M3 12a9 9 0 1 0 3-6.7", "M3 4v5h5"]) {
-            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-            path.setAttribute("d", d);
-            svg.appendChild(path);
-        }
-        return svg;
     };
 
     const overridden = () => [...rows.values()].filter((row) => row.state !== "free").map((row) => row.field.key);
@@ -885,6 +908,7 @@ export const createForm = (mount, { fields: described = [], values = {}, default
             fallback: field.control === "Fields" ? defaultValue(field) : undefined,
             control: field.control === "Composite" ? null : buildControl(field, cultures),
             buttons: [],
+            reads: readsLine(),
             why: el("p", "sf-why"),
             problem: el("p", "sf-problem"),
             baseline: null,
@@ -920,7 +944,7 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         if (!overridesOnly && field.control !== "Composite" && resetValue(field) !== undefined) {
             row.reset = el("button", "sf-reset");
             row.reset.type = "button";
-            row.reset.append(resetArrow(), el("span", null, resetLabel(field, resetValue(field) ?? null)));
+            row.reset.append(icon("M3 12a9 9 0 1 0 3-6.7", "M3 4v5h5"), el("span", null, resetLabel(field, resetValue(field) ?? null)));
             row.reset.title = t("Put back the app's default, {value}", { value: valueText(field, resetValue(field) ?? null) });
             row.reset.setAttribute("aria-label", t("Put back the app's default for {setting}", { setting: field.title ?? field.key }));
             row.reset.addEventListener("click", () => {
@@ -944,6 +968,7 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         row.el.appendChild(head);
 
         if (field.description) row.el.appendChild(describe(field.description));
+        row.el.appendChild(row.reads.line);
 
         if (field.dependsOn) {
             row.el.appendChild(row.why);
@@ -1123,6 +1148,7 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         row.value = readControl(row, cultures);
         if (row.state === "free") row.state = firstState(row.field);
         setPressed(row);
+        refreshReads(row);
         refreshProblem(row);
         refreshReset(row);
         notify();
@@ -1137,7 +1163,7 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         const narrowing = Boolean(q) || stateFilter !== null;
         for (const row of some) {
             const { title, key, description } = row.field;
-            const matchesQuery = !q || [title, key, description].some((text) => String(text ?? "").toLowerCase().includes(q));
+            const matchesQuery = !q || [title, key, description, row.readsText].some((text) => String(text ?? "").toLowerCase().includes(q));
             const listed = !overridesOnly || row.state !== "free";
             row.el.hidden = !(listed && matchesQuery && matchesFilter(row));
         }
@@ -1226,6 +1252,10 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         set: (key, state) => {
             const row = rows.get(key);
             if (row) setState(row, state);
+        },
+        setReads: (next) => {
+            reads = next;
+            for (const row of rows.values()) refreshReads(row);
         },
         overridden,
         // What a level could still override: every drawable setting it does not yet.

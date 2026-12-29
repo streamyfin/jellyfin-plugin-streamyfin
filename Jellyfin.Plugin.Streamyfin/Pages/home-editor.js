@@ -32,7 +32,7 @@ export const KIND_HELP = {
     items: later("Movies, shows or episodes picked by type, filters and an order, from every library or one."),
     nextUp: later("The next episode of each show somebody is watching."),
     latest: later("What arrived most recently, newest first."),
-    upcoming: later("The episodes about to air, soonest first. Read by the app 0.56 and later."),
+    upcoming: later("The episodes about to air, soonest first."),
     custom: later("Whatever an address of the server answers, such as the plugin's My media and For you rows."),
 };
 
@@ -57,17 +57,29 @@ const NOT_OFFERED = {
     items: ["genres"],
 };
 
-// The plugin leaves a section out for anyone who cannot open the library it names. Filling
-// the row from it is the app's part, which it only does for Next up and Recently added since
-// 0.56. The schema has nothing to say about either.
+// The plugin leaves a section out for anyone who cannot open the library it names, which the
+// schema has nothing to say about.
 const FILLED_FROM = later("The library the row is filled from. People who cannot open it do not see the row.");
-const FILLED_FROM_SINCE = later("The library the row is filled from, by the app 0.56 and later. People who cannot open it do not see the row.");
-const DESCRIBED = {
-    items: { parentId: FILLED_FROM },
-    upcoming: { parentId: FILLED_FROM },
-    nextUp: { parentId: FILLED_FROM_SINCE },
-    latest: { parentId: FILLED_FROM_SINCE },
+
+/// The first version of the app that reads a kind, or one field of it, and null when every one
+/// does. Written by hand: the app does not say it anywhere. A field that is not here is read
+/// since its kind is.
+export const READ_SINCE = {
+    items: null,
+    nextUp: null,
+    "nextUp.parentId": "0.56.0",
+    latest: null,
+    "latest.parentId": "0.56.0",
+    upcoming: "0.56.0",
+    custom: null,
 };
+
+/// What shared.js's appReads takes for a kind, or for one field of it. The server acts on a
+/// field whatever the app is, a library deciding who gets the section.
+export const readBy = (kind, field) => ({
+    since: READ_SINCE[field ? `${kind}.${field}` : kind] ?? null,
+    server: field !== undefined,
+});
 
 /// The server's libraries as the choices a library field offers: Jellyfin's virtual
 /// folders, by name, standing for their id.
@@ -142,7 +154,7 @@ export const fieldsFor = (schema, kind, libraries = []) => {
         return [{
             key,
             title: control.control === "Library" ? t("Library") : t(property.title ?? key),
-            description: describe(DESCRIBED[kind]?.[key] ?? property.description),
+            description: describe(key === "parentId" ? FILLED_FROM : property.description),
             ...control,
         }];
     });

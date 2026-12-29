@@ -719,7 +719,7 @@
         <comment>Home tab.</comment>
     </data>
     <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>The episodes about to air, soonest first. Read by the app 0.56 and later.</value>
+        <value>The episodes about to air, soonest first.</value>
         <comment>Home tab.</comment>
     </data>
     <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
@@ -736,10 +736,6 @@
     </data>
     <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>The library the row is filled from. People who cannot open it do not see the row.</value>
-        <comment>Home tab.</comment>
-    </data>
-    <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>The library the row is filled from, by the app 0.56 and later. People who cannot open it do not see the row.</value>
         <comment>Home tab.</comment>
     </data>
     <data name="EveryLibrary" xml:space="preserve">
@@ -1061,6 +1057,54 @@
     <data name="EveryoneGetsValue" xml:space="preserve">
         <value>everyone gets {value}</value>
         <comment>the settings, on the Application and Targeting tabs, help text. Keep {value} as written.</comment>
+    </data>
+    <data name="ItChangesNothingForNow" xml:space="preserve">
+        <value>It changes nothing for now.</value>
+        <comment>every tab. Under a setting that none of the server's devices reads.</comment>
+    </data>
+    <data name="NoAppReadsItYet" xml:space="preserve">
+        <value>No app reads it yet.</value>
+        <comment>every tab. Under a setting that no version of the app reads.</comment>
+    </data>
+    <data name="DevicesThatRunItCountOf" xml:space="preserve">
+        <value>Devices that run it: {count} of {total}.</value>
+        <comment>every tab. After "Read by the app 0.56 and later.": how many devices run such a version. Keep {count} {total} as written.</comment>
+    </data>
+    <data name="ReadByTheAppBeforeVersion" xml:space="preserve">
+        <value>Read by the app before {version}.</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+    <data name="ReadByAppsNewerThanVersion" xml:space="preserve">
+        <value>Read by apps newer than {version}.</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+    <data name="ReadByTheAppVersionAnd" xml:space="preserve">
+        <value>Read by the app {version} and later.</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+    <data name="DevicesSeenWithTheStreamyfinApp" xml:space="preserve">
+        <value>Devices seen with the Streamyfin app in the last {days} days: {total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+    <data name="NoDeviceHasUsedTheStreamyfin" xml:space="preserve">
+        <value>No device has used the Streamyfin app on this server in the last {days} days.</value>
+        <comment>every tab. Keep {days} as written.</comment>
+    </data>
+    <data name="DevicesOfThisGroupSeenWith" xml:space="preserve">
+        <value>Devices of this group seen with the Streamyfin app in the last {days} days: {total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+    <data name="NoDeviceOfThisGroupHas" xml:space="preserve">
+        <value>No device of this group has used the Streamyfin app in the last {days} days.</value>
+        <comment>every tab. Keep {days} as written.</comment>
+    </data>
+    <data name="DevicesOfThisPersonSeenWith" xml:space="preserve">
+        <value>Devices of this person seen with the Streamyfin app in the last {days} days: {total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+    <data name="NoDeviceOfThisPersonHas" xml:space="preserve">
+        <value>No device of this person has used the Streamyfin app in the last {days} days.</value>
+        <comment>every tab. Keep {days} as written.</comment>
     </data>
     <data name="On3" xml:space="preserve">
         <value>On</value>

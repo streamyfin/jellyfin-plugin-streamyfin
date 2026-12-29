@@ -325,17 +325,9 @@
         <value>จำนวนตอนที่เก็บไว้</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>จำนวนตอนต่อ ๆ ไปที่ยังไม่ได้ดู ซึ่งใช้เป็นค่าตั้งต้นของซีรีส์ที่เปิดใช้ตั้งแต่นี้ไป ซีรีส์ที่เปิดใช้อยู่แล้วจะคงจำนวนเดิม และผู้ใช้เลือกจำนวนอื่นให้ซีรีส์ได้ในแผงดาวน์โหลดของซีรีส์นั้น ไม่ว่าจะล็อกไว้หรือไม่ ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>ดาวน์โหลดผ่าน</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>การเชื่อมต่อที่ใช้ดาวน์โหลดตอนต่อ ๆ ไปได้ ตัวเลือกเฉพาะเครือข่ายในบ้านจะใช้ที่อยู่ภายในของเซิร์ฟเวอร์ที่ตั้งไว้ในแอปในส่วนเครือข่ายเท่านั้น ไม่ใช้ที่อยู่ระยะไกล และอุปกรณ์ที่ไม่ได้ตั้งที่อยู่นี้ไว้จะไม่ดาวน์โหลดตอนต่อ ๆ ไป ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>ทุกเครือข่าย</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>ลบทุกรายการดาวน์โหลดที่ดูแล้ว</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>เมื่อซีรีส์ลบตอนที่ดูแล้ว ให้ลบตอนที่ดาวน์โหลดด้วยตัวเองด้วย ไม่ใช่เฉพาะตอนที่ซีรีส์ดาวน์โหลดให้ ยังไม่มีแอปเวอร์ชันที่เผยแพร่แล้วใช้ค่านี้</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>ภาษาเสียงเริ่มต้น</value>
@@ -561,10 +549,6 @@
         <value>การควบคุมเครื่องเล่นด้วยท่าทาง</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>ปิดเพื่อหยุดใช้การปัด การกดค้าง การหนีบนิ้ว และการแตะสองครั้งทั้งหมดในเครื่องเล่น การแตะครั้งเดียวยังแสดงปุ่มควบคุมได้ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>พื้นที่ปลอดภัยในปุ่มควบคุมวิดีโอ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>ไลบรารีในแถบแท็บ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>ให้ไลบรารีหนึ่งรายการ เช่น เพลงหรือหนังสือเสียง มีแท็บของตัวเองบนโทรศัพท์ ผู้ที่ไม่มีสิทธิ์เข้าถึงไลบรารีจะไม่เห็นแท็บ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>ปิดการตอบสนองแบบสัมผัส</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>ไม่แปลงรหัสเมื่อเลือก Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>เฉพาะ Max เล่นไฟล์ต้นฉบับไม่ว่าอุปกรณ์จะรองรับอะไร โดยไม่เปลี่ยนไปแปลงรหัสเลย บางไฟล์จึงอาจเล่นไม่ได้ อัตโนมัติ คุณภาพอื่น ทีวีสด การแคสต์ และการดาวน์โหลดไม่เปลี่ยนแปลง ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>สัดส่วนของความเร็วที่วัดได้</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>เฉพาะอัตโนมัติ สัดส่วนของความเร็วไปยังเซิร์ฟเวอร์ที่อัตโนมัติวัดได้ ซึ่งสตรีมหนึ่งใช้ได้ ตั้งแต่ 0.1 ถึง 1 แอปมีให้เลือก 0.5 ถึง 0.9 ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>วัดอีกครั้งหลังจาก</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>เฉพาะอัตโนมัติ ระยะเวลาเป็นนาทีที่ใช้ค่าที่วัดได้ก่อนที่อัตโนมัติจะวัดใหม่ แอปมีให้เลือก 15, 30, 60, 240 และ 1440 ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>ค่าต่ำสุดในเครือข่ายของเซิร์ฟเวอร์</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>เฉพาะอัตโนมัติ ค่าต่ำสุดที่สตรีมได้รับเมื่ออุปกรณ์อยู่ในเครือข่ายของเซิร์ฟเวอร์ หน่วยเป็นบิตต่อวินาที: 140000000 คือ 140 Mb/s และ 0 คือไม่กำหนด การวัดช่วงสั้น ๆ จะจบก่อนที่เครือข่ายภายในจะทำความเร็วได้เต็มที่ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>ปรับระหว่างเล่น</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>เฉพาะอัตโนมัติ ลดคุณภาพลงเมื่อสตรีมสะดุด และเพิ่มกลับเมื่อการเชื่อมต่อเอื้ออำนวย ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>คุณภาพ Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>คุณภาพที่อุปกรณ์ทุกเครื่องใช้แคสต์ไปยัง Chromecast ระบุด้วยคีย์: อัตโนมัติ, Max หรือค่าสูงสุด เช่น 8 Mb/s มีผลเฉพาะเมื่อล็อกไว้ โดยจะใช้แทนตัวเลือกของแต่ละอุปกรณ์ รวมถึงตัวเลือกแยกตามตัวรับสัญญาณ จนกว่าจะปลดล็อก หากไม่ล็อก แอปจะไม่สนใจค่านี้ ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>เล่นอัตโนมัติและเล่นต่อ</value>
@@ -673,17 +629,9 @@
         <value>จำนวนตอนสูงสุดที่เล่นอัตโนมัติ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>สำหรับแอปก่อนเวอร์ชัน 0.56: จำนวนตอนที่เล่นต่อเนื่องกันเอง สูงสุด 7 ตอน โดย 0 หรือ -1 คือไม่จำกัด หากต้องการปิดการเล่นอัตโนมัติ ให้ใช้การตั้งค่าเล่นตอนถัดไปอัตโนมัติ แอปเวอร์ชัน 0.56 จะอ่านค่านี้เป็นตัวเลือกแรกของคำถามว่ายังรับชมอยู่หรือไม่ที่ยอมให้เล่นได้อย่างน้อยเท่าจำนวนตอนนี้ และอ่าน 0 หรือ -1 เป็นปิดใช้งาน หากล็อกค่านี้ไว้ จะมีผลเหนือตัวเลือกของคำถามที่ไม่ได้ล็อก</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>ถาม "คุณยังรับชมอยู่หรือไม่?"</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>ก่อนที่ตอนถัดไปจะเล่นเอง ให้ถามว่ายังมีคนรับชมอยู่หรือไม่ เมื่อเซสชันนานครบจำนวนนาทีของตัวเลือก แอปจะถามหลังเล่นติดต่อกันครบจำนวนตอน หรือหลังไม่มีการแตะนานเท่าจำนวนนาทีเดียวกัน: สั้น 60 นาทีและ 2 ตอน, ค่าเริ่มต้น 90 และ 3, ยาว 150 และ 5, ยาวมาก 240 และ 8 ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป ซึ่งใช้แทนจำนวนตอนสูงสุดที่เล่นอัตโนมัติ หากล็อกจำนวนนั้นไว้ จะมีผลเหนือการตั้งค่านี้ที่ไม่ได้ล็อก</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>ปิดใช้งาน</value>
@@ -941,10 +889,6 @@
         <value>HEVC สำหรับ Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>สำหรับแอปก่อนเวอร์ชัน 0.56: ส่ง HEVC ให้ Chromecast ซึ่งมีเพียงบางรุ่นที่ถอดรหัสได้ แอปเวอร์ชัน 0.56 แคสต์ผ่านตัวรับสัญญาณของ Jellyfin เอง ซึ่งตรวจสอบได้ว่า Chromecast แต่ละเครื่องเล่นอะไรได้ จึงไม่ใช้ค่านี้อีกต่อไป</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>แคสต์</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>ปรับอัตรารีเฟรชหน้าจอให้ตรงกัน</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>เฉพาะ Android TV ที่ใช้เครื่องเล่นเนทีฟ เปลี่ยนหน้าจอให้ตรงกับอัตราเฟรมของวิดีโอ ปิดเป็นค่าเริ่มต้น: หน้าจอส่วนใหญ่จะดับไปชั่วครู่เมื่ออัตราเปลี่ยน ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>ยืนยันก่อนหยุดการเล่น</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>เฉพาะ Apple TV และ Android TV ถาม "หยุดเล่นหรือไม่?" ก่อนที่ปุ่มย้อนกลับจะออกจากเครื่องเล่น แทนที่จะหยุดทันที ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป ส่วนแอปเวอร์ชันก่อนหน้าจะถามเสมอ</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>เริ่มเซสชันแล้ว</value>

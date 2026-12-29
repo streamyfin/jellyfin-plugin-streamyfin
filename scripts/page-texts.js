@@ -62,6 +62,9 @@ const NOTES = {
     "Off": "A box that is not ticked",
     "on": "A value, as in Reset to on",
     "off": "A value, as in Reset to off",
+    "No app reads it yet.": "Under a setting that no version of the app reads",
+    "It changes nothing for now.": "Under a setting that none of the server's devices reads",
+    "Devices that run it: {count} of {total}.": "After \"Read by the app 0.56 and later.\": how many devices run such a version",
     "{first} and {second}": "Two things a file held, such as 2 group members and 1 user it targets",
 };
 

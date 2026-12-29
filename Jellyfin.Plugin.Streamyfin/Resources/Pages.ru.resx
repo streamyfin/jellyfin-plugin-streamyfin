@@ -717,10 +717,6 @@
         <value>Недавние поступления, сначала новые.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Серии, которые скоро выйдут, сначала ближайшие. Учитывается приложением с версии 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Всё, что отвечает адрес сервера, например ряды плагина «Мои библиотеки» и «Для вас».</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Библиотека, из которой заполняется ряд. Те, у кого нет к ней доступа, ряд не видят.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Библиотека, из которой заполняется ряд, в приложении с версии 0.56. Те, у кого нет к ней доступа, ряд не видят.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

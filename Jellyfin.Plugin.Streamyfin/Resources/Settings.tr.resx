@@ -325,17 +325,9 @@
         <value>Tutulacak bölümler</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>Bundan sonra açılan bir dizinin, izlenmemiş sonraki bölümlerden kaçıyla başlayacağı. Zaten açık olan bir dizi kendi sayısını korur ve kilitli olsun olmasın herkes bir dizi için indirme penceresinden başka bir sayı seçebilir. Yayınlanmış hiçbir uygulama sürümü bunu henüz okumuyor</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>İndirme bağlantısı</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>Sonraki bölümlerin hangi bağlantı üzerinden indirilebileceği. Yalnızca ev ağı, uygulamada Ağ altında ayarlanan yerel sunucu adresini kullanır, uzak adresi asla kullanmaz; orada yerel adresi olmayan bir cihaz sonraki bölümleri indirmez. Yayınlanmış hiçbir uygulama sürümü bunu henüz okumuyor</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Herhangi bir ağ</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>İzlenen tüm indirilenleri sil</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>Bir dizi izlenen bölümlerini sildiğinde, yalnızca kendi indirdiklerini değil, elle indirilenleri de siler. Yayınlanmış hiçbir uygulama sürümü bunu henüz okumuyor</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Varsayılan ses dili</value>
@@ -561,10 +549,6 @@
         <value>Oynatıcıda hareketle kontrol</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Oynatıcıdaki tüm kaydırma, basılı tutma, sıkıştırma ve çift dokunma hareketlerini durdurmak için kapatın. Dokunmak kontrolleri yine gösterir. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Video kontrollerinde güvenli alan</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>Sekme çubuğundaki kütüphane</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>Müzik veya sesli kitaplar gibi bir kütüphaneye telefonlarda kendi sekmesini verir. Kütüphaneye erişimi olmayanlar sekmeyi görmez. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Dokunsal geri bildirimi devre dışı bırak</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>Max kalitesinde asla kod dönüştürme</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>Yalnızca Max. Cihaz neyi desteklerse desteklesin özgün dosyayı oynatır: hiçbir durumda kod dönüştürmeye geçilmez, bu yüzden bazı dosyalar oynatılamayabilir. Otomatik, diğer kaliteler, canlı TV, Cast ile yansıtma ve indirilenler değişmez. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Ölçülen hızın kullanılan payı</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>Yalnızca Otomatik. Otomatik'in sunucuyla ölçtüğü hızın ne kadarını bir akışın kullanabileceği, 0.1 ile 1 arasında. Uygulama 0.5 ile 0.9 arasını sunar. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Yeniden ölçme aralığı</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>Yalnızca Otomatik. Otomatik yeniden ölçmeden önce bir ölçümün ne kadar süre kullanılacağı, dakika olarak. Uygulama 15, 30, 60, 240 ve 1440 seçeneklerini sunar. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Sunucunun ağında en düşük</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>Yalnızca Otomatik. Cihaz sunucunun ağındayken bir akışın alacağı en düşük değer, saniyede bit olarak: 140000000, 140 Mb/s demektir, 0 ise sınır yok demektir. Kısa bir ölçüm, yerel ağ tam hızına ulaşmadan biter. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Oynatma sırasında uyarla</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>Yalnızca Otomatik. Bir akış takıldığında kaliteyi düşürür, bağlantı izin verince yeniden yükseltir. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast kalitesi</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>Her cihazın bir Chromecast'e yansıtırken kullandığı kalite, anahtarıyla yazılır: Otomatik, Max veya 8 Mb/s gibi bir üst sınır. Yalnızca kilitliyken geçerlidir: kilitliyken, kilit açılana kadar her cihazın kendi seçimlerini, alıcı başına olanlar dahil, bir kenara bırakır; kilitli değilken uygulama bunu yok sayar. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Otomatik oynatma ve devam etme</value>
@@ -673,17 +629,9 @@
         <value>Otomatik oynatılacak en fazla bölüm sayısı</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>Uygulamanın 0.56 öncesi sürümleri için: kendiliğinden art arda kaç bölüm oynatılacağı, en fazla 7; 0 veya -1 sınırsız demektir. Otomatik oynatmayı kapatan ayar Otomatik sonraki bölümü oynat ayarıdır. Uygulamanın 0.56 sürümü bunu, en az bu kadar bölüme izin veren ilk "Hala izliyor musunuz?" ön ayarı olarak okur, 0 veya -1 değerini Kapalı sayar ve buradaki bir kilit, kilitlenmemiş bir "Hala izliyor musunuz?" ön ayarının önüne geçer</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>"Hala izliyor musunuz?" diye sor</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>Sonraki bölüm kendiliğinden oynatılmadan önce hâlâ izleyen biri olup olmadığını sorar. Bir oturum ön ayardaki dakika kadar sürdükten sonra uygulama, ön ayardaki sayıda bölüm art arda oynatılınca veya aynı dakika kadar hiç dokunulmayınca sorar: Kısa 60 dakika ve 2 bölüm, Varsayılan 90 ve 3, Uzun 150 ve 5, Çok uzun 240 ve 8. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur; bu sürümlerde otomatik oynatılacak en fazla bölüm sayısının yerini alır. O sayıdaki bir kilit, kilitlenmemiş bu ayarın önüne geçer</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Kapalı</value>
@@ -941,10 +889,6 @@
         <value>Chromecast için HEVC</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>Uygulamanın 0.56 öncesi sürümleri için: yalnızca bazı modellerin çözebildiği HEVC'yi Chromecast'e sunar. Uygulamanın 0.56 sürümü, her Chromecast'in neyi oynatabildiğini belirleyen Jellyfin'in kendi alıcısı üzerinden yansıtır ve bunu artık okumaz</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>Ekran yenileme hızını eşleştir</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Yalnızca Android TV, yerel oynatıcıyla. Ekranı videonun kare hızına geçirir. Varsayılan olarak kapalıdır: hız değiştiğinde çoğu ekran bir an kararır. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Oynatmayı durdurmadan önce onayla</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Yalnızca Apple TV ve Android TV. Geri tuşu oynatıcıdan çıkmadan önce, hemen durdurmak yerine "Oynatma durdurulsun mu?" diye sorar. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur; önceki sürümler her zaman sorar</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Oturum başladı</value>

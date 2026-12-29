@@ -63,6 +63,33 @@ public class PageTextsTests
     }
 
     /// <summary>
+    /// No text says which version of the app reads a setting, in any language.
+    /// </summary>
+    /// <remarks>
+    /// The pages say it themselves, from <c>AppSettingsVersions.json</c> and the devices the
+    /// server saw. One typed in a text was forgotten on half the settings, and a translation
+    /// keeps it after the English lost it.
+    /// </remarks>
+    [Fact]
+    public void NoTextNamesAVersionOfTheApp()
+    {
+        var known = AppVersions.Known
+            .Select(version => version.EndsWith(".0", StringComparison.Ordinal) ? version[..^2] : version)
+            .Select(version => version.Replace(".", "[.,]", StringComparison.Ordinal));
+        var version = new Regex($@"(?<![\d.,])({string.Join('|', known)})(?!\d)");
+
+        var named = Directory.GetFiles(Path.GetDirectoryName(SettingsFile)!, "*.resx")
+            .Where(file => !Path.GetFileName(file).StartsWith("Strings", StringComparison.Ordinal))
+            .SelectMany(file => System.Xml.Linq.XDocument.Load(file).Descendants("data")
+                .Where(text => version.IsMatch(text.Element("value")!.Value))
+                .Select(text => $"{Path.GetFileName(file)}: {text.Attribute("name")!.Value}"))
+            .Concat(Described().Where(text => text.English.Contains("reads it yet", StringComparison.Ordinal)).Select(text => text.Name))
+            .ToList();
+
+        Assert.True(named.Count == 0, "Texts that name a version of the app:\n  " + string.Join("\n  ", named.Take(20)));
+    }
+
+    /// <summary>
     /// A language gets each text it has, by its English, and no text it does not have.
     /// </summary>
     /// <param name="language">The language as the dashboard names it.</param>
