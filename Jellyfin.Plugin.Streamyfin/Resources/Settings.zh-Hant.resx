@@ -593,6 +593,14 @@
         <value>要對使用者隱藏的媒體庫</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>分頁列中的媒體庫</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>讓一個媒體庫（例如音樂或有聲書）在手機上擁有自己的分頁。無權存取該媒體庫的使用者不會看到此分頁。由 0.56 及更新版本的應用程式讀取</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>停用觸覺回饋</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

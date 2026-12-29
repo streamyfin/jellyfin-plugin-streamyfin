@@ -593,6 +593,14 @@
         <value>Le librerie da nascondere agli utenti</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Libreria nella barra delle schede</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Dà a una libreria, come la musica o gli audiolibri, una scheda tutta sua sui telefoni. Chi non ha accesso alla libreria non vede la scheda. Letto dall'app 0.56 e successive</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Disabilita il feedback aptico</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

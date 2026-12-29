@@ -593,6 +593,14 @@
         <value>As bibliotecas a ocultar dos utilizadores</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Biblioteca na barra de separadores</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Dá a uma biblioteca, como a de música ou a de audiolivros, um separador próprio nos telemóveis. Quem não tem acesso à biblioteca não vê o separador. Lido pela aplicação a partir da versão 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Desativar o retorno tátil</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

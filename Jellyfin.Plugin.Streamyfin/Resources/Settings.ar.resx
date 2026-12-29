@@ -593,6 +593,14 @@
         <value>المكتبات التي تُخفى عن المستخدمين</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>مكتبة في شريط التبويبات</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>يمنح مكتبة واحدة، مثل الموسيقى أو الكتب الصوتية، تبويبًا خاصًا بها على الهواتف. من لا يملك حق الوصول إلى المكتبة لا يظهر له التبويب. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>تعطيل ردود الفعل اللمسية</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

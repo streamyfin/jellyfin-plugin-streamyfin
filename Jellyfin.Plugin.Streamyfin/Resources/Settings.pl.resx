@@ -593,6 +593,14 @@
         <value>Biblioteki, które mają być ukryte przed użytkownikami</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Biblioteka na pasku kart</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Daje jednej bibliotece, na przykład z muzyką lub audiobookami, własną kartę na telefonach. Kto nie ma dostępu do biblioteki, nie zobaczy karty. Dotyczy aplikacji w wersji 0.56 i nowszych</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Wyłącz wibracje</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

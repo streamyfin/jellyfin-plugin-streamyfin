@@ -593,6 +593,14 @@
         <value>Biblioteka som skal skjulast for brukarane</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Bibliotek på fanelinja</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Gir eitt bibliotek, til dømes musikk eller lydbøker, si eiga fane på telefonar. Den som ikkje har tilgang til biblioteket, får inga fane. Blir brukt av appen frå versjon 0.56</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Deaktiver haptisk tilbakemelding</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

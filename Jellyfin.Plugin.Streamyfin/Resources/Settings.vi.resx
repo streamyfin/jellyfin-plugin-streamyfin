@@ -593,6 +593,14 @@
         <value>Các thư viện cần ẩn với người dùng</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Thư viện trên thanh thẻ</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Cho một thư viện, chẳng hạn nhạc hoặc sách nói, một thẻ riêng trên điện thoại. Người không có quyền truy cập thư viện sẽ không thấy thẻ. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Tắt phản hồi rung</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

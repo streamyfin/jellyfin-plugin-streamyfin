@@ -593,6 +593,14 @@
         <value>Die Bibliotheken, die für Benutzer ausgeblendet werden sollen</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>Bibliothek in der Tableiste</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Gibt einer Bibliothek, etwa Musik oder Hörbüchern, auf Smartphones einen eigenen Tab. Wer keinen Zugriff auf die Bibliothek hat, bekommt keinen Tab. Wird von der App ab Version 0.56 gelesen</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Haptisches Feedback deaktivieren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

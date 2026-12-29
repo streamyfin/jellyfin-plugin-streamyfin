@@ -593,6 +593,14 @@
         <value>사용자에게 숨길 라이브러리</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>탭 바에 표시할 라이브러리</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>음악이나 오디오북 같은 라이브러리 하나에 휴대폰에서 전용 탭을 제공합니다. 라이브러리에 접근할 수 없는 사용자에게는 탭이 표시되지 않습니다. 앱 0.56 이상에서 지원됩니다</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>햅틱 피드백 끄기</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>

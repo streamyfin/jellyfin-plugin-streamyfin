@@ -593,6 +593,14 @@
         <value>要对用户隐藏的媒体库</value>
         <comment>Application and Targeting tabs, help text under "Hidden libraries".</comment>
     </data>
+  <data name="tabBarLibrary.title" xml:space="preserve">
+        <value>标签栏中的媒体库</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>让一个媒体库（例如音乐或有声书）在手机上拥有自己的标签页。无权访问该媒体库的用户不会看到此标签页。由 0.56 及更高版本的应用读取</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>禁用触觉反馈</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
