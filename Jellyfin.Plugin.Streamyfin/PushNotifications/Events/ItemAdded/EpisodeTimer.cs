@@ -56,6 +56,12 @@ public class EpisodeTimer
     public DateTime Began { get; init; }
 
     /// <summary>
+    /// Gets the show the episodes belong to, read as they arrived: nothing has to be read for their
+    /// message to enter the queue (#395).
+    /// </summary>
+    internal Guid Show { get; init; }
+
+    /// <summary>
     /// Adds an episode, or replaces the one with its id, and starts the minute again.
     /// </summary>
     /// <param name="episode">The episode added.</param>

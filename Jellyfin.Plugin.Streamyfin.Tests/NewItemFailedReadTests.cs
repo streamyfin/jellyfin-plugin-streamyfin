@@ -197,7 +197,10 @@ public sealed class NewItemFailedReadTests : IDisposable
     [Fact]
     public void AMovieAddedAgainBetweenTwoTriesIsAnnouncedOnce()
     {
-        StreamyfinPlugin.Instance!.Configuration.Config.notifications!.ItemAdded!.CopiesWithin = 0;
+        var settings = StreamyfinPlugin.Instance!.Settings;
+        var config = settings.Current;
+        config.notifications!.ItemAdded!.CopiesWithin = 0;
+        settings.Save(config);
         _failing = 0;
         var movie = Nosferatu("WEBDL");
         Added(movie);
@@ -248,25 +251,67 @@ public sealed class NewItemFailedReadTests : IDisposable
     }
 
     /// <summary>
-    /// A batch that could not be closed has no message, so its episodes are news again when Jellyfin
-    /// adds them again.
+    /// What cannot be read as its minute ends does not lose a batch: its season, or an episode of it.
     /// </summary>
-    [Fact]
-    public void AnEpisodeWhoseBatchWasLostIsAnnouncedWhenItComesAgain()
+    /// <param name="season">Whether it is the season, or the episode.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ABatchNotReadAsItsMinuteEndsIsTriedAgain(bool season)
     {
-        var season = Frieren();
-        var episode = Numbered(season, 1, "S01E01");
+        var parent = Frieren();
+        var episode = Numbered(parent, 1, "S01E01");
         Added(episode);
-        _unreadable = season.Id;
+        _unreadable = season ? parent.Id : episode.Id;
         _clock.Advance(TimeSpan.FromSeconds(65));
 
         Assert.Empty(_sent);
 
         _unreadable = default;
-        Added(episode);
         _clock.Advance(TimeSpan.FromMinutes(20));
 
         Assert.Single(_sent);
+    }
+
+    /// <summary>The same for a movie.</summary>
+    [Fact]
+    public void AMovieNotReadAsItsMinuteEndsIsTriedAgain()
+    {
+        var movie = Nosferatu("WEBDL");
+        Added(movie);
+        _unreadable = movie.Id;
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        Assert.Empty(_sent);
+
+        _unreadable = default;
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Single(_sent);
+    }
+
+    /// <summary>
+    /// The file an arrival replaces is looked for once more as its minute ends, since Jellyfin can
+    /// remove the old one last. When that read fails, it is looked for as the message goes.
+    /// </summary>
+    /// <param name="movie">Whether it is a movie, or an episode.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AReplacementNotReadAsItsMinuteEndsIsStillAnnouncedAsUpdated(bool movie)
+    {
+        var season = Frieren();
+        BaseItem old = movie ? Nosferatu("WEBDL") : Numbered(season, 1, "S01E01 WEBDL");
+        BaseItem better = movie ? Nosferatu("Bluray") : Numbered(season, 1, "S01E01 Bluray");
+        Added(better);
+        Gone(old);
+        _unreadable = better.Id;
+        _clock.Advance(TimeSpan.FromSeconds(65));
+
+        _unreadable = default;
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Contains("updated", Assert.Single(_sent), StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>A file that replaces another is announced as updated, also when its first try failed.</summary>
