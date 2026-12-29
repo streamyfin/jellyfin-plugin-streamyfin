@@ -57,7 +57,8 @@ the retired settings and the ones no app reads still say so, and the form works 
 
 ## Limits
 
-- A development build announces the next release, so it counts as one.
+- A development build counts as the version in the app's `app.json`: the next release, or still the last
+  one until that number is raised.
 - An app installed again is a new device: the old one counts until its 30 days are over.
 - A tablet two people sign in on counts for each of them, so twice in the server's total. It is what
   Jellyfin's own Devices page lists, and each person's count stays right on the Targeting tab.
