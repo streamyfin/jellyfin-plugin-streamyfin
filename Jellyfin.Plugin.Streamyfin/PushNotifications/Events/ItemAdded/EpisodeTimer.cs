@@ -56,6 +56,12 @@ public class EpisodeTimer
     public DateTime Began { get; init; }
 
     /// <summary>
+    /// Gets the show the episodes belong to, read as they arrived: nothing has to be read for their
+    /// message to enter the queue (#395).
+    /// </summary>
+    internal Guid Show { get; init; }
+
+    /// <summary>
     /// Adds an episode, or replaces the one with its id, and starts the minute again.
     /// </summary>
     /// <param name="episode">The episode added.</param>
@@ -84,6 +90,21 @@ public class EpisodeTimer
             }
 
             return true;
+        }
+    }
+
+    /// <summary>
+    /// Takes an episode it already holds again, and starts the minute again.
+    /// </summary>
+    /// <param name="episode">The episode added again.</param>
+    /// <returns><c>false</c> when the batch is closed or does not hold it: nothing changed.</returns>
+    internal bool AddAgain(Episode episode)
+    {
+        ArgumentNullException.ThrowIfNull(episode);
+
+        lock (_gate)
+        {
+            return !_closed && _episodes.Exists(e => e.Id == episode.Id) && Add(episode);
         }
     }
 

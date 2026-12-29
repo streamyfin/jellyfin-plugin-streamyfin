@@ -49,20 +49,33 @@ public sealed class HeldMessagesTests : IDisposable
     // How many times the queue asked the database for an item.
     private int _reads;
 
-    // A title the database fails to read.
+    // A title the database fails to read, and how many times it did.
     private Guid _broken;
+    private int _failedReads;
 
-    public HeldMessagesTests() =>
-        _held = new HeldMessages(_clock, Read, () => _parental, _log, _failures.Add);
+    // Whether counting the accounts with parental control fails.
+    private bool _countFails;
+
+    public HeldMessagesTests() => _held = Restart();
 
     public void Dispose() => _held.Dispose();
+
+    // The queue a server that starts makes, on the same database and the same clock.
+    private HeldMessages Restart() =>
+        new(
+            _clock,
+            Read,
+            () => _countFails ? throw new InvalidOperationException("database is locked") : _parental,
+            _log,
+            _failures.Add);
 
     private BaseItem? Read(Guid id)
     {
         // Jellyfin's own read throws on an empty id, so the queue must never ask for one.
         if (id == _broken)
         {
-            throw new InvalidOperationException("the database is closing");
+            _failedReads++;
+            throw new InvalidOperationException("database is locked");
         }
 
         _reads++;
@@ -82,6 +95,15 @@ public sealed class HeldMessagesTests : IDisposable
         return movie;
     }
 
+    // A title Jellyfin's database holds, which the queue did not see arrive.
+    private T AlreadyThere<T>(T title)
+        where T : BaseItem
+    {
+        title.Id = Guid.NewGuid();
+        _database[title.Id] = title;
+        return title;
+    }
+
     // Jellyfin's refresh saved the title with its rating, then raised ItemUpdated.
     private void Rate(BaseItem title, string rating = "PG-13")
     {
@@ -95,8 +117,9 @@ public sealed class HeldMessagesTests : IDisposable
         TimeSpan? metadataWait = null,
         TimeSpan? ratingWait = null,
         Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null,
-        IEnumerable<BaseItem>? episodes = null) =>
-        _held.Add(
+        IEnumerable<BaseItem>? episodes = null,
+        HeldMessages? on = null) =>
+        (on ?? _held).Add(
             title.Id,
             [.. (episodes ?? []).Select(episode => episode.Id)],
             metadataWait ?? Minute,
@@ -116,23 +139,118 @@ public sealed class HeldMessagesTests : IDisposable
         TimeSpan? metadataWait = null,
         TimeSpan? ratingWait = null,
         Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null,
-        IEnumerable<BaseItem>? episodes = null)
+        IEnumerable<BaseItem>? episodes = null,
+        HeldMessages? on = null)
     {
-        _ = Enter(title, metadataWait, ratingWait, send, episodes);
+        _ = Enter(title, metadataWait, ratingWait, send, episodes, on);
         _clock.Advance(TimeSpan.Zero);
     }
 
     private bool Logged(string part) => _log.Messages.Any(line => line.Contains(part, StringComparison.Ordinal));
 
     /// <summary>
-    /// A title that was already there never waits for its metadata: a new batch of episodes of
-    /// a show whose refreshes keep failing goes after its minute, as it always did.
+    /// Two hours after the start, a title the queue did not see arrive was already there, and never
+    /// waits for its metadata: a new batch of episodes of a show whose refreshes keep failing goes
+    /// after its minute. Until then it can have come just before the start, and counts as new (#395).
+    /// </summary>
+    /// <param name="short">How many seconds short of two hours after the start the message comes.</param>
+    /// <param name="sent">How many sends its first look makes.</param>
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(0, 1)]
+    public void ATitleNotSeenArrivingIsNewForTwoHoursAfterTheStart(int @short, int sent)
+    {
+        var show = AlreadyThere(new Series());
+        _clock.Advance(HeldMessages.NewFor - TimeSpan.FromSeconds(@short));
+
+        Add(show);
+
+        Assert.Equal(sent, _sent.Count);
+        Assert.All(_sent, went => Assert.Equal((show.Id, Recipients.Everyone), went));
+        Assert.Equal(1 - sent, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A show added just before a restart, its metadata still to come, is not taken for an old one
+    /// by the queue made after it: the accounts with parental control are told once it is rated (#395).
     /// </summary>
     [Fact]
-    public void ATitleAlreadyThereGoesToEveryoneAtOnce()
+    public void AShowAddedBeforeARestartIsStillNewAfterIt()
     {
-        var show = new Series { Id = Guid.NewGuid() };
-        _database[show.Id] = show;
+        var show = AlreadyThere(new Series());
+        _held.Arrived(show.Id);
+        _clock.Advance(TenMinutes);
+
+        using var restarted = Restart();
+        Add(show, on: restarted);
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(Minute);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+
+        show.OfficialRating = "TV-Y";
+        restarted.Updated(show.Id);
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl), (show.Id, Recipients.WithParentalControl)], _sent);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>The two hours count from the start of the queue, whatever the clock said then.</summary>
+    [Fact]
+    public void EachStartCountsItsOwnTwoHours()
+    {
+        var show = AlreadyThere(new Series());
+        _clock.Advance(HeldMessages.NewFor * 3);
+
+        using var restarted = Restart();
+        Add(show, on: restarted);
+
+        Assert.Empty(_sent);
+    }
+
+    /// <summary>
+    /// Just after a start, a show whose metadata never comes does not hold its episodes: they go
+    /// after the wait, though not to the accounts with parental control, since nothing says whether
+    /// it is an old one or one that just came (#395).
+    /// </summary>
+    /// <param name="mayLeaveOut">Whether somebody waits for a show, so that everyone's message waits for its id.</param>
+    /// <param name="seconds">How long the message then waits.</param>
+    [Theory]
+    [InlineData(false, 60)]
+    [InlineData(true, 600)]
+    public void AfterAStartAShowNeverDescribedOnlyHoldsItsEpisodesForTheWait(bool mayLeaveOut, int seconds)
+    {
+        _mayLeaveOut = mayLeaveOut;
+        var show = AlreadyThere(new Series());
+        Add(show);
+
+        _clock.Advance(TimeSpan.FromSeconds(seconds) - Second);
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Single(_sent);
+        Assert.True(Logged(NotSent));
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>Just after a start, a show Jellyfin already described waits for nothing: nearly all of them.</summary>
+    /// <param name="rated">Whether it has a rating, or only the stamp of a refresh.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AfterAStartADescribedShowGoesToEveryoneAtOnce(bool rated)
+    {
+        var show = AlreadyThere(new Series { OfficialRating = rated ? "TV-PG" : null });
+        show.DateLastRefreshed = rated ? default : _clock.GetUtcNow().UtcDateTime;
 
         Add(show);
 
@@ -602,12 +720,32 @@ public sealed class HeldMessagesTests : IDisposable
         Assert.Equal([(version.Id, Recipients.WithoutParentalControl)], _sent);
     }
 
+    /// <summary>
+    /// A movie whose message comes always came after the start, but the main movie of another version
+    /// can have come before it: not described, it is waited for too (#395).
+    /// </summary>
+    [Fact]
+    public void AfterAStartAnotherVersionWaitsForItsMainMovieNotDescribedYet()
+    {
+        var main = AlreadyThere(new Movie());
+        var version = NewMovie("G");
+        version.OwnerId = main.Id;
+        Add(version);
+
+        Assert.Empty(_sent);
+
+        Rate(main, "R");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(version.Id, Recipients.Everyone)], _sent);
+    }
+
     /// <summary>Another version of a movie that was already there waits only for itself.</summary>
     [Fact]
     public void AnotherVersionOfAMovieAlreadyThereWaitsOnlyForItself()
     {
-        var main = new Movie { Id = Guid.NewGuid() };
-        _database[main.Id] = main;
+        _clock.Advance(HeldMessages.NewFor);
+        var main = AlreadyThere(new Movie());
         var version = NewMovie();
         version.OwnerId = main.Id;
         Add(version);
@@ -688,39 +826,282 @@ public sealed class HeldMessagesTests : IDisposable
     }
 
     /// <summary>
-    /// A look that fails is reported, its message leaves and gives back what it held, and the
-    /// next message still goes.
+    /// One failed read, a locked database, does not lose the message: it is looked at again ten
+    /// seconds later (#395). The next message does not wait for it.
     /// </summary>
     [Fact]
-    public void ALookThatFailsIsReportedAndTheNextMessageStillGoes()
+    public void ALookThatFailsIsTriedAgainAndTheNextMessageStillGoes()
     {
-        var unreadable = NewMovie();
+        var unreadable = NewMovie("PG");
         var fine = NewMovie("PG");
         _broken = unreadable.Id;
 
         Add(unreadable);
         Add(fine);
 
-        Assert.Single(_failures);
-        Assert.Equal([unreadable.Id], _gone);
         Assert.Equal([(fine.Id, Recipients.Everyone)], _sent);
+        Assert.True(Logged("tried again in 10 seconds"));
+
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(9));
+
+        Assert.Single(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Equal([(fine.Id, Recipients.Everyone), (unreadable.Id, Recipients.Everyone)], _sent);
+        Assert.Empty(_failures);
+        Assert.Empty(_gone);
+
+        _clock.Advance(TenMinutes * 2);
+
+        Assert.Equal(2, _sent.Count);
         Assert.Equal(0, _clock.Armed);
     }
 
     /// <summary>
-    /// A send that throws, one that fails and one that ends canceled are each reported, and
-    /// stop nothing.
+    /// A title that can never be read is given up after a last try: reported once, with what its
+    /// message held given back.
     /// </summary>
     [Fact]
-    public void ASendThatFailsIsReportedAndStopsNothing()
+    public void AMessageWhoseLooksKeepFailingIsGivenUp()
     {
-        Add(NewMovie("PG"), send: (_, _) => throw new InvalidOperationException("the movie is gone"));
+        var unreadable = NewMovie("PG");
+        _broken = unreadable.Id;
+
+        Add(unreadable);
+        _clock.Advance(TimeSpan.FromSeconds(219));
+
+        Assert.Equal(4, _failedReads);
+        Assert.Empty(_failures);
+        Assert.Empty(_gone);
+
+        _clock.Advance(Second);
+
+        Assert.Equal(5, _failedReads);
+        Assert.Single(_failures);
+        Assert.Equal([unreadable.Id], _gone);
+        Assert.Empty(_sent);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A scan saves a title several times in a second. Those updates do not use up the tries of a
+    /// message whose look failed.
+    /// </summary>
+    [Fact]
+    public void UpdatesDoNotHastenTheNextTry()
+    {
+        var unreadable = NewMovie("PG");
+        _broken = unreadable.Id;
+        Add(unreadable);
+
+        for (var update = 0; update < 10; update++)
+        {
+            _held.Updated(unreadable.Id);
+            _clock.Advance(TimeSpan.Zero);
+        }
+
+        Assert.Equal(1, _failedReads);
+
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.Equal([(unreadable.Id, Recipients.Everyone)], _sent);
+    }
+
+    /// <summary>Only failures in a row count: a look that works gives the message all its tries back.</summary>
+    [Fact]
+    public void ALookThatWorksGivesTheTriesBack()
+    {
+        var movie = NewMovie();
+
+        for (var round = 0; round < 3; round++)
+        {
+            _broken = movie.Id;
+            if (round == 0)
+            {
+                Add(movie, metadataWait: TenMinutes * 3, ratingWait: TenMinutes * 3);
+            }
+            else
+            {
+                _held.Updated(movie.Id);
+            }
+
+            _clock.Advance(TimeSpan.FromSeconds(100));
+            _broken = default;
+            _clock.Advance(TimeSpan.FromSeconds(120));
+        }
+
+        Assert.Equal(12, _failedReads);
+        Assert.Empty(_failures);
+
+        Rate(movie);
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.Everyone)], _sent);
+    }
+
+    /// <summary>
+    /// The copy of the accounts with parental control is tried again too, and nobody told before
+    /// is told twice.
+    /// </summary>
+    [Fact]
+    public void ACopyWhoseLookFailsIsTriedAgainWithoutTellingAnybodyTwice()
+    {
+        var movie = NewMovie();
+        Add(movie);
+        _clock.Advance(Minute);
+
+        _broken = movie.Id;
+        Rate(movie, "G");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
+
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl), (movie.Id, Recipients.WithParentalControl)], _sent);
+
+        _clock.Advance(TenMinutes * 2);
+
+        Assert.Equal(2, _sent.Count);
+        Assert.Empty(_failures);
+    }
+
+    /// <summary>
+    /// A title is as old as when its message came, not as when a look at last works: two hours that
+    /// run out between two tries would tell the accounts with parental control about a title nobody
+    /// rated (#395).
+    /// </summary>
+    /// <param name="seen">Whether the queue saw the title arrive, or it was there at the start.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ATitleStaysNewWhileItsLooksFail(bool seen)
+    {
+        // Far from the start, which a title seen arriving does not count from.
+        _clock.Advance(seen ? HeldMessages.NewFor * 3 : TimeSpan.Zero);
+        var title = seen ? NewMovie() : AlreadyThere(new Movie());
+        _clock.Advance(HeldMessages.NewFor - TimeSpan.FromSeconds(5));
+        _broken = title.Id;
+        Add(title);
+
+        // Another title comes meanwhile, which sweeps the titles no longer new.
+        _clock.Advance(TimeSpan.FromSeconds(6));
+        NewMovie("PG");
+        _broken = default;
+        _clock.Advance(TimeSpan.FromSeconds(4));
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal([(title.Id, Recipients.WithoutParentalControl)], _sent);
+    }
+
+    /// <summary>
+    /// A count of the accounts with parental control that fails is tried again without telling
+    /// everyone else twice.
+    /// </summary>
+    [Fact]
+    public void ACountThatFailsTellsNobodyTwice()
+    {
+        var movie = NewMovie();
+        _countFails = true;
+        Add(movie, metadataWait: TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
+
+        _countFails = false;
+        _clock.Advance(TimeSpan.FromSeconds(10));
+
+        Assert.True(Logged(HeldBack));
+
+        Rate(movie, "G");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl), (movie.Id, Recipients.WithParentalControl)], _sent);
+    }
+
+    /// <summary>
+    /// As the server stops, a count of the accounts with parental control that fails is reported, and
+    /// does not keep the message from everyone else.
+    /// </summary>
+    /// <returns>A task.</returns>
+    [Fact]
+    public async Task StoppingWithACountThatFailsStillTellsEveryoneElse()
+    {
+        var movie = NewMovie();
+        Add(movie);
+        _countFails = true;
+
+        await _held.SendAll();
+
+        Assert.Equal([(movie.Id, Recipients.WithoutParentalControl)], _sent);
+        Assert.Single(_failures);
+        Assert.Empty(_gone);
+    }
+
+    /// <summary>
+    /// As the server stops there is no later: a message between two tries has its last look then,
+    /// and one that still cannot be read is reported.
+    /// </summary>
+    /// <param name="readable">Whether the title can be read by then.</param>
+    /// <returns>A task.</returns>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task StoppingIsTheLastTryOfAMessage(bool readable)
+    {
+        var movie = NewMovie("PG");
+        _broken = movie.Id;
+        Add(movie);
+        _broken = readable ? default : movie.Id;
+
+        await _held.SendAll();
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal(readable ? 1 : 0, _sent.Count);
+        Assert.Equal(readable ? 0 : 1, _failures.Count);
+        Assert.Equal(readable ? 0 : 1, _gone.Count);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A send that throws read something back and sent nothing: tried again like a look that
+    /// failed. One that fails or ends canceled may have reached somebody: reported, and not sent
+    /// again. None stops the others.
+    /// </summary>
+    [Fact]
+    public void ASendThatFailsIsReportedAndOnlyOneThatThrowsIsTriedAgain()
+    {
+        var movie = NewMovie("PG");
+        var tries = 0;
+        Add(movie, send: (titles, to) =>
+        {
+            if (++tries == 1)
+            {
+                throw new InvalidOperationException("database is locked");
+            }
+
+            _sent.Add((titles[0].Id, to));
+            return Task.CompletedTask;
+        });
         Add(NewMovie("PG"), send: (_, _) => Task.FromException(new InvalidOperationException("Expo is down")));
         Add(NewMovie("PG"), send: (_, _) => Task.FromCanceled(new CancellationToken(canceled: true)));
         Add(NewMovie("PG"));
 
-        Assert.Equal(3, _failures.Count);
+        Assert.Equal(2, _failures.Count);
         Assert.Single(_sent);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Equal(2, tries);
+        Assert.Equal(2, _failures.Count);
+        Assert.Equal(2, _sent.Count);
+        Assert.Equal((movie.Id, Recipients.Everyone), _sent[1]);
         Assert.Equal(0, _clock.Armed);
     }
 

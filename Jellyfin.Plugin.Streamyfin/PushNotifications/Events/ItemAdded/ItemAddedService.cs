@@ -331,11 +331,22 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                     return;
                 }
 
-                _replacements.Arrived(episode, NumberOf(episode));
+                if (!_replacements.Arrived(episode, NumberOf(episode)))
+                {
+                    // Added again before its message went. A batch still gathering takes it; once
+                    // that closed, its message counts the episode already.
+                    if (_seasonItems.TryGetValue(seasonId, out var gathering) && gathering.AddAgain(episode))
+                    {
+                        _runs.Add(episode.FindSeriesId(), _time.GetUtcNow().UtcDateTime);
+                    }
+
+                    return;
+                }
 
                 // Counted before the batch: a season the scan reaches minutes into a show's
                 // arrival still belongs to it (#289).
-                var began = _runs.Add(episode.FindSeriesId(), _time.GetUtcNow().UtcDateTime);
+                var show = episode.FindSeriesId();
+                var began = _runs.Add(show, _time.GetUtcNow().UtcDateTime);
 
                 EpisodeTimer countdown;
                 do
@@ -347,7 +358,8 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
                         failed: e => _logger.LogError(e, "Could not announce the episodes added to season {Season}", seasonId),
                         time: _time)
                     {
-                        Began = began
+                        Began = began,
+                        Show = show
                     });
                 }
                 // Closed since it was read, and out of the dictionary before that: the next one.
@@ -383,26 +395,43 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
     }
 
     // A movie's minute is over: its message enters the queue, which sends it once Jellyfin
-    // brought the movie's metadata, or when its waits are over (#296, #299).
+    // brought the movie's metadata, or when its waits are over (#296, #299). The queue reads the
+    // movie, and says when it is gone.
     private Task Announce(Guid movieId, DateTime added, Guid? library)
     {
         try
         {
-            if (_libraryManager.GetItemById(movieId) is Movie movie)
-            {
-                _replacements.LookAgain(movie);
-                var settings = Config?.notifications?.ItemAdded;
-                // Whether it replaces a file: taken by the first send, kept for the second.
-                bool? updated = null;
-                return _held.Add(
-                    movieId,
-                    episodes: [],
-                    WaitForTitleMetadata(settings?.WaitForTitleMetadata),
-                    WaitForTitleId(settings?.WaitForTitleId),
-                    mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Movie, title),
-                    send: (titles, to) => SendMovie(titles, to, added, library, updated ??= _replacements.Announced(movieId)),
-                    gone: () => _replacements.Announced(movieId));
-            }
+            var looked = LookedAgain([movieId]);
+            var settings = Config?.notifications?.ItemAdded;
+            // Whether it replaces a file: noted as the first send goes, kept for the second.
+            bool? updated = null;
+            return _held.Add(
+                movieId,
+                episodes: [],
+                WaitForTitleMetadata(settings?.WaitForTitleMetadata),
+                WaitForTitleId(settings?.WaitForTitleId),
+                mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Movie, title),
+                send: (titles, to) =>
+                {
+                    if (!looked)
+                    {
+                        LookAgain([movieId]);
+                        looked = true;
+                    }
+
+                    var replaces = updated ?? _replacements.Replaces(movieId);
+                    var send = PrepareMovie(titles, to, added, library, replaces);
+                    // Announced only from here: a try that failed told nobody, and a file that
+                    // takes this one's place before the next is still new to everybody.
+                    if (updated is null)
+                    {
+                        updated = replaces;
+                        _replacements.Announced(movieId);
+                    }
+
+                    return send();
+                },
+                gone: () => _replacements.Announced(movieId));
         }
         catch
         {
@@ -410,18 +439,51 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
             _replacements.Announced(movieId);
             throw;
         }
+    }
 
-        _replacements.Announced(movieId);
-        return Task.CompletedTask;
+    // Looks again for the files these replace, as their minute ends: Jellyfin can remove the old
+    // one last. False when one could not be read: it is looked for as the message goes, rather than
+    // keep the message from the queue (#395).
+    private bool LookedAgain(List<Guid> items)
+    {
+        try
+        {
+            LookAgain(items);
+            return true;
+        }
+        catch (Exception e)
+        {
+            _logger.LogWarning(e, "Could not read back {Count} new item(s), read again when their message goes", items.Count);
+            return false;
+        }
+    }
+
+    // One that is gone replaces nothing: the message leaves it out, and the file that takes its
+    // place is the one that does.
+    private void LookAgain(List<Guid> items)
+    {
+        foreach (var id in items)
+        {
+            switch (_libraryManager.GetItemById(id))
+            {
+                case Episode episode:
+                    _replacements.LookAgain(episode, NumberOf(episode));
+                    break;
+                case Movie movie:
+                    _replacements.LookAgain(movie);
+                    break;
+            }
+        }
     }
 
     // The movie as the database has it now, then its main movie when it is another version of
     // one. Twice for one message at most, each time to other people.
-    private async Task SendMovie(IReadOnlyList<BaseItem> titles, Recipients to, DateTime added, Guid? library, bool updated)
+    // Hands back the send: a read that fails throws here, before anything goes, and the queue tries again.
+    private Func<Task> PrepareMovie(IReadOnlyList<BaseItem> titles, Recipients to, DateTime added, Guid? library, bool updated)
     {
         if (titles[0] is not Movie movie)
         {
-            return;
+            return () => Task.CompletedTask;
         }
 
         // The people who waited for it get the awaited title message instead, settled here
@@ -435,30 +497,44 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         bool Knows(Guid person) => _told.Knows(movie, person, within, sinceAdded > TimeSpan.Zero ? sinceAdded : TimeSpan.Zero);
 
         Action? undo = null;
-        Task<ExpoNotificationResponse?> sending;
+        Func<Task<ExpoNotificationResponse?>>? send;
 
-        // Who was told is asked and noted in one go, before the send first waits: two copies
-        // can be announced at the same moment.
-        lock (_told)
+        try
         {
-            _told.Add(movie, awaited.Where(person => !Knows(person)).ToList(), within);
+            // Who was told is asked and noted in one go, before the send: two copies can be
+            // announced at the same moment.
+            lock (_told)
+            {
+                _told.Add(movie, awaited.Where(person => !Knows(person)).ToList(), within);
 
-            sending = _notificationHelper.SendForEvent(
-                "itemAdded",
-                Config?.notifications?.ItemAdded,
-                byDefault: _ => true,
-                // Not negotiable, whatever a level says: a title only goes to
-                // somebody who may open it (#69).
-                andAlso: NotificationHelper.Only(to, LeaveOut(awaited, user => canOpen(user) && (updated || !Knows(user.Id)))),
-                write: audience => MovieMessage(movie, audience, updated),
-                subject: new NotificationSubject("itemAdded", library),
-                telling: people => undo = _told.Add(movie, people, within));
+                send = _notificationHelper.PrepareForEvent(
+                    "itemAdded",
+                    Config?.notifications?.ItemAdded,
+                    byDefault: _ => true,
+                    // Not negotiable, whatever a level says: a title only goes to
+                    // somebody who may open it (#69).
+                    andAlso: NotificationHelper.Only(to, LeaveOut(awaited, user => canOpen(user) && (updated || !Knows(user.Id)))),
+                    write: audience => MovieMessage(movie, audience, updated),
+                    subject: new NotificationSubject("itemAdded", library),
+                    telling: people => undo = _told.Add(movie, people, within));
+            }
+        }
+        catch
+        {
+            undo?.Invoke();
+            throw;
         }
 
+        return () => send is null ? Task.CompletedTask : Deliver(send, undo);
+    }
+
+    // Takes back who was told when Expo did not take the message.
+    private static async Task Deliver(Func<Task<ExpoNotificationResponse?>> send, Action? undo)
+    {
         var taken = false;
         try
         {
-            taken = await sending.ConfigureAwait(false) is not null;
+            taken = await send().ConfigureAwait(false) is not null;
         }
         finally
         {
@@ -553,63 +629,98 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
         // Closed, since the scan may still be adding to the countdown.
         var episodes = countdown.Close();
-        foreach (var episode in episodes)
-        {
-            // One that is gone replaces nothing: the message leaves it out, and the file that
-            // takes its place is the one that does.
-            if (_libraryManager.GetItemById(episode.Id) is Episode current)
-            {
-                _replacements.LookAgain(current, NumberOf(current));
-            }
-        }
 
+        try
+        {
+            return Hold(seasonId, countdown, episodes);
+        }
+        catch
+        {
+            // Left there, they would not be announced when they come again.
+            Announced(episodes.Select(episode => episode.Id));
+            throw;
+        }
+    }
+
+    // The message of a closed batch enters the queue.
+    private Task Hold(Guid seasonId, EpisodeTimer countdown, IReadOnlyList<Episode> episodes)
+    {
         if (episodes.Count == 0) return Task.CompletedTask;
 
-        // A season whose series no longer resolves, deleted or identified again within the
-        // minute, has nothing to name.
-        if ((_libraryManager.GetItemById(seasonId) as Season)?.Series is not { } series)
+        var ids = episodes.Select(added => added.Id).ToList();
+        var looked = LookedAgain(ids);
+
+        // Known since the episodes arrived, so no read here can lose them. A show deleted since is
+        // for the queue to find out.
+        var show = countdown.Show == Guid.Empty ? (_libraryManager.GetItemById(seasonId) as Season)?.Series?.Id ?? Guid.Empty : countdown.Show;
+
+        // A season without a series has nothing to name.
+        if (show == Guid.Empty)
         {
-            _logger.LogInformation("The season {Season} has no series any more, so nothing was sent for its {Count} episode(s)", seasonId, episodes.Count);
-            TakeUpdated(episodes.Select(episode => episode.Id));
+            _logger.LogInformation("The season {Season} has no series, so nothing was sent for its {Count} episode(s)", seasonId, episodes.Count);
+            Announced(ids);
             return Task.CompletedTask;
         }
 
-        _logger.LogInformation("Episode timer finished. Captured {0} episodes for {1}.", episodes.Count, series.Name.ForLog());
+        _logger.LogInformation("Episode timer finished. Captured {0} episodes for {1}.", episodes.Count, episodes[0].SeriesName.ForLog());
 
         // The people the awaited title message told about the show during this arrival are left
         // out of it: the show arriving is their one message, and a later arrival reaches them
         // like anyone (#289).
         var since = ToldSince(countdown.Began);
-        var ids = episodes.Select(added => added.Id).ToList();
         var first = episodes[0];
         var settings = Config?.notifications?.ItemAdded;
-        // Which episodes replace a file: taken by the first send, kept for the second.
+        // Which episodes replace a file: noted as the first send goes, kept for the second.
         HashSet<Guid>? updated = null;
 
         return _held.Add(
-            series.Id,
+            show,
             episodes: ids,
             WaitForTitleMetadata(settings?.WaitForTitleMetadata),
             WaitForTitleId(settings?.WaitForTitleId),
             mayLeaveSomebodyOut: title => MayLeaveSomebodyOut(AwaitedTitles.Tv, title),
-            send: (titles, to) => SendEpisodes(seasonId, ids, first, titles[0], since, to, updated ??= TakeUpdated(ids)),
+            send: (titles, to) =>
+            {
+                if (!looked)
+                {
+                    LookAgain(ids);
+                    looked = true;
+                }
+
+                var replace = updated ?? [.. ids.Where(_replacements.Replaces)];
+                var send = PrepareEpisodes(seasonId, ids, first, titles[0], since, to, replace);
+                // Announced only from here, like a movie.
+                if (updated is null)
+                {
+                    updated = replace;
+                    Announced(ids);
+                }
+
+                return send();
+            },
             gone: () =>
             {
-                // Gone, or its look failed, which the queue reports for itself.
+                // Gone, or its looks kept failing, which the queue reports for itself.
                 _logger.LogInformation("The show of season {Season} could not be read back, so nothing was sent for its {Count} episode(s)", seasonId, ids.Count);
-                TakeUpdated(ids);
+                Announced(ids);
             });
     }
 
-    // Their message goes, or never will: which of them replaced a file.
-    private HashSet<Guid> TakeUpdated(IEnumerable<Guid> episodes) =>
-        [.. episodes.Where(_replacements.Announced)];
+    // Their message goes, or never will.
+    private void Announced(IEnumerable<Guid> episodes)
+    {
+        foreach (var episode in episodes)
+        {
+            _replacements.Announced(episode);
+        }
+    }
 
     // Everything is read back here, when the message goes, rather than when the batch closed:
     // held for the show's metadata, an episode may have gone meanwhile, and the message names how
     // many arrived and, for a single one, its number and its id. The show is the one the queue
     // read from the database.
-    private Task SendEpisodes(Guid seasonId, List<Guid> gathered, Episode first, BaseItem series, DateTime since, Recipients to, HashSet<Guid> updated)
+    // Hands back the send: a read that fails throws here, before anything goes, and the queue tries again.
+    private Func<Task> PrepareEpisodes(Guid seasonId, List<Guid> gathered, Episode first, BaseItem series, DateTime since, Recipients to, HashSet<Guid> updated)
     {
         // Only logged: the message writes the name for itself, per language.
         var name = series.Name.ForLog();
@@ -617,7 +728,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         if (_libraryManager.GetItemById(seasonId) is not Season season)
         {
             _logger.LogInformation("The season {Season} is gone, so nothing was sent for its {Count} episode(s)", seasonId, gathered.Count);
-            return Task.CompletedTask;
+            return () => Task.CompletedTask;
         }
 
         // The episodes the message counts are the ones still there, from the database like the show:
@@ -625,7 +736,7 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         if (StillThere(season, gathered, _libraryManager.RetrieveItem) is not { } still)
         {
             _logger.LogInformation("None of the {Count} episode(s) added to {Series} is in the library any more, so nothing was sent", gathered.Count, name);
-            return Task.CompletedTask;
+            return () => Task.CompletedTask;
         }
 
         var (named, episodes) = still;
@@ -651,21 +762,25 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         var subject = new NotificationSubject("itemAdded", library, series.Id);
         var awaited = _announcer.Settle(series, since, CopiesWithin());
 
-        return Task.WhenAll(
-            EpisodeGroups(counted, updated)
-                .Select(group =>
-                {
-                    var items = group.ToList();
-                    var single = items.Count == 1 ? items[0] : null;
-                    return _notificationHelper.SendForEvent(
-                        "itemAdded",
-                        Config?.notifications?.ItemAdded,
-                        byDefault: _ => true,
-                        andAlso: NotificationHelper.Only(to, LeaveOut(awaited, CanOpenBatch(series, season, items))),
-                        write: audience => [EpisodesMessage(_localization, season, series, single, items[0], items.Count, audience, Poster(audience, series.Id), group.Key)],
-                        subject: subject,
-                        watching: _watching);
-                }));
+        // Every message is ready before the first goes: a read that fails for the second would have
+        // the queue send the first again.
+        var ready = EpisodeGroups(counted, updated)
+            .Select(group =>
+            {
+                var items = group.ToList();
+                var single = items.Count == 1 ? items[0] : null;
+                return _notificationHelper.PrepareForEvent(
+                    "itemAdded",
+                    Config?.notifications?.ItemAdded,
+                    byDefault: _ => true,
+                    andAlso: NotificationHelper.Only(to, LeaveOut(awaited, CanOpenBatch(series, season, items))),
+                    write: audience => [EpisodesMessage(_localization, season, series, single, items[0], items.Count, audience, Poster(audience, series.Id), group.Key)],
+                    subject: subject,
+                    watching: _watching);
+            })
+            .ToList();
+
+        return () => Task.WhenAll(ready.Select(send => send?.Invoke() ?? Task.FromResult<ExpoNotificationResponse?>(null)));
     }
 
     /// <summary>
