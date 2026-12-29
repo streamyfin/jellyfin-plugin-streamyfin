@@ -1256,6 +1256,8 @@ export const createForm = (mount, { fields: described = [], values = {}, default
         setReads: (next) => {
             reads = next;
             for (const row of rows.values()) refreshReads(row);
+            // The search reads these sentences.
+            applyVisibility();
         },
         overridden,
         // What a level could still override: every drawable setting it does not yet.

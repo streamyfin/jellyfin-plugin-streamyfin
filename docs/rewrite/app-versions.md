@@ -55,5 +55,6 @@ the retired settings and the ones no app reads still say so, and the form works 
 
 - A development build announces the next release, so it counts as one.
 - An app installed again is a new device: the old one counts until its 30 days are over.
-- A tablet two people sign in on counts for each of them, so twice in the server's total.
+- A tablet two people sign in on counts for each of them, so twice in the server's total. It is what
+  Jellyfin's own Devices page lists, and each person's count stays right on the Targeting tab.
 - Jellyfin keeps nothing that tells a TV from a phone, so a TV setting counts phones too.

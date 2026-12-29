@@ -258,4 +258,17 @@ describe("a row of the form", () => {
         expect(rowOf("neverTranscodeAtMax").hidden).toBe(false);
         expect(rowOf("forwardSkip").hidden).toBe(true);
     });
+
+    // Ticking a member on the Targeting tab changes the counts under a search already typed.
+    test("is found as it reads now, once the devices change", () => {
+        const form = formOf();
+        form.search("0 of 2");
+        expect(rowOf("neverTranscodeAtMax").hidden).toBe(false);
+
+        form.setReads(seen({ ...OLD, [SAM]: { "0.56.0": 1 } }));
+        expect(rowOf("neverTranscodeAtMax").hidden).toBe(true);
+
+        form.setReads(seen(OLD));
+        expect(rowOf("neverTranscodeAtMax").hidden).toBe(false);
+    });
 });
