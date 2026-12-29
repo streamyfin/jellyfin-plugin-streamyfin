@@ -509,6 +509,7 @@
 .sf-page .sf-card.is-dragging { opacity: 0.45; }
 .sf-page .sf-card.is-drop-target { outline: 2px dashed var(--sf-ac); outline-offset: 2px; }
 .sf-page .sf-kind-help { column-span: all; margin: 0 0 0.6rem; }
+.sf-page .sf-kind-help + .sf-reads { column-span: all; margin: 0 0 0.6rem; }
 /* On a phone, what an event does goes under its name, and what fills a section under its title:
    beside them, a list and two arrows left a word or a letter of either in view. */
 @container (max-width: 34em) {

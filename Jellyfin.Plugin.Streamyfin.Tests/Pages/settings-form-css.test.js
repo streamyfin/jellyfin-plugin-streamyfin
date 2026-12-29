@@ -125,3 +125,13 @@ describe("the legend's close button", () => {
         expect(-Number.parseFloat(inlineEnd)).toBeLessThan(Number.parseFloat(banner?.getPropertyValue("padding-right")));
     });
 });
+
+describe("the version a home section says under its help", () => {
+    // The help spans the card's two columns. The sentence stayed in the first one, broke in two
+    // there and touched the frame of the field below.
+    test("spans the columns as the help does, clear of the field below", () => {
+        const said = rule(".sf-page .sf-kind-help + .sf-reads")?.style;
+        expect(said?.getPropertyValue("column-span")).toBe("all");
+        expect(said?.getPropertyValue("margin-bottom")).toBe("0.6rem");
+    });
+});

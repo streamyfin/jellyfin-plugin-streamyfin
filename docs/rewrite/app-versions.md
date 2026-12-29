@@ -44,9 +44,9 @@ versions. Under a setting, `appReads` in `shared.js` decides:
 | No app reads it | says so | says so, with the warning |
 | No device to count | the version, when it is newer than the last release | the same, never a warning |
 
-The Home tab has no such line. A section says its version once, under its help, and a field of it
-speaks only when `READ_SINCE` gives it a version of its own: the fields of Upcoming would
-otherwise all repeat what the section has just said.
+The Home tab has no such line. When `appReads` has something to say of a section, it is said once,
+under the section's help. A field of it speaks only when `READ_SINCE` gives it a version of its own:
+the fields of Upcoming would otherwise all repeat what the section has just said.
 
 A retired setting is never called useless: the app that replaced it still carries a locked value
 over. Neither is the library of a home section, which the server reads itself to leave the section
