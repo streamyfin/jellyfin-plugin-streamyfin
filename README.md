@@ -279,7 +279,7 @@ Sign your users in to [Seerr](https://github.com/seerr-team/seerr) (formerly Jel
 Optionally set the **Seerr API key** (Seerr → Settings → General) to let Streamyfin sign Jellyfin administrators in without a password, which also covers those who use Quick Connect or OIDC.
 
 > [!WARNING]
-> This key grants full admin access to the Seerr API, so the plugin only gives it to Jellyfin administrators: everyone else signs in to Seerr with their password. Before 0.70 every signed-in user received it: if you had set one then, change it in Seerr. It needs a Seerr version with the `/user/jellyfin/{id}` route and a Streamyfin version with API key sign in.
+> This key grants full admin access to the Seerr API, so the plugin only gives it to Jellyfin administrators: everyone else signs in to Seerr with their password. Before 0.70 every signed-in user received it: if you had set one then, generate a new one in Seerr and save it here. It needs a Seerr version with the `/user/jellyfin/{id}` route and a Streamyfin version with API key sign in.
 
 ### Streamystats
 
