@@ -155,6 +155,24 @@ describe("the Targeting tab", () => {
     });
 });
 
+describe("the button that clears a level", () => {
+    test("says what it clears, for one person and for a group", async () => {
+        await open("Targeting");
+        const button = view.querySelector("#sf-delete");
+        expect(button.textContent).toBe("Delete this group");
+
+        const person = view.querySelector("#sf-user");
+        person.value = ALEX;
+        person.dispatchEvent(new Event("change"));
+        await until(() => view.querySelector("#sf-level-title").textContent === "alex");
+        expect(button.textContent).toBe("Clear this user's settings");
+
+        view.querySelector('[data-group-id="g"]').click();
+        await until(() => view.querySelector("#sf-level-title").textContent === "Kids");
+        expect(button.textContent).toBe("Delete this group");
+    });
+});
+
 // Both read <html> on their own once, which Jellyfin 10.11 keeps dark under a light theme (#398).
 describe("the dashboard's theme", () => {
     for (const tab of ["Application", "Targeting"]) {
