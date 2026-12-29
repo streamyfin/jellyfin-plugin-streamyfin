@@ -154,3 +154,23 @@ describe("the Targeting tab", () => {
         expect(reads().classList.contains("is-warn")).toBe(false);
     });
 });
+
+// Both read <html> on their own once, which Jellyfin 10.11 keeps dark under a light theme (#398).
+describe("the dashboard's theme", () => {
+    for (const tab of ["Application", "Targeting"]) {
+        test(`is the painted one on the ${tab} tab`, async () => {
+            const painted = document.createElement("div");
+            painted.className = "backgroundContainer";
+            painted.style.backgroundColor = "rgb(242, 242, 242)";
+            document.body.append(painted);
+            document.documentElement.style.backgroundColor = "rgb(16, 16, 16)";
+            try {
+                await open(tab);
+                expect(view.querySelector("#sf-app").dataset.sfTheme).toBe("light");
+            } finally {
+                painted.remove();
+                document.documentElement.removeAttribute("style");
+            }
+        });
+    }
+});
