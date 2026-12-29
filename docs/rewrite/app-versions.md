@@ -23,7 +23,7 @@ app does not have.
 ```
 
 It counts the rows of Jellyfin's own device list whose client is exactly `Streamyfin`, used in the
-last 30 days, once for each device and account, at the version of the last one. `?days=` takes 1
+last 30 days, once for each device and account, at the version the device ran last. `?days=` takes 1
 to 365, and the pages do not send it. A version that is not `x.y.z` is not counted.
 
 The answer holds counts and nothing else: no name, no device id, no address, no date. They are
@@ -48,10 +48,12 @@ A retired setting is never called useless: the app that replaced it still carrie
 over. Neither is the library of a home section, which the server reads itself to leave the section
 out for whoever cannot open it.
 
-A route that fails takes away the line and the counts, and nothing else.
+When the route fails, the line, the counts and the sentences that depend on the devices go. Only
+the retired settings and the ones no app reads still say so, and the form works as before.
 
 ## Limits
 
 - A development build announces the next release, so it counts as one.
 - An app installed again is a new device: the old one counts until its 30 days are over.
+- A tablet two people sign in on counts for each of them, so twice in the server's total.
 - Jellyfin keeps nothing that tells a TV from a phone, so a TV setting counts phones too.

@@ -43,16 +43,18 @@ public sealed partial record AppDeviceVersions(
 
         var since = time.GetUtcNow().UtcDateTime.AddDays(-days);
 
-        // A device can have several rows for one account, and the last one used is what it runs.
+        // A device can have several rows, for one account or several. The last one used is what it
+        // runs, for everybody who uses it.
         var users = devices.GetDevices(new DeviceQuery()).Items
             .Where(device => string.Equals(device.AppName, Client, StringComparison.Ordinal) && device.DateLastActivity >= since)
-            .GroupBy(device => (device.UserId, device.DeviceId))
-            .Select(rows => rows.MaxBy(device => device.DateLastActivity)!)
-            .Where(device => ReadableVersion().IsMatch(device.AppVersion))
-            .GroupBy(device => device.UserId)
+            .GroupBy(device => device.DeviceId)
+            .Select(rows => (Version: rows.MaxBy(device => device.DateLastActivity)!.AppVersion, Users: rows.Select(device => device.UserId).Distinct()))
+            .Where(device => ReadableVersion().IsMatch(device.Version))
+            .SelectMany(device => device.Users, (device, user) => (user, device.Version))
+            .GroupBy(device => device.user)
             .ToDictionary(
                 user => user.Key.ToString("N", CultureInfo.InvariantCulture),
-                IReadOnlyDictionary<string, int> (user) => user.CountBy(device => device.AppVersion).ToDictionary());
+                IReadOnlyDictionary<string, int> (user) => user.CountBy(device => device.Version).ToDictionary());
 
         return new AppDeviceVersions(days, AppVersions.Latest, users);
     }

@@ -78,6 +78,11 @@ public class AppDeviceVersionsTests
     public void ADeviceTwoPeopleShareCountsForEach() =>
         Assert.Equal("alex: 0.55.2 × 1, sam: 0.55.2 × 1", Counted(30, Seen(Alex, "a", "0.55.2"), Seen(Sam, "a", "0.55.2")));
 
+    /// <summary>An update is the device's, whoever signed in after it.</summary>
+    [Fact]
+    public void ASharedDeviceCountsAsItWasLastForWhoeverUsesIt() =>
+        Assert.Equal("alex: 0.56.0 × 1, sam: 0.56.0 × 1", Counted(30, Seen(Alex, "a", "0.55.2", 20), Seen(Sam, "a", "0.56.0", 1)));
+
     /// <summary>The app writes x.y.z, and whatever else a client sends goes no further than here.</summary>
     /// <param name="version">What the client sent.</param>
     [Theory]
