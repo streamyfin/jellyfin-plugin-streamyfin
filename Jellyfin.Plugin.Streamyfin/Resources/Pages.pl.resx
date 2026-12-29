@@ -717,10 +717,6 @@
         <value>To, co pojawiło się ostatnio, od najnowszych.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Odcinki, które wkrótce zostaną wyemitowane, od najbliższych. Dotyczy aplikacji w wersji 0.56 i nowszych.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Wszystko, co zwraca adres serwera, na przykład wiersze Moje media i Dla ciebie tej wtyczki.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Biblioteka, z której wypełniany jest wiersz. Kto nie może jej otworzyć, nie widzi tego wiersza.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Biblioteka, z której wypełniany jest wiersz w aplikacji w wersji 0.56 i nowszych. Kto nie może jej otworzyć, nie widzi tego wiersza.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

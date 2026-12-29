@@ -717,10 +717,6 @@
         <value>Co přibylo naposledy, od nejnovějšího.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Epizody, které se budou brzy vysílat, od nejbližší. Platí pro aplikaci 0.56 a novější.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Cokoli, co vrátí adresa serveru, například řádky Moje média a Pro vás tohoto pluginu.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Knihovna, ze které se řádek plní. Kdo ji nemůže otevřít, řádek nevidí.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Knihovna, ze které se řádek plní, v aplikaci 0.56 a novější. Kdo ji nemůže otevřít, řádek nevidí.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

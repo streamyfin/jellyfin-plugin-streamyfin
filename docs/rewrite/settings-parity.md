@@ -363,13 +363,14 @@ or the app reads it again.
 default those apps use and why it was dropped, and the script writes them to
 `AppRetiredSettings.json`, next to the manifest. The plugin takes Reset's value for them
 from there, and has no list of its own. The tests refuse one the plugin no longer declares,
-one declared with another default, and one whose description does not start with "For the
-app before", which is how the dashboard says that a lock on it does nothing in newer apps.
+and one declared with another default. The pages say which apps still read it, from the
+versions below.
 
 **Which version of the app reads a setting.** `AppSettingsVersions.json`, the third file the
-script writes, says it for each key, and nobody types a version. `since` is the first of the
-app's tags whose `Settings` has the key, under its name or one of its `wireNames`, and `null`
-when v0.54.1 already had it: before that one, some versions have no tag. A key in no tag yet
+script writes, says it for each key, and nobody types a version. The tags are read from
+v0.54.1 on: before that one, some versions have none. `since` is the first tag from which
+`Settings` has the key without a break, under its name or one of its `wireNames`, so a key that
+left and came back counts from its return. It is `null` when every tag has it. A key in no tag yet
 takes the version in `app.json`, or `">0.55.2"`, newer than the last tag, while `develop`
 still carries that tag's version. `until` is the first version that no longer reads a retired
 setting. A tag that carries the app's manifest is read from it, the ones before it from their

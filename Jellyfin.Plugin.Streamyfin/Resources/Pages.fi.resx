@@ -717,10 +717,6 @@
         <value>Viimeksi saapuneet, uusimmat ensin.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Pian esitettävät jaksot, seuraavaksi tulevat ensin. Käytössä sovelluksen versiosta 0.56 alkaen.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Mitä tahansa palvelimen osoite vastaa, kuten liitännäisen rivit Oma media ja Sinulle.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Kirjasto, josta rivi täytetään. Ne, jotka eivät voi avata sitä, eivät näe riviä.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Kirjasto, josta rivi täytetään sovelluksen versiosta 0.56 alkaen. Ne, jotka eivät voi avata sitä, eivät näe riviä.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

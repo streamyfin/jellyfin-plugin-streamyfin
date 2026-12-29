@@ -65,12 +65,13 @@ export default function (view, params) {
 
             const home = await import(window.ApiClient.getUrl("web/configurationpage?name=home-editor.js"));
 
-            // The three answers this tab needs, asked together rather than one after the
+            // The four answers this tab needs, asked together rather than one after the
             // other, and kept between visits. The schema is the one shared.js already read.
-            const [schemaAnswer, librariesAnswer, examplesAnswer] = await Promise.allSettled([
+            const [schemaAnswer, librariesAnswer, examplesAnswer, devicesAnswer] = await Promise.allSettled([
                 shared.getJsonSchema() ?? shared.readKept("streamyfin/config/schema"),
                 shared.readKept("Library/VirtualFolders"),
                 shared.readKept(`web/configurationpage?name=${home.EXAMPLES_PAGE}`),
+                shared.readDevices(),
             ]);
 
             if (schemaAnswer.status === "rejected" || !schemaAnswer.value) {
@@ -90,6 +91,13 @@ export default function (view, params) {
             // The examples are a convenience: a page that cannot read them still edits.
             if (examplesAnswer.status === "rejected") console.error(examplesAnswer.reason);
             const examples = examplesAnswer.status === "fulfilled" && Array.isArray(examplesAnswer.value) ? examplesAnswer.value : [];
+
+            // Which app reads a section, or one field of it, as under a setting.
+            const seen = shared.devicesOf(devicesAnswer.value);
+            const readsFor = (kind, field) => {
+                const { line, say } = renderer.readsLine();
+                return { line, say: (set) => say(shared.appReads(home.readBy(kind, field), set ? "suggested" : "free", seen)) };
+            };
 
             const el = (tag, className, text) => {
                 const node = document.createElement(tag);
@@ -417,15 +425,23 @@ export default function (view, params) {
                 body.appendChild(row(t("Shape of the cards"), orientation, t("The row scrolls sideways either way")));
                 // A kind written in YAML that the dashboard does not know has no words to show.
                 if (home.KIND_HELP[kind]) body.appendChild(el("p", "sf-desc sf-kind-help", `${home.kindLabel(kind)} · ${home.kindHelp(kind)}`));
+                const kindReads = readsFor(kind);
+                kindReads.say(true);
+                body.appendChild(kindReads.line);
 
                 for (const field of home.fieldsFor(schema, kind, libraries)) {
+                    const reads = readsFor(kind, field.key);
+                    reads.say(payload[field.key] !== undefined && payload[field.key] !== null);
                     const node = control(field, payload[field.key], (value) => {
                         if (value === null || value === undefined) delete payload[field.key];
                         else payload[field.key] = value;
                         pill.textContent = home.summarise(section);
+                        reads.say(value !== null && value !== undefined);
                         edited();
                     });
-                    body.appendChild(row(field.title, node, field.description));
+                    const line = row(field.title, node, field.description);
+                    line.appendChild(reads.line);
+                    body.appendChild(line);
                 }
 
                 box.appendChild(body);

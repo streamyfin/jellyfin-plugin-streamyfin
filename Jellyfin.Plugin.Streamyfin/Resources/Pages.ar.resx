@@ -717,10 +717,6 @@
         <value>أحدث ما وصل، الأحدث أولًا.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>الحلقات التي ستُعرض قريبًا، الأقرب أولًا. يقرؤه التطبيق بدءًا من الإصدار 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>ما يرد به عنوان على الخادم، مثل صفّي الملحق «وسائطي» و«لك».</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>المكتبة التي يُملأ منها الصف. من لا يمكنه فتحها لا يرى الصف.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>المكتبة التي يُملأ منها الصف، في التطبيق بدءًا من الإصدار 0.56. من لا يمكنه فتحها لا يرى الصف.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

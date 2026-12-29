@@ -717,10 +717,6 @@
         <value>Nội dung vừa được thêm gần đây, mới nhất trước.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Các tập sắp chiếu, sớm nhất trước. Ứng dụng từ bản 0.56 trở lên mới dùng.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Bất cứ nội dung nào một địa chỉ của máy chủ trả về, chẳng hạn các hàng Phương tiện của tôi và Dành cho bạn của plugin.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Thư viện cung cấp nội dung cho hàng. Người không mở được thư viện đó sẽ không thấy hàng này.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Thư viện cung cấp nội dung cho hàng, với ứng dụng từ bản 0.56 trở lên. Người không mở được thư viện đó sẽ không thấy hàng này.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

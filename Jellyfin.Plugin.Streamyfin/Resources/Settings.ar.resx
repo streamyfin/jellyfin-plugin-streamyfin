@@ -325,17 +325,9 @@
         <value>عدد الحلقات المحتفظ بها</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>عدد الحلقات التالية غير المشاهَدة التي يبدأ بها كل مسلسل يُفعَّل من الآن فصاعدًا. يحتفظ المسلسل المُفعّل مسبقًا بعدده، ويمكن لأي شخص اختيار عدد آخر لمسلسل من نافذة تنزيله، سواء كان الإعداد مقفلًا أم لا. لا يقرؤه أي إصدار منشور من التطبيق بعد</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>التنزيل عبر</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>الاتصال الذي يمكن تنزيل الحلقات التالية عبره. يستخدم خيار «الشبكة المنزلية فقط» العنوان المحلي للخادم المضبوط في التطبيق ضمن «الشبكة»، ولا يستخدم العنوان البعيد أبدًا، والجهاز الذي لم يُضبط فيه عنوان محلي لا ينزّل أي حلقة تالية. لا يقرؤه أي إصدار منشور من التطبيق بعد</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>أي شبكة</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>حذف أي تنزيل تمت مشاهدته</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>عندما يحذف مسلسل حلقاته المشاهَدة، تُحذف أيضًا الحلقات التي تم تنزيلها يدويًا، لا التي نزّلها بنفسه فقط. لا يقرؤه أي إصدار منشور من التطبيق بعد</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>لغة الصوت الافتراضية</value>
@@ -561,10 +549,6 @@
         <value>التحكم بالإيماءات</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>عطّله لإيقاف كل سحب وضغط مطوّل وقرص ونقر مزدوج في المشغّل. يظل النقر يُظهر عناصر التحكم. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>المنطقة الآمنة لعناصر التحكم</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>مكتبة في شريط التبويبات</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>يمنح مكتبة واحدة، مثل الموسيقى أو الكتب الصوتية، تبويبًا خاصًا بها على الهواتف. من لا يملك حق الوصول إلى المكتبة لا يظهر له التبويب. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>تعطيل ردود الفعل اللمسية</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>عدم إعادة الترميز مطلقًا عند Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>خيار Max فقط. يشغّل الملف الأصلي مهما كان ما يدعمه الجهاز: لا يتم اللجوء إلى إعادة الترميز أبدًا، لذلك قد لا تعمل بعض الملفات. لا يتغير «تلقائي» ولا مستويات الجودة الأخرى ولا البث التلفزيوني المباشر ولا البث إلى التلفزيون ولا التنزيلات. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>النسبة من السرعة المقاسة</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>خيار «تلقائي» فقط. النسبة التي يمكن أن يستهلكها البث من السرعة التي يقيسها «تلقائي» إلى الخادم، من 0.1 إلى 1. يعرض التطبيق من 0.5 إلى 0.9. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>إعادة القياس بعد</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>خيار «تلقائي» فقط. مدة استخدام القياس قبل أن يعيد «تلقائي» القياس، بالدقائق. يعرض التطبيق 15 و30 و60 و240 و1440. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>الحد الأدنى داخل شبكة الخادم</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>خيار «تلقائي» فقط. أقل ما يحصل عليه البث عندما يكون الجهاز على شبكة الخادم، بالبت في الثانية: 140000000 تساوي 140 Mb/s، و0 تعني بلا حد أدنى. ينتهي القياس القصير قبل أن تبلغ الشبكة المحلية سرعتها الكاملة. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>التكيّف أثناء التشغيل</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>خيار «تلقائي» فقط. يخفض الجودة عندما يتعثر البث، ويرفعها مجددًا عندما يسمح الاتصال. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>جودة Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>الجودة التي تبث بها جميع الأجهزة إلى Chromecast، بحسب مفتاحها: «تلقائي» أو Max أو حد أقصى مثل 8 Mb/s. لا تُطبَّق إلا عند القفل: عند القفل، تتجاوز خيارات كل جهاز، بما فيها خيارات كل جهاز استقبال، إلى أن يُلغى القفل؛ وبدون القفل، يتجاهلها التطبيق. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>التشغيل التلقائي والاستئناف</value>
@@ -673,17 +629,9 @@
         <value>الحد الأقصى لعدد حلقات التشغيل التلقائي</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>للتطبيق قبل الإصدار 0.56: عدد الحلقات التي تعمل تلقائيًا واحدة تلو الأخرى، حتى 7، و0 أو -1 بلا حد. ما يوقف التشغيل التلقائي هو إعداد «تشغيل الحلقة التالية تلقائيًا». يقرأ التطبيق 0.56 هذه القيمة على أنها أول إعداد مسبق من «هل ما زلت تشاهد؟» يسمح بهذا العدد من الحلقات على الأقل، و0 أو -1 على أنها «معطّل»، وقفل هذا الإعداد يُقدَّم على إعداد مسبق من «هل ما زلت تشاهد؟» غير مقفل</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>اسأل "هل ما زلت تشاهد؟"</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>قبل أن تعمل الحلقة التالية تلقائيًا، يسأل التطبيق إن كان هناك من لا يزال يشاهد. بعد أن تتجاوز الجلسة دقائق الإعداد المسبق، يسأل التطبيق بعد عدد حلقاته المتتالية، أو بعد العدد نفسه من الدقائق دون أي لمسة: «قصير» 60 دقيقة و2 من الحلقات، «افتراضي» 90 و3، «طويل» 150 و5، «طويل جدًا» 240 و8. يقرؤه التطبيق بدءًا من الإصدار 0.56، حيث يحل محل الحد الأقصى لعدد حلقات التشغيل التلقائي؛ وقفل ذلك العدد يُقدَّم على هذا الإعداد إن لم يكن مقفلًا</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>معطّل</value>
@@ -941,10 +889,6 @@
         <value>HEVC لأجهزة Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>للتطبيق قبل الإصدار 0.56: تقديم HEVC إلى Chromecast، ولا تفك ترميزه إلا بعض الطرازات. يبث التطبيق 0.56 عبر جهاز الاستقبال الخاص بـ Jellyfin، الذي يحدد ما يمكن لكل Chromecast تشغيله، ولم يعد يقرأ هذا الإعداد</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>البث إلى التلفزيون</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>مطابقة معدل تحديث الشاشة</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Android TV فقط، مع المشغّل الأصلي. يحوّل الشاشة إلى معدل إطارات الفيديو. معطّل افتراضيًا: تصبح معظم الشاشات سوداء للحظة عند تغيّر المعدل. يقرؤه التطبيق بدءًا من الإصدار 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>التأكيد قبل إيقاف التشغيل</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Apple TV وAndroid TV فقط. يسأل "هل تريد إيقاف التشغيل؟" قبل أن يخرج زر الرجوع من المشغّل، بدلًا من الإيقاف مباشرة. يقرؤه التطبيق بدءًا من الإصدار 0.56؛ أما الإصدارات السابقة فتسأل دائمًا</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>بدأت جلسة</value>

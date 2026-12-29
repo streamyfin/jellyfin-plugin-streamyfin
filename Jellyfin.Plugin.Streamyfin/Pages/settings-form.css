@@ -178,6 +178,16 @@
 /* What is wrong with a value, an empty list's one line, and what a row needs to be read
    (sf-keep), stay with the help off. */
 .sf-page .is-terse .sf-desc:not(.sf-problem):not(.sf-empty):not(.sf-keep) { display: none; }
+/* Which app reads the setting. It stays with the help off: who hides the help still locks settings.
+   The warning is carried by the text and a mark, not by a background. */
+.sf-page .sf-reads { display: flex; align-items: flex-start; gap: 0.4rem; margin: 0.4rem 0 0; font-size: 0.86rem; color: var(--sf-ink-3); }
+.sf-page .sf-reads.is-warn { color: var(--sf-said-maybe); font-weight: 600; }
+.sf-page .sf-reads svg { flex: none; width: 1.05rem; height: 1.05rem; margin-top: 0.12rem; }
+/* What the server saw: one line above the rows. */
+.sf-page .sf-seen { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0 0 1rem; font-size: 0.92rem; color: var(--sf-ink-2); }
+.sf-page .sf-seen svg { flex: none; width: 18px; height: 18px; margin-top: 0.15rem; color: var(--sf-ink-3); }
+.sf-page .sf-seen-versions { font-family: var(--sf-mono); font-size: 0.82rem; color: var(--sf-ink-3); font-variant-numeric: tabular-nums; }
+.sf-page .sf-reads svg, .sf-page .sf-seen svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sf-page .sf-why { margin: 0.4rem 0 0; font-size: 0.88rem; font-style: italic; color: var(--sf-ink-3); }
 .sf-page .is-inert .sf-why { color: var(--sf-pin); }
 .sf-page .sf-problem { margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--sf-danger); }
@@ -499,6 +509,7 @@
 .sf-page .sf-card.is-dragging { opacity: 0.45; }
 .sf-page .sf-card.is-drop-target { outline: 2px dashed var(--sf-ac); outline-offset: 2px; }
 .sf-page .sf-kind-help { column-span: all; margin: 0 0 0.6rem; }
+.sf-page .sf-kind-help + .sf-reads { column-span: all; margin: 0 0 0.6rem; }
 /* On a phone, what an event does goes under its name, and what fills a section under its title:
    beside them, a list and two arrows left a word or a letter of either in view. */
 @container (max-width: 34em) {

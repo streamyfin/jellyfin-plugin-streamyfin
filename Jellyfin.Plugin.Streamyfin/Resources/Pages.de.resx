@@ -717,10 +717,6 @@
         <value>Was zuletzt hinzugekommen ist, das Neueste zuerst.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Die Episoden, die demnächst ausgestrahlt werden, die nächste zuerst. Wird von der App ab Version 0.56 gelesen.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Alles, was eine Adresse des Servers liefert, etwa die Reihen „Meine Medien“ und „Für dich“ des Plugins.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Die Bibliothek, aus der die Reihe gefüllt wird. Wer keinen Zugriff darauf hat, sieht die Reihe nicht.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Die Bibliothek, aus der die App ab Version 0.56 die Reihe füllt. Wer keinen Zugriff darauf hat, sieht die Reihe nicht.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

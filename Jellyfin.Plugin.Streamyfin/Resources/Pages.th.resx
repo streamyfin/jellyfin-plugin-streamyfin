@@ -717,10 +717,6 @@
         <value>สิ่งที่เพิ่มเข้ามาล่าสุด เรียงจากใหม่สุด</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>ตอนที่กำลังจะออกอากาศ เรียงจากใกล้ที่สุด ใช้ได้กับแอปเวอร์ชัน 0.56 ขึ้นไป</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>สิ่งที่ที่อยู่บนเซิร์ฟเวอร์ตอบกลับมา เช่น แถวสื่อของฉันและแถวสำหรับคุณของปลั๊กอิน</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>ไลบรารีที่เป็นแหล่งเนื้อหาของแถว ผู้ที่เปิดไลบรารีนี้ไม่ได้จะไม่เห็นแถว</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>ไลบรารีที่เป็นแหล่งเนื้อหาของแถว สำหรับแอปเวอร์ชัน 0.56 ขึ้นไป ผู้ที่เปิดไลบรารีนี้ไม่ได้จะไม่เห็นแถว</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

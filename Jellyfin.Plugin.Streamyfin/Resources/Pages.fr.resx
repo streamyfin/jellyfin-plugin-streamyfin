@@ -717,10 +717,6 @@
         <value>Les derniers arrivés, du plus récent au plus ancien.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Les épisodes bientôt diffusés, le plus proche en premier. Pris en compte par l'application à partir de la version 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Ce que répond une adresse du serveur, comme les rangées « Mes médias » et « Pour vous » de l'extension.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>La bibliothèque qui remplit la rangée. Les personnes qui n'y ont pas accès ne voient pas la rangée.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>La bibliothèque qui remplit la rangée, pour l'application à partir de la version 0.56. Les personnes qui n'y ont pas accès ne voient pas la rangée.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

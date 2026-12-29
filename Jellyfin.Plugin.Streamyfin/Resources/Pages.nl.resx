@@ -717,10 +717,6 @@
         <value>Wat het laatst is toegevoegd, het nieuwste eerst.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>De afleveringen die binnenkort worden uitgezonden, de eerstvolgende eerst. Wordt gelezen door de app vanaf versie 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Alles wat een adres van de server teruggeeft, zoals de rijen Mijn media en Voor jou van de plug-in.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>De bibliotheek waaruit de rij wordt gevuld. Wie er geen toegang toe heeft, ziet de rij niet.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>De bibliotheek waaruit de app vanaf versie 0.56 de rij vult. Wie er geen toegang toe heeft, ziet de rij niet.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

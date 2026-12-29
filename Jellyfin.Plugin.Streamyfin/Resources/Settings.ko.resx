@@ -325,17 +325,9 @@
         <value>보관할 에피소드 수</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>앞으로 이 기능을 켜는 시리즈가 처음에 다운로드해 둘, 아직 보지 않은 다음 에피소드 수. 이미 켜져 있는 시리즈의 개수는 바뀌지 않습니다. 잠금 여부와 관계없이 사용자는 시리즈의 다운로드 창에서 다른 개수를 고를 수 있습니다. 아직 출시된 앱에서는 지원되지 않습니다</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>다운로드에 사용할 연결</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>다음 에피소드를 다운로드할 때 사용할 수 있는 연결. ‘홈 네트워크만’은 앱의 ‘네트워크’에서 설정한 서버의 로컬 주소만 사용하고 원격 주소는 사용하지 않습니다. 로컬 주소가 설정되지 않은 기기는 다음 에피소드를 다운로드하지 않습니다. 아직 출시된 앱에서는 지원되지 않습니다</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>모든 네트워크</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>시청한 다운로드 모두 삭제</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>시리즈에서 시청한 에피소드를 삭제할 때 자동으로 다운로드한 에피소드뿐 아니라 직접 다운로드한 에피소드도 삭제합니다. 아직 출시된 앱에서는 지원되지 않습니다</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>기본 오디오 언어</value>
@@ -561,10 +549,6 @@
         <value>플레이어 제스처 컨트롤</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>끄면 플레이어에서 스와이프, 길게 누르기, 두 손가락 확대/축소, 두 번 탭하기가 모두 작동하지 않습니다. 탭하면 컨트롤은 계속 표시됩니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>컨트롤에 안전 영역 적용</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>탭 바에 표시할 라이브러리</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>음악이나 오디오북 같은 라이브러리 하나에 휴대폰에서 전용 탭을 제공합니다. 라이브러리에 접근할 수 없는 사용자에게는 탭이 표시되지 않습니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>햅틱 피드백 끄기</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>Max에서는 트랜스코딩 안 함</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>‘Max’ 전용. 기기의 지원 여부와 관계없이 원본 파일을 재생합니다. 트랜스코딩으로 전환되지 않으므로 일부 파일은 재생되지 않을 수 있습니다. ‘자동’, 다른 화질, 라이브 TV, 전송, 다운로드에는 영향을 주지 않습니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>측정된 속도 중 사용할 비율</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>‘자동’ 전용. 서버까지 측정된 속도 중 스트림이 사용할 수 있는 비율을 0.1부터 1까지 지정합니다. 앱에서는 0.5부터 0.9까지 고를 수 있습니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>다시 측정하기까지의 시간</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>‘자동’ 전용. 다시 측정하기 전까지 측정 결과를 사용하는 시간(분). 앱에서는 15, 30, 60, 240, 1440 중에서 고를 수 있습니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>서버와 같은 네트워크에서의 최솟값</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>‘자동’ 전용. 기기가 서버와 같은 네트워크에 있을 때 스트림에 보장되는 최솟값(초당 비트). 140000000은 140 Mb/s이고 0은 최솟값 없음입니다. 짧은 측정은 로컬 네트워크가 최고 속도에 도달하기 전에 끝나기 때문입니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>재생 중 조정</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>‘자동’ 전용. 스트림이 끊기면 화질을 낮추고, 연결 상태가 좋아지면 다시 높입니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast 화질</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>모든 기기가 Chromecast로 전송할 때 사용할 화질. ‘자동’, ‘Max’ 또는 8 Mb/s 같은 상한을 키로 지정합니다. 잠근 경우에만 적용됩니다. 잠그면 수신기별 선택을 포함한 각 기기의 선택은 잠금을 해제할 때까지 사용되지 않으며, 잠그지 않으면 앱이 이 설정을 무시합니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>자동 재생 및 이어보기</value>
@@ -673,17 +629,9 @@
         <value>최대 자동 재생 에피소드 수</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>0.56 이전 앱용. 자동으로 연속 재생할 에피소드 수이며 최대 7개입니다. 0 또는 -1이면 제한이 없습니다. 자동 재생을 끄려면 ‘다음 에피소드 자동 재생’을 사용하세요. 앱 0.56은 이 값을 같은 수 이상의 에피소드를 허용하는 첫 번째 시청 확인 프리셋으로 처리하고, 0 또는 -1은 ‘사용 안 함’으로 처리합니다. 이 설정을 잠그면 잠그지 않은 시청 확인 프리셋보다 우선합니다</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>"아직 보고 계신가요?" 묻기</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>다음 에피소드가 자동 재생되기 전에 아직 보고 있는지 묻습니다. 시청 시간이 프리셋의 분 수에 도달하면, 정해진 수의 에피소드를 연속 재생한 뒤 또는 같은 시간 동안 조작이 없을 때 묻습니다. ‘짧게’는 60분과 에피소드 2개, ‘기본’은 90분과 3개, ‘길게’는 150분과 5개, ‘아주 길게’는 240분과 8개입니다. 앱 0.56 이상에서 지원됩니다. 최대 자동 재생 에피소드 수를 대체하는 설정이지만, 그 설정이 잠겨 있고 이 설정이 잠겨 있지 않으면 그 설정이 우선합니다</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>사용 안 함</value>
@@ -941,10 +889,6 @@
         <value>Chromecast용 HEVC</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>0.56 이전 앱용. 일부 모델만 디코딩할 수 있는 HEVC를 Chromecast에 제공합니다. 앱 0.56은 Jellyfin 자체 수신기로 전송하며, 각 Chromecast에서 재생할 수 있는 형식을 수신기가 판단하므로 이 설정을 더 이상 사용하지 않습니다</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>전송</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>화면 주사율 맞추기</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Android TV의 기기 기본 플레이어 전용. 화면을 영상의 프레임 속도에 맞춰 전환합니다. 전환할 때 대부분의 화면이 잠시 검게 변하므로 기본적으로 꺼져 있습니다. 앱 0.56 이상에서 지원됩니다</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>재생을 멈추기 전에 확인</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Apple TV 및 Android TV 전용. 뒤로 버튼으로 플레이어를 나갈 때 바로 멈추지 않고 "재생을 멈추시겠습니까?"라고 묻습니다. 앱 0.56 이상에서 지원됩니다. 그 이전 앱은 항상 묻습니다</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>세션 시작</value>

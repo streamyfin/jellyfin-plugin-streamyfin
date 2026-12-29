@@ -325,17 +325,9 @@
         <value>Скільки епізодів зберігати</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>Зі скількох наступних непереглянутих епізодів починає серіал, для якого це ввімкнуть відтепер. Уже ввімкнені серіали зберігають своє число, а у вікні завантаження серіалу можна вибрати інше, навіть якщо параметр закріплено. Поки не враховується жодною випущеною версією застосунку</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Завантажувати через</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>Через яке з'єднання можна завантажувати наступні епізоди. «Лише домашня мережа» використовує тільки локальну адресу сервера, вказану в застосунку в розділі «Мережа», і ніколи віддалену; пристрій, де її не вказано, наступних епізодів не завантажує. Поки не враховується жодною випущеною версією застосунку</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Будь-яка мережа</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Видаляти будь-які переглянуті завантаження</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>Коли серіал видаляє переглянуті епізоди, видаляти й завантажені вручну, а не лише ті, які він завантажив сам. Поки не враховується жодною випущеною версією застосунку</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Мова аудіо за замовчуванням</value>
@@ -561,10 +549,6 @@
         <value>Керування жестами</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Вимкніть, щоб прибрати в плеєрі всі проведення, утримання, щипки та подвійні дотики. Звичайний дотик і далі показує елементи керування. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Безпечна зона в елементах керування</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>Медіатека на панелі вкладок</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>Надає одній медіатеці, наприклад з музикою чи аудіокнигами, власну вкладку на телефонах. Хто не має доступу до медіатеки, не побачить вкладки. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Вимкнути тактильний зворотний зв'язок</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>Не транскодувати в якості Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>Лише для Max. Відтворює оригінальний файл незалежно від можливостей пристрою: переходу на транскодування немає, тому деякі файли можуть не відтворитися. «Авто», інші рівні якості, Live TV, трансляція та завантаження не змінюються. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Частка виміряної швидкості</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>Лише для «Авто». Яку частину виміряної швидкості до сервера може займати потік, від 0.1 до 1. Застосунок пропонує від 0.5 до 0.9. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Вимірювати знову через</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>Лише для «Авто». Скільки хвилин використовувати результат вимірювання, перш ніж «Авто» виміряє швидкість знову. Застосунок пропонує 15, 30, 60, 240 і 1440. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Мінімум у мережі сервера</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>Лише для «Авто». Найменша швидкість потоку, коли пристрій перебуває в мережі сервера, у бітах за секунду: 140000000 означає 140 Мбіт/с, 0 означає без мінімуму. Коротке вимірювання закінчується раніше, ніж локальна мережа встигає розігнатися. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Підлаштовувати під час відтворення</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>Лише для «Авто». Знижує якість, коли потік переривається, і знову підвищує, коли дозволяє з'єднання. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Якість Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>Якість, з якою всі пристрої транслюють на Chromecast, за її ключем: «Авто», «Max» або обмеження, наприклад 8 Mb/s. Діє, лише якщо закріплено: тоді власний вибір кожного пристрою, зокрема для окремих приймачів, не враховується, доки параметр не відкріплять; незакріплений параметр застосунок ігнорує. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Автовідтворення та відновлення</value>
@@ -673,17 +629,9 @@
         <value>Максимум епізодів поспіль при автовідтворенні</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>Для застосунку до версії 0.56: скільки епізодів поспіль відтворюється автоматично, до 7; 0 або -1 означає без обмежень. Саме автовідтворення вимикає параметр «Автовідтворення наступного епізоду». Застосунок 0.56 розуміє це число як перший варіант параметра «Ви все ще дивитесь?», що допускає не менше епізодів, а 0 або -1 як «Вимкнено»; якщо це число закріплено, воно важливіше за незакріплений варіант «Ви все ще дивитесь?»</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Питати «Ви все ще дивитесь?»</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>Перш ніж наступний епізод почнеться сам, питати, чи хтось іще дивиться. Коли перегляд триває довше за вказані у варіанті хвилини, застосунок питає після заданої кількості епізодів поспіль або після стількох самих хвилин без дотиків: «Коротко» 60 хвилин і 2 епізоди, «За замовчуванням» 90 і 3, «Довго» 150 і 5, «Дуже довго» 240 і 8. Враховується застосунком від версії 0.56, де замінює максимум епізодів поспіль при автовідтворенні; якщо той максимум закріплено, він важливіший за цей незакріплений параметр</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Вимкнено</value>
@@ -941,10 +889,6 @@
         <value>HEVC для Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>Для застосунку до версії 0.56: пропонувати HEVC пристрою Chromecast, хоча його декодують лише деякі моделі. Застосунок 0.56 транслює через власний приймач Jellyfin, який сам визначає, що може відтворити кожен Chromecast, і більше не враховує цей параметр</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Трансляція</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>Узгоджувати частоту оновлення екрана</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Лише Android TV з нативним плеєром. Перемикає екран на частоту кадрів відео. За замовчуванням вимкнено: більшість екранів на мить гасне під час зміни частоти. Враховується застосунком від версії 0.56</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Підтверджувати зупинку відтворення</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Лише Apple TV та Android TV. Питати «Зупинити відтворення?», перш ніж кнопка «Назад» закриє плеєр, а не зупиняти одразу. Враховується застосунком від версії 0.56; раніші версії питають завжди</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Сеанс розпочато</value>

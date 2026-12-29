@@ -51,9 +51,123 @@ export const KEPT_DESCRIPTIONS = [
     "streamyfin/v1/settings/form",
     "streamyfin/v1/notifications/form",
     "streamyfin/v1/notifications/events",
+    "streamyfin/v1/devices/versions",
 ];
 export const warmKept = () => {
     for (const path of KEPT_DESCRIPTIONS) readKept(path).catch(() => {});
+};
+
+// How many devices run each version of the app, account by account, or null when the server did
+// not say: the pages work without it.
+export const readDevices = () => readKept("streamyfin/v1/devices/versions")
+    .then((answer) => (answer?.users ? answer : null))
+    .catch(() => null);
+
+const plainId = (id) => String(id).replace(/-/g, "").toLowerCase();
+
+/** The devices of some people, or everyone's when `ids` is left out: how many, and of each version. */
+export const devicesOf = (answer, ids) => {
+    if (!answer) return null;
+
+    const wanted = ids && new Set(ids.map(plainId));
+    const versions = {};
+    for (const [id, theirs] of Object.entries(answer.users)) {
+        if (wanted && !wanted.has(plainId(id))) continue;
+        for (const [version, count] of Object.entries(theirs)) versions[version] = (versions[version] ?? 0) + count;
+    }
+    const total = Object.values(versions).reduce((sum, count) => sum + count, 0);
+    return { days: answer.days, latest: answer.latest, total, versions };
+};
+
+const compareVersions = (a, b) => {
+    const [left, right] = [a, b].map((version) => version.split(".").map(Number));
+    const at = left.findIndex((part, index) => part !== right[index]);
+    return at < 0 ? 0 : left[at] - right[at];
+};
+
+// A version as the server writes it. ">0.55.2" is the one after that, which has no number yet:
+// any version past 0.55.2 is 0.55.3 or more.
+const versionFrom = (written) => {
+    if (!written.startsWith(">")) return written;
+    const [major, minor, patch] = written.slice(1).split(".").map(Number);
+    return `${major}.${minor}.${patch + 1}`;
+};
+
+const shortVersion = (version) => version.replace(/^(\d+\.\d+)\.0$/, "$1");
+
+/**
+ * What to say of the apps that read a setting, or null when there is nothing worth saying.
+ *
+ * @param field Its `since`, `until` and `unread`, as the form gives them. `server` when the
+ *     server acts on it too, so it changes something whatever the apps are.
+ * @param state "free", "suggested" or "locked".
+ * @param seen What devicesOf answered.
+ */
+export const appReads = ({ since, until, unread, server = false }, state, seen) => {
+    const set = state !== "free";
+    const say = (parts, warn = false) => ({ text: (warn ? [...parts, t("It changes nothing for now.")] : parts).join(" "), warn });
+
+    if (unread) return say([t("No app reads it yet.")], set);
+    if (!since && !until) return null;
+
+    const from = versionFrom(since ?? until);
+    const reading = Object.entries(seen?.versions ?? {})
+        .filter(([version]) => (compareVersions(version, from) >= 0) === Boolean(since))
+        .reduce((sum, [, count]) => sum + count, 0);
+    const counted = seen?.total ? [t("Devices that run it: {count} of {total}.", { count: reading, total: seen.total })] : [];
+
+    // Never a warning: a newer app can still carry the value over to what replaced the setting.
+    if (until) return say([t("Read by the app before {version}.", { version: shortVersion(from) }), ...counted]);
+
+    const read = since.startsWith(">")
+        ? t("Read by apps newer than {version}.", { version: since.slice(1) })
+        : t("Read by the app {version} and later.", { version: shortVersion(since) });
+    if (!seen) return null;
+    if (!seen.total) return compareVersions(from, seen.latest) > 0 ? say([read]) : null;
+    if (reading === seen.total || (reading > 0 && !set)) return null;
+    return say([read, ...counted], reading === 0 && set && !server);
+};
+
+const SEEN = {
+    server: {
+        some: later("Devices seen with the Streamyfin app in the last {days} days: {total}"),
+        none: later("No device has used the Streamyfin app on this server in the last {days} days."),
+    },
+    group: {
+        some: later("Devices of this group seen with the Streamyfin app in the last {days} days: {total}"),
+        none: later("No device of this group has used the Streamyfin app in the last {days} days."),
+    },
+    user: {
+        some: later("Devices of this person seen with the Streamyfin app in the last {days} days: {total}"),
+        none: later("No device of this person has used the Streamyfin app in the last {days} days."),
+    },
+};
+
+/** The line above the settings: how many devices the sentences under them count, and their versions. */
+export const drawSeen = (line, seen, whose = "server") => {
+    line.hidden = !seen;
+    if (!seen) return;
+
+    const phone = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    phone.setAttribute("viewBox", "0 0 24 24");
+    phone.setAttribute("aria-hidden", "true");
+    const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    shape.setAttribute("d", "M9 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 17.5h2");
+    phone.appendChild(shape);
+
+    const text = document.createElement("span");
+    text.textContent = t(SEEN[whose][seen.total ? "some" : "none"], { days: seen.days, total: seen.total });
+    if (seen.total) {
+        const versions = document.createElement("span");
+        versions.className = "sf-seen-versions";
+        versions.textContent = Object.entries(seen.versions)
+            .sort(([a], [b]) => compareVersions(b, a))
+            // Unbreakable inside one version, so a long list wraps between two.
+            .map(([version, count]) => `${version}\u00a0×\u00a0${count}`)
+            .join(" · ");
+        text.append(" ", versions);
+    }
+    line.replaceChildren(phone, text);
 };
 
 // Asking the server to try an address, for whichever page drew the button. Here rather

@@ -18,6 +18,21 @@ internal static class AppVersions
     private static readonly Lazy<Dictionary<string, string?>> _since = new(ReadSince);
 
     /// <summary>
+    /// Gets the last version of the app released when the file was written.
+    /// </summary>
+    internal static string Latest => _file.Value.Latest;
+
+    /// <summary>
+    /// Gets every version the file names, a release or the one being written.
+    /// </summary>
+    internal static IEnumerable<string> Known =>
+        new[] { _file.Value.Floor, Latest }
+            .Concat(_file.Value.Since.Values.OfType<string>())
+            .Concat(_file.Value.Until.Values)
+            .Select(version => version.TrimStart('>'))
+            .Distinct();
+
+    /// <summary>
     /// The first version that reads a setting, or <c>null</c> when every app does or none.
     /// </summary>
     /// <param name="key">The setting's key, under any name the app reads it.</param>
@@ -52,5 +67,5 @@ internal static class AppVersions
             .SelectMany(names => names.Select(name => (Name: name, Since: _file.Value.Since[names[0]])))
             .ToDictionary(one => one.Name, one => one.Since, StringComparer.Ordinal);
 
-    private sealed record VersionsFile(Dictionary<string, string?> Since, Dictionary<string, string> Until);
+    private sealed record VersionsFile(string Floor, string Latest, Dictionary<string, string?> Since, Dictionary<string, string> Until);
 }

@@ -325,17 +325,9 @@
         <value>Số tập cần giữ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
-        <value>Số tập kế tiếp chưa xem được giữ ban đầu cho mỗi phim bộ được bật từ nay. Phim bộ đã bật vẫn giữ số riêng, và mỗi người có thể chọn số khác cho một phim bộ trong bảng tải xuống của phim đó, dù có bị khóa hay không. Chưa có bản ứng dụng phát hành nào dùng</value>
-        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
-    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Tải xuống qua</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesNetwork.description" xml:space="preserve">
-        <value>Kết nối được phép dùng để tải các tập kế tiếp. Chỉ mạng gia đình dùng địa chỉ nội bộ của máy chủ được thiết lập trong ứng dụng tại mục Mạng, không bao giờ dùng địa chỉ từ xa, và thiết bị chưa thiết lập địa chỉ đó sẽ không tải tập kế tiếp nào. Chưa có bản ứng dụng phát hành nào dùng</value>
-        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Mọi mạng</value>
@@ -352,10 +344,6 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Xóa mọi bản tải xuống đã xem</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
-        <value>Khi một phim bộ xóa các tập đã xem, xóa cả những tập được tải thủ công, không chỉ những tập nó tự tải. Chưa có bản ứng dụng phát hành nào dùng</value>
-        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Ngôn ngữ âm thanh mặc định</value>
@@ -561,10 +549,6 @@
         <value>Cử chỉ trong trình phát</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enablePlayerGestures.description" xml:space="preserve">
-        <value>Tắt để ngừng mọi thao tác vuốt, giữ, chụm và nhấn đúp trong trình phát. Nhấn một lần vẫn hiện các nút điều khiển. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
-    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Vùng an toàn trong điều khiển video</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -597,10 +581,6 @@
         <value>Thư viện trên thanh thẻ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tabBarLibrary.description" xml:space="preserve">
-        <value>Cho một thư viện, chẳng hạn nhạc hoặc sách nói, một thẻ riêng trên điện thoại. Người không có quyền truy cập thư viện sẽ không thấy thẻ. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
-    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Tắt phản hồi rung</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -621,49 +601,25 @@
         <value>Không bao giờ chuyển mã ở mức Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="neverTranscodeAtMax.description" xml:space="preserve">
-        <value>Chỉ với Max. Phát tệp gốc, bất kể thiết bị hỗ trợ gì: không có gì chuyển sang bản chuyển mã, nên một số tệp có thể không phát được. Tự động, các mức chất lượng khác, truyền hình trực tiếp, truyền lên TV và tải xuống không thay đổi. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
-    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Tỷ lệ tốc độ đo được</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateRatio.description" xml:space="preserve">
-        <value>Chỉ với Tự động. Phần tốc độ mà Tự động đo được đến máy chủ mà một luồng phát được dùng, từ 0.1 đến 1. Ứng dụng có sẵn từ 0.5 đến 0.9. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Đo lại sau</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
-        <value>Chỉ với Tự động. Thời gian dùng một kết quả đo trước khi Tự động đo lại, tính bằng phút. Ứng dụng có sẵn 15, 30, 60, 240 và 1440. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
-    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Mức tối thiểu trong mạng của máy chủ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
-        <value>Chỉ với Tự động. Mức thấp nhất một luồng phát nhận được khi thiết bị ở trong mạng của máy chủ, tính bằng bit mỗi giây: 140000000 là 140 Mb/s, 0 là không có mức tối thiểu. Một lần đo ngắn kết thúc trước khi mạng nội bộ đạt hết tốc độ. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Điều chỉnh trong khi phát</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="autoBitrateAdapt.description" xml:space="preserve">
-        <value>Chỉ với Tự động. Giảm chất lượng khi luồng phát bị khựng, rồi tăng lại khi kết nối cho phép. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
-    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chất lượng Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="remotePlaybackQuality.description" xml:space="preserve">
-        <value>Chất lượng mà mọi thiết bị dùng khi truyền đến Chromecast, theo khóa của nó: Auto, Max, hoặc một giới hạn như 8 Mb/s. Chỉ áp dụng khi bị khóa: khi khóa, nó gạt sang một bên các lựa chọn riêng của từng thiết bị, kể cả lựa chọn theo từng trình nhận, cho đến khi mở khóa; khi không khóa, ứng dụng bỏ qua nó. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Tự động phát và xem tiếp</value>
@@ -673,17 +629,9 @@
         <value>Số tập tự động phát tối đa</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
-        <value>Dành cho ứng dụng trước bản 0.56: số tập tự phát nối tiếp nhau, tối đa 7, còn 0 hoặc -1 là không giới hạn. Muốn tắt tự động phát, hãy dùng Tự động phát tập kế tiếp. Ứng dụng 0.56 hiểu giá trị này là mức “bạn có đang xem không” đầu tiên cho phép ít nhất từng ấy tập, 0 hoặc -1 là Tắt, và khóa ở đây được ưu tiên hơn một mức “bạn có đang xem không” không bị khóa</value>
-        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
-    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Hỏi "Bạn có đang xem không?"</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="stillWatchingPreset.description" xml:space="preserve">
-        <value>Trước khi tập kế tiếp tự phát, hỏi xem có ai còn đang xem không. Khi phiên xem đã kéo dài đủ số phút của mức đã chọn, ứng dụng hỏi sau số tập liên tiếp của mức đó, hoặc sau từng ấy phút không chạm vào: Ngắn 60 phút và 2 tập, Mặc định 90 và 3, Dài 150 và 5, Rất dài 240 và 8. Ứng dụng từ bản 0.56 trở lên mới dùng, tại đó nó thay cho số tập tự động phát tối đa; khóa ở số tập đó được ưu tiên hơn cài đặt này nếu cài đặt này không bị khóa</value>
-        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Tắt</value>
@@ -941,10 +889,6 @@
         <value>HEVC cho Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="enableH265ForChromecast.description" xml:space="preserve">
-        <value>Dành cho ứng dụng trước bản 0.56: gửi HEVC đến Chromecast, định dạng mà chỉ một số mẫu giải mã được. Ứng dụng 0.56 truyền qua trình nhận của chính Jellyfin, vốn tự xác định mỗi Chromecast phát được gì, và không còn đọc cài đặt này</value>
-        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
-    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Truyền lên TV</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1173,17 +1117,9 @@
         <value>Khớp tần số quét màn hình</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="matchRefreshRate.description" xml:space="preserve">
-        <value>Chỉ dành cho Android TV, với trình phát gốc. Chuyển màn hình sang tốc độ khung hình của video. Tắt theo mặc định: hầu hết màn hình tối đen trong chốc lát khi tần số thay đổi. Ứng dụng từ bản 0.56 trở lên mới dùng</value>
-        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
-    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Xác nhận trước khi dừng phát</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
-        <value>Chỉ dành cho Apple TV và Android TV. Hỏi "Dừng phát?" trước khi nút Quay lại thoát trình phát, thay vì dừng ngay. Ứng dụng từ bản 0.56 trở lên mới dùng; các bản trước đó luôn hỏi</value>
-        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Đã bắt đầu phiên</value>

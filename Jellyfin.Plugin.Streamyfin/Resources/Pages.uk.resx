@@ -717,10 +717,6 @@
         <value>Останні надходження, спершу найновіші.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Епізоди, які незабаром вийдуть, спершу найближчі. Враховується застосунком від версії 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Усе, що відповідає адреса сервера, як-от ряди плагіна «Мої медіатеки» та «Для вас».</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Медіатека, з якої заповнюється ряд. Ті, хто не має до неї доступу, ряду не бачать.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Медіатека, з якої заповнюється ряд, у застосунку від версії 0.56. Ті, хто не має до неї доступу, ряду не бачать.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

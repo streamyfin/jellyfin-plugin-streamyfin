@@ -21,6 +21,7 @@ using Jellyfin.Plugin.Streamyfin.PushNotifications.models;
 using Jellyfin.Plugin.Streamyfin.Recommendations;
 using MediaBrowser.Common.Api;
 using MediaBrowser.Controller.Configuration;
+using MediaBrowser.Controller.Devices;
 using MediaBrowser.Controller.Dto;
 using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.TV;
@@ -468,6 +469,23 @@ public class StreamyfinController : ControllerBase
   [ProducesResponseType(StatusCodes.Status200OK)]
   public ActionResult<IReadOnlyList<SettingsFormField>> GetSettingsForm() =>
     new JsonResult(SettingsForm.Describe(Libraries()));
+
+  /// <summary>
+  /// How many devices ran each version of the app lately, for each account.
+  /// </summary>
+  /// <param name="devices">The server's devices.</param>
+  /// <param name="days">How far back a device counts, from 1 to 365 days.</param>
+  /// <returns>The counts, which name no device.</returns>
+  /// <remarks>
+  /// The form says which versions read a setting, and this says how many devices run them, so a
+  /// page can tell an administrator that a lock reaches nobody yet.
+  /// </remarks>
+  [HttpGet("v1/devices/versions")]
+  [Authorize(Policy = Policies.RequiresElevation)]
+  [ProducesResponseType(StatusCodes.Status200OK)]
+  [ProducesResponseType(StatusCodes.Status400BadRequest)]
+  public ActionResult<AppDeviceVersions> GetAppDeviceVersions([FromServices] IDeviceManager devices, [FromQuery] int days = 30) =>
+    AppDeviceVersions.Read(devices, _time, days) is { } counted ? new JsonResult(counted) : BadRequest("days goes from 1 to 365.");
 
   /// <summary>
   /// The admin pages' texts in one language.

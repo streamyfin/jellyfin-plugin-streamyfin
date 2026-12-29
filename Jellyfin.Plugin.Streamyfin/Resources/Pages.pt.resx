@@ -717,10 +717,6 @@
         <value>O que chegou há menos tempo, do mais recente para o mais antigo.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Os episódios prestes a estrear, começando pelo mais próximo. Lido pela aplicação a partir da versão 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>O que um endereço do servidor responder, como as linhas Os meus conteúdos e Para si do complemento.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>A biblioteca que preenche a linha. Quem não tiver acesso a ela não vê a linha.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>A biblioteca que preenche a linha, na aplicação a partir da versão 0.56. Quem não tiver acesso a ela não vê a linha.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

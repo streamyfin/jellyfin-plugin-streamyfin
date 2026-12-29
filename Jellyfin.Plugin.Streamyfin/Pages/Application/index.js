@@ -293,10 +293,11 @@ export default function (view) {
     const load = async (shared) => {
         setStatus(t("Loading the settings…"));
 
-        const [fields, cultures, version] = await Promise.all([
+        const [fields, cultures, version, devices] = await Promise.all([
             shared.readKept("streamyfin/v1/settings/form"),
             keptCultures(shared),
             keptVersion(shared),
+            shared.readDevices(),
         ]);
         // shared.js logs and swallows a failed fetch of either. Drawing without the config
         // would show every setting as free and let a save post a configuration missing
@@ -311,6 +312,9 @@ export default function (view) {
         app.dataset.sfTheme = renderer.themeFromBackground(
             window.getComputedStyle(document.documentElement).backgroundColor);
 
+        const seen = shared.devicesOf(devices);
+        shared.drawSeen(el("sf-seen"), seen);
+
         form = renderer.createForm(el("sf-editor"), {
             fields,
             values: config.settings ?? {},
@@ -321,6 +325,7 @@ export default function (view) {
             terse: !shared.showsDescriptions(),
             keys: shared.showsKeys(),
             probe: shared.probeIntegration,
+            reads: (field, state) => shared.appReads(field, state, seen),
         });
 
         el("sf-meta").textContent = [version, t("{count} settings", { count: fields.length })].filter(Boolean).join(" · ");
@@ -380,5 +385,6 @@ export default function (view) {
         form?.destroy();
         form = null;
         el("sf-dock").hidden = true;
+        el("sf-seen").hidden = true;
     });
 }

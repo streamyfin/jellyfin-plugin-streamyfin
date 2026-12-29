@@ -717,10 +717,6 @@
         <value>Wat als Lescht ukomm ass, dat Neist fir d'éischt.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>D'Episoden, déi geschwënn ausgestraalt ginn, déi nächst fir d'éischt. Vun der App gelies ab Versioun 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Alles, wat eng Adress vum Server äntwert, wéi d'Reien „Meng Medien“ a „Fir dech“ vum Plugin.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>D'Bibliothéik, aus där d'Rei gefëllt gëtt. Wien se net opmaachen däerf, gesäit d'Rei net.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>D'Bibliothéik, aus där d'App d'Rei fëllt, ab Versioun 0.56. Wien se net opmaachen däerf, gesäit d'Rei net.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

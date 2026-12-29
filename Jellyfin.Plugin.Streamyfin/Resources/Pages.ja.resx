@@ -717,10 +717,6 @@
         <value>最近追加されたもの。新しい順に表示します。</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>まもなく放送されるエピソード。放送日の近い順に表示します。アプリ0.56以降が対応しています。</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>サーバーのアドレスが返す内容。プラグインの「マイメディア」や「あなたへのおすすめ」の行などです。</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>この行に表示するライブラリ。ライブラリを開く権限のないユーザーには、この行は表示されません。</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>この行に表示するライブラリ（アプリ0.56以降）。ライブラリを開く権限のないユーザーには、この行は表示されません。</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

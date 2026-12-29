@@ -717,10 +717,6 @@
         <value>En son eklenenler, en yeniden başlayarak.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>Yakında yayınlanacak bölümler, en yakın tarihliden başlayarak. Uygulamanın 0.56 ve sonraki sürümleri tarafından okunur.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Bir sunucu adresinin verdiği yanıt, örneğin eklentinin Medyam ve Sizin için satırları.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>Satırın doldurulduğu kütüphane. Bu kütüphaneyi açamayan kişiler satırı görmez.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>Uygulamanın 0.56 ve sonraki sürümlerinde satırın doldurulduğu kütüphane. Bu kütüphaneyi açamayan kişiler satırı görmez.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

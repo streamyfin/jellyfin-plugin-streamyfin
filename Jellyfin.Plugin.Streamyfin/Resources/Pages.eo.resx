@@ -717,10 +717,6 @@
         <value>Kio alvenis laste, la plej novaj unue.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>La baldaŭ elsendotaj epizodoj, la plej fruaj unue. Legata de la aplikaĵo ekde versio 0.56.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>Kion ajn respondas adreso de la servilo, ekzemple la vicoj Miaj aŭdvidaĵoj kaj Por vi de la kromprogramo.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>La biblioteko, el kiu la vico pleniĝas. Kiu ne povas malfermi ĝin, tiu ne vidas la vicon.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>La biblioteko, el kiu la vico pleniĝas, en la aplikaĵo ekde versio 0.56. Kiu ne povas malfermi ĝin, tiu ne vidas la vicon.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

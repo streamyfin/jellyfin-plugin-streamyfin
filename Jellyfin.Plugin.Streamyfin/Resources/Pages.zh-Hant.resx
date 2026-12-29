@@ -717,10 +717,6 @@
         <value>最近新增的內容，最新的在前。</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>即將播出的集數，最早播出的在前。由 0.56 及更新版本的應用程式讀取。</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>伺服器某個位址傳回的任何內容，例如外掛程式的「我的媒體」和「為您推薦」。</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>該列內容所來自的媒體庫。無權開啟該媒體庫的使用者不會看到這一列。</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>該列內容所來自的媒體庫，適用於 0.56 及更新版本的應用程式。無權開啟該媒體庫的使用者不會看到這一列。</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

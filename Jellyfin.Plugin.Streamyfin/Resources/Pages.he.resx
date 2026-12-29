@@ -717,10 +717,6 @@
         <value>מה שהגיע לאחרונה, מהחדש לישן.</value>
         <comment>Home tab.</comment>
     </data>
-  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
-        <value>הפרקים שעומדים לעלות לשידור, מהקרוב לרחוק. נקרא באפליקציה מגרסה 0.56 ואילך.</value>
-        <comment>Home tab.</comment>
-    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>מה שכתובת בשרת מחזירה, כמו השורות "המדיה שלי" ו"בשבילך" של התוסף.</value>
         <comment>Home tab.</comment>
@@ -735,10 +731,6 @@
     </data>
   <data name="TheLibraryTheRowIsFilled" xml:space="preserve">
         <value>הספריה שממנה השורה מתמלאת. מי שלא יכול לפתוח אותה לא רואה את השורה.</value>
-        <comment>Home tab.</comment>
-    </data>
-  <data name="TheLibraryTheRowIsFilled2" xml:space="preserve">
-        <value>הספריה שממנה השורה מתמלאת, באפליקציה מגרסה 0.56 ואילך. מי שלא יכול לפתוח אותה לא רואה את השורה.</value>
         <comment>Home tab.</comment>
     </data>
   <data name="EveryLibrary" xml:space="preserve">

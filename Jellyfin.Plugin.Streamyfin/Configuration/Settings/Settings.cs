@@ -146,7 +146,7 @@ public class Section
   public Latest? latest { get; set; }
 
   [NotNull]
-  [Display(Name = "Upcoming", Description = "Customize the TV shows Upcoming API query. Read by the app 0.56 and later")]
+  [Display(Name = "Upcoming", Description = "Customize the TV shows Upcoming API query")]
   public Upcoming? upcoming { get; set; }
 
   [Display(Name = "Custom endpoint", Description = "Customize the Custom API query")]
@@ -455,18 +455,18 @@ public class Settings
     // download sheet. Each such series keeps its own count once on, and the sheet lets a
     // person pick another whatever the lock: the count here is the one it starts with.
     [NotNull]
-    [Display(Name = "Episodes to keep", Description = "How many of the next unwatched episodes a series turned on from now on starts with. A series already on keeps its own count, and a person can pick another for a series in its download sheet, locked or not. No released app reads it yet")]
+    [Display(Name = "Episodes to keep", Description = "How many of the next unwatched episodes a series turned on from now on starts with. A series already on keeps its own count, and a person can pick another for a series in its download sheet, locked or not")]
     [SettingScope("Downloads", Group = "Next episodes")]
     [Bounds(3, 10)]
     public Lockable<int>? nextEpisodesDownloadCount { get; set; } // = 3;
 
     [NotNull]
-    [Display(Name = "Download over", Description = "Which connection next episodes may download over. Home network only uses the server's local address set up in the app under Network, never the remote one, and a device with none set up there downloads no next episode. No released app reads it yet")]
+    [Display(Name = "Download over", Description = "Which connection next episodes may download over. Home network only uses the server's local address set up in the app under Network, never the remote one, and a device with none set up there downloads no next episode")]
     [SettingScope("Downloads", Group = "Next episodes")]
     public Lockable<NextEpisodesNetwork>? nextEpisodesNetwork { get; set; } // = wifi;
 
     [NotNull]
-    [Display(Name = "Delete any watched download", Description = "When a series deletes its watched episodes, also delete the ones downloaded by hand, not only those it downloaded itself. No released app reads it yet")]
+    [Display(Name = "Delete any watched download", Description = "When a series deletes its watched episodes, also delete the ones downloaded by hand, not only those it downloaded itself")]
     [SettingScope("Downloads", Group = "Next episodes")]
     public Lockable<bool>? nextEpisodesDeleteAnyDownload { get; set; } // = false;
     // No default for either. The app leaves both null and follows what the server or the
@@ -567,7 +567,7 @@ public class Settings
     // app keeps their values for when it is turned back on. No default, as for the other
     // keys of the app 0.56: an unlocked one would be written into every refreshing app's settings.
     [NotNull]
-    [Display(Name = "Player gestures", Description = "Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls. Read by the app 0.56 and later")]
+    [Display(Name = "Player gestures", Description = "Turn off to stop every swipe, hold, pinch and double tap in the player. Tapping still shows the controls")]
     [SettingScope("Playback controls", Group = "Gestures")]
     public Lockable<bool>? enablePlayerGestures { get; set; } // = true;
 
@@ -591,7 +591,7 @@ public class Settings
     // keeps the library's name and type as well and finds them by this id, so the id is all that
     // is sent. No default, as for the other keys of the app 0.56.
     [NotNull]
-    [Display(Name = "Library in the tab bar", Description = "Gives one library, such as music or audiobooks, a tab of its own on phones. Someone without access to the library gets no tab. Read by the app 0.56 and later")]
+    [Display(Name = "Library in the tab bar", Description = "Gives one library, such as music or audiobooks, a tab of its own on phones. Someone without access to the library gets no tab")]
     [SettingScope("Home and appearance", Group = "App")]
     [Libraries]
     public Lockable<string>? tabBarLibrary { get; set; } // = null;
@@ -609,7 +609,7 @@ public class Settings
     // Only Max reads it, streamyfin/streamyfin#2744. No default, as for the other keys of the
     // app 0.56.
     [NotNull]
-    [Display(Name = "Never transcode at Max", Description = "Max only. Plays the original file, whatever the device supports: nothing falls back to a transcode, so some files may not play. Auto, the other qualities, live TV, casting and downloads do not change. Read by the app 0.56 and later")]
+    [Display(Name = "Never transcode at Max", Description = "Max only. Plays the original file, whatever the device supports: nothing falls back to a transcode, so some files may not play. Auto, the other qualities, live TV, casting and downloads do not change")]
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<bool>? neverTranscodeAtMax { get; set; } // = false;
 
@@ -618,47 +618,47 @@ public class Settings
     // list and stop where a value stops making sense. No default, as for the other keys of the
     // app 0.56: the app keeps its own until an administrator sets one.
     [NotNull]
-    [Display(Name = "Share of the measured speed", Description = "Auto only. How much of the speed Auto measures to the server a stream may take, from 0.1 to 1. The app offers 0.5 to 0.9. Read by the app 0.56 and later")]
+    [Display(Name = "Share of the measured speed", Description = "Auto only. How much of the speed Auto measures to the server a stream may take, from 0.1 to 1. The app offers 0.5 to 0.9")]
     [SettingScope("Playback controls", Group = "Quality")]
     [Bounds(0.1, 1)]
     [Step(0.05)]
     public Lockable<double>? autoBitrateRatio { get; set; } // = 0.7;
 
     [NotNull]
-    [Display(Name = "Measure again after", Description = "Auto only. How long a measure is used before Auto measures again, in minutes. The app offers 15, 30, 60, 240 and 1440. Read by the app 0.56 and later")]
+    [Display(Name = "Measure again after", Description = "Auto only. How long a measure is used before Auto measures again, in minutes. The app offers 15, 30, 60, 240 and 1440")]
     [SettingScope("Playback controls", Group = "Quality")]
     [Bounds(5, 1440)]
     [Step(5)]
     public Lockable<int>? autoBitrateTtlMinutes { get; set; } // = 60;
 
     [NotNull]
-    [Display(Name = "Minimum in the server's network", Description = "Auto only. The least a stream gets when the device is on the server's network, in bits per second: 140000000 is 140 Mb/s, 0 is none. A short measure ends before a local network is up to speed. Read by the app 0.56 and later")]
+    [Display(Name = "Minimum in the server's network", Description = "Auto only. The least a stream gets when the device is on the server's network, in bits per second: 140000000 is 140 Mb/s, 0 is none. A short measure ends before a local network is up to speed")]
     [SettingScope("Playback controls", Group = "Quality")]
     [Bounds(0, 2_000_000_000)]
     [Step(1_000_000)]
     public Lockable<int>? autoBitrateInNetworkMin { get; set; } // = 140000000;
 
     [NotNull]
-    [Display(Name = "Adapt during playback", Description = "Auto only. Steps the quality down when a stream stalls, and back up once the connection allows. Read by the app 0.56 and later")]
+    [Display(Name = "Adapt during playback", Description = "Auto only. Steps the quality down when a stream stalls, and back up once the connection allows")]
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<bool>? autoBitrateAdapt { get; set; } // = true;
 
     // The app applies it only when locked (streamyfin#2580): unlocked, it would be written over
     // the receivers this device met and their own qualities, so the app ignores it. No default.
     [NotNull]
-    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it. Read by the app 0.56 and later")]
+    [Display(Name = "Chromecast quality", Description = "The quality every device casts to a Chromecast at, by its key: Auto, Max, or a cap such as 8 Mb/s. Applies only when locked: locked, it sets aside each device's own choices, per receiver included, until it is unlocked; unlocked, the app ignores it")]
     [SettingScope("Playback controls", Group = "Quality")]
     [LockedOnly]
     public Lockable<RemotePlaybackQuality>? remotePlaybackQuality { get; set; }
 
     [NotNull]
-    [Display(Name = "Max auto play episode count", Description = "For the app before 0.56: how many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. The app 0.56 reads this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked")]
+    [Display(Name = "Max auto play episode count", Description = "How many episodes play one after another on their own, up to 7, and 0 or -1 for no limit. Auto play next episode is what turns auto play off. Newer apps read this as the first still watching preset that allows at least as many episodes, 0 or -1 as Disabled, and a lock on this wins over a still watching preset left unlocked")]
     [SettingScope("Playback controls", Group = "Autoplay and resume")]
     [Bounds(-1, 7)]
     public Lockable<int>? maxAutoPlayEpisodeCount { get; set; } // = 3
 
     [NotNull]
-    [Display(Name = "Ask \"Are you still watching?\"", Description = "Before the next episode plays on its own, ask whether someone is still watching. Once a session has lasted the preset's minutes, the app asks after its number of episodes in a row, or after as many minutes without a touch: short 60 minutes and 2 episodes, default 90 and 3, long 150 and 5, very long 240 and 8. Read by the app 0.56 and later, where it replaces the max auto play episode count; a lock on that count wins over this one left unlocked")]
+    [Display(Name = "Ask \"Are you still watching?\"", Description = "Before the next episode plays on its own, ask whether someone is still watching. Once a session has lasted the preset's minutes, the app asks after its number of episodes in a row, or after as many minutes without a touch: short 60 minutes and 2 episodes, default 90 and 3, long 150 and 5, very long 240 and 8. It replaces the max auto play episode count; a lock on that count wins over this one left unlocked")]
     [SettingScope("Playback controls", Group = "Autoplay and resume")]
     [DependsOn("autoPlayNextEpisode")]
     public Lockable<StillWatchingPreset>? stillWatchingPreset { get; set; } // = default
@@ -847,7 +847,7 @@ public class Settings
     public Lockable<bool>? showDownloadLiveActivity { get; set; } // = true;
 
     [NotNull]
-    [Display(Name = "HEVC for Chromecast", Description = "For the app before 0.56: offer HEVC to a Chromecast, which only some models decode. The app 0.56 casts through Jellyfin's own receiver, which works out what each Chromecast can play, and no longer reads this")]
+    [Display(Name = "HEVC for Chromecast", Description = "Offer HEVC to a Chromecast, which only some models decode. Newer apps cast through Jellyfin's own receiver, which works out what each Chromecast can play, and no longer read this")]
     [SettingScope("Playback controls", Group = "Quality")]
     public Lockable<bool>? enableH265ForChromecast { get; set; } // = false;
 
@@ -967,12 +967,12 @@ public class Settings
     [Display(
         Name = "Match display refresh rate",
         Description = "Android TV only, with the native player. Switches the display to the video's frame rate. Off by default: "
-                      + "most screens go black for a moment when the rate changes. Read by the app 0.56 and later")]
+                      + "most screens go black for a moment when the rate changes")]
     [SettingScope("Playback controls", Group = "Video player")]
     public Lockable<bool>? matchRefreshRate { get; set; } // = false;
 
     [NotNull]
-    [Display(Name = "Confirm before stopping playback", Description = "Apple TV and Android TV only. Ask \"Stop playback?\" before Back leaves the player, rather than stopping straight away. Read by the app 0.56 and later; the apps before it always ask")]
+    [Display(Name = "Confirm before stopping playback", Description = "Apple TV and Android TV only. Ask \"Stop playback?\" before Back leaves the player, rather than stopping straight away. Older apps always ask")]
     [SettingScope("Playback controls", Group = "Video player")]
     public Lockable<bool>? confirmBeforeStoppingPlayback { get; set; } // = false
 
