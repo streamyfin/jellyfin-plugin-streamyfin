@@ -49,8 +49,17 @@ a batch, arrived, so it carries the name and the poster the library shows. When 
 or a metadata provider out of reach, the message of a title added in the last two hours waits for
 the metadata, a minute more at most: "Wait for the title's metadata" on the Item added card sets
 another wait, up to ten minutes, and 0 does not wait. A title that was already in the library
-never waits: a new batch of episodes of a show Jellyfin already has goes after its minute, except to
+does not wait: a new batch of episodes of a show Jellyfin already has goes after its minute, except to
 the accounts below.
+
+For two hours after the server starts, the plugin cannot tell a show that came just before the
+start from an old one. So a show without metadata counts as new until then: its new episodes
+wait like those of a new show, and are not announced to the accounts below if the metadata does
+not come in time. A show Jellyfin already described does not wait.
+
+When Jellyfin's database cannot be read as a message is about to go, the plugin tries again after
+10 seconds, 30 seconds, 1 minute and 2 minutes, then gives the message up with an error in the
+server's log.
 
 A message that goes before the metadata keeps the folder's name. It leaves out the ids Jellyfin
 reads in a folder name, and gives a year the name carries in brackets once, in the year's place:

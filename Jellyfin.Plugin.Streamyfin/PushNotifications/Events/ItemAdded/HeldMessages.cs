@@ -27,7 +27,10 @@ namespace Jellyfin.Plugin.Streamyfin.PushNotifications.Events.ItemAdded;
 /// </remarks>
 internal sealed class HeldMessages : IDisposable
 {
-    /// <summary>How long a title counts as new after Jellyfin added it.</summary>
+    /// <summary>
+    /// How long a title counts as new after Jellyfin added it, or after the start for one not seen
+    /// arriving, which can have come just before (#395).
+    /// </summary>
     internal static readonly TimeSpan NewFor = TimeSpan.FromHours(2);
 
     // How long after a look that failed the next one comes, for each in a row. After the last one
@@ -39,7 +42,7 @@ internal sealed class HeldMessages : IDisposable
     private readonly object _turn = new();
     // Guards the fields below, for a moment only: Jellyfin's own threads wait on it.
     private readonly object _gate = new();
-    // When each new title was added.
+    // When each new title was added. In memory only: one missing counts from the start.
     private readonly Dictionary<Guid, TimeSpan> _new = [];
     // Every message, by its title, its main movie and the episode it waits for, also while it is
     // looked at.
@@ -528,13 +531,15 @@ internal sealed class HeldMessages : IDisposable
         return main != Guid.Empty && _read(main) is { } mainMovie ? [title, mainMovie] : [title];
     }
 
-    // Once new to a message, a title stays new to it: its two hours running out during the wait
-    // would pass for its metadata, and tell the accounts with parental control in doubt.
+    // Whether the title came in the last two hours. One not seen arriving counts as come at the
+    // start, the latest it can have: Jellyfin's own date added is its folder's, which can be years
+    // old (#395). Once new to a message, a title stays new to it: its two hours running out during
+    // the wait would pass for its metadata, and tell the accounts with parental control in doubt.
     private bool IsNew(Message message, Guid title, TimeSpan now)
     {
         lock (_gate)
         {
-            if (_new.TryGetValue(title, out var added) && now - added < NewFor)
+            if (now - _new.GetValueOrDefault(title, TimeSpan.Zero) < NewFor)
             {
                 message.New.Add(title);
             }

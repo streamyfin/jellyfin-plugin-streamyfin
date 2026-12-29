@@ -56,15 +56,18 @@ public sealed class HeldMessagesTests : IDisposable
     // Whether counting the accounts with parental control fails.
     private bool _countFails;
 
-    public HeldMessagesTests() =>
-        _held = new HeldMessages(
+    public HeldMessagesTests() => _held = Restart();
+
+    public void Dispose() => _held.Dispose();
+
+    // The queue a server that starts makes, on the same database and the same clock.
+    private HeldMessages Restart() =>
+        new(
             _clock,
             Read,
             () => _countFails ? throw new InvalidOperationException("database is locked") : _parental,
             _log,
             _failures.Add);
-
-    public void Dispose() => _held.Dispose();
 
     private BaseItem? Read(Guid id)
     {
@@ -92,6 +95,15 @@ public sealed class HeldMessagesTests : IDisposable
         return movie;
     }
 
+    // A title Jellyfin's database holds, which the queue did not see arrive.
+    private T AlreadyThere<T>(T title)
+        where T : BaseItem
+    {
+        title.Id = Guid.NewGuid();
+        _database[title.Id] = title;
+        return title;
+    }
+
     // Jellyfin's refresh saved the title with its rating, then raised ItemUpdated.
     private void Rate(BaseItem title, string rating = "PG-13")
     {
@@ -105,8 +117,9 @@ public sealed class HeldMessagesTests : IDisposable
         TimeSpan? metadataWait = null,
         TimeSpan? ratingWait = null,
         Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null,
-        IEnumerable<BaseItem>? episodes = null) =>
-        _held.Add(
+        IEnumerable<BaseItem>? episodes = null,
+        HeldMessages? on = null) =>
+        (on ?? _held).Add(
             title.Id,
             [.. (episodes ?? []).Select(episode => episode.Id)],
             metadataWait ?? Minute,
@@ -126,23 +139,118 @@ public sealed class HeldMessagesTests : IDisposable
         TimeSpan? metadataWait = null,
         TimeSpan? ratingWait = null,
         Func<IReadOnlyList<BaseItem>, Recipients, Task>? send = null,
-        IEnumerable<BaseItem>? episodes = null)
+        IEnumerable<BaseItem>? episodes = null,
+        HeldMessages? on = null)
     {
-        _ = Enter(title, metadataWait, ratingWait, send, episodes);
+        _ = Enter(title, metadataWait, ratingWait, send, episodes, on);
         _clock.Advance(TimeSpan.Zero);
     }
 
     private bool Logged(string part) => _log.Messages.Any(line => line.Contains(part, StringComparison.Ordinal));
 
     /// <summary>
-    /// A title that was already there never waits for its metadata: a new batch of episodes of
-    /// a show whose refreshes keep failing goes after its minute, as it always did.
+    /// Two hours after the start, a title the queue did not see arrive was already there, and never
+    /// waits for its metadata: a new batch of episodes of a show whose refreshes keep failing goes
+    /// after its minute. Until then it can have come just before the start, and counts as new (#395).
+    /// </summary>
+    /// <param name="short">How many seconds short of two hours after the start the message comes.</param>
+    /// <param name="sent">How many sends its first look makes.</param>
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(0, 1)]
+    public void ATitleNotSeenArrivingIsNewForTwoHoursAfterTheStart(int @short, int sent)
+    {
+        var show = AlreadyThere(new Series());
+        _clock.Advance(HeldMessages.NewFor - TimeSpan.FromSeconds(@short));
+
+        Add(show);
+
+        Assert.Equal(sent, _sent.Count);
+        Assert.All(_sent, went => Assert.Equal((show.Id, Recipients.Everyone), went));
+        Assert.Equal(1 - sent, _clock.Armed);
+    }
+
+    /// <summary>
+    /// A show added just before a restart, its metadata still to come, is not taken for an old one
+    /// by the queue made after it: the accounts with parental control are told once it is rated (#395).
     /// </summary>
     [Fact]
-    public void ATitleAlreadyThereGoesToEveryoneAtOnce()
+    public void AShowAddedBeforeARestartIsStillNewAfterIt()
     {
-        var show = new Series { Id = Guid.NewGuid() };
-        _database[show.Id] = show;
+        var show = AlreadyThere(new Series());
+        _held.Arrived(show.Id);
+        _clock.Advance(TenMinutes);
+
+        using var restarted = Restart();
+        Add(show, on: restarted);
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(Minute);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+
+        show.OfficialRating = "TV-Y";
+        restarted.Updated(show.Id);
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl), (show.Id, Recipients.WithParentalControl)], _sent);
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>The two hours count from the start of the queue, whatever the clock said then.</summary>
+    [Fact]
+    public void EachStartCountsItsOwnTwoHours()
+    {
+        var show = AlreadyThere(new Series());
+        _clock.Advance(HeldMessages.NewFor * 3);
+
+        using var restarted = Restart();
+        Add(show, on: restarted);
+
+        Assert.Empty(_sent);
+    }
+
+    /// <summary>
+    /// Just after a start, a show whose metadata never comes does not hold its episodes: they go
+    /// after the wait, though not to the accounts with parental control, since nothing says whether
+    /// it is an old one or one that just came (#395).
+    /// </summary>
+    /// <param name="mayLeaveOut">Whether somebody waits for a show, so that everyone's message waits for its id.</param>
+    /// <param name="seconds">How long the message then waits.</param>
+    [Theory]
+    [InlineData(false, 60)]
+    [InlineData(true, 600)]
+    public void AfterAStartAShowNeverDescribedOnlyHoldsItsEpisodesForTheWait(bool mayLeaveOut, int seconds)
+    {
+        _mayLeaveOut = mayLeaveOut;
+        var show = AlreadyThere(new Series());
+        Add(show);
+
+        _clock.Advance(TimeSpan.FromSeconds(seconds) - Second);
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Equal([(show.Id, Recipients.WithoutParentalControl)], _sent);
+
+        _clock.Advance(TenMinutes);
+
+        Assert.Single(_sent);
+        Assert.True(Logged(NotSent));
+        Assert.Equal(0, _clock.Armed);
+    }
+
+    /// <summary>Just after a start, a show Jellyfin already described waits for nothing: nearly all of them.</summary>
+    /// <param name="rated">Whether it has a rating, or only the stamp of a refresh.</param>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AfterAStartADescribedShowGoesToEveryoneAtOnce(bool rated)
+    {
+        var show = AlreadyThere(new Series { OfficialRating = rated ? "TV-PG" : null });
+        show.DateLastRefreshed = rated ? default : _clock.GetUtcNow().UtcDateTime;
 
         Add(show);
 
@@ -612,12 +720,32 @@ public sealed class HeldMessagesTests : IDisposable
         Assert.Equal([(version.Id, Recipients.WithoutParentalControl)], _sent);
     }
 
+    /// <summary>
+    /// A movie whose message comes always came after the start, but the main movie of another version
+    /// can have come before it: not described, it is waited for too (#395).
+    /// </summary>
+    [Fact]
+    public void AfterAStartAnotherVersionWaitsForItsMainMovieNotDescribedYet()
+    {
+        var main = AlreadyThere(new Movie());
+        var version = NewMovie("G");
+        version.OwnerId = main.Id;
+        Add(version);
+
+        Assert.Empty(_sent);
+
+        Rate(main, "R");
+        _clock.Advance(TimeSpan.Zero);
+
+        Assert.Equal([(version.Id, Recipients.Everyone)], _sent);
+    }
+
     /// <summary>Another version of a movie that was already there waits only for itself.</summary>
     [Fact]
     public void AnotherVersionOfAMovieAlreadyThereWaitsOnlyForItself()
     {
-        var main = new Movie { Id = Guid.NewGuid() };
-        _database[main.Id] = main;
+        _clock.Advance(HeldMessages.NewFor);
+        var main = AlreadyThere(new Movie());
         var version = NewMovie();
         version.OwnerId = main.Id;
         Add(version);
