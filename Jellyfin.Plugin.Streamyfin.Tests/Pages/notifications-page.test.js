@@ -337,5 +337,47 @@ describe("saving the Notifications tab", () => {
             expect(wording(view)).toHaveLength(1);
             expect(summary(view)).toBe("Nothing to save");
         });
+
+        // One letter at a time into whatever has the focus, as a keyboard does.
+        const letters = (field, text) => {
+            field.focus();
+            for (const letter of text) {
+                document.activeElement.value += letter;
+                document.activeElement.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+        };
+        const problems = (view) => [...view.querySelectorAll(".sf-wording")].map((row) => row.querySelector(".sf-problem")?.textContent ?? "");
+
+        test("typed a letter at a time, keeps its field and says what is wrong as it goes", async () => {
+            const view = await open();
+            const field = wording(view)[0];
+
+            letters(field, " {1}");
+            expect(document.activeElement).toBe(field);
+            expect(wording(view)).toEqual([field]);
+            expect(field.value).toBe("{0} is here {1}");
+            expect(problems(view)).toEqual(["That sentence names 1 thing(s), so {1} has nothing to show."]);
+            expect(field.closest(".sf-wording").classList.contains("is-invalid")).toBe(true);
+
+            write(view, 0, "{0}, new");
+            expect(problems(view)).toEqual([""]);
+            expect(field.closest(".sf-wording").classList.contains("is-invalid")).toBe(false);
+            await save(view);
+            expect(server.stored().notifications.wording).toEqual([{ key: "ItemAdded", text: "{0}, new" }]);
+        });
+
+        test("added twice, is a duplicate until a language is typed into it", async () => {
+            const view = await open();
+            view.querySelector(".sf-adder button").click();
+            expect(problems(view)).toEqual(["", "Another row already covers that sentence and language."]);
+
+            const field = view.querySelectorAll(".sf-wording-locale")[1];
+            letters(field, "fr");
+
+            expect(document.activeElement).toBe(field);
+            expect(field.value).toBe("fr");
+            expect(problems(view)).toEqual(["", ""]);
+            expect(view.querySelectorAll(".sf-wording.is-invalid")).toHaveLength(0);
+        });
     });
 });

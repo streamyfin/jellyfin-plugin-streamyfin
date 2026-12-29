@@ -119,10 +119,22 @@ const wordingCard = async (sentences, { read, store }) => {
 
     const edited = () => store(editor.toConfig(list));
 
-    const draw = () => {
+    // What typing can change: the count, and what is wrong with each row. The rows stay as they are,
+    // since drawing one again takes the cursor out of the field being typed into.
+    const check = () => {
         const found = editor.problems(list, sentences);
-        rows.textContent = "";
         count.textContent = editor.summarise(list);
+
+        rows.querySelectorAll(".sf-wording").forEach((row, at) => {
+            const problem = found.get(at);
+            row.classList.toggle("is-invalid", problem !== undefined);
+            row.querySelector(".sf-problem")?.remove();
+            if (problem) row.appendChild(el("p", "sf-desc sf-problem", problem));
+        });
+    };
+
+    const draw = () => {
+        rows.textContent = "";
 
         list.forEach((one, at) => {
             const sentence = editor.sentenceOf(sentences, one.key);
@@ -144,7 +156,7 @@ const wordingCard = async (sentences, { read, store }) => {
             locale.addEventListener("input", () => {
                 list = editor.change(list, at, { locale: locale.value });
                 edited();
-                count.textContent = editor.summarise(list);
+                check();
             });
 
             text.type = "text";
@@ -153,7 +165,7 @@ const wordingCard = async (sentences, { read, store }) => {
             text.addEventListener("input", () => {
                 list = editor.change(list, at, { text: text.value });
                 edited();
-                draw();
+                check();
             });
 
             drop.type = "button";
@@ -170,18 +182,14 @@ const wordingCard = async (sentences, { read, store }) => {
             // The sentence being rewritten, not help about it, so it stays with the help off.
             if (sentence) row.appendChild(el("p", "sf-desc sf-keep", t("Today: {sentence}", { sentence: sentence.text })));
 
-            const problem = found.get(at);
-            if (problem) {
-                row.classList.add("is-invalid");
-                row.appendChild(el("p", "sf-desc sf-problem", problem));
-            }
-
             rows.appendChild(row);
         });
 
         if (list.length === 0) {
             rows.appendChild(el("p", "sf-desc sf-empty", t("Nothing here: every notification is written the way the plugin writes it.")));
         }
+
+        check();
     };
 
     addButton.addEventListener("click", () => {
