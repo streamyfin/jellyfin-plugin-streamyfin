@@ -70,14 +70,15 @@ public static class AppDefaults
             entry => entry.GetProperty("default"),
             StringComparer.Ordinal);
 
-    // One of the two files the generator writes, or nothing when the build left it out.
-    private static List<JsonElement> EntriesOf(string file)
+    // One of the generator's two lists of settings, or nothing when the build left it out.
+    internal static List<JsonElement> EntriesOf(string file)
     {
         using var stream = typeof(AppDefaults).Assembly.GetManifestResourceStream("Jellyfin.Plugin.Streamyfin." + file);
         return stream is null ? [] : JsonSerializer.Deserialize<List<JsonElement>>(stream)!;
     }
 
-    private static IEnumerable<string> NamesOf(JsonElement entry)
+    // Its key, then the other names the app reads it under.
+    internal static IEnumerable<string> NamesOf(JsonElement entry)
     {
         yield return entry.GetProperty("key").GetString()!;
 

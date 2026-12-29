@@ -345,6 +345,35 @@ public class SettingsParityTests
     }
 
     /// <summary>
+    /// The form calls a setting unread for the keys declared ahead of the app, and only those.
+    /// </summary>
+    [Fact]
+    public void OnlyASettingDeclaredAheadOfTheAppIsUnread() =>
+        Assert.Equal(
+            DeclaredAheadOfTheApp.Keys.Order(StringComparer.Ordinal),
+            SettingsForm.Describe().Where(field => field.Unread).Select(field => field.Key).Order(StringComparer.Ordinal));
+
+    /// <summary>
+    /// Every setting the app reads has a line in the versions file, and so has every retired one.
+    /// </summary>
+    /// <remarks>
+    /// A key without one would come out as read by no app. The three files are written by one
+    /// run of the script, so a line missing here is a file edited by hand.
+    /// </remarks>
+    [Fact]
+    public void EverySettingHasTheVersionsThatReadIt()
+    {
+        using var stream = typeof(Settings).Assembly.GetManifestResourceStream("Jellyfin.Plugin.Streamyfin.AppSettingsVersions.json")!;
+        using var versions = JsonDocument.Parse(stream);
+
+        string[] KeysOf(string list) =>
+            [.. versions.RootElement.GetProperty(list).EnumerateObject().Select(line => line.Name).Order(StringComparer.Ordinal)];
+
+        Assert.Equal(Manifest().Select(entry => entry.Key).Order(StringComparer.Ordinal), KeysOf("since"));
+        Assert.Equal(KeptForAppsInTheField.Order(StringComparer.Ordinal), KeysOf("until"));
+    }
+
+    /// <summary>
     /// A key declared ahead of the app ships no default.
     /// </summary>
     /// <remarks>

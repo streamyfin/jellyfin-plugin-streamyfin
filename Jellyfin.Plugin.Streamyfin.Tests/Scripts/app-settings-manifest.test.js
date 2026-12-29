@@ -5,12 +5,14 @@
 
 import { afterEach, describe, expect, test } from "bun:test";
 
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
 const {
-    buildManifest, Disagreement, readApp, readRetired, readSettings, readWireNames, report, serialize, Unreadable,
+    buildManifest, Disagreement, readApp, readRetired, readSettings, readVersions, readWireNames, report, serialize,
+    Unreadable,
 } = require("../../scripts/app-settings-manifest");
 
 const made = [];
@@ -844,6 +846,120 @@ describe("the app's manifest", () => {
         const root = checkout(null, { "utils/atoms/settingsOverrides.ts": null });
 
         expect(() => buildManifest(root)).toThrow(/settings-manifest\.json.*settings\.ts|settings\.ts.*settings-manifest\.json/);
+    });
+});
+
+// A page of the plugin says which app reads a setting, and nobody types that version: it is
+// the first tag of the app whose Settings has the key.
+describe("the version of the app each setting is read from", () => {
+    const APP_MANIFEST = "utils/settings/settings-manifest.json";
+    const keysAsType = (keys) => `export type Settings = {\n${keys.map((key) => `  ${key}: number;`).join("\n")}\n};\n`;
+    const entries = (...keys) => keys.map((key) => (typeof key === "string" ? { key } : key));
+
+    // A clone of the app: one commit and one tag per version, then develop, which only has its app.json.
+    function clone(tags, develop = "0.56.0") {
+        const root = fs.mkdtempSync(path.join(os.tmpdir(), "app-settings-versions-"));
+        made.push(root);
+        // Without what git sets for a hook, which would commit these to the repository the hook runs in.
+        const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")));
+        const git = (...args) => execFileSync("git", [
+            "-C", root, "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+            "-c", "tag.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args,
+        ], { env, stdio: "pipe" });
+        const write = (file, text) => {
+            fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+            fs.writeFileSync(path.join(root, file), text);
+        };
+        git("init", "-q");
+        for (const [tag, held] of Object.entries(tags)) {
+            fs.rmSync(path.join(root, "utils"), { recursive: true, force: true });
+            for (const [file, text] of Object.entries(Array.isArray(held) ? { "utils/atoms/settings.ts": keysAsType(held) } : held)) {
+                write(file, text);
+            }
+            git("add", "-A");
+            git("commit", "-q", "--allow-empty", "-m", tag);
+            git("tag", tag);
+        }
+        write("app.json", JSON.stringify({ expo: { version: develop } }));
+        return root;
+    }
+
+    test("is nothing for a key the oldest version already had, and the tag that brought it for a later one", () => {
+        const root = clone({ "v0.54.1": ["a"], "v0.55.0": ["a", "b"], "v0.55.2": ["a", "b", "c"] });
+
+        expect(readVersions(root, entries("a", "b", "c"), [])).toEqual({
+            floor: "0.54.1", latest: "0.55.2", since: { a: null, b: "0.55.0", c: "0.55.2" }, until: {},
+        });
+    });
+
+    test("counts a key a tag has under one of its other names", () => {
+        const root = clone({ "v0.54.1": ["oldName"], "v0.55.0": ["newName"] });
+
+        expect(readVersions(root, entries({ key: "newName", wireNames: ["block.name", "oldName"] }), []).since)
+            .toEqual({ newName: null });
+    });
+
+    test("is develop's for a key no tag has, or newer than the last tag when develop still carries that one", () => {
+        const tags = { "v0.54.1": ["a"], "v0.55.2": ["a"] };
+
+        expect(readVersions(clone(tags), entries("a", "b"), []).since).toEqual({ a: null, b: "0.56.0" });
+        expect(readVersions(clone(tags, "0.55.2"), entries("a", "b"), []).since).toEqual({ a: null, b: ">0.55.2" });
+        // A fix tagged from a branch leaves develop behind it.
+        expect(readVersions(clone(tags, "0.55.1"), entries("a", "b"), []).since).toEqual({ a: null, b: ">0.55.2" });
+    });
+
+    test("starts over for a key that left and came back", () => {
+        const root = clone({ "v0.54.1": ["a"], "v0.55.0": ["b"], "v0.55.1": ["a"] });
+
+        expect(readVersions(root, entries("a"), []).since).toEqual({ a: "0.55.1" });
+    });
+
+    test("ends, for a retired key, at the first version that no longer reads it", () => {
+        const root = clone({ "v0.54.1": ["a", "gone", "kept"], "v0.55.0": ["a", "kept"], "v0.55.2": ["a", "kept"] });
+
+        expect(readVersions(root, entries("a"), entries("gone", "kept", "older")).until)
+            .toEqual({ gone: "0.55.0", kept: "0.56.0", older: "0.54.1" });
+    });
+
+    test("reads the tags in the order of their versions, and only those that are one from the oldest on", () => {
+        const root = clone({
+            "v0.54.10": ["a", "b"], "v0.54.1": ["a"], "v0.54.9": ["a"],
+            "v0.51.0": [], "v0.56.0-beta.1": [], "nightly": [], "v1": [],
+        });
+
+        expect(readVersions(root, entries("a", "b"), [])).toMatchObject({ latest: "0.54.10", since: { a: null, b: "0.54.10" } });
+    });
+
+    test("reads a tag that carries the app's manifest from it, whether or not settings.ts still holds the settings", () => {
+        const manifest = JSON.stringify({ schema: 1, settings: [{ key: "a" }, { key: "newName", wireNames: ["oldName"] }], retired: [] });
+        const root = clone({ "v0.54.1": ["a"], "v0.56.0": { [APP_MANIFEST]: manifest, "utils/atoms/settings.ts": "export {};" } }, "0.57.0");
+
+        expect(readVersions(root, entries("a", "oldName", "newName", "b"), []).since)
+            .toEqual({ a: null, oldName: "0.56.0", newName: "0.56.0", b: "0.57.0" });
+    });
+
+    test("reads the clone it is given, even from a hook of another repository", () => {
+        const [root, other] = [clone({ "v0.54.1": ["a"] }), clone({ "v0.54.1": [], "v0.60.0": [] })];
+        const before = process.env.GIT_DIR;
+        process.env.GIT_DIR = path.join(other, ".git");
+        try {
+            expect(readVersions(root, entries("a"), [])).toMatchObject({ latest: "0.54.1", since: { a: null } });
+        } finally {
+            if (before === undefined) delete process.env.GIT_DIR;
+            else process.env.GIT_DIR = before;
+        }
+    });
+
+    test("a clone without the app's tags stops the run, naming the one that is missing", () => {
+        for (const root of [clone({}), clone({ "v0.55.0": ["a"] }), checkout("")]) {
+            expect(() => readVersions(root, entries("a"), [])).toThrow(Unreadable);
+            expect(() => readVersions(root, entries("a"), [])).toThrow(/v0\.54\.1/);
+        }
+    });
+
+    test("a tag it cannot read, or an app.json without a version, stops the run", () => {
+        expect(() => readVersions(clone({ "v0.54.1": { "README.md": "" } }), entries("a"), [])).toThrow(/v0\.54\.1/);
+        expect(() => readVersions(clone({ "v0.54.1": ["a"] }, "next"), entries("a"), [])).toThrow(/app\.json/);
     });
 });
 

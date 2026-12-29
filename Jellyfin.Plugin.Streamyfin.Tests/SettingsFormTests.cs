@@ -618,4 +618,40 @@ public class SettingsFormTests
 
         Assert.Empty(ungrouped);
     }
+
+    /// <summary>
+    /// The form says which versions of the app read a setting, so a page can say it too.
+    /// </summary>
+    /// <param name="key">The setting.</param>
+    /// <param name="since">The first version that reads it, when it is not all of them.</param>
+    /// <param name="until">The first version that no longer does.</param>
+    /// <param name="unread">Whether no app reads it.</param>
+    [Theory]
+    [InlineData("forwardSkipTime", null, null, false)]
+    [InlineData("showHeroCarousel", "0.55.0", null, false)]
+    [InlineData("neverTranscodeAtMax", "0.56.0", null, false)]
+    [InlineData("maxAutoPlayEpisodeCount", null, "0.56.0", false)]
+    [InlineData("nextEpisodesNetwork", null, null, true)]
+    // Found by their old names, which the plugin still declares them under.
+    [InlineData("jellyseerrServerUrl", null, null, false)]
+    [InlineData("jellyseerrApiKey", "0.55.0", null, false)]
+    public void AFieldSaysWhichAppsReadIt(string key, string? since, string? until, bool unread)
+    {
+        var field = Field(key);
+
+        Assert.Equal((since, until, unread), (field.Since, field.Until, field.Unread));
+    }
+
+    /// <summary>
+    /// A setting every app reads carries no version at all on the wire.
+    /// </summary>
+    [Fact]
+    public void AVersionIsLeftOutWhenThereIsNone()
+    {
+        var json = System.Text.Json.JsonSerializer.SerializeToElement(Field("forwardSkipTime"));
+
+        Assert.False(json.TryGetProperty("since", out _));
+        Assert.False(json.TryGetProperty("until", out _));
+        Assert.False(json.GetProperty("unread").GetBoolean());
+    }
 }

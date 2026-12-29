@@ -366,6 +366,17 @@ from there, and has no list of its own. The tests refuse one the plugin no longe
 one declared with another default, and one whose description does not start with "For the
 app before", which is how the dashboard says that a lock on it does nothing in newer apps.
 
+**Which version of the app reads a setting.** `AppSettingsVersions.json`, the third file the
+script writes, says it for each key, and nobody types a version. `since` is the first of the
+app's tags whose `Settings` has the key, under its name or one of its `wireNames`, and `null`
+when v0.54.1 already had it: before that one, some versions have no tag. A key in no tag yet
+takes the version in `app.json`, or `">0.55.2"`, newer than the last tag, while `develop`
+still carries that tag's version. `until` is the first version that no longer reads a retired
+setting. A tag that carries the app's manifest is read from it, the ones before it from their
+TypeScript. The checkout needs the app's tags, and the script stops without them, since every
+setting would otherwise come out as new. The form serves the three answers with each field:
+`since`, `until`, and `unread` for a setting declared ahead of the app.
+
 **A setting the app picks from a list of its own.** The app language is a string the
 app's pickers choose from `APP_LANGUAGES` in `i18n.ts`, and the Application tab offers
 the same list rather than free text, so the plugin keeps a copy of it, `AppLanguages`.

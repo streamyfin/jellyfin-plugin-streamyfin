@@ -91,6 +91,9 @@ public sealed record SettingsChoice(
 /// an empty field has nothing to say.
 /// </param>
 /// <param name="LockedOnly">Whether the app reads the setting only when it is locked.</param>
+/// <param name="Since">The first version of the app that reads it, left out when all of them do. See <see cref="AppVersions.Since"/>.</param>
+/// <param name="Until">The first version that no longer reads it, left out while the app does.</param>
+/// <param name="Unread">Whether no version of the app reads it yet.</param>
 public sealed record SettingsFormField(
     [property: JsonPropertyName("key")] string Key,
     [property: JsonPropertyName("category")] string? Category,
@@ -110,7 +113,10 @@ public sealed record SettingsFormField(
     [property: JsonPropertyName("parts")] IReadOnlyList<SettingsFormField>? Parts = null,
     [property: JsonPropertyName("appDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] JsonElement? AppDefault = null,
     [property: JsonPropertyName("serverDefault"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] double? ServerDefault = null,
-    [property: JsonPropertyName("lockedOnly")] bool LockedOnly = false);
+    [property: JsonPropertyName("lockedOnly")] bool LockedOnly = false,
+    [property: JsonPropertyName("since"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Since = null,
+    [property: JsonPropertyName("until"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Until = null,
+    [property: JsonPropertyName("unread")] bool Unread = false);
 
 /// <summary>
 /// The admin form, described in C# rather than inferred from a schema in the browser.
@@ -169,7 +175,10 @@ public static class SettingsForm
             Parts: parts,
             // One that leaves a part empty, the remote quality's, is no choice to put back.
             AppDefault: parts?.TrueForAll(part => Holds(appDefault, part.Key)) == false ? null : FormValue(appDefault, enumType),
-            LockedOnly: descriptor.Property.GetCustomAttribute<LockedOnlyAttribute>() is not null);
+            LockedOnly: descriptor.Property.GetCustomAttribute<LockedOnlyAttribute>() is not null,
+            Since: AppVersions.Since(descriptor.Key),
+            Until: AppVersions.Until(descriptor.Key),
+            Unread: AppVersions.Unread(descriptor.Key));
     }
 
     private static bool Holds(JsonElement? shape, string path)
