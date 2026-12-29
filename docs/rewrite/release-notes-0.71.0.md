@@ -1,4 +1,4 @@
-<!-- The text of the 0.71.0.0 release as it was published on 2026-12-22, with the corrections it got the same evening. -->
+<!-- The text of the 0.71.0.0 release as it was published on 2026-12-22, with the corrections it got the same evening, and on 2026-12-29, once the app 0.56 was out. -->
 
 > [!CAUTION]
 > **Back up everything before you update.** Stop your Jellyfin server and take a full backup of its data and configuration folders first, as Jellyfin asks before every upgrade.
@@ -39,7 +39,7 @@ In the **Application** tab, each with no default, so the app keeps its own until
 - **Chromecast quality**, for everyone, a group or a user. The app applies it only when it is locked. (#320, #347)
 - **The Cast receiver channel**, Stable or Beta. (#326)
 - **The five settings of the audiobook player**: skip back, skip forward, playback speed, rewind on resume, and caching the next part. (#325)
-- **The player gestures' master switch**: off, it stops every swipe, hold, pinch and double tap. No released app reads it yet, it waits for streamyfin/streamyfin#2440. (#306)
+- **The player gestures' master switch**: off, it stops every swipe, hold, pinch and double tap. Read by the app 0.56 and later. (#306)
 
 The first three need the app 0.56.
 
@@ -66,11 +66,11 @@ When somebody else saved since you opened the page, your save is no longer store
 | | Versions |
 | --- | --- |
 | Jellyfin | 10.11.9 and later on the 10.11 line, and 12 (tried on 12.4). Every change is now checked against the oldest and the newest supported release of both lines (#348). |
-| Streamyfin app | 0.55.0 and later, best 0.55.2: with 0.55.0 or 0.55.1, after an account switch on a TV, the new account keeps the previous one's settings, and its Seerr account, until the next refresh. The Upcoming episodes row, the Chromecast quality, the Cast receiver channel and the audiobook settings need 0.56, which is not out yet. |
+| Streamyfin app | 0.55.0 and later, best 0.56.0. With 0.55.0 or 0.55.1, after an account switch on a TV, the new account keeps the previous one's settings, and its Seerr account, until the next refresh. The Upcoming episodes row, the Chromecast quality, the Cast receiver channel and the audiobook settings need 0.56. |
 
 ## Before you update
 
-- **Before you move a server to Jellyfin 12**, install the app 0.56 on your devices and open it once, as the [0.70.0.0 notes](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/0.70.0.0) say. Until 0.56 is out, wait before moving a server that the apps reach through `/emby` or `/mediabrowser`.
+- **Before you move a server to Jellyfin 12**, install the app 0.56 on your devices and open it once, as the [0.70.0.0 notes](https://github.com/streamyfin/jellyfin-plugin-streamyfin/releases/tag/0.70.0.0) say.
 - **Going back to a version before 0.71 with an Upcoming row in the home layout**: everything else is read, but that version refuses to save the layout, or to restore a backup of it, until the row is removed. Remove the row before going back.
 - **A script that posts the configuration** without its version is stored as before.
 
