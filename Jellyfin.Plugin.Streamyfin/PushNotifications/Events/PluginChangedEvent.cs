@@ -88,7 +88,7 @@ public class PluginChangedEvent(
             return Task.CompletedTask;
         }
 
-        if (Config?.notifications?.PluginChanged is not { Enabled: true })
+        if (!_notificationHelper.Wants("pluginChanged", Config?.notifications?.PluginChanged))
         {
             _logger.LogInformation("{Plugin} was {Change}, and notifications about that are off", name, change);
             return Task.CompletedTask;

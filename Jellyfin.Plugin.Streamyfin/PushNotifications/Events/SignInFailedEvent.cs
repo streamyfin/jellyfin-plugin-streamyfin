@@ -42,7 +42,7 @@ public class SignInFailedEvent(
     /// <returns>A task that is done once the message is on its way.</returns>
     internal Task Tell(string? name, string? address, bool known)
     {
-        if (Config?.notifications?.SignInFailed is not { Enabled: true })
+        if (!_notificationHelper.Wants("signInFailed", Config?.notifications?.SignInFailed))
         {
             _logger.LogInformation("A sign in was refused, and notifications about that are off");
             return Task.CompletedTask;

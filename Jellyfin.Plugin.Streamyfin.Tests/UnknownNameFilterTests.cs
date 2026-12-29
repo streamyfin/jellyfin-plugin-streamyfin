@@ -132,7 +132,11 @@ public class UnknownNameFilterTests
         services ??= new ServiceCollection()
             .AddLogging(logging => logging.AddProvider(_log))
             .AddSingleton(DispatchProxy.Create<IUserManager, OneAccount>())
-            .AddSingleton(provider => new SignInFailedEvent(provider.GetRequiredService<ILoggerFactory>(), new LocalizationHelper(null, null), null!, null!));
+            .AddSingleton(provider => new SignInFailedEvent(
+                provider.GetRequiredService<ILoggerFactory>(),
+                new LocalizationHelper(null, null),
+                null!,
+                new NotificationHelper(null, null, new SerializationHelper(), null!)));
 
         var http = new DefaultHttpContext { RequestServices = services.BuildServiceProvider() };
         http.Connection.RemoteIpAddress = IPAddress.Loopback;
