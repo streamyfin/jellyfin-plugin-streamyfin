@@ -938,15 +938,19 @@ describe("the version of the app each setting is read from", () => {
             .toEqual({ a: null, oldName: "0.56.0", newName: "0.56.0", b: "0.57.0" });
     });
 
-    test("reads the clone it is given, even from a hook of another repository", () => {
+    test.each([
+        ["GIT_DIR", ".git"],
+        ["GIT_OBJECT_DIRECTORY", ".git/objects"],
+        ["GIT_ALTERNATE_OBJECT_DIRECTORIES", ".git/objects"],
+    ])("reads the clone it is given, even from a hook of another repository that sets %s", (name, at) => {
         const [root, other] = [clone({ "v0.54.1": ["a"] }), clone({ "v0.54.1": [], "v0.60.0": [] })];
-        const before = process.env.GIT_DIR;
-        process.env.GIT_DIR = path.join(other, ".git");
+        const before = process.env[name];
+        process.env[name] = path.join(other, at);
         try {
             expect(readVersions(root, entries("a"), [])).toMatchObject({ latest: "0.54.1", since: { a: null } });
         } finally {
-            if (before === undefined) delete process.env.GIT_DIR;
-            else process.env.GIT_DIR = before;
+            if (before === undefined) delete process.env[name];
+            else process.env[name] = before;
         }
     });
 

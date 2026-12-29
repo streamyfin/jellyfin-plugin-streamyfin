@@ -1184,7 +1184,10 @@ function compareVersions(a, b) {
 /** What git answers in the checkout, or null when it refuses. */
 function git(appRoot, ...args) {
     // Git sets these for a hook, and they would win over -C: the answer would be another repository's.
-    const { GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE, GIT_COMMON_DIR, ...env } = process.env;
+    const {
+        GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE, GIT_COMMON_DIR, GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES,
+        ...env
+    } = process.env;
     try {
         return execFileSync('git', ['-C', appRoot, ...args], { encoding: 'utf8', env, maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
     } catch {
