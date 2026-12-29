@@ -103,7 +103,7 @@ public class TaskFailedService : BaseEvent, IHostedService
             return;
         }
 
-        if (Config?.notifications?.TaskFailed is not { Enabled: true })
+        if (!_notificationHelper.Wants("taskFailed", Config?.notifications?.TaskFailed))
         {
             _logger.LogInformation("{Task} failed, and notifications about that are off", result.Name);
             return;

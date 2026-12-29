@@ -42,7 +42,15 @@ public class SignInFailedEvent(
     /// <returns>A task that is done once the message is on its way.</returns>
     internal Task Tell(string? name, string? address, bool known)
     {
-        if (Config?.notifications?.SignInFailed is not { Enabled: true })
+        var key = KeyOf(name, address, known);
+
+        // First, as a machine trying passwords gets here at every one, and the next line reads the targeting.
+        if (IsWaiting(key))
+        {
+            return Task.CompletedTask;
+        }
+
+        if (!_notificationHelper.Wants("signInFailed", Config?.notifications?.SignInFailed))
         {
             _logger.LogInformation("A sign in was refused, and notifications about that are off");
             return Task.CompletedTask;
@@ -50,7 +58,7 @@ public class SignInFailedEvent(
 
         CleanupOldEntriesNowAndThen();
 
-        if (HasRecentlyProcessed(KeyOf(name, address, known)))
+        if (HasRecentlyProcessed(key))
         {
             return Task.CompletedTask;
         }
