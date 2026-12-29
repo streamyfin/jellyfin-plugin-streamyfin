@@ -3,7 +3,9 @@
 // setting under, the values it offers for a setting it picks from a list of its own, and
 // those it offers for a setting it types as an enum. And AppRetiredSettings.json beside it:
 // the settings the app no longer reads and the plugin still serves to older apps.
-// SettingsParityTests holds the plugin to that file, and docs/rewrite/settings-parity.md
+// And AppSettingsVersions.json: the first version of the app that reads each of them, from
+// the app's tags, so the checkout needs those.
+// SettingsParityTests holds the plugin to these files, and docs/rewrite/settings-parity.md
 // says why it exists.
 //
 //     bun scripts/app-settings-manifest.js <path to a streamyfin checkout>
@@ -20,6 +22,7 @@
 // and all. Reading the TypeScript needs the checkout's node_modules, for the values the
 // app takes from a package.
 
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -29,6 +32,7 @@ const SETTINGS = path.join('utils', 'atoms', 'settings.ts');
 const OVERRIDES = path.join('utils', 'atoms', 'settingsOverrides.ts');
 const MANIFEST = path.join(__dirname, '..', 'Jellyfin.Plugin.Streamyfin', 'AppSettingsManifest.json');
 const RETIRED = path.join(__dirname, '..', 'Jellyfin.Plugin.Streamyfin', 'AppRetiredSettings.json');
+const VERSIONS = path.join(__dirname, '..', 'Jellyfin.Plugin.Streamyfin', 'AppSettingsVersions.json');
 
 // Values settings.ts takes from a module of the app that cannot be read as plain data.
 // Each is checked against its sources on every run, so an app change stops the run
@@ -1165,6 +1169,86 @@ function readApp(appRoot, { before = [] } = {}) {
  */
 const buildManifest = (appRoot, options) => readApp(appRoot, options).entries;
 
+// The oldest version told apart. Before it, some versions of the app have no tag.
+const FLOOR = '0.54.1';
+
+const isVersion = (text) => /^\d+\.\d+\.\d+$/.test(text);
+
+/** Two x.y.z versions, compared as numbers. */
+function compareVersions(a, b) {
+    const [left, right] = [a, b].map((version) => version.split('.').map(Number));
+    const at = left.findIndex((part, index) => part !== right[index]);
+    return at < 0 ? 0 : left[at] - right[at];
+}
+
+/** What git answers in the checkout, or null when it refuses. */
+function git(appRoot, ...args) {
+    try {
+        return execFileSync('git', ['-C', appRoot, ...args], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+    } catch {
+        return null;
+    }
+}
+
+/** Every name one tag of the app reads a setting under: from its manifest, or its TypeScript before there was one. */
+function namesAt(appRoot, tag) {
+    const manifest = git(appRoot, 'show', `${tag}:${APP_MANIFEST}`);
+    if (manifest !== null) {
+        const { settings } = JSON.parse(manifest);
+        return new Set(settings.flatMap(({ key, wireNames }) => [key, ...(wireNames ?? [])]));
+    }
+
+    const source = git(appRoot, 'show', `${tag}:${SETTINGS}`);
+    const module = source === null ? null : readModule(SETTINGS, source);
+    const shape = module?.declarations.get('Settings')?.type;
+    if (!shape || !ts.isTypeLiteralNode(shape)) {
+        throw new Unreadable(`${tag} has neither ${APP_MANIFEST} nor a "type Settings = { ... }" in ${SETTINGS}`);
+    }
+    return new Set(shape.members.map((member) => propertyName(member.name, module.file)));
+}
+
+/**
+ * Which versions of the app read each setting, from its tags.
+ *
+ * @param {string} appRoot The checkout, with its tags.
+ * @param {Array<object>} entries The settings develop reads, with their other names.
+ * @param {Array<object>} retired The settings develop no longer reads.
+ * @returns {{floor: string, latest: string, since: object, until: object}} `since`: the first
+ *     version that reads each setting, null when the floor already did. `until`: the first that
+ *     no longer reads a retired one. `latest` is the last tag, and ">latest" stands for a
+ *     develop that carries no version of its own yet.
+ */
+function readVersions(appRoot, entries, retired) {
+    const tagged = (git(appRoot, 'tag', '--list', 'v*') ?? '').split('\n')
+        .map((tag) => tag.trim().slice(1))
+        .filter((version) => isVersion(version) && compareVersions(version, FLOOR) >= 0)
+        .sort(compareVersions);
+    // Without them every setting would come out as new, and nothing would say it is wrong.
+    if (tagged[0] !== FLOOR) {
+        throw new Unreadable(`the checkout has no tag v${FLOOR}, so the versions cannot be read: fetch the app's tags`);
+    }
+
+    const latest = tagged.at(-1);
+    const develop = JSON.parse(fs.readFileSync(path.join(appRoot, 'app.json'), 'utf8')).expo?.version;
+    if (typeof develop !== 'string' || !isVersion(develop)) {
+        throw new Unreadable(`app.json has ${JSON.stringify(develop) ?? 'nothing'} for a version, not x.y.z`);
+    }
+
+    const versions = [...tagged, compareVersions(develop, latest) > 0 ? develop : `>${latest}`];
+    const names = tagged.map((version) => namesAt(appRoot, `v${version}`));
+    const reads = ({ key, wireNames = [] }) => names.map((held) => [key, ...wireNames].some((name) => held.has(name)));
+
+    return {
+        floor: FLOOR,
+        latest,
+        since: Object.fromEntries(entries.map((entry) => {
+            const lacking = reads(entry).lastIndexOf(false);
+            return [entry.key, lacking < 0 ? null : versions[lacking + 1]];
+        })),
+        until: Object.fromEntries(retired.map((entry) => [entry.key, versions[reads(entry).lastIndexOf(true) + 1]])),
+    };
+}
+
 /** The file as it is written: two spaces, and a final newline. */
 const serialize = (entries) => `${JSON.stringify(entries, null, 2)}\n`;
 
@@ -1199,7 +1283,9 @@ if (require.main === module) {
     const reading = readApp(path.resolve(appRoot), { before });
     const { entries } = reading;
     const retired = readRetired(path.resolve(appRoot));
+    const versions = readVersions(path.resolve(appRoot), entries, retired ?? JSON.parse(fs.readFileSync(RETIRED, 'utf8')));
     fs.writeFileSync(MANIFEST, serialize(entries));
+    fs.writeFileSync(VERSIONS, serialize(versions));
     if (retired) {
         fs.writeFileSync(RETIRED, serialize(retired));
     }
@@ -1216,8 +1302,10 @@ if (require.main === module) {
     if (retired) {
         console.log(`${retired.length} retired settings written to ${path.relative(process.cwd(), RETIRED)}`);
     }
+    console.log(`their versions, up to ${versions.latest}, written to ${path.relative(process.cwd(), VERSIONS)}`);
 }
 
 module.exports = {
-    buildManifest, Disagreement, readApp, readRetired, readSettings, readWireNames, report, serialize, Unreadable,
+    buildManifest, Disagreement, readApp, readRetired, readSettings, readVersions, readWireNames, report, serialize,
+    Unreadable,
 };

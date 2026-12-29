@@ -4,8 +4,8 @@ name: App parity
 # of them from, and SettingsParityTests holds it to AppSettingsManifest.json. That file is
 # only as current as the last time someone regenerated it from the app. This regenerates
 # it from the app's develop every week and fails when the app has moved, so a setting the
-# app adds, a default it changes or a language it gains shows up here without anyone
-# remembering to look.
+# app adds, a default it changes, a language it gains or a version it releases shows up here
+# without anyone remembering to look.
 on:
   # A schedule only fires from the default branch, which is main here. The run checks
   # out develop, where the generator and the manifest live, whichever branch started it.
@@ -19,6 +19,7 @@ on:
       - scripts/app-settings-manifest.js
       - Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json
       - Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json
+      - Jellyfin.Plugin.Streamyfin/AppSettingsVersions.json
       - .github/workflows/app-parity.yml
 
 permissions:
@@ -41,6 +42,10 @@ jobs:
           ref: develop
           path: app
           persist-credentials: false
+          # Which version reads a setting comes from the app's tags. Without the files of
+          # every commit: git fetches the few the generator opens.
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
@@ -56,9 +61,10 @@ jobs:
 
       - name: Compare
         run: |
+          files=(Jellyfin.Plugin.Streamyfin/{AppSettingsManifest,AppRetiredSettings,AppSettingsVersions}.json)
           # A file the generator had to create is untracked, and git diff would not show it.
-          git add --intent-to-add -- Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json
-          if ! git diff --exit-code -- Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json Jellyfin.Plugin.Streamyfin/AppRetiredSettings.json; then
-            echo "::error title=The app moved::AppSettingsManifest.json or AppRetiredSettings.json no longer matches the app's develop. Regenerate them with scripts/app-settings-manifest.js and follow SettingsParityTests."
+          git add --intent-to-add -- "${files[@]}"
+          if ! git diff --exit-code -- "${files[@]}"; then
+            echo "::error title=The app moved::AppSettingsManifest.json, AppRetiredSettings.json or AppSettingsVersions.json no longer matches the app's develop. Regenerate them with scripts/app-settings-manifest.js and follow SettingsParityTests."
             exit 1
           fi

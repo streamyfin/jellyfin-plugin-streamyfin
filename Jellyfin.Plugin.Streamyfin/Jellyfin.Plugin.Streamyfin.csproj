@@ -49,6 +49,8 @@
       <!-- The app's settings and their defaults, read from its source, for the form's Reset. -->
       <EmbeddedResource Include="AppSettingsManifest.json" />
       <EmbeddedResource Include="AppRetiredSettings.json" />
+      <!-- Which version of the app reads each of them. -->
+      <EmbeddedResource Include="AppSettingsVersions.json" />
 
   </ItemGroup>
 
