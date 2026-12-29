@@ -717,6 +717,10 @@
         <value>最近添加的内容，最新的在前。</value>
         <comment>Home tab.</comment>
     </data>
+  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
+        <value>即将播出的单集，最早播出的在前。</value>
+        <comment>Home tab.</comment>
+    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>服务器某个地址返回的任何内容，例如插件的“我的媒体”和“为你推荐”。</value>
         <comment>Home tab.</comment>
@@ -1052,6 +1056,54 @@
   <data name="EveryoneGetsValue" xml:space="preserve">
         <value>所有人使用 {value}</value>
         <comment>the settings, on the Application and Targeting tabs, help text. Keep {value} as written.</comment>
+    </data>
+  <data name="ItChangesNothingForNow" xml:space="preserve">
+        <value>目前不会有任何改变。</value>
+        <comment>every tab. Under a setting that none of the server's devices reads.</comment>
+    </data>
+  <data name="NoAppReadsItYet" xml:space="preserve">
+        <value>目前尚无应用版本读取此设置。</value>
+        <comment>every tab. Under a setting that no version of the app reads.</comment>
+    </data>
+  <data name="DevicesThatRunItCountOf" xml:space="preserve">
+        <value>运行这些版本的设备：{total} 台中的 {count} 台。</value>
+        <comment>every tab. After "Read by the app 0.56 and later.": how many devices run such a version. Keep {count} {total} as written.</comment>
+    </data>
+  <data name="ReadByTheAppBeforeVersion" xml:space="preserve">
+        <value>由 {version} 之前的应用读取。</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+  <data name="ReadByAppsNewerThanVersion" xml:space="preserve">
+        <value>由比 {version} 更新的应用读取。</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+  <data name="ReadByTheAppVersionAnd" xml:space="preserve">
+        <value>由 {version} 及更高版本的应用读取。</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+  <data name="DevicesSeenWithTheStreamyfinApp" xml:space="preserve">
+        <value>过去 {days} 天内使用过 Streamyfin 应用的设备：{total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+  <data name="NoDeviceHasUsedTheStreamyfin" xml:space="preserve">
+        <value>过去 {days} 天内没有设备使用过 Streamyfin 应用。</value>
+        <comment>every tab. Keep {days} as written.</comment>
+    </data>
+  <data name="DevicesOfThisGroupSeenWith" xml:space="preserve">
+        <value>过去 {days} 天内使用过 Streamyfin 应用的此群组设备：{total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+  <data name="NoDeviceOfThisGroupHas" xml:space="preserve">
+        <value>过去 {days} 天内没有此群组设备使用过 Streamyfin 应用。</value>
+        <comment>every tab. Keep {days} as written.</comment>
+    </data>
+  <data name="DevicesOfThisPersonSeenWith" xml:space="preserve">
+        <value>过去 {days} 天内使用过 Streamyfin 应用的此用户设备：{total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+  <data name="NoDeviceOfThisPersonHas" xml:space="preserve">
+        <value>过去 {days} 天内没有此用户设备使用过 Streamyfin 应用。</value>
+        <comment>every tab. Keep {days} as written.</comment>
     </data>
   <data name="On3" xml:space="preserve">
         <value>开启</value>

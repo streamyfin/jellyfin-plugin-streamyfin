@@ -325,9 +325,17 @@
         <value>保留的集數</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>從現在起開啟此功能的影集，一開始會保留接下來多少個未觀看的單集。已開啟的影集維持各自的數量；無論是否鎖定，使用者都可以在影集的下載面板中為其選擇其他數量</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>下載所用網路</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>後續單集可以透過哪種連線下載。「僅限家用網路」只使用在應用程式的「網路」中設定的伺服器本機位址，絕不使用遠端位址；沒有在那裡設定本機位址的裝置不會下載後續單集</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>任何網路</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>刪除所有已觀看的下載</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>當影集刪除其已觀看的單集時，也一併刪除手動下載的單集，而不只是自動下載的單集</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>預設音訊語言</value>
@@ -549,6 +561,10 @@
         <value>播放器手勢</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>關閉後，播放器中的所有滑動、長按、雙指縮放和輕點兩下手勢都會停用。輕點仍會顯示控制項</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>影片控制項中的安全區域</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>分頁列中的媒體庫</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>讓一個媒體庫（例如音樂或有聲書）在手機上擁有自己的分頁。無權存取該媒體庫的使用者不會看到此分頁</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>停用觸覺回饋</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>選擇 Max 時一律不轉碼</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>僅限 Max。無論裝置支援什麼格式，都播放原始檔案：不會退回轉碼，因此某些檔案可能無法播放。「自動」、其他畫質、電視直播、投射和下載不受影響</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>占測得速度的比例</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>僅限「自動」。串流最多可占用「自動」所測得的伺服器連線速度的多少，從 0.1 到 1。應用程式提供 0.5 到 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>重新測量間隔</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>僅限「自動」。一次測量結果在「自動」重新測量之前可使用多久，以分鐘為單位。應用程式提供 15、30、60、240 和 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>伺服器所在網路中的最低值</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>僅限「自動」。裝置與伺服器位於同一網路時串流的最低位元率，以位元/秒為單位：140000000 即 140 Mb/s，0 表示不設最低值。短時間的測量在區域網路達到全速之前就已結束</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>播放期間自動調整</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>僅限「自動」。串流停頓時降低畫質，連線狀況允許後再恢復</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast 畫質</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>所有裝置投射到 Chromecast 時使用的畫質，以其鍵名表示：Auto、Max，或 8 Mb/s 之類的上限。僅在鎖定時生效：鎖定後，會忽略每台裝置自己的選擇（包括針對各接收端的選擇），直到解除鎖定；未鎖定時，應用程式會忽略此設定</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>自動播放與繼續播放</value>
@@ -629,9 +673,17 @@
         <value>自動播放集數上限</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>可連續自動播放多少集，最多 7 集，0 或 -1 表示不限。要關閉自動播放，請使用「自動播放下一集」。較新版本的應用程式會將此值解讀為第一個至少允許這麼多集的「您還在觀看嗎？」預設組合，0 或 -1 則視為「已停用」；如果此設定已鎖定，則優先於未鎖定的「您還在觀看嗎？」預設組合</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>詢問「您還在觀看嗎？」</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>在自動播放下一集之前，詢問是否還有人在觀看。觀看時間達到預設組合的分鐘數後，應用程式會在連續播放達到其集數時詢問，或在同樣長的分鐘數內無人操作時詢問：「短」為 60 分鐘和 2 集，「預設」為 90 分鐘和 3 集，「長」為 150 分鐘和 5 集，「很長」為 240 分鐘和 8 集。它會取代自動播放集數上限；如果該上限已鎖定，則優先於未鎖定的此設定</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>已停用</value>
@@ -889,6 +941,10 @@
         <value>Chromecast 使用 HEVC</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>向 Chromecast 提供 HEVC，但只有部分機型能夠解碼。較新版本的應用程式透過 Jellyfin 本身的接收端投射，由它判斷每台 Chromecast 能播放什麼，因此不再讀取此設定</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>投射</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>配合顯示器更新率</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>僅限 Android TV，且需使用原生播放器。將顯示器切換到影片的影格率。預設關閉：大多數螢幕在更新率改變時會短暫黑屏</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>停止播放前先確認</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>僅限 Apple TV 和 Android TV。按返回鍵離開播放器之前詢問「停止播放？」，而不是直接停止。較舊版本的應用程式一律會詢問</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>工作階段已開始</value>

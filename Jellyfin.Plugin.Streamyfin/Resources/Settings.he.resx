@@ -325,9 +325,17 @@
         <value>מספר פרקים לשמירה</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>עם כמה מהפרקים הבאים שלא נצפו תתחיל סדרה שתופעל מעכשיו והלאה. סדרה שכבר מופעלת שומרת על המספר שלה, וכל אדם יכול לבחור מספר אחר לסדרה בחלונית ההורדה שלה, בין שההגדרה נעולה ובין שלא</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>הורדה דרך</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>החיבור שדרכו מותר להוריד את הפרקים הבאים. האפשרות "רשת ביתית בלבד" משתמשת בכתובת המקומית של השרת שהוגדרה באפליקציה תחת "רשת", ואף פעם לא בכתובת המרוחקת, ומכשיר שלא הוגדרה בו כתובת כזו לא מוריד אף פרק הבא</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>כל רשת</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>מחיקת כל הורדה שנצפתה</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>כשסדרה מוחקת את הפרקים שנצפו, למחוק גם את אלה שהורדו ידנית, ולא רק את אלה שהיא הורידה בעצמה</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>שפת שמע ברירת מחדל</value>
@@ -549,6 +561,10 @@
         <value>פקדי מחוות</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>כבו כדי לעצור כל החלקה, לחיצה ארוכה, צביטה והקשה כפולה בנגן. הקשה עדיין מציגה את הפקדים</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>איזור בטוח בפקדים</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>ספרייה בסרגל הלשוניות</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>מעניק לספרייה אחת, כמו מוזיקה או ספרי שמע, לשונית משלה בטלפונים. מי שאין לו גישה לספרייה לא יראה את הלשונית</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>בטל משוב רטט</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>ללא המרת קידוד באיכות Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Max בלבד. מנגן את הקובץ המקורי, בלי קשר למה שהמכשיר תומך בו: אין מעבר להמרת קידוד, ולכן ייתכן שחלק מהקבצים לא יתנגנו. "אוטומטי", האיכויות האחרות, הטלוויזיה החיה, השידור לטלוויזיה וההורדות לא משתנים</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>חלק מהמהירות שנמדדה</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>"אוטומטי" בלבד. כמה מהמהירות אל השרת שנמדדה על ידי "אוטומטי" זרם יכול לתפוס, מ-0.1 עד 1. האפליקציה מציעה 0.5 עד 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>מדידה חוזרת לאחר</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>"אוטומטי" בלבד. כמה זמן משתמשים במדידה לפני מדידה חוזרת, בדקות. האפליקציה מציעה 15, 30, 60, 240 ו-1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>מינימום ברשת של השרת</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>"אוטומטי" בלבד. המינימום שזרם מקבל כשהמכשיר ברשת של השרת, בביטים לשנייה: 140000000 הם 140 Mb/s, ו-0 הוא ללא מינימום. מדידה קצרה מסתיימת לפני שרשת מקומית מגיעה למהירות מלאה</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>התאמה במהלך הניגון</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>"אוטומטי" בלבד. מוריד את האיכות כשזרם נתקע, ומעלה אותה שוב כשהחיבור מאפשר</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>איכות Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>האיכות שבה כל המכשירים משדרים ל-Chromecast, לפי המפתח שלה: "אוטומטי", Max, או תקרה כמו 8 Mb/s. חלה רק כשהיא נעולה: כשהיא נעולה, היא דוחה את הבחירות של כל מכשיר, כולל אלה שלכל מקלט, עד לביטול הנעילה; כשהיא לא נעולה, האפליקציה מתעלמת ממנה</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>ניגון אוטומטי והמשך</value>
@@ -629,9 +673,17 @@
         <value>מספר פרקים מרבי בניגון אוטומטי</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>כמה פרקים מתנגנים מעצמם בזה אחר זה, עד 7, ו-0 או -1 ללא הגבלה. מה שמכבה את הניגון האוטומטי הוא "ניגון אוטומטי של הפרק הבא". גרסאות חדשות יותר של האפליקציה קוראות זאת כערכה הראשונה של "האם אתה עדיין צופה?" שמאפשרת לפחות את מספר הפרקים הזה, ו-0 או -1 כ"כבוי", ונעילה של הגדרה זו גוברת על ערכה של "האם אתה עדיין צופה?" שנשארה לא נעולה</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>לשאול "האם אתה עדיין צופה?"</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>לפני שהפרק הבא מתנגן מעצמו, לשאול אם מישהו עדיין צופה. לאחר שהצפייה נמשכה את מספר הדקות של הערכה, האפליקציה שואלת אחרי מספר הפרקים ברצף שלה, או אחרי אותו מספר דקות בלי מגע: "קצר" 60 דקות ו-2 פרקים, "ברירת מחדל" 90 ו-3, "ארוך" 150 ו-5, "ארוך מאוד" 240 ו-8. זה מחליף את מספר הפרקים המרבי בניגון אוטומטי; נעילה של המספר ההוא גוברת על הגדרה זו אם נשארה לא נעולה</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>כבוי</value>
@@ -889,6 +941,10 @@
         <value>HEVC עבור Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>הצעת HEVC ל-Chromecast, שרק חלק מהדגמים מפענחים. גרסאות חדשות יותר של האפליקציה משדרות דרך המקלט של Jellyfin עצמו, שמזהה מה כל Chromecast יכול לנגן, וכבר לא קוראות זאת</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>שידור לטלוויזיה</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>התאמת קצב הרענון של המסך</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Android TV בלבד, עם הנגן המקורי. מעביר את המסך לקצב הפריימים של הווידאו. כבוי כברירת מחדל: רוב המסכים מושחרים לרגע כשהקצב משתנה</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>אישור לפני עצירת הניגון</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Apple TV ו-Android TV בלבד. לשאול "לעצור את הניגון?" לפני שכפתור החזרה יוצא מהנגן, במקום לעצור מיד. גרסאות ישנות יותר של האפליקציה תמיד שואלות</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>הפעלה חדשה</value>

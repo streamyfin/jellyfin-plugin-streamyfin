@@ -325,9 +325,17 @@
         <value>Aantal te bewaren afleveringen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Met hoeveel van de volgende onbekeken afleveringen een serie begint die vanaf nu wordt ingeschakeld. Een serie die al is ingeschakeld, houdt haar eigen aantal, en in het downloadmenu van een serie kan iemand een ander aantal kiezen, vergrendeld of niet</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Downloaden via</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Via welke verbinding de volgende afleveringen mogen worden gedownload. Alleen thuisnetwerk gebruikt uitsluitend het lokale adres van de server dat in de app onder Netwerk is ingesteld, nooit het externe. Een apparaat waarop daar niets is ingesteld, downloadt geen volgende afleveringen</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Elk netwerk</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Alle bekeken downloads verwijderen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Wanneer een serie haar bekeken afleveringen verwijdert, verwijder dan ook de handmatig gedownloade, niet alleen de automatisch gedownloade</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Standaard audiotaal</value>
@@ -549,6 +561,10 @@
         <value>Gebarenbediening in de speler</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Schakel dit uit om alle gebaren in de speler te stoppen: vegen, ingedrukt houden, knijpen en dubbeltikken. Eén keer tikken toont nog steeds de bediening</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Veilig gebied in de videobediening</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Bibliotheek in de tabbalk</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Geeft één bibliotheek, zoals muziek of luisterboeken, een eigen tabblad op telefoons. Wie geen toegang heeft tot de bibliotheek, krijgt geen tabblad</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Haptische feedback uitschakelen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Nooit transcoderen bij Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Alleen bij Max. Speelt het originele bestand af, wat het apparaat ook ondersteunt: er wordt nooit alsnog getranscodeerd, dus sommige bestanden spelen mogelijk niet af. Automatisch, de andere kwaliteiten, live-tv, casten en downloads veranderen niet</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Aandeel van de gemeten snelheid</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Alleen bij Automatisch. Welk deel van de gemeten snelheid naar de server een stream mag gebruiken, van 0,1 tot 1. De app biedt 0,5 tot 0,9 aan</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Opnieuw meten na</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Alleen bij Automatisch. Hoeveel minuten een meting wordt gebruikt voordat er opnieuw wordt gemeten. De app biedt 15, 30, 60, 240 en 1440 aan</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum in het netwerk van de server</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Alleen bij Automatisch. Wat een stream minimaal krijgt als het apparaat in het netwerk van de server zit, in bits per seconde: 140000000 is 140 Mb/s, 0 is geen minimum. Een korte meting eindigt voordat een lokaal netwerk op volle snelheid is</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Aanpassen tijdens het afspelen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Alleen bij Automatisch. Verlaagt de kwaliteit wanneer een stream hapert en verhoogt die weer zodra de verbinding het toelaat</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast-kwaliteit</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>De kwaliteit waarmee elk apparaat naar een Chromecast cast, als sleutel: Auto, Max of een limiet zoals 8 Mb/s. Geldt alleen als dit is vergrendeld: dan gaat dit voor de eigen keuzes van elk apparaat, ook die per ontvanger, totdat het wordt ontgrendeld. Niet vergrendeld negeert de app het</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatisch afspelen en hervatten</value>
@@ -629,9 +673,17 @@
         <value>Maximumaantal automatisch afgespeelde afleveringen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Hoeveel afleveringen vanzelf na elkaar worden afgespeeld, tot 7, en 0 of -1 voor geen limiet. Automatisch afspelen schakel je uit met “Volgende aflevering automatisch afspelen”. Nieuwere versies van de app lezen dit als de eerste voorinstelling van “Kijk je nog?” die minstens zoveel afleveringen toestaat, en 0 of -1 als Uitgeschakeld. Een vergrendeling hier gaat voor een niet-vergrendelde voorinstelling van “Kijk je nog?”</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Vragen “Kijk je nog?”</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Vraag of er nog iemand kijkt voordat de volgende aflevering vanzelf begint. Zodra een sessie het aantal minuten van de voorinstelling heeft geduurd, vraagt de app het na het bijbehorende aantal afleveringen op rij, of na evenveel minuten zonder aanraking: Kort 60 minuten en 2 afleveringen, Standaard 90 en 3, Lang 150 en 5, Heel lang 240 en 8. Dit vervangt het maximumaantal automatisch afgespeelde afleveringen. Een vergrendeling van dat aantal gaat voor als deze instelling niet is vergrendeld</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Uitgeschakeld</value>
@@ -889,6 +941,10 @@
         <value>HEVC voor Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Bied HEVC aan een Chromecast aan, dat slechts sommige modellen decoderen. Nieuwere versies van de app casten via de eigen ontvanger van Jellyfin, die bepaalt wat elke Chromecast kan afspelen, en lezen dit niet meer</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Schermfrequentie aanpassen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Alleen Android TV, met de native speler. Zet het scherm op de beeldsnelheid van de video. Standaard uitgeschakeld: de meeste schermen worden even zwart wanneer de frequentie verandert</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Bevestigen voor het stoppen van het afspelen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Alleen Apple TV en Android TV. Vraag “Afspelen stoppen?” voordat de terugknop de speler verlaat, in plaats van meteen te stoppen. Oudere versies van de app vragen het altijd</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Sessie gestart</value>

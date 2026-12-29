@@ -325,9 +325,17 @@
         <value>Liczba przechowywanych odcinków</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Od ilu następnych nieobejrzanych odcinków zaczyna serial, dla którego włączysz to od teraz. Serial, dla którego jest to już włączone, zachowuje własną liczbę, a każdy może wybrać inną w panelu pobierania serialu, niezależnie od blokady</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Pobieraj przez</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Przez jakie połączenie można pobierać następne odcinki. Tylko sieć domowa używa wyłącznie lokalnego adresu serwera ustawionego w aplikacji w sekcji Sieć, nigdy zdalnego, a urządzenie bez takiego adresu nie pobiera żadnego następnego odcinka</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Dowolna sieć</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Usuwaj wszystkie obejrzane pobrane odcinki</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Gdy serial usuwa swoje obejrzane odcinki, usuwa też te pobrane ręcznie, a nie tylko te, które pobrał sam</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Domyślny język audio</value>
@@ -549,6 +561,10 @@
         <value>Sterowanie gestami w odtwarzaczu</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Wyłącz, aby zablokować w odtwarzaczu wszystkie przesunięcia, przytrzymania, uszczypnięcia i dwukrotne dotknięcia. Dotknięcie nadal pokazuje kontrolki</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Bezpieczny obszar w kontrolkach wideo</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Biblioteka na pasku kart</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Daje jednej bibliotece, na przykład z muzyką lub audiobookami, własną kartę na telefonach. Kto nie ma dostępu do biblioteki, nie zobaczy karty</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Wyłącz wibracje</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Nigdy nie transkoduj w jakości Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Tylko Max. Odtwarza oryginalny plik bez względu na to, co obsługuje urządzenie: nic nie przechodzi na transkodowanie, więc niektóre pliki mogą się nie odtworzyć. Automatyczne, pozostałe jakości, telewizja na żywo, przesyłanie na Chromecast i pobieranie się nie zmieniają</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Część zmierzonej prędkości</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Tylko Automatyczne. Jaką część zmierzonej prędkości połączenia z serwerem może zająć strumień, od 0.1 do 1. Aplikacja proponuje od 0.5 do 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Zmierz ponownie po</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Tylko Automatyczne. Jak długo używany jest pomiar, zanim prędkość zostanie zmierzona ponownie, w minutach. Aplikacja proponuje 15, 30, 60, 240 i 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum w sieci serwera</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Tylko Automatyczne. Najmniej, ile dostaje strumień, gdy urządzenie jest w sieci serwera, w bitach na sekundę: 140000000 to 140 Mb/s, 0 oznacza brak minimum. Krótki pomiar kończy się, zanim sieć lokalna osiągnie pełną prędkość</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Dostosowuj podczas odtwarzania</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Tylko Automatyczne. Obniża jakość, gdy strumień się zacina, i podnosi ją z powrotem, gdy połączenie na to pozwala</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Jakość na Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Jakość, w jakiej wszystkie urządzenia przesyłają na Chromecast, według jej klucza: Automatyczne, Max lub limit, na przykład 8 Mb/s. Działa tylko po zablokowaniu: zablokowana pomija własne wybory każdego urządzenia, także te dla poszczególnych odbiorników, aż do odblokowania; odblokowaną aplikacja ignoruje</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatyczne odtwarzanie i wznawianie</value>
@@ -629,9 +673,17 @@
         <value>Maksymalna liczba automatycznie odtwarzanych odcinków</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Ile odcinków odtwarza się samo jeden po drugim, najwyżej 7, a 0 lub -1 oznacza brak limitu. Automatyczne odtwarzanie wyłącza się ustawieniem Automatycznie odtwarzaj następny odcinek. Nowsze wersje aplikacji odczytują to jako pierwszy wariant pytania „Czy nadal oglądasz?”, który dopuszcza co najmniej tyle odcinków, a 0 lub -1 jako Wyłączone; blokada tutaj ma pierwszeństwo przed wariantem pytania, który pozostał odblokowany</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Pytaj „Czy nadal oglądasz?”</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Zanim następny odcinek odtworzy się sam, pyta, czy ktoś nadal ogląda. Gdy sesja trwa tyle minut, ile określa wariant, aplikacja pyta po jego liczbie odcinków z rzędu albo po tylu samych minutach bez dotknięcia: Krótki 60 minut i 2 odcinki, Domyślny 90 i 3, Długi 150 i 5, Bardzo długi 240 i 8. Zastępuje maksymalną liczbę automatycznie odtwarzanych odcinków; blokada tamtej liczby ma pierwszeństwo, jeśli to ustawienie pozostało odblokowane</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Wyłączone</value>
@@ -889,6 +941,10 @@
         <value>HEVC dla Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Proponuje urządzeniu Chromecast HEVC, który dekodują tylko niektóre modele. Nowsze wersje aplikacji przesyłają przez własny odbiornik Jellyfin, który sam ustala, co odtworzy dany Chromecast, i już tego nie odczytują</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Dopasuj częstotliwość odświeżania ekranu</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Tylko Android TV, z natywnym odtwarzaczem. Przełącza ekran na liczbę klatek wideo. Domyślnie wyłączone: większość ekranów na chwilę gaśnie przy zmianie częstotliwości</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Potwierdzaj przed zatrzymaniem odtwarzania</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Tylko Apple TV i Android TV. Zanim przycisk Wstecz zamknie odtwarzacz, pyta „Zatrzymać odtwarzanie?”, zamiast zatrzymywać od razu. Starsze wersje aplikacji pytają zawsze</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Rozpoczęto sesję</value>

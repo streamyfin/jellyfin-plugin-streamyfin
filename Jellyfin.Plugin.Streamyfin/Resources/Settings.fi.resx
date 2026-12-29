@@ -325,9 +325,17 @@
         <value>Säilytettävät jaksot</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Kuinka monella seuraavalla katsomattomalla jaksolla tästä lähtien käyttöön otettu sarja aloittaa. Jo käytössä oleva sarja säilyttää oman määränsä, ja jokainen voi valita sarjalle toisen määrän sen latausvalikossa, oli tämä lukittu tai ei</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Latausyhteys</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Millä yhteydellä seuraavat jaksot saa ladata. Vain kotiverkko käyttää ainoastaan palvelimen paikallista osoitetta, joka on määritetty sovelluksen kohdassa Verkko, eikä koskaan etäosoitetta. Laite, jolle sitä ei ole määritetty, ei lataa seuraavia jaksoja</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Mikä tahansa verkko</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Poista kaikki katsotut lataukset</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Kun sarja poistaa katsotut jaksonsa, poista myös käsin ladatut eikä vain sarjan itse lataamia</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Äänen oletuskieli</value>
@@ -549,6 +561,10 @@
         <value>Soittimen eleohjaus</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Poista käytöstä, jos haluat estää kaikki pyyhkäisyt, pitkät painallukset, nipistykset ja kaksoisnapautukset soittimessa. Napautus näyttää ohjaimet edelleen</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Turvallinen alue videon ohjaimissa</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Kirjasto välilehtipalkissa</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Antaa yhdelle kirjastolle, kuten musiikille tai äänikirjoille, oman välilehden puhelimissa. Välilehti ei näy käyttäjille, joilla ei ole pääsyä kirjastoon</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Poista haptinen palaute käytöstä</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Älä koskaan transkoodaa Max-laadulla</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Koskee vain Max-laatua. Toistaa alkuperäisen tiedoston riippumatta siitä, mitä laite tukee: transkoodaukseen ei koskaan turvauduta, joten jotkin tiedostot eivät ehkä toistu. Automaattinen, muut laadut, suorat TV-lähetykset, Cast-toisto ja lataukset eivät muutu</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Osuus mitatusta nopeudesta</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Koskee vain Automaattinen-laatua. Kuinka suuren osan Automaattinen-laadun mittaamasta palvelinyhteyden nopeudesta suoratoisto saa käyttää, vähintään 0.1 ja enintään 1. Sovellus tarjoaa arvot 0.5 ja 0.9 välillä</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Mittaa uudelleen, kun on kulunut</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Koskee vain Automaattinen-laatua. Kuinka monta minuuttia mittausta käytetään, ennen kuin Automaattinen mittaa uudelleen. Sovellus tarjoaa arvot 15, 30, 60, 240 ja 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Vähimmäisnopeus palvelimen verkossa</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Koskee vain Automaattinen-laatua. Pienin nopeus, jonka suoratoisto saa laitteen ollessa palvelimen verkossa, bitteinä sekunnissa: 140000000 on 140 Mb/s, 0 tarkoittaa, ettei alarajaa ole. Lyhyt mittaus päättyy ennen kuin lähiverkko saavuttaa täyden nopeutensa</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Mukauta toiston aikana</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Koskee vain Automaattinen-laatua. Laskee laatua, kun suoratoisto pysähtelee, ja nostaa sen takaisin, kun yhteys sallii</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast-laatu</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Laatu, jolla jokainen laite lähettää Chromecastiin, avaimensa mukaan: Automaattinen, Max tai yläraja, kuten 8 Mb/s. Vaikuttaa vain lukittuna: lukittuna se syrjäyttää kunkin laitteen omat valinnat, myös vastaanotinkohtaiset, kunnes lukitus poistetaan; lukitsemattomana sovellus ohittaa sen</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automaattinen toisto ja jatkaminen</value>
@@ -629,9 +673,17 @@
         <value>Automaattisesti toistettavien jaksojen enimmäismäärä</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Kuinka monta jaksoa toistetaan peräkkäin itsestään, enintään 7, ja 0 tai -1 poistaa rajan. Automaattinen toisto poistetaan käytöstä asetuksella Toista seuraava jakso automaattisesti. Sovelluksen uudemmat versiot tulkitsevat tämän ensimmäiseksi ”Oletko edelleen katsomassa?” -vaihtoehdoksi, joka sallii vähintään yhtä monta jaksoa, ja arvon 0 tai -1 vaihtoehdoksi Pois käytöstä. Tämän asetuksen lukitus ohittaa lukitsemattoman ”Oletko edelleen katsomassa?” -vaihtoehdon</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Kysy ”Oletko edelleen katsomassa?”</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Kysyy ennen seuraavan jakson automaattista toistoa, katsooko joku vielä. Kun istunto on kestänyt vaihtoehdon minuuttimäärän, sovellus kysyy, kun sen mukainen määrä jaksoja on toistettu peräkkäin tai kun yhtä monta minuuttia on kulunut ilman kosketusta: Lyhyt 60 minuuttia ja 2 jaksoa, Oletus 90 ja 3, Pitkä 150 ja 5, Hyvin pitkä 240 ja 8. Se korvaa automaattisesti toistettavien jaksojen enimmäismäärän; tuon määrän lukitus ohittaa tämän, jos tämä on lukitsematta</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Pois käytöstä</value>
@@ -889,6 +941,10 @@
         <value>HEVC Chromecastille</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Tarjoaa Chromecastille HEVC-videota, jota vain jotkin mallit pystyvät purkamaan. Sovelluksen uudemmat versiot lähettävät Jellyfinin oman vastaanottimen kautta, joka selvittää, mitä kukin Chromecast voi toistaa, eivätkä enää käytä tätä</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Sovita näytön virkistystaajuus</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Vain Android TV, natiivisoittimella. Vaihtaa näytön videon kuvataajuudelle. Oletuksena pois päältä: useimmat näytöt pimenevät hetkeksi, kun taajuus vaihtuu</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Vahvista ennen toiston lopettamista</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Vain Apple TV ja Android TV. Kysyy ”Lopetetaanko toisto?”, ennen kuin Takaisin sulkee soittimen, sen sijaan että toisto loppuisi heti. Sovelluksen vanhemmat versiot kysyvät aina</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Istunto aloitettu</value>

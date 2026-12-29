@@ -325,9 +325,17 @@
         <value>Episoade de păstrat</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Cu câte dintre următoarele episoade nevizionate începe un serial activat de acum înainte. Un serial deja activat își păstrează numărul, iar fiecare poate alege altul pentru un serial în panoul lui de descărcare, blocat sau nu</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Descarcă prin</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Prin ce conexiune se pot descărca episoadele următoare. Doar rețeaua de acasă folosește numai adresa locală a serverului configurată în aplicație, la Rețea, niciodată pe cea de la distanță, iar un dispozitiv fără o astfel de adresă nu descarcă niciun episod următor</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Orice rețea</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Șterge orice descărcare vizionată</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Când un serial își șterge episoadele vizionate, le șterge și pe cele descărcate manual, nu doar pe cele descărcate de el</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Limba audio implicită</value>
@@ -549,6 +561,10 @@
         <value>Gesturi în player</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Dezactivează pentru a opri toate gesturile din player: glisare, ținere apăsată, ciupire și dublu tap. O atingere afișează în continuare controalele</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Zona sigură pentru controalele video</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Bibliotecă în bara de file</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Oferă unei biblioteci, de exemplu cea de muzică sau de cărți audio, o filă proprie pe telefoane. Cine nu are acces la bibliotecă nu vede fila</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Dezactivează vibrațiile tactile</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Nu transcoda niciodată la Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Doar pentru Max. Redă fișierul original, indiferent ce acceptă dispozitivul: nimic nu trece la transcodare, așa că unele fișiere s-ar putea să nu poată fi redate. Automat, celelalte calități, TV în direct, proiectarea pe TV și descărcările nu se schimbă</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Cota din viteza măsurată</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Doar pentru Automat. Cât din viteza măsurată până la server poate folosi un stream, de la 0.1 la 1. Aplicația oferă de la 0.5 la 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Măsoară din nou după</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Doar pentru Automat. Cât timp se folosește o măsurătoare până la următoarea, în minute. Aplicația oferă 15, 30, 60, 240 și 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum în rețeaua serverului</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Doar pentru Automat. Minimul pe care îl primește un stream când dispozitivul se află în rețeaua serverului, în biți pe secundă: 140000000 înseamnă 140 Mb/s, 0 înseamnă fără minim. O măsurătoare scurtă se termină înainte ca o rețea locală să ajungă la viteza maximă</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Adaptează în timpul redării</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Doar pentru Automat. Scade calitatea când un stream se blochează și o crește la loc când conexiunea permite</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Calitate pe Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Calitatea la care toate dispozitivele proiectează pe un Chromecast, după cheia ei: Automat, Max sau o limită precum 8 Mb/s. Se aplică doar când este blocată: blocată, lasă deoparte alegerile fiecărui dispozitiv, inclusiv cele pe receptor, până la deblocare; deblocată, aplicația o ignoră</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Redare automată și reluare</value>
@@ -629,9 +673,17 @@
         <value>Număr maxim de episoade redate automat</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Câte episoade se redau singure unul după altul, cel mult 7, iar 0 sau -1 pentru fără limită. Redarea automată se oprește din Redă automat episodul următor. Versiunile mai noi ale aplicației citesc această valoare ca prima presetare „Mai urmăriți?” care permite cel puțin atâtea episoade, iar 0 sau -1 ca Dezactivat; o blocare aici are prioritate față de o presetare „Mai urmăriți?” lăsată deblocată</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Întreabă „Mai urmăriți?”</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Înainte ca episodul următor să pornească singur, întreabă dacă se mai uită cineva. După ce o sesiune a durat cât minutele presetării, aplicația întreabă după numărul ei de episoade la rând sau după tot atâtea minute fără nicio atingere: scurt 60 de minute și 2 episoade, implicit 90 și 3, lung 150 și 5, foarte lung 240 și 8. Înlocuiește numărul maxim de episoade redate automat; o blocare a acelui număr are prioritate față de această setare lăsată deblocată</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Dezactivat</value>
@@ -889,6 +941,10 @@
         <value>HEVC pentru Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Oferă HEVC unui Chromecast, pe care doar unele modele îl decodează. Versiunile mai noi ale aplicației proiectează prin receptorul propriu al Jellyfin, care află ce poate reda fiecare Chromecast, și nu mai citesc această setare</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Proiectare pe TV</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Adaptează frecvența ecranului</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Doar Android TV, cu playerul nativ. Trece ecranul la frecvența de cadre a videoclipului. Dezactivat implicit: majoritatea ecranelor devin negre pentru o clipă când frecvența se schimbă</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Confirmă înainte de oprirea redării</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Doar Apple TV și Android TV. Întreabă „Oprești redarea?” înainte ca butonul Înapoi să iasă din player, în loc să oprească direct. Versiunile mai vechi ale aplicației întreabă mereu</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>A început o sesiune</value>

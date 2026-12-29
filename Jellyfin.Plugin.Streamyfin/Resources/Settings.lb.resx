@@ -325,9 +325,17 @@
         <value>Episoden, déi behale ginn</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Mat wéi villen nächsten net gekuckten Episoden eng Serie ufänkt, déi vun elo un ageschalt gëtt. Eng Serie, déi schonn un ass, behält hir eegen Zuel, an et kann een am Download-Menü vun enger Serie eng aner auswielen, gespaart oder net</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Eroflueden iwwer</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Iwwer wéi eng Verbindung déi nächst Episoden erofgeluede kënne ginn. „Nëmmen Heemnetzwierk“ benotzt nëmmen déi lokal Adress vum Server, déi an der App ënner Netzwierk agestallt ass, ni déi extern, an en Apparat ouni sou eng Adress lued keng nächst Episod erof</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>All Netzwierk</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>All gekuckten Download läschen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Wann eng Serie hir gekuckten Episode läscht, och déi läschen, déi vun Hand erofgeluede goufen, an net nëmmen déi, déi si selwer erofgelueden huet</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Standard-Audiosprooch</value>
@@ -549,6 +561,10 @@
         <value>Gestesteierung am Player</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Schalt dëst aus, fir all Wëschen, Halen, Zoome mat zwee Fangeren an Duebeltippen am Player z'ënnerbannen. Tippe weist d'Steierung weiderhin un</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Séchere Beräich an de Videosteierungen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Bibliothéik an der Tableescht</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Gëtt enger Bibliothéik, wéi Musek oder Hörbicher, um Handy en eegenen Tab. Wie keen Zougrëff op d'Bibliothéik huet, kritt keen Tab</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Haptesche Feedback desaktivéieren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Bei Max ni transkodéieren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Nëmme bei Max. Spillt d'Originaldatei of, egal wat den Apparat ënnerstëtzt: näischt weicht op eng Transkodéierung aus, dofir kann et sinn, datt verschidden Dateien net ofgespillt ginn. Auto, déi aner Qualitéiten, Live-TV, Cast an d'Downloaden ännere sech net</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Undeel vun der gemoossener Vitess</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Nëmme bei Auto. Wéi vill e Stream vun der Vitess benotzen däerf, déi Auto bis bei de Server moosst, vun 0,1 bis 1. D'App proposéiert 0,5 bis 0,9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Nei moossen no</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Nëmme bei Auto. Wéi vill Minutten eng Miessung benotzt gëtt, ier Auto nei moosst. D'App proposéiert 15, 30, 60, 240 an 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum am Netzwierk vum Server</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Nëmme bei Auto. Dat Mannst, wat e Stream kritt, wann den Apparat am Netzwierk vum Server ass, a Bits pro Sekonn: 140000000 si 140 Mb/s, 0 heescht kee Minimum. Eng kuerz Miessung ass eriwwer, ier e lokaalt Netzwierk seng voll Vitess erreecht</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Wärend der Ofspillung upassen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Nëmme bei Auto. Setzt d'Qualitéit erof, wann e Stream hänke bleift, an nees erop, soubal d'Verbindung et erlaabt</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast-Qualitéit</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>D'Qualitéit, mat där all Apparat op e Chromecast streamt, mat hirem Schlëssel: Auto, Max oder eng Limitt wéi 8 Mb/s. Gëllt nëmme, wann et gespaart ass: gespaart setzt et d'Auswiel vun all Apparat ausser Kraaft, och déi pro Empfänger, bis et fräiginn gëtt; net gespaart ignoréiert d'App et</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatesch Ofspillung a Weiderspillen</value>
@@ -629,9 +673,17 @@
         <value>Maximal Zuel vun automatesch ofgespillten Episoden</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Wéi vill Episode vum selwen hannerteneen ofgespillt ginn, bis zu 7, an 0 oder -1 fir keng Limitt. „Automatesch nächst Episod ofspillen“ schalt d'automatesch Ofspillung aus. Méi nei Versioune vun der App liesen dëst als déi éischt Virastellung vun „Kucks de nach?“, déi mindestens sou vill Episoden erlaabt, an 0 oder -1 als Desaktivéiert. Ass dëst gespaart, huet et Virrang virun enger Virastellung vun „Kucks de nach?“, déi net gespaart ass</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>„Kucks de nach?“ froen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Freet, ob nach ee kuckt, ier déi nächst Episod vum selwen ofgespillt gëtt. Wann eng Sessioun d'Minutte vun der Virastellung erreecht huet, freet d'App no der festgeluechter Zuel vun Episoden hannerteneen, oder no grad sou ville Minutten ouni Beréierung: Kuerz 60 Minutten an 2 Episoden, Standard 90 an 3, Laang 150 a 5, Ganz laang 240 an 8. Et ersetzt d'maximal Zuel vun automatesch ofgespillten Episoden; ass déi Zuel gespaart, huet si Virrang virun dëser Astellung, wann dës net gespaart ass</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Desaktivéiert</value>
@@ -889,6 +941,10 @@
         <value>HEVC fir Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Bitt engem Chromecast HEVC un, wat nëmme verschidde Modeller dekodéiere kënnen. Méi nei Versioune vun der App streamen iwwer den eegenen Empfänger vu Jellyfin, deen erausfënnt, wat all Chromecast ofspille kann, a liesen dëst net méi</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Bildfrequenz vum Bildschierm upassen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Nëmmen Android TV, mam native Player. Stellt de Bildschierm op d'Bildfrequenz vum Video ëm. Standardméisseg aus: déi meescht Bildschiermer gi kuerz schwaarz, wann d'Frequenz ännert</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Confirméieren, ier d'Ofspille gestoppt gëtt</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Nëmmen Apple TV an Android TV. Freet „Ofspillung stoppen?“, ier d'Zréck-Tast de Player verléisst, amplaz direkt ze stoppen. Eeler Versioune vun der App froen ëmmer</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Sessioun gestart</value>
