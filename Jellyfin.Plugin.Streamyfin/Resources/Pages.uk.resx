@@ -539,7 +539,7 @@
     </data>
   <data name="DeleteThisGroup" xml:space="preserve">
         <value>Видалити цю групу</value>
-        <comment>Targeting tab, button.</comment>
+        <comment>Targeting tab, button; Targeting tab.</comment>
     </data>
   <data name="WhatThesePeopleAreTold" xml:space="preserve">
         <value>Про що сповіщати цих людей</value>
