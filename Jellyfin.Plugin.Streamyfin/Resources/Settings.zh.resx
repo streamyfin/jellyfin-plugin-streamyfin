@@ -325,9 +325,17 @@
         <value>保留的单集数</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>从现在起开启此功能的剧集，初始会保留多少个接下来未观看的单集。已开启的剧集保持各自的数量；无论是否锁定，用户都可以在剧集的下载面板中为其选择其他数量</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>下载所用网络</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>后续单集可以通过哪种连接下载。“仅家庭网络”只使用在应用的“网络”中设置的服务器本地地址，绝不使用远程地址；未在那里设置本地地址的设备不会下载后续单集</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>任何网络</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>删除所有已观看的下载</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>当剧集删除其已观看的单集时，也一并删除手动下载的单集，而不仅是自动下载的单集</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>默认音频语言</value>
@@ -549,6 +561,10 @@
         <value>播放器手势</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>关闭后，播放器中的所有滑动、长按、双指缩放和双击手势都会停用。轻点仍会显示控件</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>视频控件中的安全区域</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>标签栏中的媒体库</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>让一个媒体库（例如音乐或有声书）在手机上拥有自己的标签页。无权访问该媒体库的用户不会看到此标签页</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>禁用触觉反馈</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>选择 Max 时从不转码</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>仅限 Max。无论设备支持什么格式，都播放原始文件：不会退回到转码，因此某些文件可能无法播放。“自动”、其他画质、电视直播、投屏和下载不受影响</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>占测得速度的比例</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>仅限“自动”。串流最多可占用“自动”所测得的服务器连接速度的多少，从 0.1 到 1。应用提供 0.5 到 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>重新测量间隔</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>仅限“自动”。一次测量结果在“自动”重新测量之前可使用多久，以分钟为单位。应用提供 15、30、60、240 和 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>服务器所在网络中的最低值</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>仅限“自动”。设备与服务器处于同一网络时串流的最低码率，以比特/秒为单位：140000000 即 140 Mb/s，0 表示不设最低值。短时间的测量在本地网络达到全速之前就已结束</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>播放期间自动调整</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>仅限“自动”。串流卡顿时降低画质，连接状况允许后再恢复</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast 画质</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>所有设备投屏到 Chromecast 时使用的画质，以其键名表示：Auto、Max，或 8 Mb/s 之类的上限。仅在锁定时生效：锁定后，会忽略每台设备自己的选择（包括针对各接收端的选择），直到解锁；未锁定时，应用会忽略此设置</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>自动播放与继续播放</value>
@@ -629,9 +673,17 @@
         <value>最大自动播放集数</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>可连续自动播放多少集，最多 7 集，0 或 -1 表示不限。要关闭自动播放，请使用“自动播放下一集”。较新版本的应用会将此值解读为第一个至少允许这么多集的“您还在看吗？”预设，0 或 -1 则视为“已禁用”；如果此设置已锁定，则优先于未锁定的“您还在看吗？”预设</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>询问“您还在看吗？”</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>在自动播放下一集之前，询问是否还有人在看。观看时长达到预设的分钟数后，应用会在连续播放达到预设集数时询问，或在同样长的分钟数内无人操作时询问：“短”为 60 分钟和 2 集，“默认”为 90 分钟和 3 集，“长”为 150 分钟和 5 集，“很长”为 240 分钟和 8 集。它会取代最大自动播放集数；如果该集数已锁定，则优先于未锁定的此设置</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>已禁用</value>
@@ -889,6 +941,10 @@
         <value>Chromecast 使用 HEVC</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>向 Chromecast 提供 HEVC，但只有部分型号能够解码。较新版本的应用通过 Jellyfin 自己的接收端投屏，由它判断每台 Chromecast 能播放什么，因此不再读取此设置</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>投屏</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>匹配显示器刷新率</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>仅限 Android TV，且需使用原生播放器。将显示器切换到视频的帧率。默认关闭：大多数屏幕在刷新率改变时会短暂黑屏</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>停止播放前确认</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>仅限 Apple TV 和 Android TV。按返回键退出播放器之前询问“停止播放？”，而不是直接停止。较旧版本的应用始终会询问</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>会话已开始</value>

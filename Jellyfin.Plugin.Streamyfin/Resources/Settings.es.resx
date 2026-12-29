@@ -325,9 +325,17 @@
         <value>Episodios que conservar</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Con cuántos de los próximos episodios no vistos empieza una serie que se active a partir de ahora. Una serie ya activada conserva su propio número, y cada persona puede elegir otro para una serie en su hoja de descarga, esté bloqueado o no</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Descargar mediante</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>La conexión con la que se pueden descargar los próximos episodios. Solo red doméstica usa únicamente la dirección local del servidor configurada en la app, en Red, nunca la remota, y un dispositivo que no tenga ninguna configurada no descarga ningún próximo episodio</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Cualquier red</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Borrar cualquier descarga vista</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Cuando una serie borra sus episodios vistos, borra también los descargados a mano, no solo los que ha descargado ella misma</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Idioma de audio predeterminado</value>
@@ -549,6 +561,10 @@
         <value>Controles de gestos</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Desactívalo para anular todos los deslizamientos, pulsaciones largas, pellizcos y dobles toques en el reproductor. Al tocar la pantalla se siguen mostrando los controles</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Área segura en controles de vídeo</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Biblioteca en la barra de pestañas</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Da a una biblioteca, como la de música o la de audiolibros, su propia pestaña en los móviles. Quien no tenga acceso a la biblioteca no verá la pestaña</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Desactivar feedback háptico</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>No transcodificar nunca en Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Solo Max. Reproduce el archivo original, sea cual sea la compatibilidad del dispositivo: nunca se recurre a la transcodificación, así que algunos archivos pueden no reproducirse. Auto, las demás calidades, la TV en directo, el envío a una TV y las descargas no cambian</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Parte de la velocidad medida</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Solo Auto. Qué parte de la velocidad que Auto mide hasta el servidor puede usar una transmisión, de 0,1 a 1. La app ofrece de 0,5 a 0,9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Volver a medir después de</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Solo Auto. Cuánto tiempo se usa una medición antes de que Auto vuelva a medir, en minutos. La app ofrece 15, 30, 60, 240 y 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Mínimo en la red del servidor</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Solo Auto. Lo mínimo que recibe una transmisión cuando el dispositivo está en la red del servidor, en bits por segundo: 140000000 son 140 Mb/s, 0 es sin mínimo. Una medición corta termina antes de que una red local alcance toda su velocidad</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Adaptar durante la reproducción</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Solo Auto. Baja la calidad cuando una transmisión se atasca, y la vuelve a subir en cuanto la conexión lo permite</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Calidad de Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>La calidad con la que todos los dispositivos envían a un Chromecast, por su clave: Auto, Max o un límite como 8 Mb/s. Solo se aplica si está bloqueado: bloqueado, prevalece sobre lo que haya elegido cada dispositivo, también por receptor, hasta que se desbloquee; sin bloquear, la app lo ignora</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Reproducción automática y reanudación</value>
@@ -629,9 +673,17 @@
         <value>Máximo de episodios en reproducción automática</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Cuántos episodios se reproducen seguidos por sí solos, hasta 7, y 0 o -1 para no poner límite. Lo que desactiva la reproducción automática es Reproducir automáticamente el siguiente episodio. Las versiones más recientes de la app lo interpretan como la primera opción de «¿Sigues ahí?» que permita al menos esa cantidad de episodios, 0 o -1 como Desactivado, y si esto está bloqueado prevalece sobre una opción de «¿Sigues ahí?» sin bloquear</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Preguntar «¿Sigues ahí?»</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Antes de que el siguiente episodio se reproduzca solo, pregunta si alguien sigue ahí. Cuando una sesión ha durado los minutos de la opción elegida, la app pregunta tras su número de episodios seguidos, o tras esos mismos minutos sin tocar nada: Corto 60 minutos y 2 episodios, Predeterminado 90 y 3, Largo 150 y 5, Muy largo 240 y 8. Sustituye al máximo de episodios en reproducción automática; si ese máximo está bloqueado, prevalece sobre este ajuste sin bloquear</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Desactivado</value>
@@ -889,6 +941,10 @@
         <value>HEVC para Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Ofrece HEVC a un Chromecast, que solo algunos modelos decodifican. Las versiones más recientes de la app envían a través del receptor propio de Jellyfin, que determina lo que cada Chromecast puede reproducir, y ya no tienen en cuenta este ajuste</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Adaptar la frecuencia de la pantalla</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Solo Android TV, con el reproductor nativo. Cambia la pantalla a la frecuencia de imagen del vídeo. Desactivado por defecto: la mayoría de las pantallas se quedan en negro un momento cuando cambia la frecuencia</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Confirmar antes de detener la reproducción</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Solo Apple TV y Android TV. Pregunta «¿Detener la reproducción?» antes de que Atrás salga del reproductor, en lugar de detenerla directamente. Las versiones anteriores de la app siempre preguntan</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Sesión iniciada</value>

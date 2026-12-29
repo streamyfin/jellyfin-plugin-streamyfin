@@ -717,6 +717,10 @@
         <value>O que chegou há menos tempo, do mais recente para o mais antigo.</value>
         <comment>Home tab.</comment>
     </data>
+  <data name="TheEpisodesAboutToAirSoonest" xml:space="preserve">
+        <value>Os episódios prestes a estrear, começando pelo mais próximo.</value>
+        <comment>Home tab.</comment>
+    </data>
   <data name="WhateverAnAddressOfTheServer" xml:space="preserve">
         <value>O que um endereço do servidor responder, como as linhas Os meus conteúdos e Para si do complemento.</value>
         <comment>Home tab.</comment>
@@ -1052,6 +1056,54 @@
   <data name="EveryoneGetsValue" xml:space="preserve">
         <value>valor para todos: {value}</value>
         <comment>the settings, on the Application and Targeting tabs, help text. Keep {value} as written.</comment>
+    </data>
+  <data name="ItChangesNothingForNow" xml:space="preserve">
+        <value>Por agora, não altera nada.</value>
+        <comment>every tab. Under a setting that none of the server's devices reads.</comment>
+    </data>
+  <data name="NoAppReadsItYet" xml:space="preserve">
+        <value>Ainda não é lido por nenhuma versão da aplicação.</value>
+        <comment>every tab. Under a setting that no version of the app reads.</comment>
+    </data>
+  <data name="DevicesThatRunItCountOf" xml:space="preserve">
+        <value>Dispositivos que a usam: {count} de {total}.</value>
+        <comment>every tab. After "Read by the app 0.56 and later.": how many devices run such a version. Keep {count} {total} as written.</comment>
+    </data>
+  <data name="ReadByTheAppBeforeVersion" xml:space="preserve">
+        <value>Lido pela aplicação antes da versão {version}.</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+  <data name="ReadByAppsNewerThanVersion" xml:space="preserve">
+        <value>Lido por versões da aplicação mais recentes do que a {version}.</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+  <data name="ReadByTheAppVersionAnd" xml:space="preserve">
+        <value>Lido pela aplicação a partir da versão {version}.</value>
+        <comment>every tab. Keep {version} as written.</comment>
+    </data>
+  <data name="DevicesSeenWithTheStreamyfinApp" xml:space="preserve">
+        <value>Dispositivos vistos com a aplicação Streamyfin nos últimos {days} dias: {total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+  <data name="NoDeviceHasUsedTheStreamyfin" xml:space="preserve">
+        <value>Nenhum dispositivo usou a aplicação Streamyfin nos últimos {days} dias.</value>
+        <comment>every tab. Keep {days} as written.</comment>
+    </data>
+  <data name="DevicesOfThisGroupSeenWith" xml:space="preserve">
+        <value>Dispositivos deste grupo vistos com a aplicação Streamyfin nos últimos {days} dias: {total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+  <data name="NoDeviceOfThisGroupHas" xml:space="preserve">
+        <value>Nenhum dispositivo deste grupo usou a aplicação Streamyfin nos últimos {days} dias.</value>
+        <comment>every tab. Keep {days} as written.</comment>
+    </data>
+  <data name="DevicesOfThisPersonSeenWith" xml:space="preserve">
+        <value>Dispositivos desta pessoa vistos com a aplicação Streamyfin nos últimos {days} dias: {total}</value>
+        <comment>every tab. Keep {days} {total} as written.</comment>
+    </data>
+  <data name="NoDeviceOfThisPersonHas" xml:space="preserve">
+        <value>Nenhum dispositivo desta pessoa usou a aplicação Streamyfin nos últimos {days} dias.</value>
+        <comment>every tab. Keep {days} as written.</comment>
     </data>
   <data name="On3" xml:space="preserve">
         <value>Ativado</value>

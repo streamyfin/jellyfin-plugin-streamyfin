@@ -325,9 +325,17 @@
         <value>Episodis per conservar</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Amb quants dels episodis següents no vistos comença una sèrie que s'activi a partir d'ara. Una sèrie ja activada conserva el seu propi nombre, i cada persona en pot triar un altre per a una sèrie al seu full de descàrrega, estigui bloquejat o no</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Descarrega mitjançant</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>La connexió amb què es poden descarregar els episodis següents. Només la xarxa domèstica fa servir únicament l'adreça local del servidor configurada a l'aplicació, a Xarxa, mai la remota, i un dispositiu que no en tingui cap de configurada no descarrega cap episodi següent</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Qualsevol xarxa</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Suprimeix qualsevol descàrrega vista</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Quan una sèrie suprimeix els seus episodis vistos, suprimeix també els descarregats a mà, no només els que ha descarregat ella mateixa</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Idioma de l'àudio per defecte</value>
@@ -549,6 +561,10 @@
         <value>Control per gestos</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Desactiva'l per anul·lar tots els lliscaments, les pulsacions llargues, els pessics i els dobles tocs al reproductor. En tocar la pantalla es continuen mostrant els controls</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Àrea segura als controls de vídeo</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Biblioteca a la barra de pestanyes</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Dona una pestanya pròpia a una biblioteca, com ara la de música o la d'audiollibres, als telèfons. Qui no té accés a la biblioteca no veu la pestanya</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Desactiva la resposta hàptica</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>No transcodifiquis mai en Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Només Max. Reprodueix el fitxer original, sigui quina sigui la compatibilitat del dispositiu: no es recorre mai a la transcodificació, així que alguns fitxers potser no es reprodueixen. Automàtic, les altres qualitats, la TV en directe, l'enviament a una TV i les descàrregues no canvien</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Part de la velocitat mesurada</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Només Automàtic. Quina part de la velocitat que Automàtic mesura fins al servidor pot fer servir una transmissió, de 0,1 a 1. L'aplicació ofereix de 0,5 a 0,9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Torna a mesurar després de</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Només Automàtic. Quant de temps es fa servir una mesura abans que Automàtic torni a mesurar, en minuts. L'aplicació ofereix 15, 30, 60, 240 i 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Mínim a la xarxa del servidor</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Només Automàtic. El mínim que rep una transmissió quan el dispositiu és a la xarxa del servidor, en bits per segon: 140000000 són 140 Mb/s, 0 és sense mínim. Una mesura curta acaba abans que una xarxa local assoleixi tota la seva velocitat</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Adapta durant la reproducció</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Només Automàtic. Abaixa la qualitat quan una transmissió s'encalla, i la torna a apujar quan la connexió ho permet</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Qualitat de Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>La qualitat amb què tots els dispositius envien a un Chromecast, per la seva clau: Auto, Max o un límit com ara 8 Mb/s. Només s'aplica si està bloquejat: bloquejat, preval sobre el que hagi triat cada dispositiu, també per receptor, fins que es desbloquegi; sense bloquejar, l'aplicació l'ignora</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Reproducció automàtica i represa</value>
@@ -629,9 +673,17 @@
         <value>Màxim d'episodis en reproducció automàtica</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Quants episodis es reprodueixen seguits per si sols, fins a 7, i 0 o -1 per no posar-hi límit. El que desactiva la reproducció automàtica és Reprodueix automàticament l'episodi següent. Les versions més noves de l'aplicació ho interpreten com la primera opció de «Encara hi ets?» que permeti almenys aquesta quantitat d'episodis, 0 o -1 com a Desactivat, i si això està bloquejat preval sobre una opció de «Encara hi ets?» sense bloquejar</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Pregunta «Encara hi ets?»</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Abans que l'episodi següent es reprodueixi sol, pregunta si encara hi ha algú. Quan una sessió ha durat els minuts de l'opció triada, l'aplicació pregunta després del seu nombre d'episodis seguits, o després dels mateixos minuts sense tocar res: Curt 60 minuts i 2 episodis, Per defecte 90 i 3, Llarg 150 i 5, Molt llarg 240 i 8. Substitueix el màxim d'episodis en reproducció automàtica; si aquest màxim està bloquejat, preval sobre aquest paràmetre sense bloquejar</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Desactivat</value>
@@ -889,6 +941,10 @@
         <value>HEVC per a Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Ofereix HEVC a un Chromecast, que només alguns models descodifiquen. Les versions més noves de l'aplicació envien a través del receptor propi de Jellyfin, que determina què pot reproduir cada Chromecast, i ja no tenen en compte aquest paràmetre</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Adapta la freqüència de la pantalla</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Només Android TV, amb el reproductor natiu. Canvia la pantalla a la freqüència d'imatge del vídeo. Desactivat per defecte: la majoria de pantalles es queden en negre un moment quan canvia la freqüència</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Confirma abans d'aturar la reproducció</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Només Apple TV i Android TV. Pregunta «Vols aturar la reproducció?» abans que Enrere surti del reproductor, en lloc d'aturar-la directament. Les versions anteriors de l'aplicació sempre ho pregunten</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Sessió iniciada</value>

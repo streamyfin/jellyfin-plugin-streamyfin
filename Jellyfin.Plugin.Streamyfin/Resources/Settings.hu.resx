@@ -325,9 +325,17 @@
         <value>Megtartandó epizódok</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Hány még nem látott következő epizóddal induljon egy mostantól bekapcsolt sorozat. A már bekapcsolt sorozatok megtartják a saját számukat, és a letöltési lapján bárki választhat mást egy sorozathoz, zárolva is</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Letöltés ezen keresztül</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Milyen kapcsolaton keresztül tölthetők le a következő epizódok. A Csak otthoni hálózat a szervernek az alkalmazásban, a Hálózat alatt megadott helyi címét használja, soha nem a távolit, és az az eszköz, amelyen nincs ilyen megadva, egyetlen következő epizódot sem tölt le</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Bármilyen hálózat</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Minden megnézett letöltés törlése</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Amikor egy sorozat törli a megnézett epizódjait, a kézzel letöltötteket is törli, nem csak azokat, amelyeket maga töltött le</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Alapértelmezett hangsávnyelv</value>
@@ -549,6 +561,10 @@
         <value>Gesztusvezérlés a lejátszóban</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Kikapcsolva a lejátszó minden húzást, nyomva tartást, csippentést és dupla koppintást figyelmen kívül hagy. A koppintás továbbra is megjeleníti a vezérlőket</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Biztonsági sáv a videóvezérlőkben</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Könyvtár a fülsávon</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Egy könyvtár, például a zene vagy a hangoskönyvek, saját fület kap a telefonokon. Akinek nincs hozzáférése a könyvtárhoz, annál a fül nem jelenik meg</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Haptikus visszajelzés letiltása</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Max minőségnél soha ne kódoljon át</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Csak Max esetén. Az eredeti fájlt játssza le, bármit is támogat az eszköz: semmi sem vált átkódolásra, ezért egyes fájlok esetleg nem játszhatók le. Az Automatikus, a többi minőség, az élő TV, a Cast és a letöltések nem változnak</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>A mért sebesség felhasznált része</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Csak Automatikus esetén. A szerverig mért sebesség mekkora részét használhatja egy stream, 0,1 és 1 között. Az alkalmazás 0,5 és 0,9 közötti értékeket kínál</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Újramérés ennyi idő után</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Csak Automatikus esetén. Hány percig használható egy mérés, mielőtt az Automatikus újra mér. Az alkalmazás a 15, 30, 60, 240 és 1440 értéket kínálja</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum a szerver hálózatán</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Csak Automatikus esetén. A legkisebb érték, amelyet egy stream kap, ha az eszköz a szerver hálózatán van, bit/másodpercben: a 140000000 140 Mb/s-ot jelent, a 0 azt, hogy nincs minimum. Egy rövid mérés véget ér, mielőtt a helyi hálózat elérné a teljes sebességét</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Igazítás lejátszás közben</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Csak Automatikus esetén. Csökkenti a minőséget, ha a stream akadozik, és újra növeli, amint a kapcsolat engedi</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast-minőség</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Az a minőség, amellyel minden eszköz a Chromecastra küld, a kulcsával megadva: Automatikus, Max vagy egy felső határ, például 8 Mb/s. Csak zárolva érvényes: zárolva félreteszi az egyes eszközök saját választásait, a vevőnkéntieket is, amíg fel nem oldod; zárolás nélkül az alkalmazás figyelmen kívül hagyja</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatikus lejátszás és folytatás</value>
@@ -629,9 +673,17 @@
         <value>Automatikusan lejátszott epizódok maximális száma</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Hány epizód játszható le magától egymás után, legfeljebb 7, a 0 vagy -1 pedig korlátlant jelent. Az automatikus lejátszást a Következő epizód automatikus lejátszása kapcsolja ki. Az alkalmazás újabb verziói ezt a „Még mindig nézed?” kérdés első olyan beállításaként értelmezi, amely legalább ennyi epizódot enged, a 0 vagy -1 értéket pedig Kikapcsolva állapotként; ha ez zárolva van, elsőbbséget élvez a kérdés nem zárolt beállításával szemben</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Kérdezze meg: „Még mindig nézed?”</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Mielőtt a következő epizód magától elindul, megkérdezi, hogy nézi-e még valaki. Ha a munkamenet elérte a beállítás szerinti percszámot, az alkalmazás a megadott számú egymást követő epizód után kérdez, vagy ha ugyanennyi percig senki sem nyúlt a vezérléshez: Rövid 60 perc és 2 epizód, Alapértelmezett 90 és 3, Hosszú 150 és 5, Nagyon hosszú 240 és 8. Az automatikusan lejátszott epizódok maximális számát váltja fel; ha az a szám zárolva van, elsőbbséget élvez ezzel szemben, ha ez nincs zárolva</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Kikapcsolva</value>
@@ -889,6 +941,10 @@
         <value>HEVC a Chromecasthoz</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>HEVC-t kínál a Chromecastnak, amelyet csak egyes modellek tudnak dekódolni. Az alkalmazás újabb verziói a Jellyfin saját vevőjén keresztül küldenek, amely megállapítja, mit tud lejátszani az adott Chromecast, és ezt már nem olvassák</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Képfrissítés igazítása a videóhoz</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Csak Android TV, a natív lejátszóval. A kijelzőt a videó képkockasebességére váltja. Alapértelmezés szerint ki van kapcsolva: a legtöbb képernyő egy pillanatra elsötétül, amikor a frissítés megváltozik</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Megerősítés a lejátszás leállítása előtt</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Csak Apple TV és Android TV. Azonnali leállítás helyett megkérdezi: „Leállítod a lejátszást?”, mielőtt a Vissza gomb kilépne a lejátszóból. Az alkalmazás régebbi verziói mindig rákérdeznek</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Munkamenet elindult</value>

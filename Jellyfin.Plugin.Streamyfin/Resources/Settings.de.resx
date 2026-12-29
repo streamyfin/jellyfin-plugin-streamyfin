@@ -325,9 +325,17 @@
         <value>Anzahl der Episoden</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Mit wie vielen der nächsten nicht gesehenen Episoden eine Serie beginnt, die ab jetzt eingeschaltet wird. Eine bereits eingeschaltete Serie behält ihre Anzahl, und im Download-Menü einer Serie lässt sich eine andere wählen, ob gesperrt oder nicht</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Herunterladen über</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Über welche Verbindung die nächsten Episoden heruntergeladen werden dürfen. „Nur Heimnetzwerk“ verwendet ausschließlich die lokale Adresse des Servers, die in der App unter „Netzwerk“ eingerichtet ist, nie die externe. Ein Gerät ohne eingerichtete lokale Adresse lädt keine nächste Episode herunter</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Jedes Netzwerk</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Alle gesehenen Downloads löschen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Wenn eine Serie ihre gesehenen Episoden löscht, auch die von Hand heruntergeladenen löschen, nicht nur die automatisch heruntergeladenen</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Standard-Audio-Sprache</value>
@@ -549,6 +561,10 @@
         <value>Gestensteuerung im Player</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Ausschalten, um im Player alle Gesten zu deaktivieren: Wischen, Halten, Zwei-Finger-Zoom und Doppeltippen. Einfaches Tippen zeigt weiterhin die Steuerung an</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Sicherer Bereich in den Steuerungen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Bibliothek in der Tableiste</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Gibt einer Bibliothek, etwa Musik oder Hörbüchern, auf Smartphones einen eigenen Tab. Wer keinen Zugriff auf die Bibliothek hat, bekommt keinen Tab</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Haptisches Feedback deaktivieren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Bei Max nie transkodieren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Nur bei Max. Gibt die Originaldatei wieder, egal was das Gerät unterstützt: Es wird nie ersatzweise transkodiert, manche Dateien laufen daher möglicherweise nicht. Auto, die anderen Qualitäten, Live-TV, das Streamen auf andere Geräte und Downloads ändern sich nicht</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Anteil der gemessenen Geschwindigkeit</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Nur bei Auto. Welchen Anteil der von Auto gemessenen Geschwindigkeit zum Server ein Stream nutzen darf, von 0,1 bis 1. Die App bietet 0,5 bis 0,9 an</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Erneut messen nach</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Nur bei Auto. Wie viele Minuten eine Messung verwendet wird, bevor Auto erneut misst. Die App bietet 15, 30, 60, 240 und 1440 an</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum im Netzwerk des Servers</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Nur bei Auto. Was ein Stream mindestens erhält, wenn das Gerät im Netzwerk des Servers ist, in Bit pro Sekunde: 140000000 sind 140 Mb/s, 0 bedeutet kein Minimum. Eine kurze Messung endet, bevor ein lokales Netzwerk seine volle Geschwindigkeit erreicht</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Während der Wiedergabe anpassen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Nur bei Auto. Senkt die Qualität, wenn ein Stream stockt, und erhöht sie wieder, sobald die Verbindung es zulässt</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast-Qualität</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Die Qualität, mit der jedes Gerät auf einen Chromecast streamt, als Schlüssel: Auto, Max oder eine Obergrenze wie 8 Mb/s. Gilt nur, wenn sie gesperrt ist: Gesperrt hat sie Vorrang vor der Auswahl auf jedem Gerät, auch der pro Empfänger, bis sie entsperrt wird. Nicht gesperrt wird sie von der App ignoriert</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatische Wiedergabe und Fortsetzen</value>
@@ -629,9 +673,17 @@
         <value>Maximale Anzahl automatisch abgespielter Episoden</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Wie viele Episoden von selbst nacheinander abgespielt werden, bis zu 7, und 0 oder -1 für unbegrenzt. Ausgeschaltet wird das automatische Abspielen mit „Automatisch nächste Episode abspielen“. Neuere Versionen der App lesen diesen Wert als die erste „Schaust du noch?“-Vorgabe, die mindestens so viele Episoden erlaubt, und 0 oder -1 als „Deaktiviert“. Eine Sperre hier hat Vorrang vor einer nicht gesperrten „Schaust du noch?“-Vorgabe</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>„Schaust du noch?“ fragen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Bevor die nächste Episode von selbst startet, fragen, ob noch jemand zuschaut. Sobald eine Sitzung die Minuten der Vorgabe erreicht hat, fragt die App nach der entsprechenden Anzahl Episoden in Folge oder nach ebenso vielen Minuten ohne Berührung: „Kurz“ 60 Minuten und 2 Episoden, „Standard“ 90 und 3, „Lang“ 150 und 5, „Sehr lang“ 240 und 8. Ersetzt die maximale Anzahl automatisch abgespielter Episoden. Eine Sperre dieser Anzahl hat Vorrang, wenn diese Einstellung nicht gesperrt ist</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Deaktiviert</value>
@@ -889,6 +941,10 @@
         <value>HEVC für Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Einem Chromecast HEVC anbieten, das nur manche Modelle dekodieren. Neuere Versionen der App streamen über Jellyfins eigenen Empfänger, der ermittelt, was jeder Chromecast wiedergeben kann, und lesen diese Einstellung nicht mehr</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Bildwiederholrate anpassen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Nur Android TV, mit dem nativen Player. Stellt den Bildschirm auf die Bildrate des Videos um. Standardmäßig ausgeschaltet: Die meisten Bildschirme werden beim Wechsel kurz schwarz</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Vor Beenden der Wiedergabe bestätigen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Nur Apple TV und Android TV. „Wiedergabe beenden?“ fragen, bevor die Zurück-Taste den Player verlässt, statt sofort zu beenden. Ältere Versionen der App fragen immer</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Sitzung gestartet</value>

@@ -325,9 +325,17 @@
         <value>Talet på episodar å behalda</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Kor mange av dei neste usette episodane ein serie startar med når han blir slått på frå no av. Ein serie som alt er slått på, held på sitt eige tal, og ein kan velja eit anna for ein serie i nedlastingspanelet, anten innstillinga er låst eller ikkje</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Last ned via</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Kva tilkopling dei neste episodane kan lastast ned over. Berre heimenettverk brukar berre den lokale adressa til serveren, som er sett opp i appen under Nettverk, aldri den eksterne, og ei eining utan ei slik adresse lastar ikkje ned nokon neste episode</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Alle nettverk</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Slett alle sette nedlastingar</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Når ein serie slettar episodane som er sette, blir òg dei som er lasta ned manuelt, sletta, ikkje berre dei serien sjølv har lasta ned</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Standard lydspråk</value>
@@ -549,6 +561,10 @@
         <value>Rørslekontrollar i spelaren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Slå av for å stoppa alle sveip, hald, knip og dobbelttrykk i spelaren. Eit trykk viser framleis kontrollane</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Trygt område i videokontrollane</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Bibliotek på fanelinja</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>Gir eitt bibliotek, til dømes musikk eller lydbøker, si eiga fane på telefonar. Den som ikkje har tilgang til biblioteket, får inga fane</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Deaktiver haptisk tilbakemelding</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Aldri omkoding ved Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Berre Max. Spelar av originalfila, uansett kva eininga støttar: ho blir aldri omkoda, så nokre filer kan kanskje ikkje spelast av. Auto, dei andre kvalitetane, direktesend TV, casting og nedlastingar blir ikkje endra</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Del av den målte farten</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Berre Auto. Kor stor del av farten Auto måler til serveren, ein straum kan bruka, frå 0.1 til 1. Appen tilbyr 0.5 til 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Mål på nytt etter</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Berre Auto. Kor lenge ei måling blir brukt før Auto måler på nytt, i minutt. Appen tilbyr 15, 30, 60, 240 og 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimum i nettverket til serveren</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Berre Auto. Det minste ein straum får når eininga er i nettverket til serveren, i bit per sekund: 140000000 er 140 Mb/s, 0 er inga nedre grense. Ei kort måling sluttar før eit lokalt nettverk er oppe i full fart</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Tilpass under avspeling</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Berre Auto. Senkar kvaliteten når ein straum stoppar opp, og hevar han att når tilkoplinga tillèt det</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Chromecast-kvalitet</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Kvaliteten alle einingar castar til ein Chromecast med, skriven med nøkkelen sin: Auto, Max eller ei grense som 8 Mb/s. Gjeld berre når innstillinga er låst: låst set ho til side vala på kvar eining, også dei for kvar mottakar, til ho blir låst opp; når ho ikkje er låst, ser appen bort frå ho</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Automatisk avspeling og framhald</value>
@@ -629,9 +673,17 @@
         <value>Maks. tal på episodar i automatisk avspeling</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Kor mange episodar som blir spela av automatisk etter kvarandre, opptil 7, og 0 eller -1 for inga grense. Det er Spel av neste episode automatisk som slår automatisk avspeling av. Nyare versjonar av appen les dette som det første valet i «Ser du framleis på?» som tillèt minst like mange episodar, og 0 eller -1 som Av, og ein lås her går føre eit val i «Ser du framleis på?» som ikkje er låst</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Spør «Ser du framleis på?»</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Spør om nokon framleis ser på før den neste episoden blir spela av av seg sjølv. Når ei økt har vart det valde talet på minutt, spør appen etter det talet på episodar på rad som høyrer til, eller etter like mange minutt utan at nokon har rørt skjermen: kort 60 minutt og 2 episodar, standard 90 og 3, lang 150 og 5, svært lang 240 og 8. Det erstattar maks. tal på episodar i automatisk avspeling; ein lås på det talet går føre denne innstillinga når ho ikkje er låst</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Av</value>
@@ -889,6 +941,10 @@
         <value>HEVC for Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>Tilby HEVC til ein Chromecast, noko berre nokre modellar kan dekoda. Nyare versjonar av appen castar gjennom mottakaren til Jellyfin sjølv, som finn ut kva kvar Chromecast kan spela av, og brukar ikkje lenger denne innstillinga</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Tilpass oppdateringsfrekvensen til skjermen</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Berre Android TV, med den native spelaren. Byter skjermen til biletfrekvensen i videoen. Av som standard: dei fleste skjermar blir svarte ein augeblink når frekvensen endrar seg</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Stadfest før avspelinga blir stoppa</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Berre Apple TV og Android TV. Spør «Vil du stoppa avspelinga?» før Tilbake går ut av spelaren, i staden for å stoppa med ein gong. Eldre versjonar av appen spør alltid</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Økt starta</value>

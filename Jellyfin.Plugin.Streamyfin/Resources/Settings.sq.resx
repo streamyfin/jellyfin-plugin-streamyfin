@@ -325,9 +325,17 @@
         <value>Episode për t'u mbajtur</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="nextEpisodesDownloadCount.description" xml:space="preserve">
+        <value>Me sa episode të radhës të pashikuara nis një serial që aktivizohet tani e tutje. Një serial tashmë aktiv e mban numrin e vet, dhe secili mund të zgjedhë një tjetër për një serial te paneli i tij i shkarkimit, qoftë i kyçur apo jo</value>
+        <comment>Application and Targeting tabs, help text under "Episodes to keep".</comment>
+    </data>
   <data name="nextEpisodesNetwork.title" xml:space="preserve">
         <value>Shkarko përmes</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesNetwork.description" xml:space="preserve">
+        <value>Me cilën lidhje mund të shkarkohen episodet e radhës. Vetëm rrjeti i shtëpisë përdor vetëm adresën lokale të serverit të caktuar në aplikacion te Rrjeti, kurrë atë në distancë, dhe një pajisje pa adresë të tillë nuk shkarkon asnjë episod të radhës</value>
+        <comment>Application and Targeting tabs, help text under "Download over".</comment>
     </data>
   <data name="nextEpisodesNetwork.option.any" xml:space="preserve">
         <value>Çdo rrjet</value>
@@ -344,6 +352,10 @@
   <data name="nextEpisodesDeleteAnyDownload.title" xml:space="preserve">
         <value>Fshi çdo shkarkim të shikuar</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="nextEpisodesDeleteAnyDownload.description" xml:space="preserve">
+        <value>Kur një serial fshin episodet e veta të shikuara, fshin edhe ato të shkarkuara me dorë, jo vetëm ato që i shkarkoi vetë</value>
+        <comment>Application and Targeting tabs, help text under "Delete any watched download".</comment>
     </data>
   <data name="defaultAudioLanguage.title" xml:space="preserve">
         <value>Gjuha standarde e audios</value>
@@ -549,6 +561,10 @@
         <value>Gjestet e luajtësit</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enablePlayerGestures.description" xml:space="preserve">
+        <value>Çaktivizojeni për të ndaluar çdo rrëshqitje, mbajtje shtypur, gjest me dy gishta dhe prekje të dyfishtë në luajtës. Një prekje i shfaq ende kontrollet</value>
+        <comment>Application and Targeting tabs, help text under "Player gestures".</comment>
+    </data>
   <data name="safeAreaInControlsEnabled.title" xml:space="preserve">
         <value>Zonë e sigurt në kontrollet e videos</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -581,6 +597,10 @@
         <value>Biblioteka në shiritin e skedave</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="tabBarLibrary.description" xml:space="preserve">
+        <value>I jep një biblioteke, si muzika ose librat audio, një skedë të vetën në telefona. Kush nuk ka qasje në bibliotekë nuk e sheh skedën</value>
+        <comment>Application and Targeting tabs, help text under "Library in the tab bar".</comment>
+    </data>
   <data name="disableHapticFeedback.title" xml:space="preserve">
         <value>Çaktivizo reagimin haptik</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
@@ -601,25 +621,49 @@
         <value>Mos transkodo kurrë në Max</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="neverTranscodeAtMax.description" xml:space="preserve">
+        <value>Vetëm për Max. Luan skedarin origjinal, pavarësisht se çfarë mbështet pajisja: asgjë nuk kalon në transkodim, prandaj disa skedarë mund të mos luhen. Auto, kvalitetet e tjera, TV-ja e drejtpërdrejtë, transmetimi me Cast dhe shkarkimet nuk ndryshojnë</value>
+        <comment>Application and Targeting tabs, help text under "Never transcode at Max".</comment>
+    </data>
   <data name="autoBitrateRatio.title" xml:space="preserve">
         <value>Pjesa e shpejtësisë së matur</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateRatio.description" xml:space="preserve">
+        <value>Vetëm për Auto. Sa nga shpejtësia që Auto mat deri te serveri mund të zërë një transmetim, nga 0.1 deri në 1. Aplikacioni ofron nga 0.5 deri në 0.9</value>
+        <comment>Application and Targeting tabs, help text under "Share of the measured speed".</comment>
     </data>
   <data name="autoBitrateTtlMinutes.title" xml:space="preserve">
         <value>Mat përsëri pas</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateTtlMinutes.description" xml:space="preserve">
+        <value>Vetëm për Auto. Sa kohë përdoret një matje para se Auto të masë përsëri, në minuta. Aplikacioni ofron 15, 30, 60, 240 dhe 1440</value>
+        <comment>Application and Targeting tabs, help text under "Measure again after".</comment>
+    </data>
   <data name="autoBitrateInNetworkMin.title" xml:space="preserve">
         <value>Minimumi në rrjetin e serverit</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="autoBitrateInNetworkMin.description" xml:space="preserve">
+        <value>Vetëm për Auto. Më e pakta që merr një transmetim kur pajisja është në rrjetin e serverit, në bit për sekondë: 140000000 është 140 Mb/s, 0 do të thotë pa minimum. Një matje e shkurtër mbaron para se rrjeti lokal të arrijë shpejtësinë e plotë</value>
+        <comment>Application and Targeting tabs, help text under "Minimum in the server's network".</comment>
     </data>
   <data name="autoBitrateAdapt.title" xml:space="preserve">
         <value>Përshtat gjatë luajtjes</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="autoBitrateAdapt.description" xml:space="preserve">
+        <value>Vetëm për Auto. E ul kvalitetin kur transmetimi ngec dhe e ngre përsëri sapo ta lejojë lidhja</value>
+        <comment>Application and Targeting tabs, help text under "Adapt during playback".</comment>
+    </data>
   <data name="remotePlaybackQuality.title" xml:space="preserve">
         <value>Kvaliteti për Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="remotePlaybackQuality.description" xml:space="preserve">
+        <value>Kvaliteti me të cilin çdo pajisje transmeton te një Chromecast, sipas çelësit të tij: Auto, Max ose një kufi si 8 Mb/s. Zbatohet vetëm kur është i kyçur: i kyçur, i lë mënjanë zgjedhjet e çdo pajisjeje, edhe ato për çdo marrës, derisa të shkyçet; i shkyçur, aplikacioni e shpërfill</value>
+        <comment>Application and Targeting tabs, help text under "Chromecast quality".</comment>
     </data>
   <data name="group.Autoplay and resume" xml:space="preserve">
         <value>Luajtja automatike dhe vazhdimi</value>
@@ -629,9 +673,17 @@
         <value>Numri maksimal i episodeve me luajtje automatike</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="maxAutoPlayEpisodeCount.description" xml:space="preserve">
+        <value>Sa episode luhen vetë njëri pas tjetrit, deri në 7, dhe 0 ose -1 për pa kufi. Luajtja automatike çaktivizohet me Luaj automatikisht episodin e ardhshëm. Versionet më të reja të aplikacionit e lexojnë këtë si zgjedhjen e parë të pyetjes A po shikoni ende? që lejon të paktën aq episode, 0 ose -1 si Çaktivizuar, dhe një kyçje këtu ka përparësi ndaj një zgjedhjeje të asaj pyetjeje të lënë pa kyçur</value>
+        <comment>Application and Targeting tabs, help text under "Max auto play episode count".</comment>
+    </data>
   <data name="stillWatchingPreset.title" xml:space="preserve">
         <value>Pyet "A po shikoni ende?"</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="stillWatchingPreset.description" xml:space="preserve">
+        <value>Para se episodi i radhës të luhet vetë, pyet nëse dikush po shikon ende. Pasi një sesion ka zgjatur aq minuta sa ka zgjedhja, aplikacioni pyet pas numrit të saj të episodeve radhazi, ose pas po aq minutash pa asnjë prekje: e shkurtër 60 minuta dhe 2 episode, standarde 90 dhe 3, e gjatë 150 dhe 5, shumë e gjatë 240 dhe 8. Zëvendëson numrin maksimal të episodeve me luajtje automatike; një kyçje e atij numri ka përparësi ndaj kësaj kur kjo lihet pa kyçur</value>
+        <comment>Application and Targeting tabs, help text under "Ask "Are you still watching?"".</comment>
     </data>
   <data name="stillWatchingPreset.option.disabled" xml:space="preserve">
         <value>Çaktivizuar</value>
@@ -889,6 +941,10 @@
         <value>HEVC për Chromecast</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="enableH265ForChromecast.description" xml:space="preserve">
+        <value>I ofron HEVC një Chromecast, të cilin e dekodojnë vetëm disa modele. Versionet më të reja të aplikacionit transmetojnë përmes marrësit të vetë Jellyfin, i cili përcakton çfarë mund të luajë çdo Chromecast, dhe nuk e lexojnë më këtë</value>
+        <comment>Application and Targeting tabs, help text under "HEVC for Chromecast".</comment>
+    </data>
   <data name="group.Cast" xml:space="preserve">
         <value>Cast</value>
         <comment>Application and Targeting tabs, heading of a card.</comment>
@@ -1117,9 +1173,17 @@
         <value>Përshtat shpejtësinë e rifreskimit të ekranit</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
+  <data name="matchRefreshRate.description" xml:space="preserve">
+        <value>Vetëm Android TV, me luajtësin vendas. E kalon ekranin në shpejtësinë e kuadrove të videos. Joaktiv si standard: shumica e ekraneve errësohen për një çast kur ndryshon shpejtësia</value>
+        <comment>Application and Targeting tabs, help text under "Match display refresh rate".</comment>
+    </data>
   <data name="confirmBeforeStoppingPlayback.title" xml:space="preserve">
         <value>Konfirmo para ndalimit të luajtjes</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+  <data name="confirmBeforeStoppingPlayback.description" xml:space="preserve">
+        <value>Vetëm Apple TV dhe Android TV. Pyet "Të ndalohet luajtja?" para se butoni Prapa të dalë nga luajtësi, në vend që ta ndalojë menjëherë. Versionet më të vjetra të aplikacionit pyesin gjithmonë</value>
+        <comment>Application and Targeting tabs, help text under "Confirm before stopping playback".</comment>
     </data>
   <data name="category.Session started" xml:space="preserve">
         <value>Sesioni filloi</value>
