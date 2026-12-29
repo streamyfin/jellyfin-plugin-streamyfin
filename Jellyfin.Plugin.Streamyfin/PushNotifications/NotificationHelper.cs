@@ -279,6 +279,36 @@ public class NotificationHelper
         Func<Audience, ExpoNotificationRequest[]> write,
         NotificationSubject? subject = null,
         IShowWatching? watching = null,
+        Action<IReadOnlyCollection<Guid>>? telling = null) =>
+        PrepareForEvent(eventKey, server, byDefault, andAlso, write, subject, watching, telling) is { } send
+            ? await send().ConfigureAwait(false)
+            : null;
+
+    /// <summary>
+    /// Everything <see cref="SendForEvent"/> does before the first request to Expo: works out who
+    /// is told, and writes the messages.
+    /// </summary>
+    /// <param name="eventKey">The event, by the key the configuration and the page use.</param>
+    /// <param name="server">What the server says about it, which may be nothing.</param>
+    /// <param name="byDefault">Who the event is for when no level says otherwise.</param>
+    /// <param name="andAlso">A rule the event cannot be given away from, or <c>null</c>.</param>
+    /// <param name="write">Writes the messages for one audience, called once per audience.</param>
+    /// <param name="subject">What the event is about, or the event alone.</param>
+    /// <param name="watching">How to ask whether somebody follows a show, for new episodes.</param>
+    /// <param name="telling">Hears who it goes to, by Jellyfin user id, before the messages are written.</param>
+    /// <returns>The send, to start once, or null when nobody is to be told.</returns>
+    /// <remarks>
+    /// Not async, on purpose: a read that fails throws here, when nobody was told anything, so a
+    /// caller can try again. Once the send started, a failure may have reached somebody (#395).
+    /// </remarks>
+    internal Func<Task<ExpoNotificationResponse?>>? PrepareForEvent(
+        string eventKey,
+        NotificationConfiguration? server,
+        Func<User, bool> byDefault,
+        Func<User, bool>? andAlso,
+        Func<Audience, ExpoNotificationRequest[]> write,
+        NotificationSubject? subject = null,
+        IShowWatching? watching = null,
         Action<IReadOnlyCollection<Guid>>? telling = null)
     {
         ArgumentNullException.ThrowIfNull(byDefault);
@@ -322,7 +352,7 @@ public class NotificationHelper
 
         telling?.Invoke([.. recipients.Select(device => device.UserId).Distinct()]);
 
-        return await SendToDevices(recipients, write, about).ConfigureAwait(false);
+        return PrepareForDevices(recipients, write, about, refused: null);
     }
 
     /// <summary>
@@ -396,7 +426,17 @@ public class NotificationHelper
         IEnumerable<DeviceToken> devices,
         Func<Audience, ExpoNotificationRequest[]> write,
         NotificationSubject? subject = null,
-        Action<HttpStatusCode>? refused = null)
+        Action<HttpStatusCode>? refused = null) =>
+        PrepareForDevices(devices, write, subject, refused) is { } send
+            ? await send().ConfigureAwait(false)
+            : null;
+
+    // Writes the messages. The send it hands back is all that talks to Expo.
+    private Func<Task<ExpoNotificationResponse?>>? PrepareForDevices(
+        IEnumerable<DeviceToken> devices,
+        Func<Audience, ExpoNotificationRequest[]> write,
+        NotificationSubject? subject,
+        Action<HttpStatusCode>? refused)
     {
         ArgumentNullException.ThrowIfNull(devices);
         ArgumentNullException.ThrowIfNull(write);
@@ -425,13 +465,16 @@ public class NotificationHelper
             }
         }
 
-        _logger?.LogInformation(
-            "Sending {Messages} notification(s) to {Devices} device(s), written {Audiences} time(s)",
-            messages.Count,
-            groups.Sum(group => group.Tokens.Count),
-            groups.Count);
+        return () =>
+        {
+            _logger?.LogInformation(
+                "Sending {Messages} notification(s) to {Devices} device(s), written {Audiences} time(s)",
+                messages.Count,
+                groups.Sum(group => group.Tokens.Count),
+                groups.Count);
 
-        return await SendBatches([.. messages], refused).ConfigureAwait(false);
+            return SendBatches([.. messages], refused);
+        };
     }
 
     /// <summary>

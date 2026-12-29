@@ -1,0 +1,273 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using Jellyfin.Database.Implementations.Entities;
+using Jellyfin.Data;
+using Jellyfin.Plugin.Streamyfin.Configuration;
+using Jellyfin.Plugin.Streamyfin.Configuration.Notifications;
+using Jellyfin.Plugin.Streamyfin.Db;
+using Jellyfin.Plugin.Streamyfin.PushNotifications;
+using Jellyfin.Plugin.Streamyfin.PushNotifications.Events;
+using MediaBrowser.Common.Configuration;
+using MediaBrowser.Controller;
+using MediaBrowser.Controller.Entities;
+using MediaBrowser.Controller.Entities.Movies;
+using MediaBrowser.Controller.Entities.TV;
+using MediaBrowser.Controller.Library;
+using MediaBrowser.Model.Entities;
+using MediaBrowser.Model.Serialization;
+using Microsoft.Extensions.Logging.Abstractions;
+using Xunit;
+
+namespace Jellyfin.Plugin.Streamyfin.Tests;
+
+/// <summary>
+/// A new item message whose recipients cannot be read has reached nobody, so it is tried again
+/// like one whose title cannot be read (#395). From Jellyfin's event to what Expo receives.
+/// </summary>
+/// <remarks>
+/// Creating the plugin sets its static instance, so it runs with no other test beside it.
+/// </remarks>
+[Collection(StaticLibrary.Name)]
+public sealed class NewItemFailedReadTests : IDisposable
+{
+    private static readonly TimeSpan Second = TimeSpan.FromSeconds(1);
+
+    private readonly string _directory = TestDirectory.Create();
+    private readonly ILibraryManager _before = BaseItem.LibraryManager;
+    private readonly TestClock _clock = new();
+    private readonly List<string> _sent = [];
+    private readonly Dictionary<Guid, BaseItem> _library = [];
+    private readonly User _person = new("person", "Default", "Default") { Id = Guid.NewGuid() };
+    private readonly Answers _events;
+    private readonly ItemAddedService _service;
+
+    // Which reads of the person's account fail, counted from the first.
+    private int _failing = -1;
+    private int _reads;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NewItemFailedReadTests"/> class: a server with
+    /// one account and one device.
+    /// </summary>
+    public NewItemFailedReadTests()
+    {
+        _person.AddDefaultPermissions();
+        _person.AddDefaultPreferences();
+
+        var paths = DispatchProxy.Create<IApplicationPaths, PluginClockTests.Silent>();
+        ((PluginClockTests.Silent)(object)paths).Text = _directory;
+        var plugin = new StreamyfinPlugin(paths, Proxy<IXmlSerializer>((_, _) => new PluginConfiguration()), NullLoggerFactory.Instance);
+        plugin.Configuration.Config.notifications = new Notifications { ItemAdded = new ItemAddedNotificationConfiguration { Enabled = true } };
+        plugin.Database.AddDeviceToken(new DeviceToken { Token = "ExponentPushToken[person]", DeviceId = Guid.NewGuid(), UserId = _person.Id, Language = "en" });
+
+        var library = Proxy<ILibraryManager>((method, args) => method switch
+        {
+            nameof(ILibraryManager.GetItemById) or nameof(ILibraryManager.RetrieveItem) => _library.GetValueOrDefault((Guid)args[0]!),
+            nameof(ILibraryManager.GetVirtualFolders) => new List<VirtualFolderInfo>(),
+            _ => null
+        });
+        _events = (Answers)(object)library;
+        BaseItem.LibraryManager = library;
+
+        var helper = new NotificationHelper(
+            NullLoggerFactory.Instance,
+            Proxy<IUserManager>((method, _) => method == nameof(IUserManager.GetUserById)
+                ? _reads++ == _failing ? throw new InvalidOperationException("database is locked") : _person
+                : null),
+            new SerializationHelper(),
+            new Factory(new Expo(_sent)),
+            ExpoRetry.Immediate,
+            time: _clock);
+        var localization = new LocalizationHelper(null, null);
+
+        _service = new ItemAddedService(
+            library,
+            NullLoggerFactory.Instance,
+            localization,
+            Proxy<IServerApplicationHost>((_, _) => null),
+            helper,
+            Proxy<IUserDataManager>((_, _) => null),
+            new AwaitedTitleAnnouncer(library, Proxy<IUserManager>((_, _) => _person), helper, localization, NullLogger<AwaitedTitleAnnouncer>.Instance),
+            _clock);
+        _service.StartAsync(CancellationToken.None).GetAwaiter().GetResult();
+    }
+
+    /// <summary>A movie whose recipients cannot be read once is announced ten seconds later, once.</summary>
+    [Fact]
+    public void AMovieWhoseRecipientsCannotBeReadIsTriedAgain()
+    {
+        _failing = 0;
+        Added(new OpenMovie { Id = Guid.NewGuid(), Name = "Nosferatu", OfficialRating = "PG", Path = "/movies/Nosferatu/Nosferatu.mkv" });
+
+        _clock.Advance(TimeSpan.FromSeconds(69));
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Contains("Nosferatu", Assert.Single(_sent), StringComparison.Ordinal);
+
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Single(_sent);
+    }
+
+    /// <summary>
+    /// A batch with a new episode and one that replaces a file is two messages. When the
+    /// recipients of the second cannot be read, the first has not gone either: both go at the next
+    /// try, each once.
+    /// </summary>
+    [Fact]
+    public void ABatchWhoseSecondMessageCannotBeWrittenSendsNeitherUntilTheNextTry()
+    {
+        var show = Held(new OpenSeries { Id = Guid.NewGuid(), Name = "Frieren", OfficialRating = "TV-PG", Path = "/shows/Frieren" });
+        var season = Held(new OpenSeason { Id = Guid.NewGuid(), Name = "Season 1", IndexNumber = 1, SeriesId = show.Id, SeriesName = show.Name, ParentId = show.Id, Path = "/shows/Frieren/Season 01" });
+        OpenEpisode Numbered(int number, string file) => new()
+        {
+            Id = Guid.NewGuid(),
+            Name = $"Episode {number}",
+            IndexNumber = number,
+            ParentIndexNumber = 1,
+            OfficialRating = "TV-PG",
+            SeasonId = season.Id,
+            SeriesId = show.Id,
+            ParentId = season.Id,
+            Path = $"/shows/Frieren/Season 01/{file}.mkv"
+        };
+
+        _events.Raise(nameof(ILibraryManager.ItemRemoved), Numbered(1, "S01E01 WEBDL"));
+        _failing = 1;
+        Added(Numbered(1, "S01E01 Bluray"));
+        Added(Numbered(2, "S01E02"));
+
+        _clock.Advance(TimeSpan.FromSeconds(69));
+
+        Assert.Empty(_sent);
+
+        _clock.Advance(Second);
+
+        Assert.Equal(2, _sent.Count);
+
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Equal(2, _sent.Count);
+    }
+
+    /// <summary>A send Expo refuses may have reached somebody: it is not made again.</summary>
+    [Fact]
+    public void AMessageExpoFailedOnIsNotSentAgain()
+    {
+        Expo.Fails = true;
+        Added(new OpenMovie { Id = Guid.NewGuid(), Name = "Nosferatu", OfficialRating = "PG", Path = "/movies/Nosferatu/Nosferatu.mkv" });
+
+        _clock.Advance(TimeSpan.FromMinutes(20));
+
+        Assert.Single(_sent);
+    }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        Expo.Fails = false;
+        _service.Dispose();
+        BaseItem.LibraryManager = _before;
+        typeof(StreamyfinPlugin).GetProperty(nameof(StreamyfinPlugin.Instance))!.SetValue(null, null);
+        TestDirectory.Delete(_directory);
+    }
+
+    private T Held<T>(T item)
+        where T : BaseItem
+    {
+        _library[item.Id] = item;
+        return item;
+    }
+
+    // Jellyfin added it, and says so.
+    private void Added(BaseItem item) => _events.Raise(nameof(ILibraryManager.ItemAdded), Held(item));
+
+    private static T Proxy<T>(Func<string, object?[], object?> answer)
+        where T : class
+    {
+        var proxy = DispatchProxy.Create<T, Answers>();
+        ((Answers)(object)proxy).Answer = answer;
+        return proxy;
+    }
+
+    /// <summary>Answers what is asked, and raises the events somebody listens to.</summary>
+    public class Answers : DispatchProxy
+    {
+        private readonly Dictionary<string, Delegate?> _listeners = [];
+
+        /// <summary>Gets or sets the answer, by the method's name and what it was given.</summary>
+        public Func<string, object?[], object?> Answer { get; set; } = (_, _) => null;
+
+        /// <summary>Raises an event of the library.</summary>
+        /// <param name="name">The event.</param>
+        /// <param name="item">The item it is about.</param>
+        public void Raise(string name, BaseItem item) =>
+            ((EventHandler<ItemChangeEventArgs>)_listeners[name]!)(this, new ItemChangeEventArgs { Item = item });
+
+        /// <inheritdoc />
+        protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
+        {
+            var name = targetMethod!.Name;
+            if (name.StartsWith("add_", StringComparison.Ordinal))
+            {
+                _listeners[name[4..]] = Delegate.Combine(_listeners.GetValueOrDefault(name[4..]), (Delegate?)args![0]);
+                return null;
+            }
+
+            var answer = Answer(name, args ?? []);
+            var type = targetMethod.ReturnType;
+            return answer ?? (type.IsValueType && type != typeof(void) ? Activator.CreateInstance(type) : null);
+        }
+    }
+
+    // Titles anybody may open: Jellyfin's own answer needs a server.
+    private sealed class OpenMovie : Movie
+    {
+        public override bool IsVisibleStandalone(User user) => true;
+    }
+
+    private sealed class OpenSeries : Series
+    {
+        public override bool IsVisibleStandalone(User user) => true;
+    }
+
+    private sealed class OpenSeason : Season
+    {
+        public override bool IsVisibleStandalone(User user) => true;
+    }
+
+    private sealed class OpenEpisode : Episode
+    {
+        public override bool IsVisibleStandalone(User user) => true;
+    }
+
+    private sealed class Expo(List<string> sent) : HttpMessageHandler
+    {
+        public static bool Fails { get; set; }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            sent.Add(await request.Content!.ReadAsStringAsync(cancellationToken).ConfigureAwait(false));
+            return Fails
+                ? throw new HttpRequestException("The response ended prematurely")
+                : new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("""{"data":[{"status":"ok","id":"1"}]}""", System.Text.Encoding.UTF8, "application/json")
+                };
+        }
+    }
+
+    private sealed class Factory(HttpMessageHandler handler) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
+    }
+}

@@ -417,11 +417,12 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
 
     // The movie as the database has it now, then its main movie when it is another version of
     // one. Twice for one message at most, each time to other people.
-    private async Task SendMovie(IReadOnlyList<BaseItem> titles, Recipients to, DateTime added, Guid? library, bool updated)
+    // Not async, on purpose: a read that fails throws before anything goes, and the queue tries again.
+    private Task SendMovie(IReadOnlyList<BaseItem> titles, Recipients to, DateTime added, Guid? library, bool updated)
     {
         if (titles[0] is not Movie movie)
         {
-            return;
+            return Task.CompletedTask;
         }
 
         // The people who waited for it get the awaited title message instead, settled here
@@ -435,30 +436,44 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         bool Knows(Guid person) => _told.Knows(movie, person, within, sinceAdded > TimeSpan.Zero ? sinceAdded : TimeSpan.Zero);
 
         Action? undo = null;
-        Task<ExpoNotificationResponse?> sending;
+        Func<Task<ExpoNotificationResponse?>>? send;
 
-        // Who was told is asked and noted in one go, before the send first waits: two copies
-        // can be announced at the same moment.
-        lock (_told)
+        try
         {
-            _told.Add(movie, awaited.Where(person => !Knows(person)).ToList(), within);
+            // Who was told is asked and noted in one go, before the send: two copies can be
+            // announced at the same moment.
+            lock (_told)
+            {
+                _told.Add(movie, awaited.Where(person => !Knows(person)).ToList(), within);
 
-            sending = _notificationHelper.SendForEvent(
-                "itemAdded",
-                Config?.notifications?.ItemAdded,
-                byDefault: _ => true,
-                // Not negotiable, whatever a level says: a title only goes to
-                // somebody who may open it (#69).
-                andAlso: NotificationHelper.Only(to, LeaveOut(awaited, user => canOpen(user) && (updated || !Knows(user.Id)))),
-                write: audience => MovieMessage(movie, audience, updated),
-                subject: new NotificationSubject("itemAdded", library),
-                telling: people => undo = _told.Add(movie, people, within));
+                send = _notificationHelper.PrepareForEvent(
+                    "itemAdded",
+                    Config?.notifications?.ItemAdded,
+                    byDefault: _ => true,
+                    // Not negotiable, whatever a level says: a title only goes to
+                    // somebody who may open it (#69).
+                    andAlso: NotificationHelper.Only(to, LeaveOut(awaited, user => canOpen(user) && (updated || !Knows(user.Id)))),
+                    write: audience => MovieMessage(movie, audience, updated),
+                    subject: new NotificationSubject("itemAdded", library),
+                    telling: people => undo = _told.Add(movie, people, within));
+            }
+        }
+        catch
+        {
+            undo?.Invoke();
+            throw;
         }
 
+        return send is null ? Task.CompletedTask : Deliver(send, undo);
+    }
+
+    // Takes back who was told when Expo did not take the message.
+    private static async Task Deliver(Func<Task<ExpoNotificationResponse?>> send, Action? undo)
+    {
         var taken = false;
         try
         {
-            taken = await sending.ConfigureAwait(false) is not null;
+            taken = await send().ConfigureAwait(false) is not null;
         }
         finally
         {
@@ -652,21 +667,25 @@ public sealed class ItemAddedService : BaseEvent, IHostedService, IDisposable
         var subject = new NotificationSubject("itemAdded", library, series.Id);
         var awaited = _announcer.Settle(series, since, CopiesWithin());
 
-        return Task.WhenAll(
-            EpisodeGroups(counted, updated)
-                .Select(group =>
-                {
-                    var items = group.ToList();
-                    var single = items.Count == 1 ? items[0] : null;
-                    return _notificationHelper.SendForEvent(
-                        "itemAdded",
-                        Config?.notifications?.ItemAdded,
-                        byDefault: _ => true,
-                        andAlso: NotificationHelper.Only(to, LeaveOut(awaited, CanOpenBatch(series, season, items))),
-                        write: audience => [EpisodesMessage(_localization, season, series, single, items[0], items.Count, audience, Poster(audience, series.Id), group.Key)],
-                        subject: subject,
-                        watching: _watching);
-                }));
+        // Every message is ready before the first goes: a read that fails for the second would have
+        // the queue send the first again.
+        var ready = EpisodeGroups(counted, updated)
+            .Select(group =>
+            {
+                var items = group.ToList();
+                var single = items.Count == 1 ? items[0] : null;
+                return _notificationHelper.PrepareForEvent(
+                    "itemAdded",
+                    Config?.notifications?.ItemAdded,
+                    byDefault: _ => true,
+                    andAlso: NotificationHelper.Only(to, LeaveOut(awaited, CanOpenBatch(series, season, items))),
+                    write: audience => [EpisodesMessage(_localization, season, series, single, items[0], items.Count, audience, Poster(audience, series.Id), group.Key)],
+                    subject: subject,
+                    watching: _watching);
+            })
+            .ToList();
+
+        return Task.WhenAll(ready.Select(send => send?.Invoke() ?? Task.FromResult<ExpoNotificationResponse?>(null)));
     }
 
     /// <summary>
