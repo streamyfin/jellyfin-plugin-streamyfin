@@ -8,6 +8,34 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-29, the library in the tab bar, in 32 languages
+
+#392, from Crowdin: the title and the help of the setting #391 added.
+
+## 2026-12-28, a library of its own in the phone's tab bar
+
+#391, by Fredrik. streamyfin/streamyfin#2890 gives one library a tab on phones, and streamyfin/streamyfin#2920 lets the
+plugin choose it: `tabBarLibrary` can be suggested or locked, for everyone, a group or one person. Both are in the app's
+develop, for 0.56. The plugin sends the library's id alone and the app finds its name and type. "None" stores nothing;
+locked, it keeps the tab from everyone. An id Jellyfin 12 changed is followed, as for the hidden libraries. Neither pull
+request was tried on a phone.
+
+## 2026-12-26, six translations corrected
+
+#389, from Crowdin. "Follow the device" said "default" in Czech, Polish, Greek and Hebrew, the pause until a time was
+wrong in Italian, and a heading was a verb in Spanish. An export asked for less than half an hour after the last one can
+be the same file again: Crowdin serves the build it has.
+
+## 2026-12-26, Renovate follows the organisation's base
+
+#388. `renovate.json` extends the base shared by the Streamyfin repositories. `Newtonsoft.Json` and
+`SQLitePCLRaw.bundle_e_sqlite3` join the packages Renovate leaves alone: the zip does not ship them, the server does.
+
+## 2026-12-26, the title check is the organisation's
+
+#387. `lint_pr.yml` calls the shared title check of streamyfin/.github instead of its own copy. The workflow keeps its
+name, which `housekeeping.yml` follows; the check is now "PR title / Conventional Commits".
+
 ## 2026-12-26, the admin pages in the dashboard's language
 
 #382, on Crowdin's own pull request. The pages stay written in English; each text is looked up by its English in what
