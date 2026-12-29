@@ -1183,22 +1183,27 @@ function compareVersions(a, b) {
 
 /** What git answers in the checkout, or null when it refuses. */
 function git(appRoot, ...args) {
+    // Git sets these for a hook, and they would win over -C: the answer would be another repository's.
+    const { GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE, GIT_COMMON_DIR, ...env } = process.env;
     try {
-        return execFileSync('git', ['-C', appRoot, ...args], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
+        return execFileSync('git', ['-C', appRoot, ...args], { encoding: 'utf8', env, maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] });
     } catch {
         return null;
     }
 }
 
+/** One file of the app at a tag, or null when it is not there. Git wants forward slashes, on Windows too. */
+const fileAt = (appRoot, tag, file) => git(appRoot, 'show', `${tag}:${file.replaceAll(path.sep, '/')}`);
+
 /** Every name one tag of the app reads a setting under: from its manifest, or its TypeScript before there was one. */
 function namesAt(appRoot, tag) {
-    const manifest = git(appRoot, 'show', `${tag}:${APP_MANIFEST}`);
+    const manifest = fileAt(appRoot, tag, APP_MANIFEST);
     if (manifest !== null) {
         const { settings } = JSON.parse(manifest);
         return new Set(settings.flatMap(({ key, wireNames }) => [key, ...(wireNames ?? [])]));
     }
 
-    const source = git(appRoot, 'show', `${tag}:${SETTINGS}`);
+    const source = fileAt(appRoot, tag, SETTINGS);
     const module = source === null ? null : readModule(SETTINGS, source);
     const shape = module?.declarations.get('Settings')?.type;
     if (!shape || !ts.isTypeLiteralNode(shape)) {

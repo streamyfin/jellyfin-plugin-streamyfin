@@ -860,10 +860,12 @@ describe("the version of the app each setting is read from", () => {
     function clone(tags, develop = "0.56.0") {
         const root = fs.mkdtempSync(path.join(os.tmpdir(), "app-settings-versions-"));
         made.push(root);
+        // Without what git sets for a hook, which would commit these to the repository the hook runs in.
+        const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")));
         const git = (...args) => execFileSync("git", [
             "-C", root, "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
             "-c", "tag.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args,
-        ], { stdio: "pipe" });
+        ], { env, stdio: "pipe" });
         const write = (file, text) => {
             fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
             fs.writeFileSync(path.join(root, file), text);
@@ -934,6 +936,18 @@ describe("the version of the app each setting is read from", () => {
 
         expect(readVersions(root, entries("a", "oldName", "newName", "b"), []).since)
             .toEqual({ a: null, oldName: "0.56.0", newName: "0.56.0", b: "0.57.0" });
+    });
+
+    test("reads the clone it is given, even from a hook of another repository", () => {
+        const [root, other] = [clone({ "v0.54.1": ["a"] }), clone({ "v0.54.1": [], "v0.60.0": [] })];
+        const before = process.env.GIT_DIR;
+        process.env.GIT_DIR = path.join(other, ".git");
+        try {
+            expect(readVersions(root, entries("a"), [])).toMatchObject({ latest: "0.54.1", since: { a: null } });
+        } finally {
+            if (before === undefined) delete process.env.GIT_DIR;
+            else process.env.GIT_DIR = before;
+        }
     });
 
     test("a clone without the app's tags stops the run, naming the one that is missing", () => {
