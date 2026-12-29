@@ -10,9 +10,9 @@ lives only in a comment thread is a decision nobody will find.
 
 ## 2026-12-29, the server's own events follow the Targeting tab
 
-#408, found while the documentation of 0.71 was written. A failed sign in, a failed task and a changed plugin only
+#408, found while the documentation of 0.71 was written. A failed sign-in, a failed task and a changed plugin only
 looked at the server's own switch: off for everybody, they reached nobody, also when a group or a user was set to get
-them on the Targeting tab. They now ask the groups and the users, as the other events do. A refused sign in looks at its
+them on the Targeting tab. They now ask the groups and the users, as the other events do. A refused sign-in looks at its
 wait first, so a machine trying passwords does not make the server read the targeting at every one.
 
 Played on the shared 10.11 and 12 servers with a stand-in for Expo, `develop` then the branch, one account set from the
@@ -23,7 +23,8 @@ second.
 
 #407, found while the documentation of 0.71 was tried. On the Notifications tab, every letter typed in the Wording card
 drew the card again, field included, so only the first one went in. Typing now updates the count and what is wrong with
-each row, and leaves the rows alone. A second row for a sentence stops being called a duplicate once a language is typed.
+each row, and leaves the rows alone. A second row for a sentence stops being called a duplicate once another language is
+typed.
 
 ## 2026-12-29, a held message survives a failed read, and a new show stays new after a restart
 
@@ -49,8 +50,8 @@ user. It copies a fixed list of folders, and nothing of the plugin is on it, the
 
 ## 2026-12-29, the button that clears one user's settings says so
 
-#403. On the Targeting tab, with one user selected, the button read "Delete this group". It cleared that user's settings
-and touched no group, as its confirmation said.
+#403. On the Targeting tab, with one user selected, the button read "Delete this group". It cleared that user's settings,
+as its confirmation said, and touched no group.
 
 ## 2026-12-29, the light theme on Jellyfin 10.11
 
