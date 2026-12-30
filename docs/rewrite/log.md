@@ -8,6 +8,56 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-29, the server's own events follow the Targeting tab
+
+#408, found while the documentation of 0.71 was written. A failed sign-in, a failed task and a changed plugin only
+looked at the server's own switch: off for everybody, they reached nobody, also when a group or a user was set to get
+them on the Targeting tab. They now ask the groups and the users, as the other events do. A refused sign-in looks at its
+wait first, so a machine trying passwords does not make the server read the targeting at every one.
+
+Played on the shared 10.11 and 12 servers with a stand-in for Expo, `develop` then the branch, one account set from the
+page itself: nobody told of the five events with the first, the account and the group's member told of all five with the
+second.
+
+## 2026-12-29, a wording can be typed again
+
+#407, found while the documentation of 0.71 was tried. On the Notifications tab, every letter typed in the Wording card
+drew the card again, field included, so only the first one went in. Typing now updates the count and what is wrong with
+each row, and leaves the rows alone. A second row for a sentence stops being called a duplicate once another language is
+typed.
+
+## 2026-12-29, a held message survives a failed read, and a new show stays new after a restart
+
+#402, for #395. A new item message waits for its title's metadata. One failed read of the library lost it: it is now
+tried again four times over about four minutes, then given up with an error in the log. And after a restart, a show
+nobody had described yet passed for an old one, so accounts with parental control were told of it before its rating was
+known. For two hours after a start, such a show counts as new. The date Jellyfin added a title does not tell: by default
+it is the creation date of the show's folder.
+
+Played on the shared 10.11 and 12 servers with a stand-in for Expo, `develop` then the branch: an account limited to TV-PG
+was told of a show that turned out TV-MA with the first, and never with the second.
+
+## 2026-12-29, four texts, in 32 languages
+
+#406, from Crowdin: the button of #403 and the three texts #405 reworded.
+
+## 2026-12-29, who receives the keys, and what Jellyfin's backup carries
+
+#405, texts only, found while the documentation of 0.71 was written. The help of the Seerr key still warned that every
+signed-in user can read it, and the one of the OpenSubtitles key still said it was for every user: since 0.70 both reach
+administrators alone. The Backup card said Jellyfin's own backup leaves out the groups and the settings aimed at one
+user. It copies a fixed list of folders, and nothing of the plugin is on it, the configuration included.
+
+## 2026-12-29, the button that clears one user's settings says so
+
+#403. On the Targeting tab, with one user selected, the button read "Delete this group". It cleared that user's settings,
+as its confirmation said, and touched no group.
+
+## 2026-12-29, the light theme on Jellyfin 10.11
+
+#401, for #398. On 10.11 the pages stayed dark under the dashboard's light theme, with titles nobody could read. They
+now follow it, as they already did on Jellyfin 12.
+
 ## 2026-12-29, the descriptions without a version, in 32 languages
 
 #399, from Crowdin: the texts #396 added to the pages and the descriptions it reworded, 29 in each language. The app
