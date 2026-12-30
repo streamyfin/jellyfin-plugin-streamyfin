@@ -7,10 +7,13 @@ import { describe, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { evaluate, unwrap } from "./expressions";
 
 const workflows = ["release.yml", "prerelease.yml"];
 
-const jobsOf = (name) => Bun.YAML.parse(readFileSync(resolve(".github/workflows", name), "utf8")).jobs;
+const read = (name) => Bun.YAML.parse(readFileSync(resolve(".github/workflows", name), "utf8"));
+const jobsOf = (name) => read(name).jobs;
+const publishingOf = (name) => Object.values(jobsOf(name)).find((job) => job.steps.some((step) => step.name === "Tag and release"));
 
 // The jobs that may sign, or store a signature. One that states no permissions has the
 // workflow's, and "write-all" is every one of them.
@@ -113,13 +116,73 @@ describe.each(workflows)("%s", (name) => {
     });
 
     test("the zips are checked against their attestation before anything is public", () => {
-        const publishing = Object.values(jobs).find((job) => job.steps.some((step) => step.name === "Tag and release"));
+        const publishing = publishingOf(name);
         const names = publishing.steps.map((step) => step.name ?? step.uses.split("@")[0]);
         const check = names.indexOf("Check what the zips are signed for");
 
         expect(publishing.needs).toContain("attest");
         expect(check).toBeGreaterThan(names.indexOf("actions/download-artifact"));
         expect(check).toBeLessThan(names.indexOf("Tag and release"));
+    });
+});
+
+// The trial decides whether anything is published. GitHub skips a job that waits for a failed one
+// unless its condition says otherwise, so that condition is tried here on every case.
+describe.each(workflows)("%s, the trial", (name) => {
+    const { on, jobs } = read(name);
+    const publishing = publishingOf(name);
+    const published = (needs, ticked, cancelled = false) => Boolean(evaluate(
+        unwrap(publishing.if),
+        { needs: Object.fromEntries(Object.entries(needs).map(([id, result]) => [id, { result }])), inputs: { publish_anyway: ticked } },
+        { "cancelled()": cancelled },
+    ));
+
+    test.each([
+        ["everything succeeded", { build: "success", attest: "success", trial: "success" }, false, true],
+        ["the trial failed", { build: "success", attest: "success", trial: "failure" }, false, false],
+        ["the trial failed and the box is ticked", { build: "success", attest: "success", trial: "failure" }, true, true],
+        ["the trial ran out of time", { build: "success", attest: "success", trial: "cancelled" }, false, false],
+        ["the build failed and the box is ticked", { build: "failure", attest: "skipped", trial: "skipped" }, true, false],
+        ["the signature failed and the box is ticked", { build: "success", attest: "failure", trial: "success" }, true, false],
+    ])("when %s: %j, box %j, published %j", (_, needs, ticked, expected) => {
+        expect(published(needs, ticked)).toBe(expected);
+    });
+
+    test("a cancelled run publishes nothing, box ticked or not", () => {
+        const needs = { build: "success", attest: "success", trial: "success" };
+
+        expect(published(needs, false, true)).toBe(false);
+        expect(published(needs, true, true)).toBe(false);
+    });
+
+    test("publishing waits for it, and the box is off unless somebody ticks it", () => {
+        expect(publishing.needs).toEqual(["version", "build", "attest", "trial"]);
+        expect(on.workflow_dispatch.inputs.publish_anyway).toMatchObject({ required: false, default: false, type: "boolean" });
+    });
+
+    test("holds no write and no secret, and keeps no token", () => {
+        expect(jobs.trial.permissions).toEqual({ contents: "read" });
+        expect(JSON.stringify(jobs.trial)).not.toContain("secrets.");
+        expect(JSON.stringify(jobs.trial)).not.toContain("github.token");
+        expect(jobs.trial.steps[0].with["persist-credentials"]).toBe(false);
+    });
+
+    test("tries the zips that will be published, with the script of the commit they were built from", () => {
+        expect(jobs.trial.needs).toEqual(["version", "build"]);
+        expect(jobs.trial.env).toEqual({ VERSION: settledVersion });
+        expect(jobs.trial.steps[0].with.ref).toBe(jobs.build.steps[0].with.ref);
+        expect(jobs.trial.steps.find((step) => step.uses?.startsWith("actions/download-artifact@")).with).toEqual({ path: "dist", "merge-multiple": true });
+        expect(jobs.trial.steps.find((step) => step.name === "Try them").run).toBe('node scripts/trial all --zips dist --version "$VERSION" --logs trial-logs');
+        expect(jobs.trial.steps.some((step) => step["continue-on-error"]) || jobs.trial["continue-on-error"]).toBeFalsy();
+    });
+
+    test("a publication the box let through says so first", () => {
+        const [first] = publishing.steps;
+
+        expect(first.name).toBe("Say when the trial was overruled");
+        expect(first.if).toBe("${{ needs.trial.result != 'success' }}");
+        expect(first.run).toContain("::warning::");
+        expect(first.run).toContain("GITHUB_STEP_SUMMARY");
     });
 });
 

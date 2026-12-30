@@ -19,6 +19,11 @@ on:
         required: false
         default: develop
         type: string
+      publish_anyway:
+        description: "Publish even when the trial on real servers fails. For the day the failure is not this build's (Docker Hub, GitHub) and a fix cannot wait."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -135,6 +140,52 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
 
+  # What every pull request gets, on the zips about to be published and before anything is
+  # public: each zip against each Jellyfin, a server started with it, every route, the updates.
+  # It holds no write and cannot sign: it runs the repository's script and a server.
+  # The script and its table are those of the commit being built, as its routes are.
+  trial:
+    name: Try the zips on real servers
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "lts/*"
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Try them
+        run: node scripts/trial all --zips dist --version "$VERSION" --logs trial-logs
+
+      - name: Keep the servers' logs when the trial failed
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: trial-logs
+          path: trial-logs/
+          if-no-files-found: ignore
+          retention-days: 7
+
   # Has GitHub sign that this workflow built these zips, so anyone can check one with
   # `gh attestation verify` (README). It is a job of its own because whoever may sign can say
   # so of any file: it has that right and no other, and runs nothing of the repository.
@@ -157,7 +208,10 @@ jobs:
 
   publish:
     name: Publish
-    needs: [version, build, attest]
+    needs: [version, build, attest, trial]
+    # A job that waits for a failed one is skipped, so what lets this one run is spelled out: the
+    # build and the signature succeeded, and the trial did or somebody ticked the box.
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.attest.result == 'success' && (needs.trial.result == 'success' || inputs.publish_anyway) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -166,6 +220,15 @@ jobs:
       CHANNEL: unstable
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+      - name: Say when the trial was overruled
+        if: ${{ needs.trial.result != 'success' }}
+        env:
+          TRIAL: ${{ needs.trial.result }}
+        run: |
+          said="Published with the trial on real servers ended in $TRIAL: publish_anyway was ticked."
+          echo "::warning::$said"
+          echo "$said" >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ needs.version.outputs.sha }}
