@@ -40,7 +40,7 @@ jobs:
         with:
           ref: develop
 
-      - uses: crowdin/github-action@9c23991700c0ec5256fd41089b9d9d7d540e424e # v3.3.0
+      - uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
         with:
           # The push step would otherwise check out the ref that started the run, main on
           # the schedule, on top of the translations it just downloaded on develop.
