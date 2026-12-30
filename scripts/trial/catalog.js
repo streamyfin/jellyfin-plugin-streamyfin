@@ -54,6 +54,16 @@ function named(entries, version) {
     return found;
 }
 
+async function unpack(tools, zip) {
+    const folder = tools.temp();
+    const { code, stderr } = await tools.run('unzip', ['-q', zip, '-d', folder]);
+    if (code !== 0) {
+        throw new Error(`could not unpack ${path.basename(zip)}: ${stderr.trim()}`);
+    }
+
+    return folder;
+}
+
 async function download(tools, entry) {
     const file = path.basename(new URL(entry.sourceUrl).pathname);
     const response = await fetched(tools, entry.sourceUrl);
@@ -70,13 +80,8 @@ async function download(tools, entry) {
 
     const zip = path.join(tools.temp(), file);
     fs.writeFileSync(zip, bytes);
-    const folder = tools.temp();
-    const { code, stderr } = await tools.run('unzip', ['-q', zip, '-d', folder]);
-    if (code !== 0) {
-        throw new Error(`could not unpack ${file}: ${stderr.trim()}`);
-    }
 
-    return folder;
+    return unpack(tools, zip);
 }
 
-module.exports = { CATALOG, versions, before, named, download };
+module.exports = { CATALOG, versions, before, named, unpack, download };

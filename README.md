@@ -321,6 +321,8 @@ node scripts/trial short --image jellyfin/jellyfin:12 --target jf12 --plugin <un
 
 The last one needs Docker. Every pull request runs it on each Jellyfin the plugin supports: every route is called as every kind of account, and the answers are compared to the table in `scripts/trial/routes.json`. A new route needs a row there first, with the status you expect for each account: a unit test fails without one. When a route answers somebody differently, the trial prints the row as the server gave it. If that is what you meant, paste it in the table, in the same pull request.
 
+A release and an unstable build try the zips they are about to publish the same way, updates from older versions included. When one fails, nothing is published, unless `publish_anyway` was ticked in the form. What fails on the Jellyfin preview (`unstable`) is only shown.
+
 Pull requests go to `develop`, with a [Conventional Commits](https://www.conventionalcommits.org) title. Every pull request is built for both targets, and its comment links the zips to try.
 
 ## Support

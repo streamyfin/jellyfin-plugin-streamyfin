@@ -2,9 +2,9 @@
 // what it says. Everything it does to the world goes through the stand-in of trial-bench.js.
 
 import { afterAll, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { fromOld, long, main, moves, short, update } from "../../scripts/trial";
+import { all, fromOld, long, main, moves, short, update } from "../../scripts/trial";
 import { bench, build, clean, folder, jellyfin, keeping, keepingOld, SAMPLE } from "./trial-bench";
 
 afterAll(clean);
@@ -258,4 +258,131 @@ test("what the plugin logs on 10.11 counts too, and is kept, though that contain
     expect(problems).toHaveLength(2);
     expect(problems[1]).toContain("carries no push token");
     expect(readFileSync(join(logs, readdirSync(logs)[0]), "utf8")).toContain("carries no push token");
+});
+
+// What a release hands over: one zip for each line of Jellyfin.
+const zips = (...targets) => {
+    const made = folder("zips-");
+    for (const target of targets) writeFileSync(join(made, `streamyfin-0.72.0.0-${target}.zip`), "");
+    return made;
+};
+const everything = () => ({ zips: zips("jf11", "jf12"), version: "0.72.0.0", logs: folder("logs-") });
+const checks = (tools) => tools.ran.filter(([command, verb]) => command === "dotnet" && verb === "run");
+
+test("each line gets the static check, then a server, for every build it is offered", async () => {
+    const tools = bench(keepingOld());
+    const result = await all(tools, everything());
+
+    expect(result).toEqual({ ok: true, problems: [], shown: [] });
+    expect(checks(tools)).toHaveLength(8);
+    expect(checks(tools)[0]).toEqual(["dotnet", "run", "--project", "scripts/abi-check", "-c", "Release", "-p:JellyfinTarget=jf11", "--", expect.any(String), expect.stringMatching(/jellyfin$/)]);
+    expect(checks(tools)[2].slice(6)).toEqual(["-p:JellyfinTarget=jf12", "--", expect.any(String), expect.stringMatching(/jellyfin$/), "Compat.Dtos.TenEleven"]);
+    expect(tools.said.filter((said) => /^== jf1[12] on /.test(said))).toEqual([
+        "== jf11 on jellyfin/jellyfin:10.11.9", "== jf11 on jellyfin/jellyfin:10.11",
+        "== jf11 on jellyfin/jellyfin:12.0", "== jf12 on jellyfin/jellyfin:12.0",
+        "== jf11 on jellyfin/jellyfin:12", "== jf12 on jellyfin/jellyfin:12",
+        "== jf11 on jellyfin/jellyfin:unstable", "== jf12 on jellyfin/jellyfin:unstable",
+    ]);
+});
+
+test("the long trial follows, on the last 10.11 and the last 12", async () => {
+    const tools = bench(keepingOld());
+    await all(tools, everything());
+
+    expect(tools.said.filter((said) => said.startsWith("== ")).slice(8)).toEqual([
+        "== update from 0.71.0.0 on jellyfin/jellyfin:10.11 with jf11",
+        "== update from 0.71.0.0 on jellyfin/jellyfin:12 with jf12",
+        "== update from 0.68.1.0 on jellyfin/jellyfin:10.11 with jf11",
+        "== Jellyfin moves from jellyfin/jellyfin:10.11 to jellyfin/jellyfin:12 with jf11",
+    ]);
+});
+
+test("each build goes where it belongs: its own zip, unpacked, on the check and on the server", async () => {
+    const given = keepingOld();
+    const unpacked = {};
+    const tools = bench({ ...given, outputs: { ...given.outputs, "unzip -q": ([, zip, , to]) => {
+        const target = /-(jf1\d)\.zip$/.exec(zip)?.[1];
+        if (zip.includes("0.72.0.0")) unpacked[target] = to;
+        return {};
+    } } });
+    await all(tools, everything());
+
+    expect(Object.keys(unpacked)).toEqual(["jf11", "jf12"]);
+    expect(checks(tools).map((ran) => ran[8])).toEqual(["jf11", "jf11", "jf11", "jf12", "jf11", "jf12", "jf11", "jf12"].map((target) => unpacked[target]));
+});
+
+test("what fails on the line that never blocks is shown, and the rest still decides", async () => {
+    const tools = bench(keepingOld({ failing: "jellyfin/jellyfin:unstable" }));
+    const result = await all(tools, everything());
+
+    expect(result).toEqual({ ok: true, problems: [], shown: [
+        "jf11 on unstable: Streamyfin is Malfunctioned, not Active",
+        "jf12 on unstable: Streamyfin is Malfunctioned, not Active",
+    ] });
+    expect(tools.said).toContain("shown only: jf11 on unstable: Streamyfin is Malfunctioned, not Active");
+});
+
+test("what fails on any other line fails it, after everything has run", async () => {
+    const tools = bench(keepingOld({ failing: "jellyfin/jellyfin:12.0" }));
+    const result = await all(tools, everything());
+
+    expect(result.ok).toBe(false);
+    expect(result.problems).toEqual([
+        "jf11 on 12.0: Streamyfin is Malfunctioned, not Active",
+        "jf12 on 12.0: Streamyfin is Malfunctioned, not Active",
+    ]);
+    expect(tools.said.some((said) => said.startsWith("== Jellyfin moves"))).toBe(true);
+});
+
+test("a build the static check refuses fails it, with what the check printed, and its server still starts", async () => {
+    const given = keepingOld();
+    const tools = bench({ ...given, outputs: { ...given.outputs, "dotnet run --project scripts/abi-check -c Release -p:JellyfinTarget=jf11": { code: 1, stdout: "::error::Compat.Dtos.Of: gone\n" } } });
+    const result = await all(tools, everything());
+
+    expect(result.problems).toEqual(["jf11 on 10.11.9: the static check failed", "jf11 on 10.11: the static check failed"]);
+    expect(tools.said).toContain("::error::Compat.Dtos.Of: gone");
+    expect(tools.said).toContain("== jf11 on jellyfin/jellyfin:10.11.9");
+});
+
+test("an image that cannot be had is that line's problem, and the others still run", async () => {
+    const given = keepingOld();
+    const tools = bench({ ...given, outputs: { ...given.outputs,
+        "docker image inspect jellyfin/jellyfin:unstable": { code: 1 },
+        "docker pull jellyfin/jellyfin:unstable": { code: 1, stderr: "toomanyrequests" },
+    } });
+    const result = await all(tools, everything());
+
+    expect(result.ok).toBe(true);
+    expect(result.shown).toContain("unstable: could not pull jellyfin/jellyfin:unstable: toomanyrequests");
+    expect(tools.said.some((said) => said.startsWith("== Jellyfin moves"))).toBe(true);
+});
+
+test("what fails in the long trial fails the whole, whatever the lines said", async () => {
+    const tools = bench(keepingOld({ xmlAfter: "<changed/>" }));
+
+    expect(await all(tools, everything())).toEqual({ ok: false, problems: ["updates: the old XML changed"], shown: [] });
+});
+
+test("a zip that is not there is said before anything starts", async () => {
+    const tools = bench(keepingOld());
+    const result = await all(tools, { ...everything(), zips: zips("jf11") });
+
+    expect(result.ok).toBe(false);
+    expect(result.problems).toEqual([expect.stringContaining("no streamyfin-0.72.0.0-jf12.zip in")]);
+    expect(tools.said.join("\n")).toContain("FAILED no streamyfin-0.72.0.0-jf12.zip in");
+    expect(tools.ran.some(([, verb]) => verb === "create")).toBe(false);
+});
+
+test("the command ends with 0 when only the line that never blocks failed, and with 1 for any other", async () => {
+    const command = () => ["all", "--zips", zips("jf11", "jf12"), "--version", "0.72.0.0", "--logs", folder("logs-")];
+
+    expect(await main(command(), bench(keepingOld({ failing: "jellyfin/jellyfin:unstable" })))).toBe(0);
+    expect(await main(command(), bench(keepingOld({ failing: "jellyfin/jellyfin:12" })))).toBe(1);
+});
+
+test("the whole trial is told which version it tries: the zips are named after it", async () => {
+    const tools = bench();
+
+    expect(await main(["all", "--zips", folder(), "--logs", folder("logs-")], tools)).toBe(2);
+    expect(tools.said).toContain("--version is missing");
 });

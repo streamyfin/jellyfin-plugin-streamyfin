@@ -291,5 +291,5 @@ async function jellyfinVersion(tools, server) {
 }
 
 module.exports = {
-    create, onVolumesOf, boot, stop, remove, logs, takeOut, putPlugin, waitFor, call, need, firstSetUp, people, afterRestart, pluginState, jellyfinVersion,
+    docker, pull, create, onVolumesOf, boot, stop, remove, logs, takeOut, putPlugin, waitFor, call, need, firstSetUp, people, afterRestart, pluginState, jellyfinVersion,
 };

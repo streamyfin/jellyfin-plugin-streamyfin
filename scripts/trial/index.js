@@ -5,7 +5,8 @@
 //   node scripts/trial short --image jellyfin/jellyfin:12 --target jf12 --plugin <unpacked build> --logs <folder>
 //
 // short is one server, from empty. long is what takes a server that already holds something: an
-// update, and what it held is served as before.
+// update, and what it held is served as before. all is both, on the zips a release is about to
+// publish: release.yml and prerelease.yml run it, and publish nothing when it fails.
 
 const { spawn } = require('child_process');
 const crypto = require('crypto');
@@ -21,10 +22,16 @@ const server = require('./server');
 
 const KNOWN_DIFFERENCES = require('./known-differences.json');
 const KNOWN_LOG_ENTRIES = require('./known-log-entries.json');
+// The matrix of build.yml, kept the same by a test.
+const LINES = require('./lines.json');
+
+// The next Jellyfin moves under our feet: what it breaks is worth seeing, not worth holding a release.
+const NEVER_BLOCKS = 'unstable';
 
 const USAGE = [
     'usage: node scripts/trial short --image <image> --target <jf11|jf12> --plugin <folder> [--version <version>] --logs <folder> [--repeat <times>]',
     '       node scripts/trial long --image11 <image> --image12 <image> --jf11 <folder> --jf12 <folder> [--version <version>] --logs <folder>',
+    '       node scripts/trial all --zips <folder> --version <version> --logs <folder>',
 ].join('\n');
 
 const seconds = (tools, since) => Math.round((tools.now() - since) / 1000);
@@ -351,6 +358,92 @@ async function long(tools, { image11, image12, jf11, jf12, version, logs }) {
     return { ok: results.every(({ ok }) => ok), problems: results.flatMap(({ problems }) => problems) };
 }
 
+async function unpacked(tools, zips, version, target) {
+    const file = `streamyfin-${version}-${target}.zip`;
+    if (!fs.existsSync(path.join(zips, file))) {
+        throw new Error(`no ${file} in ${zips}`);
+    }
+
+    return catalog.unpack(tools, path.join(zips, file));
+}
+
+// The folder a plugin resolves against, out of its image.
+async function jellyfinOf(tools, image) {
+    const folder = path.join(tools.temp(), 'jellyfin');
+    await server.pull(tools, image);
+    const id = await server.docker(tools, ['create', image]);
+    try {
+        await server.docker(tools, ['cp', `${id}:/jellyfin`, folder]);
+    } finally {
+        await tools.run('docker', ['rm', '-f', id]);
+    }
+
+    return folder;
+}
+
+// What one job of build.yml does: the static check of each build, then a server with it.
+async function tryLine(tools, { jellyfin, target, builds, kept }, { folders, version, logs }) {
+    const image = `jellyfin/jellyfin:${jellyfin}`;
+    let folder;
+    try {
+        folder = await jellyfinOf(tools, image);
+    } catch (error) {
+        // With no image there is no server to start either.
+        return [`${jellyfin}: ${error.message}`];
+    }
+
+    const problems = [];
+    for (const build of builds.split(' ')) {
+        const name = `${build} on ${jellyfin}`;
+        tools.say(`-- static check of ${name}`);
+        const { code, stdout, stderr } = await tools.run('dotnet', [
+            'run', '--project', 'scripts/abi-check', '-c', 'Release', `-p:JellyfinTarget=${target}`, '--',
+            folders[build], folder, ...(kept ? [kept] : []),
+        ]);
+        tools.say(`${stdout}${stderr}`.trim());
+        if (code !== 0) {
+            problems.push(`${name}: the static check failed`);
+        }
+
+        const tried = await short(tools, { image, target: build, plugin: folders[build], version, logs });
+        problems.push(...tried.problems.map((problem) => `${name}: ${problem}`));
+    }
+
+    return problems;
+}
+
+// Everything runs, whatever failed before it: one run says all there is to fix.
+async function all(tools, { zips, version, logs }) {
+    const folders = {};
+    try {
+        for (const target of ['jf11', 'jf12']) {
+            folders[target] = await unpacked(tools, zips, version, target);
+        }
+    } catch (error) {
+        tools.say(`FAILED ${error.message}`);
+        return { ok: false, problems: [error.message], shown: [] };
+    }
+
+    const problems = [];
+    const shown = [];
+    for (const line of LINES) {
+        (line.jellyfin === NEVER_BLOCKS ? shown : problems).push(...await tryLine(tools, line, { folders, version, logs }));
+    }
+    const updates = await long(tools, {
+        image11: 'jellyfin/jellyfin:10.11', image12: 'jellyfin/jellyfin:12', ...folders, version, logs,
+    });
+    problems.push(...updates.problems.map((problem) => `updates: ${problem}`));
+
+    // Said again at the end, where somebody whose publication stopped looks first.
+    const said = [...problems.map((problem) => `FAILED ${problem}`), ...shown.map((problem) => `shown only: ${problem}`)];
+    said.forEach((line) => tools.say(line));
+    if (said.length > 0) {
+        tools.summary(`### The trial of ${version}\n\n\`\`\`text\n${said.join('\n')}\n\`\`\`\n`);
+    }
+
+    return { ok: problems.length === 0, problems, shown };
+}
+
 async function sayTools(tools) {
     const docker = await tools.run('docker', ['version', '--format', '{{.Server.Version}}']);
     const found = async (command, args) => ((await tools.run(command, args)).code === 0 ? 'found' : 'missing');
@@ -372,6 +465,8 @@ async function repeated(tools, { repeat, ...given }) {
 const COMMANDS = {
     short: { trial: repeated, needs: ['image', 'target', 'plugin', 'logs'], takes: ['repeat'] },
     long: { trial: long, needs: ['image11', 'image12', 'jf11', 'jf12', 'logs'] },
+    // The zips are named after the version, so nothing can stand in for it.
+    all: { trial: all, needs: ['zips', 'version', 'logs'] },
 };
 
 function read([command, ...rest]) {
@@ -469,7 +564,7 @@ function realTools() {
     };
 }
 
-module.exports = { short, update, fromOld, moves, long, firstReads, abiOf, versionOf, main };
+module.exports = { NEVER_BLOCKS, short, update, fromOld, moves, long, all, firstReads, abiOf, versionOf, main };
 
 if (require.main === module) {
     main(process.argv.slice(2), realTools()).then(

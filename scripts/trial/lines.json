@@ -1,0 +1,7 @@
+[
+    { "jellyfin": "10.11.9", "dotnet": "9.0.x", "target": "jf11", "builds": "jf11" },
+    { "jellyfin": "10.11", "dotnet": "9.0.x", "target": "jf11", "builds": "jf11" },
+    { "jellyfin": "12.0", "dotnet": "10.0.x", "target": "jf12", "builds": "jf11 jf12", "kept": "Compat.Dtos.TenEleven" },
+    { "jellyfin": "12", "dotnet": "10.0.x", "target": "jf12", "builds": "jf11 jf12", "kept": "Compat.Dtos.TenEleven" },
+    { "jellyfin": "unstable", "dotnet": "10.0.x", "target": "jf12", "builds": "jf11 jf12", "kept": "Compat.Dtos.TenEleven" }
+]
