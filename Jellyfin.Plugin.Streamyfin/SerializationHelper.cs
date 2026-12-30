@@ -199,7 +199,26 @@ public class SerializationHelper
         MarkSecrets(schema);
         MarkCategories(schema);
         MarkChoices(schema);
+        LeaveValuesOut(schema);
         return schema.ToJson();
+    }
+
+    /// <summary>
+    /// Lets a lock come without its value, the way the Yaml is written when that is null.
+    /// </summary>
+    /// <remarks>
+    /// The value is <c>required</c> in C#, which NJsonSchema 11.6 repeats and 11.0 did not. The Yaml
+    /// editor would then flag a playback quality locked on Auto.
+    /// </remarks>
+    private static void LeaveValuesOut(JsonSchema schema)
+    {
+        foreach (var (name, definition) in schema.Definitions)
+        {
+            if (name.StartsWith("LockableOf", System.StringComparison.Ordinal))
+            {
+                definition.RequiredProperties.Remove("value");
+            }
+        }
     }
 
     /// <summary>

@@ -239,6 +239,27 @@ public class SettingsSchemaTests
     }
 
     /// <summary>
+    /// A setting locked on no value passes the schema, written the way the plugin writes it.
+    /// </summary>
+    /// <remarks>
+    /// The Yaml leaves a null out, so the playback quality's Auto is a lock with no value
+    /// key. The value is required in C#, and a schema repeating that made the Yaml editor
+    /// flag a line the plugin had written itself.
+    /// </remarks>
+    [Fact]
+    public async System.Threading.Tasks.Task ALockWithNoValuePassesTheSchema()
+    {
+        var schema = await NJsonSchema.JsonSchema.FromJsonAsync(SerializationHelper.GetJsonSchema<Config>());
+        var yaml = new SerializationHelper().SerializeToYaml(new Config
+        {
+            settings = new Settings { defaultBitrate = new Lockable<Bitrate?> { locked = true, value = null } },
+        });
+
+        Assert.DoesNotContain("value", yaml);
+        Assert.Empty(schema.Validate("""{"settings": {"defaultBitrate": {"locked": true}}}"""));
+    }
+
+    /// <summary>
     /// A setting picked from a list of the app's names its values in the schema, where
     /// the Yaml tab shows them, and not in the form, which offers them under labels.
     /// </summary>
