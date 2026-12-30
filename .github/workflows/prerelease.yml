@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "Branch or commit to build."
+        description: "Branch or commit to build. A commit older than the trial has none to run: it needs publish_anyway too."
         required: false
         default: develop
         type: string
