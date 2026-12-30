@@ -429,9 +429,10 @@ async function all(tools, { zips, version, logs }) {
     for (const line of LINES) {
         (line.jellyfin === NEVER_BLOCKS ? shown : problems).push(...await tryLine(tools, line, { folders, version, logs }));
     }
-    problems.push(...(await long(tools, {
+    const updates = await long(tools, {
         image11: 'jellyfin/jellyfin:10.11', image12: 'jellyfin/jellyfin:12', ...folders, version, logs,
-    })).problems);
+    });
+    problems.push(...updates.problems.map((problem) => `updates: ${problem}`));
 
     // Said again at the end, where somebody whose publication stopped looks first.
     const said = [...problems.map((problem) => `FAILED ${problem}`), ...shown.map((problem) => `shown only: ${problem}`)];

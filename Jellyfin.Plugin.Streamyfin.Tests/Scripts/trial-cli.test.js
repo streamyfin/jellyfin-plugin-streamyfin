@@ -360,7 +360,7 @@ test("an image that cannot be had is that line's problem, and the others still r
 test("what fails in the long trial fails the whole, whatever the lines said", async () => {
     const tools = bench(keepingOld({ xmlAfter: "<changed/>" }));
 
-    expect(await all(tools, everything())).toEqual({ ok: false, problems: ["the old XML changed"], shown: [] });
+    expect(await all(tools, everything())).toEqual({ ok: false, problems: ["updates: the old XML changed"], shown: [] });
 });
 
 test("a zip that is not there is said before anything starts", async () => {
