@@ -24,6 +24,7 @@
 
 ## Links
 
+- [Documentation](https://streamyfin.github.io/streamyfin-documentation/plugin/)
 - [Install](#install)
 - [Quick start](#quick-start)
 - [Notifications guide](NOTIFICATIONS.md)
