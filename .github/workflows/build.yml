@@ -111,7 +111,7 @@ jobs:
         run: unzip -q "dist/streamyfin-$VERSION-${{ matrix.target }}.zip" -d "dist/plugin-${{ matrix.target }}"
 
       - name: Upload plugin
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Jellyfin.Plugin.Streamyfin-${{ matrix.target }}
           path: dist/plugin-${{ matrix.target }}/
@@ -187,7 +187,7 @@ jobs:
 
       - name: Keep the server's log when the trial failed
         if: ${{ failure() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trial-logs-${{ matrix.jellyfin }}
           path: trial-logs/
@@ -227,7 +227,7 @@ jobs:
 
       - name: Keep the servers' logs when the trial failed
         if: ${{ failure() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: trial-logs-updates
           path: trial-logs/
