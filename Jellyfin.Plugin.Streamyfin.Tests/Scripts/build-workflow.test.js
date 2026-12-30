@@ -5,6 +5,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { NEVER_BLOCKS } from "../../scripts/trial";
 
 const build = Bun.YAML.parse(readFileSync(resolve(import.meta.dir, "../../.github/workflows/build.yml"), "utf8"));
 
@@ -167,5 +168,17 @@ describe("the long trial", () => {
         expect(JSON.stringify(updates)).not.toContain("secrets.");
         expect(updates.permissions).toBeUndefined();
         expect(updates["timeout-minutes"]).toBe(30);
+    });
+});
+
+// Before a publication the same lines run on one machine, from a list the script reads. It is kept
+// beside the matrix, which GitHub cannot read from a file without a job of its own.
+describe("the trial before a publication", () => {
+    test("runs the lines of the build", () => {
+        expect(require("../../scripts/trial/lines.json")).toEqual(build.jobs.abi.strategy.matrix.include);
+    });
+
+    test("never blocks on the line the build lets fail, and on no other", () => {
+        expect(build.jobs.abi["continue-on-error"]).toBe(`\${{ matrix.jellyfin == '${NEVER_BLOCKS}' }}`);
     });
 });

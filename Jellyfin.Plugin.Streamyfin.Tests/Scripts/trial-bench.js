@@ -276,12 +276,14 @@ const changed = (seen, changes = {}) => {
  * beside it. The version it reports is the one last put in it.
  * before, after: what it serves otherwise than SEEN, by path, up to the first stop and from then on.
  * devicesAfter: the devices it holds from then on. stateAfter: the plugin's status from then on.
+ * failing: the image the plugin does not run on.
  */
 export const keeping = ({
-    before = {}, after = {}, devicesAfter, stateAfter = "Active",
+    before = {}, after = {}, devicesAfter, stateAfter = "Active", failing,
     held = [{ DeviceId: "00000000-0000-4000-8000-00000000DA7A", Token: "ExponentPushToken[trial-data]", UserId: "alex-id" }],
 } = {}) => {
     let version = null;
+    let image = null;
     let restarted = false;
     let reads = 0;
     const fresh = () => {
@@ -295,12 +297,16 @@ export const keeping = ({
         "GET /streamyfin/jellyfin-plugin-streamyfin/main/manifest.json": [200, [{ name: "Streamyfin", versions: CATALOGUE }]],
         ...Object.fromEntries(CATALOGUE.map((one) => [`GET ${new URL(one.sourceUrl).pathname}`, [200, `zip of ${one.version} ${/-(jf1\d)\.zip$/.exec(one.sourceUrl)?.[1] ?? ""}`]])),
         ...allowed(table, { ...storing(), ...served({ seen: () => changed(SEEN, restarted ? { ...before, ...after } : before) }) }),
-        "GET /Plugins": () => [200, [{ Name: "Streamyfin", Version: version, Status: restarted ? stateAfter : "Active" }]],
+        "GET /Plugins": () => [200, [{ Name: "Streamyfin", Version: version, Status: image === failing ? "Malfunctioned" : restarted ? stateAfter : "Active" }]],
     };
     const outputs = {
         "docker volume create": () => {
             fresh();
             return { stdout: `volume-${crypto.randomUUID()}\n` };
+        },
+        "docker create": (args) => {
+            image = args.at(-1);
+            return { stdout: `container-${crypto.randomUUID()}\n` };
         },
         "docker stop": () => {
             restarted = true;
@@ -323,21 +329,27 @@ export const OLD = "settings:\n  forwardSkipTime:\n    locked: false\n    value:
  * The same, with 0.68.1.0 in it first and the routes that version had.
  * xmlAfter, oldDatabaseAfter: what its two files hold once it has been replaced. devicesAfter: the
  * devices in the new database. after: what a route serves someone then, by route and by who.
+ * failing: as for keeping.
  */
-export const keepingOld = ({ xmlAfter = "<xml/>", oldDatabaseAfter = "old", devicesAfter, after = {} } = {}) => {
+export const keepingOld = ({ xmlAfter = "<xml/>", oldDatabaseAfter = "old", devicesAfter, after = {}, failing } = {}) => {
     const locked = { value: 45, locked: true };
     const held = [{ DeviceId: "00000000-0000-4000-8000-0000000A5A5A", Token: "ExponentPushToken[trial-old]", UserId: "alex-id" }];
     let replaced = false;
-    const given = keeping();
+    const given = keeping({ failing });
+    // Anybody the table turns away is turned away, once 0.68.1.0 is gone.
+    const asToday = (route, answer) => (asked) => {
+        const told = given.answers[route](asked);
+        return replaced && told[0] >= 300 ? told : answer(asked);
+    };
     const config = (route) => ({ who }) => [200, { settings: { ...others, forwardSkipTime: (replaced && after[route]?.[NAMED[who]]) || locked } }];
     const place = given.outputs["docker cp"];
 
     return {
         answers: {
             ...given.answers,
-            "GET /streamyfin/config/yaml": [200, { Value: OLD }],
-            "GET /streamyfin/config": config("config"),
-            "GET /streamyfin/v1/config": config("v1/config"),
+            "GET /streamyfin/config/yaml": asToday("GET /streamyfin/config/yaml", () => [200, { Value: OLD }]),
+            "GET /streamyfin/config": asToday("GET /streamyfin/config", config("config")),
+            "GET /streamyfin/v1/config": asToday("GET /streamyfin/v1/config", config("v1/config")),
         },
         outputs: {
             ...given.outputs,
