@@ -34,7 +34,7 @@ jobs:
         language: [csharp, actions]
 
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # The plugin builds against Jellyfin 12 here. CodeQL needs one build, not both:
       # the source is the same and the boundary between the two targets is held by
@@ -68,7 +68,7 @@ jobs:
       security-events: write
 
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Pinned by commit rather than by tag, and this is why: the dependency review on
       # this pull request refused 0.28.0, a version published while this action's
