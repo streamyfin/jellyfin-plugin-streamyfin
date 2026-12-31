@@ -8,6 +8,44 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2026-12-31, the build tools are up to date
+
+#413, #414, #417, #421 to #429. Renovate runs again (#412 is its dashboard), and its first batch is in: the actions
+`download-artifact`, `upload-artifact`, `setup-node`, `setup-dotnet`, `github-script` and CodeQL on their last major
+version, xunit, its runner, the test SDK, and happy-dom 21, which closes GHSA-834v-8h66-3h79 in a tool that only the
+tests use. A pull request does not play a publication, so a release and an unstable build were rehearsed first on a
+throwaway repository.
+
+Kept back: TypeScript 7, which no longer has the API two scripts read the app's source with, and the .NET SDK 11, since
+the SDK follows the version of .NET each Jellyfin runs on.
+
+## 2026-12-31, NJsonSchema 11.6, and a lock without a value
+
+#419, with #416 for Namotion.Reflection, which it needs. Both ship in the zip. NJsonSchema 11.6 repeats in the schema
+that a setting's value is `required` in C#, and 11.0 did not. The Yaml leaves a null out, so a playback quality locked on
+Auto is a lock with no value: the Yaml editor would have flagged a line the plugin wrote itself. The schema now leaves
+that out, and is the same, byte for byte, as with 11.0.2. A test holds it.
+
+## 2026-12-31, the README links the documentation
+
+#418. The plugin's own page of the documentation comes first in the README's links.
+
+## 2026-12-30, the catalog image loses its glow
+
+#411. `logo.png` is the same drawing on a plain background, as in the brand guide (streamyfin/.github#16). It replaces
+the one of #373, which never reached `main`, so the catalog changes once, when develop gets there.
+
+## 2026-12-30, a publication waits for real servers
+
+#410, the second half of #249. A release and an unstable build now start real Jellyfin servers with the zips they are
+about to publish, call every route and play the updates, and publish nothing when that fails: no tag, no release, no
+manifest entry. What breaks on the Jellyfin preview is only shown. The form has a box, `publish_anyway`, for the day the
+failure is not ours; the run then carries a warning.
+
+Played six times on a throwaway repository, with the settings groups opened to everybody on purpose and without: nothing
+published with the fault, published with a warning with the box ticked, published as before without the fault. It takes
+six to nine minutes. The seven days of trials before it: 102 runs, three red ones, each with a known cause.
+
 ## 2026-12-29, the server's own events follow the Targeting tab
 
 #408, found while the documentation of 0.71 was written. A failed sign-in, a failed task and a changed plugin only
