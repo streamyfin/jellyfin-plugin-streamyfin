@@ -6,8 +6,8 @@
     "test": "bun test"
   },
   "devDependencies": {
-    "@happy-dom/global-registrator": "^20.13.2",
-    "happy-dom": "^20.13.2",
+    "@happy-dom/global-registrator": "^21.0.0",
+    "happy-dom": "^21.0.0",
     "typescript": "6.0.3"
   }
 }
