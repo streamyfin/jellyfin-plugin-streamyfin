@@ -24,7 +24,8 @@ the SDK follows the version of .NET each Jellyfin runs on.
 #419, with #416 for Namotion.Reflection, which it needs. Both ship in the zip. NJsonSchema 11.6 repeats in the schema
 that a setting's value is `required` in C#, and 11.0 did not. The Yaml leaves a null out, so a playback quality locked on
 Auto is a lock with no value: the Yaml editor would have flagged a line the plugin wrote itself. The schema now leaves
-that out, and is the same, byte for byte, as with 11.0.2. A test holds it.
+that out, and was compared once with the one of 11.0.2: the same, byte for byte. A test checks that a lock without a
+value passes it.
 
 ## 2026-12-31, the README links the documentation
 
