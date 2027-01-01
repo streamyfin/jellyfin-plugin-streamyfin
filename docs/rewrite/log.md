@@ -20,7 +20,8 @@ it from what the plugin used to send. A configuration already stored keeps it, a
 ## 2026-12-31, actions/checkout 7, and the app 0.56.1
 
 #420, the last of the batch below, and #430 before it: the check that compares the settings with the app was red since
-0.56.1 came out, and it only runs when one of its files is touched, so it showed on #420. No setting changed.
+0.56.1 came out. It runs once a week, and on a pull request only when one of its files is touched: #420 was the first
+to touch one. No setting changed.
 CodeQL gives its three alerts on the checkouts of `prerelease.yml` a new number whenever that line changes: they were
 dismissed again, for the same reason as before. #431 the next day, a workflow shared by the organisation.
 
