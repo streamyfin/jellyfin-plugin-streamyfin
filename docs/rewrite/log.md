@@ -8,6 +8,22 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2027-01-01, a TV keeps the text size it starts on
+
+#432. The app starts on a larger text on TV since streamyfin/streamyfin#3044, and a new server undid that: the plugin's
+default configuration sent the smaller size, unlocked, without anyone having chosen it. It now sends none. Sending the
+new size instead would have passed the parity test and been wrong: the app writes a default it has not applied yet over
+the person's own setting, so a TV set to another size would have changed once. The choice `default` reads "Medium" on
+the page, as in the app, and its help text says that it only applies when it is locked: unlocked, the app cannot tell
+it from what the plugin used to send. A configuration already stored keeps it, and the app ignores it there.
+
+## 2026-12-31, actions/checkout 7, and the app 0.56.1
+
+#420, the last of the batch below, and #430 before it: the check that compares the settings with the app was red since
+0.56.1 came out, and it only runs when one of its files is touched, so it showed on #420. No setting changed.
+CodeQL gives its three alerts on the checkouts of `prerelease.yml` a new number whenever that line changes: they were
+dismissed again, for the same reason as before. #431 the next day, a workflow shared by the organisation.
+
 ## 2026-12-31, the build tools are up to date
 
 #413, #414, #417, #421 to #429. Renovate runs again (#412 is its dashboard), and its first batch is in: the actions
