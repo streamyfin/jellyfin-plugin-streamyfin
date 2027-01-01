@@ -281,6 +281,10 @@ settings:
     locked: false
     value: false  # Hide the Streamystats watchlists tab in the app
 
+  marlinServerUrl:
+    locked: false
+    value: ""  # Apps up to 0.56, where Marlin is already their search engine. Newer ones search Jellyfin
+
   # KefinTweaks
   useKefinTweaks:
     locked: false
