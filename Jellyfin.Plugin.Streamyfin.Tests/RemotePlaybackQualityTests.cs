@@ -32,6 +32,7 @@ public class RemotePlaybackQualityTests
     [Theory]
     [InlineData("Auto")]
     [InlineData("Max")]
+    [InlineData("40 Mb/s")]
     [InlineData("8 Mb/s")]
     [InlineData("4 Mb/s")]
     [InlineData("2 Mb/s")]
@@ -77,7 +78,7 @@ public class RemotePlaybackQualityTests
         Assert.NotNull(problem);
         Assert.Contains("Chromecast quality", problem);
         Assert.Contains("3000000", problem);
-        Assert.Contains("(Auto, Max, 8 Mb/s, 4 Mb/s, 2 Mb/s, 1 Mb/s, 500 Kb/s, 250 Kb/s)", problem);
+        Assert.Contains("(Auto, Max, 120 Mb/s, 80 Mb/s, 40 Mb/s, 20 Mb/s, 8 Mb/s, 4 Mb/s, 2 Mb/s, 1 Mb/s, 500 Kb/s, 250 Kb/s)", problem);
         Assert.Null(SettingsValidation.Check(Read("\"4 Mb/s\"").settings));
     }
 
