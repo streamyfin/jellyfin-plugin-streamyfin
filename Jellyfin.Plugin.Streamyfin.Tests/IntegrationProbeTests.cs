@@ -93,6 +93,53 @@ public class IntegrationProbeTests
     }
 
     /// <summary>
+    /// Streamystats is identified by its version endpoint, which needs no login.
+    /// </summary>
+    [Fact]
+    public async Task StreamystatsIsIdentifiedByItsVersionEndpoint()
+    {
+        var handler = new Answering(HttpStatusCode.OK, """{"currentVersion":"v2.23.10","hasUpdate":false}""");
+
+        var health = await ProbeWith(handler).Probe(IntegrationKind.Streamystats, "https://stats.example.com/?a=1");
+
+        Assert.Equal(IntegrationOutcome.Ok, health.Outcome);
+        Assert.Equal("v2.23.10", health.Version);
+        Assert.Equal("https://stats.example.com/api/version", handler.LastRequest?.RequestUri?.ToString());
+    }
+
+    /// <summary>
+    /// An answer that does not identify Streamystats falls back to asking the root.
+    /// </summary>
+    /// <param name="status">What answered.</param>
+    /// <param name="body">What it said.</param>
+    [Theory]
+    [InlineData(HttpStatusCode.TemporaryRedirect, "")]
+    [InlineData(HttpStatusCode.OK, "<html>a login page</html>")]
+    [InlineData(HttpStatusCode.OK, """{"currentVersion":""}""")]
+    [InlineData(HttpStatusCode.OK, """{"version":"2.1.0"}""")]
+    public async Task AnUnidentifiedStreamystatsIsAskedAtItsRoot(HttpStatusCode status, string body)
+    {
+        var handler = new Answering(status, body);
+
+        var health = await ProbeWith(handler).Probe(IntegrationKind.Streamystats, "https://stats.example.com");
+
+        Assert.Equal(IntegrationOutcome.Reachable, health.Outcome);
+        Assert.Equal(2, handler.Calls);
+        Assert.Equal("https://stats.example.com/", handler.LastRequest?.RequestUri?.ToString());
+    }
+
+    /// <summary>
+    /// A version that takes too long is not a Streamystats that is down.
+    /// </summary>
+    [Fact]
+    public async Task ASlowVersionStillLeavesStreamystatsReachable()
+    {
+        var health = await ProbeWith(new SlowVersion()).Probe(IntegrationKind.Streamystats, "https://stats.example.com");
+
+        Assert.Equal(IntegrationOutcome.Reachable, health.Outcome);
+    }
+
+    /// <summary>
     /// Nothing answering is an answer rather than an exception.
     /// </summary>
     [Fact]
@@ -851,6 +898,14 @@ public class IntegrationProbeTests
             Interlocked.Increment(ref _calls);
             throw exception;
         }
+    }
+
+    private sealed class SlowVersion : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            request.RequestUri?.AbsolutePath == "/api/version"
+                ? throw new TaskCanceledException("timed out")
+                : Task.FromResult(new HttpResponseMessage(HttpStatusCode.TemporaryRedirect));
     }
 
     private sealed class OneClient(HttpMessageHandler handler) : IHttpClientFactory

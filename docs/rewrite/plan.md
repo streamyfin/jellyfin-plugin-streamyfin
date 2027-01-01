@@ -301,9 +301,9 @@ administrator next saves.
 
 P6.2 belongs on the server, which can reach an internal URL a phone never will.
 The app's `utils/serverUrl/probes/reachability.ts` is the pattern to follow, and
-it was followed rather than improved on: Seerr has an unauthenticated endpoint
-that identifies the service, the other two have nothing of the sort, and for
-those any HTTP answer at all is the most that can honestly be claimed.
+it was followed rather than improved on: Seerr and Streamystats have an
+unauthenticated endpoint that identifies the service, Marlin has nothing of the
+sort, and for it any HTTP answer at all is the most that can honestly be claimed.
 
 P6.3 is the same probes read by a different caller. The app changes what it
 offers by whether an integration answers, and a tab that opens onto nothing is

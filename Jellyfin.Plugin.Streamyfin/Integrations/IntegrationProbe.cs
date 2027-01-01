@@ -21,9 +21,9 @@ namespace Jellyfin.Plugin.Streamyfin.Integrations;
 /// </summary>
 /// <remarks>
 /// On the server because an administrator types an address the server reaches and a
-/// phone on mobile data never will. Seerr has an endpoint that identifies it; the
-/// others do not, so for those any HTTP answer is the most that can be claimed. A probe
-/// answers rather than throws, since a failed probe is an answer.
+/// phone on mobile data never will. Seerr and Streamystats have an endpoint that
+/// identifies them; Marlin does not, so for it any HTTP answer is the most that can be
+/// claimed. A probe answers rather than throws, since a failed probe is an answer.
 /// </remarks>
 public sealed class IntegrationProbe : IDisposable
 {
@@ -96,9 +96,12 @@ public sealed class IntegrationProbe : IDisposable
 
         try
         {
-            return kind == IntegrationKind.Seerr
-                ? await Seerr(address!, cancellationToken).ConfigureAwait(false)
-                : await Answers(kind, address!, cancellationToken).ConfigureAwait(false);
+            return kind switch
+            {
+                IntegrationKind.Seerr => await Seerr(address!, cancellationToken).ConfigureAwait(false),
+                IntegrationKind.Streamystats => await Streamystats(address!, cancellationToken).ConfigureAwait(false),
+                _ => await Answers(kind, address!, cancellationToken).ConfigureAwait(false)
+            };
         }
         // The caller going away is not a verdict about the address. A timeout is.
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -252,22 +255,11 @@ public sealed class IntegrationProbe : IDisposable
     }
 
     // /api/v1/status is Seerr's own, unauthenticated, and carries a version. It proves
-    // both that something answered and that it is the right something, which is the one
-    // integration here where that can be told apart.
+    // both that something answered and that it is the right something.
     private async Task<IntegrationHealth> Seerr(Uri address, CancellationToken cancellationToken)
     {
-        var status = new UriBuilder(address)
-        {
-            // The path, not the whole address: a query or a fragment an administrator
-            // pasted would otherwise be concatenated into the middle of the path, and
-            // Seerr would answer its login page to what is no longer a status request.
-            Path = address.AbsolutePath.TrimEnd('/') + "/api/v1/status",
-            Query = string.Empty,
-            Fragment = string.Empty
-        }.Uri;
-
         using var response = await _clients.CreateClient(ClientName)
-            .GetAsync(status, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+            .GetAsync(Under(address, "/api/v1/status"), HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 
         if (!response.IsSuccessStatusCode)
         {
@@ -298,6 +290,50 @@ public sealed class IntegrationProbe : IDisposable
                 "Something answered with more than a status document, so this only says the address is reachable.",
                 null);
     }
+
+    // /api/version is open without signing in. Anything it does not settle is asked at the
+    // root, which is all that was asked before.
+    private async Task<IntegrationHealth> Streamystats(Uri address, CancellationToken cancellationToken)
+    {
+        // Streamystats asks GitHub for its latest release before it answers, so one without
+        // internet can be slow here and still be up.
+        using var patience = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        patience.CancelAfter(TimeSpan.FromSeconds(4));
+
+        try
+        {
+            using var response = await _clients.CreateClient(ClientName)
+                .GetAsync(Under(address, "/api/version"), HttpCompletionOption.ResponseHeadersRead, patience.Token)
+                .ConfigureAwait(false);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var (body, _) = await FirstOf(response, patience.Token).ConfigureAwait(false);
+
+                if (StreamystatsVersion(body) is { } version)
+                {
+                    return new IntegrationHealth(IntegrationKind.Streamystats, IntegrationOutcome.Ok, null, version);
+                }
+            }
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            _logger?.LogDebug("Streamystats did not give its version in time");
+        }
+
+        return await Answers(IntegrationKind.Streamystats, address, cancellationToken).ConfigureAwait(false);
+    }
+
+    // The path, not the whole address: a query or a fragment an administrator pasted would
+    // otherwise be concatenated into the middle of the path, and the service would answer
+    // its login page to what is no longer a request for the endpoint.
+    private static Uri Under(Uri address, string path) =>
+        new UriBuilder(address)
+        {
+            Path = address.AbsolutePath.TrimEnd('/') + path,
+            Query = string.Empty,
+            Fragment = string.Empty
+        }.Uri;
 
     // The sentence an administrator can act on. A refused certificate sends them to the
     // certificate rather than to their firewall, and a timeout is not a wrong name.
@@ -434,8 +470,8 @@ public sealed class IntegrationProbe : IDisposable
             string.Format(CultureInfo.InvariantCulture, "Something answered with {0}, {1}.", (int)status, why),
             null);
 
-    // No known endpoint identifies these, so what answers cannot be told apart from
-    // what should have. A status below 500 is still something serving HTTP at this
+    // Nothing identified the service, so what answers cannot be told apart from what
+    // should have. A status below 500 is still something serving HTTP at this
     // address, which is all that can honestly be claimed.
     private async Task<IntegrationHealth> Answers(IntegrationKind kind, Uri address, CancellationToken cancellationToken)
     {
@@ -481,6 +517,25 @@ public sealed class IntegrationProbe : IDisposable
         }
 
         return version[..cut];
+    }
+
+    private static string? StreamystatsVersion(string body)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(body);
+
+            return document.RootElement.ValueKind == JsonValueKind.Object
+                && document.RootElement.TryGetProperty("currentVersion", out var version)
+                && version.ValueKind == JsonValueKind.String
+                && !string.IsNullOrWhiteSpace(version.GetString())
+                    ? Short(version.GetString())
+                    : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     private static string? SeerrVersion(string body)
