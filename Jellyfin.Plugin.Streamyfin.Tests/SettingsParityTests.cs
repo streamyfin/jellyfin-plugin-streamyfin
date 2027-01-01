@@ -450,9 +450,9 @@ public class SettingsParityTests
     /// The TV text size ships no default.
     /// </summary>
     /// <remarks>
-    /// The app starts on "large" since streamyfin/streamyfin#3044, and "default" sent unlocked
-    /// shrank the text of a new TV. Sending "large" instead would pass the test above and still
-    /// be wrong: the app writes a default it had not applied yet over the size a TV was set to.
+    /// The app starts on "default", which it calls Medium. Sending it would pass the test above
+    /// and still be wrong: the app writes a default it had not applied yet over the size a TV
+    /// was set to.
     /// </remarks>
     [Fact]
     public void TheTvTextSizeShipsNoDefault() =>

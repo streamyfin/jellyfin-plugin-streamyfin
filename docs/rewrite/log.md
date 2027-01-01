@@ -8,6 +8,12 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2027-01-01, a new TV starts on Medium again
+
+#435, with streamyfin/streamyfin#3059. The app made its small text larger at every size: Medium's is now a little
+larger than Large's was when #432 followed it, so a new TV starts on Medium again. The manifest and the comments follow.
+The plugin still sends no size, for the reason in the entry below.
+
 ## 2027-01-01, a TV keeps the text size it starts on
 
 #432. The app starts on a larger text on TV since streamyfin/streamyfin#3044, and a new server undid that: the plugin's
