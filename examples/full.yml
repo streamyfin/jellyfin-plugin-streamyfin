@@ -363,7 +363,7 @@ settings:
   # ==================== TV and player ====================
   tvTypographyScale:
     locked: false
-    value: default  # small, default, large or extraLarge
+    value: default  # small, default (Medium, does nothing unless locked), large or extraLarge
   
   tvThemeMusicEnabled:
     locked: false

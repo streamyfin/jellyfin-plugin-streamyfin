@@ -250,9 +250,11 @@ public enum TVTypographyScale
     [JsonStringEnumMemberName("small")]
     Small,
 
-    // "default" is a C# keyword, so the member is Default and the wire value is not.
+    // "default" is a C# keyword, so the member is Default and the wire value is not. The app
+    // starts on Large and calls this one Medium; unlocked, it takes it for nobody's choice.
     [EnumMember(Value = "default")]
     [JsonStringEnumMemberName("default")]
+    [Display(Name = "Medium")]
     Default,
 
     [EnumMember(Value = "large")]

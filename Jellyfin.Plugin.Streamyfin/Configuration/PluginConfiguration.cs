@@ -116,7 +116,7 @@ public class PluginConfiguration : BasePluginConfiguration
     // client says the server has an opinion about a Seerr it does not have.
     searchEngine = new() { value = SearchEngine.Jellyfin },
     libraryOptions = new() { value = new LibraryOptions() },
-    tvTypographyScale = new() { value = TVTypographyScale.Default },
+    // No tvTypographyScale: any size sent here replaces the one a TV was set to.
     tvThemeMusicEnabled = new() { value = true },
     hideRemoteSessionButton = new() { value = false },
     inactivityTimeout = new() { value = InactivityTimeout.Disabled },
