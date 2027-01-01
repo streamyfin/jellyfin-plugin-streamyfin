@@ -1083,11 +1083,15 @@
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="tvTypographyScale.description" xml:space="preserve">
-        <value>Text size on the TV app: small, default, large or extraLarge</value>
+        <value>Text size on the TV app. Medium only applies when it is locked.</value>
         <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
     </data>
     <data name="tvTypographyScale.option.small" xml:space="preserve">
         <value>Small</value>
+        <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
+    </data>
+    <data name="tvTypographyScale.option.default" xml:space="preserve">
+        <value>Medium</value>
         <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
     </data>
     <data name="tvTypographyScale.option.large" xml:space="preserve">

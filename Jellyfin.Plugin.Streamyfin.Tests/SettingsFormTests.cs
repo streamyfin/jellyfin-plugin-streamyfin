@@ -225,6 +225,7 @@ public class SettingsFormTests
     [InlineData("skipIntro", "auto", "Skip")]
     [InlineData("mpvCacheEnabled", "yes", "Enabled")]
     [InlineData("mpvVoDriver", "gpu-next", "gpu-next (Recommended)")]
+    [InlineData("tvTypographyScale", "default", "Medium")]
     [InlineData("inactivityTimeout", "OneMinute", "1 minute")]
     [InlineData("nextEpisodesNetwork", "any", "Any network")]
     [InlineData("nextEpisodesNetwork", "wifi", "Wi-Fi only")]

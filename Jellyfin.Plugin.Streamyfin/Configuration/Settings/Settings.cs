@@ -920,9 +920,9 @@ public class Settings
 
     // TV
     [NotNull]
-    [Display(Name = "TV typography scale", Description = "Text size on the TV app: small, default, large or extraLarge")]
+    [Display(Name = "TV typography scale", Description = "Text size on the TV app. Medium only applies when it is locked.")]
     [SettingScope("Home and appearance", Group = "TV")]
-    public Lockable<TVTypographyScale>? tvTypographyScale { get; set; } // = default;
+    public Lockable<TVTypographyScale>? tvTypographyScale { get; set; } // = large;
 
     [NotNull]
     [Display(Name = "TV theme music", Description = "Apple TV and Android TV only. Play a series theme music while browsing it")]
