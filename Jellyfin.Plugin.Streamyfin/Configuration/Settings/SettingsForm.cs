@@ -271,7 +271,10 @@ public static class SettingsForm
     private static IEnumerable<PropertyInfo> Offered(Type type) =>
         type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
             .Where(p => p.CanRead && p.CanWrite)
-            .Where(p => p.GetCustomAttribute<System.ComponentModel.BrowsableAttribute>()?.Browsable != false);
+            .Where(IsOffered);
+
+    private static bool IsOffered(MemberInfo member) =>
+        member.GetCustomAttribute<System.ComponentModel.BrowsableAttribute>()?.Browsable != false;
 
     // The switches and choices a shape is made of, those of a shape inside it included, each by
     // its path: byKind.cast. Null when it holds nothing, or anything else.
@@ -354,6 +357,11 @@ public static class SettingsForm
     /// to encode it as an empty string and the page had to turn the empty string back into
     /// null on the way out. Drawing the control ourselves, null is simply a choice.
     /// </para>
+    ///
+    /// <para>
+    /// A member marked <c>[Browsable(false)]</c> is one only older apps read. It is stored and
+    /// served as before, and the page shows it where it is set, but it is not offered.
+    /// </para>
     /// </remarks>
     private static List<SettingsChoice> Choices(Type enumType, bool acceptsNull)
     {
@@ -364,7 +372,7 @@ public static class SettingsForm
             choices.Add(new SettingsChoice(null, "Auto"));
         }
 
-        foreach (var member in enumType.GetFields(BindingFlags.Public | BindingFlags.Static))
+        foreach (var member in enumType.GetFields(BindingFlags.Public | BindingFlags.Static).Where(IsOffered))
         {
             var display = member.GetCustomAttribute<DisplayAttribute>()?.Name;
             var stored = member.GetCustomAttribute<EnumMemberAttribute>()?.Value ?? member.Name;

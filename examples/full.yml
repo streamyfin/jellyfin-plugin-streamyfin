@@ -256,14 +256,9 @@ settings:
   #   locked: true
   #   value: "your-seerr-api-key"
   
-  # Marlin (Enhanced Search)
   searchEngine:
     locked: false
-    value: Jellyfin  # Options: Jellyfin, Marlin, Streamystats
-  
-  marlinServerUrl:
-    locked: false
-    value: ""  # e.g., https://marlin.example.com
+    value: Jellyfin  # Options: Jellyfin, Streamystats
   
   # Streamystats (Recommendations & Analytics)
   streamyStatsServerUrl:

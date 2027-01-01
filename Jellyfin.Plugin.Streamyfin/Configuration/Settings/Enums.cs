@@ -1,5 +1,6 @@
 #pragma warning disable CA1008
 
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Runtime.Serialization;
 using Newtonsoft.Json.Converters;
@@ -15,6 +16,9 @@ namespace Jellyfin.Plugin.Streamyfin.Configuration;
 [JsonConverter(typeof(StringEnumConverter))]
 public enum SearchEngine
 {
+    // Newer apps no longer search through it. Kept where it is stored, for the older ones that
+    // do, and no longer offered.
+    [Browsable(false)]
     Marlin,
     Jellyfin,
     Streamystats

@@ -5,6 +5,11 @@
     "reason": "0.56 casts through Streamyfin's own receiver; 0.55 still builds its Chromecast profile from it"
   },
   {
+    "key": "marlinServerUrl",
+    "default": "",
+    "reason": "0.57 no longer searches through Marlin; 0.56 and earlier still do, at this address"
+  },
+  {
     "key": "maxAutoPlayEpisodeCount",
     "default": 3,
     "reason": "0.56 replaced it with stillWatchingPreset and reads it only to carry it over"

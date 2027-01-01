@@ -771,19 +771,12 @@ public class Settings
     [AlsoKnownAs("seerrApiKey")]
     public Lockable<string>? jellyseerrApiKey { get; set; }
 
-    // Marlin Search
-    [NotNull]
-    [Display(Name = "Default search engine", Description = "Which search the app uses. Streamystats and Marlin each need their server URL below; without it the app is given Jellyfin search rather than one that cannot answer")]
-    [SettingScope("Plugins", Group = "Marlin search")]
-    public Lockable<SearchEngine>? searchEngine { get; set; } // = SearchEngine.Jellyfin;
-    
-    [NotNull]
-    [Display(Name = "Marlin server URL", Description = "Enter the URL for your Marlin server. Setting it does not change the search engine on its own: the setting above decides")]
-    [SettingScope("Plugins", Group = "Marlin search")]
-    [Probe(IntegrationKind.Marlin)]
-    public Lockable<string>? marlinServerUrl { get; set; }
-
     // Streamystats
+    [NotNull]
+    [Display(Name = "Default search engine", Description = "Which search the app uses. Streamystats needs its server URL below; without it the app is given Jellyfin search rather than one that cannot answer")]
+    [SettingScope("Plugins", Group = "Streamystats")]
+    public Lockable<SearchEngine>? searchEngine { get; set; } // = SearchEngine.Jellyfin;
+
     [NotNull]
     [Display(Name = "Streamystats server URL", Description = "Enter the URL for your Streamystats server. Setting it does not change the search engine on its own: the setting above decides")]
     [SettingScope("Plugins", Group = "Streamystats")]
@@ -809,6 +802,13 @@ public class Settings
     [Display(Name = "Hide watchlists tab", Description = "Hide the Streamystats watchlists tab in the app")]
     [SettingScope("Plugins", Group = "Streamystats")]
     public Lockable<bool>? hideWatchlistsTab { get; set; }
+
+    // Marlin search, for the older apps that still search through it.
+    [NotNull]
+    [Display(Name = "Marlin server URL", Description = "The Marlin server that older apps search through, when Marlin is their search engine. Newer apps no longer read this, and search Jellyfin instead")]
+    [SettingScope("Plugins", Group = "Marlin search")]
+    [Probe(IntegrationKind.Marlin)]
+    public Lockable<string>? marlinServerUrl { get; set; }
 
     // KefinTweaks
     [NotNull]
