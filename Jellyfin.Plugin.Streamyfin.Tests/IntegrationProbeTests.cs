@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
@@ -129,15 +130,27 @@ public class IntegrationProbeTests
     }
 
     /// <summary>
-    /// A version that takes too long is not a Streamystats that is down.
+    /// A version request that fails is not a Streamystats that is down.
     /// </summary>
-    [Fact]
-    public async Task ASlowVersionStillLeavesStreamystatsReachable()
+    /// <param name="thrown">What the version request threw.</param>
+    [Theory]
+    [MemberData(nameof(VersionFailures))]
+    public async Task AFailedVersionStillLeavesStreamystatsReachable(Exception thrown)
     {
-        var health = await ProbeWith(new SlowVersion()).Probe(IntegrationKind.Streamystats, "https://stats.example.com");
+        var health = await ProbeWith(new NoVersion(thrown)).Probe(IntegrationKind.Streamystats, "https://stats.example.com");
 
         Assert.Equal(IntegrationOutcome.Reachable, health.Outcome);
     }
+
+    /// <summary>
+    /// The ways a version request ends without an answer.
+    /// </summary>
+    public static TheoryData<Exception> VersionFailures => new()
+    {
+        new TaskCanceledException("timed out"),
+        new HttpRequestException("closed"),
+        new IOException("cut short")
+    };
 
     /// <summary>
     /// Nothing answering is an answer rather than an exception.
@@ -900,11 +913,11 @@ public class IntegrationProbeTests
         }
     }
 
-    private sealed class SlowVersion : HttpMessageHandler
+    private sealed class NoVersion(Exception thrown) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
             request.RequestUri?.AbsolutePath == "/api/version"
-                ? throw new TaskCanceledException("timed out")
+                ? throw thrown
                 : Task.FromResult(new HttpResponseMessage(HttpStatusCode.TemporaryRedirect));
     }
 

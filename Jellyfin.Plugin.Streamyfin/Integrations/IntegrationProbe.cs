@@ -316,9 +316,11 @@ public sealed class IntegrationProbe : IDisposable
                 }
             }
         }
-        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        catch (Exception exception) when (
+            exception is OperationCanceledException or HttpRequestException or IOException
+            && !cancellationToken.IsCancellationRequested)
         {
-            _logger?.LogDebug("Streamystats did not give its version in time");
+            _logger?.LogDebug(exception, "Streamystats did not give its version");
         }
 
         return await Answers(IntegrationKind.Streamystats, address, cancellationToken).ConfigureAwait(false);
