@@ -56,7 +56,9 @@ public enum DisplayType
     [Display(Name = "Row")]
     row,
     [Display(Name = "List")]
-    list
+    list,
+    [Display(Name = "Grid")]
+    grid
 };
 
 [JsonConverter(typeof(StringEnumConverter))]
