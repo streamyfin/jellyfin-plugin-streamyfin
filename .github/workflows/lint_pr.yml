@@ -17,7 +17,7 @@ permissions: {}
 jobs:
   title:
     name: PR title
-    uses: streamyfin/.github/.github/workflows/pr-title.yml@14947d8bf85d4c6f8532c1c425e8e148af9e43bb # main
+    uses: streamyfin/.github/.github/workflows/pr-title.yml@d590cf601473151e444df1896d48f68edccc1dbb # main
     permissions:
       pull-requests: read
     with:
