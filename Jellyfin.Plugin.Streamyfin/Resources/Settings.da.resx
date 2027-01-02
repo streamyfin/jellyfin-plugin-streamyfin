@@ -1081,10 +1081,6 @@
         <value>Visningsstørrelse på TV</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tvTypographyScale.description" xml:space="preserve">
-        <value>Tekststørrelse i TV-appen: small, default, large eller extraLarge</value>
-        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
-    </data>
   <data name="tvTypographyScale.option.small" xml:space="preserve">
         <value>Lille</value>
         <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
