@@ -1,3 +1,4 @@
+using System.Linq;
 using Jellyfin.Plugin.Streamyfin.Configuration;
 using Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 using Xunit;
@@ -202,5 +203,26 @@ public class SearchEngineRuleTests
         {
             TestDirectory.Delete(directory);
         }
+    }
+
+    /// <summary>
+    /// Marlin, which newer apps no longer search through, still reaches the older ones where
+    /// it is set, and is not offered any more.
+    /// </summary>
+    [Fact]
+    public void MarlinIsServedWhereItIsSetAndNoLongerOffered()
+    {
+        var resolution = new SettingsResolutionService(new SerializationHelper());
+        var global = With(SearchEngine.Marlin, marlin: "http://marlin.example");
+        global.searchEngine!.locked = true;
+
+        var served = resolution.Resolve(global, null, null);
+
+        Assert.Equal(SearchEngine.Marlin, served.searchEngine!.value);
+        Assert.True(served.searchEngine.locked);
+        Assert.Equal("http://marlin.example", served.marlinServerUrl!.value);
+        Assert.Equal(
+            new[] { "Jellyfin", "Streamystats" },
+            SettingsForm.Describe().Single(field => field.Key == "searchEngine").Options.Select(option => option.Value));
     }
 }

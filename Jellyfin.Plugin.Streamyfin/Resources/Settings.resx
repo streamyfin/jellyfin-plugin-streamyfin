@@ -830,25 +830,13 @@
         <value>Seerr admin API key (Seerr Settings &gt; General). Signs Jellyfin administrators in to Seerr without a password. **It grants full admin access to the Seerr API, so only administrators receive it: everyone else signs in with their password.** Requires a Seerr version with the /user/jellyfin/{id} route.</value>
         <comment>Application and Targeting tabs, help text under "Seerr API key". Keep the ** around the words in bold {id} as written.</comment>
     </data>
-    <data name="group.Marlin search" xml:space="preserve">
-        <value>Marlin search</value>
-        <comment>Application and Targeting tabs, heading of a card.</comment>
-    </data>
     <data name="searchEngine.title" xml:space="preserve">
         <value>Default search engine</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
     <data name="searchEngine.description" xml:space="preserve">
-        <value>Which search the app uses. Streamystats and Marlin each need their server URL below; without it the app is given Jellyfin search rather than one that cannot answer</value>
+        <value>Which search the app uses. Streamystats needs its server URL below; without it the app is given Jellyfin search rather than one that cannot answer</value>
         <comment>Application and Targeting tabs, help text under "Default search engine".</comment>
-    </data>
-    <data name="marlinServerUrl.title" xml:space="preserve">
-        <value>Marlin server URL</value>
-        <comment>Application and Targeting tabs, name of a setting.</comment>
-    </data>
-    <data name="marlinServerUrl.description" xml:space="preserve">
-        <value>Enter the URL for your Marlin server. Setting it does not change the search engine on its own: the setting above decides</value>
-        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
     </data>
     <data name="streamyStatsServerUrl.title" xml:space="preserve">
         <value>Streamystats server URL</value>
@@ -889,6 +877,18 @@
     <data name="hideWatchlistsTab.description" xml:space="preserve">
         <value>Hide the Streamystats watchlists tab in the app</value>
         <comment>Application and Targeting tabs, help text under "Hide watchlists tab".</comment>
+    </data>
+    <data name="group.Marlin search" xml:space="preserve">
+        <value>Marlin search</value>
+        <comment>Application and Targeting tabs, heading of a card.</comment>
+    </data>
+    <data name="marlinServerUrl.title" xml:space="preserve">
+        <value>Marlin server URL</value>
+        <comment>Application and Targeting tabs, name of a setting.</comment>
+    </data>
+    <data name="marlinServerUrl.description" xml:space="preserve">
+        <value>The Marlin server that older apps search through, when Marlin is their search engine. Newer apps no longer read this, and search Jellyfin instead</value>
+        <comment>Application and Targeting tabs, help text under "Marlin server URL".</comment>
     </data>
     <data name="useKefinTweaks.title" xml:space="preserve">
         <value>KefinTweaks watchlist integration</value>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Linq;
@@ -954,13 +955,16 @@ public class SettingsParityTests
         return held.IsEnum ? held : null;
     }
 
-    // Every value of the enum a setting is declared as, as the app receives it.
+    // Every value the form offers of the enum a setting is declared as, as the app receives it.
+    // One only older apps read is kept without being offered: [Browsable(false)].
     private static IEnumerable<string>? WrittenValues(ManifestEntry entry) =>
         NamesOf(entry)
             .Select(name => typeof(Settings).GetProperty(name, BindingFlags.Public | BindingFlags.Instance))
             .Select(property => property is null ? null : EnumOf(property))
             .FirstOrDefault(type => type is not null) is { } type
-            ? Enum.GetValues(type).Cast<object>().Select(value => JsonSerializer.Serialize(value, type, WireOptions.Value))
+            ? type.GetFields(BindingFlags.Public | BindingFlags.Static)
+                .Where(member => member.GetCustomAttribute<BrowsableAttribute>()?.Browsable != false)
+                .Select(member => JsonSerializer.Serialize(member.GetValue(null), type, WireOptions.Value))
             : null;
 
     /// <summary>

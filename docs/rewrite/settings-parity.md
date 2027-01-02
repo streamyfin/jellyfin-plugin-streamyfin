@@ -265,6 +265,13 @@ and the generator reads the list from `CHANNEL_LABEL_KEYS` in the app's `CastRec
 It has no default: left empty, each device follows the receiver its app version names. Locked, the
 app greys its own row and launches the administrator's channel.
 
+**Marlin search, streamyfin#3060.** The app no longer searches through Marlin: `marlinServerUrl` left
+it, and `searchEngine` is Jellyfin or Streamystats. The apps up to 0.56 still do, so the key joins the
+retired settings, declared without a default as before, and the `Marlin` engine stays a value the
+plugin stores and serves. The form no longer offers it, by `[Browsable(false)]` on the member, and
+shows it as "Other (Marlin)" where it is set. A newer app reads a lock on it as a lock on Jellyfin,
+and leaves out an unlocked one. `searchEngine` moved to the Streamystats card, as in the app.
+
 ## The manifest, and the test that reads it
 
 `Jellyfin.Plugin.Streamyfin/AppSettingsManifest.json` lists what the app

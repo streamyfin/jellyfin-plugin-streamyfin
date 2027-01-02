@@ -51,7 +51,7 @@
 | A backup of everything, and a restore that checks it first | Other | |
 | Sign in to Seerr from the app | Application | [Seerr](https://github.com/seerr-team/seerr) |
 | Recommendations and promoted watchlists | Application | [Streamystats](https://github.com/fredrikburmester/streamystats) |
-| Search through Marlin or Streamystats | Application | [Marlin](https://github.com/fredrikburmester/marlin-search) or Streamystats |
+| Search through Streamystats | Application | Streamystats |
 
 ## Screenshots
 
@@ -286,9 +286,11 @@ Optionally set the **Seerr API key** (Seerr → Settings → General) to let Str
 
 Personal recommendations and promoted watchlists from [Streamystats](https://github.com/fredrikburmester/streamystats): set its URL, then turn on movie or series recommendations and promoted watchlists.
 
+To search through it too, choose it as the **default search engine**. A search engine whose server URL is missing is not served: the app is given Jellyfin's search instead.
+
 ### Marlin
 
-Search through [Marlin](https://github.com/fredrikburmester/marlin-search): set its URL, then choose it as the **default search engine**. A search engine whose server URL is missing is not served: the app is given Jellyfin's search instead.
+Streamyfin no longer searches through [Marlin](https://github.com/fredrikburmester/marlin-search) after 0.56. A server that already has it as its default search engine keeps serving it to the older apps, and newer ones search Jellyfin instead. It can no longer be chosen.
 
 ## Notifications
 
