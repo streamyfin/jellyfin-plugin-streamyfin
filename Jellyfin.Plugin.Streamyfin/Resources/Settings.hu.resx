@@ -1081,10 +1081,6 @@
         <value>TV szövegmérete</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tvTypographyScale.description" xml:space="preserve">
-        <value>A szöveg mérete a TV-s alkalmazásban: small, default, large vagy extraLarge</value>
-        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
-    </data>
   <data name="tvTypographyScale.option.small" xml:space="preserve">
         <value>Kicsi</value>
         <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>

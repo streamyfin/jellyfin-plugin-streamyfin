@@ -1081,10 +1081,6 @@
         <value>Vidiga grandeco en televidilo</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tvTypographyScale.description" xml:space="preserve">
-        <value>Grandeco de la teksto en la televida aplikaĵo: small, default, large aŭ extraLarge</value>
-        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
-    </data>
   <data name="tvTypographyScale.option.small" xml:space="preserve">
         <value>Malgranda</value>
         <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>

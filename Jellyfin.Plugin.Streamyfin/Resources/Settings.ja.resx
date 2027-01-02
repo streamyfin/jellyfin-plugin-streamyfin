@@ -1081,10 +1081,6 @@
         <value>TVの表示サイズ</value>
         <comment>Application and Targeting tabs, name of a setting.</comment>
     </data>
-  <data name="tvTypographyScale.description" xml:space="preserve">
-        <value>TVアプリの文字サイズ: small、default、large、extraLarge</value>
-        <comment>Application and Targeting tabs, help text under "TV typography scale".</comment>
-    </data>
   <data name="tvTypographyScale.option.small" xml:space="preserve">
         <value>小</value>
         <comment>Application and Targeting tabs, choice of "TV typography scale".</comment>
