@@ -98,9 +98,9 @@ public class SettingsFormTests
         Assert.Equal(
             new[] { "display:Display", "imageStyle:Image style", "showTitles:Show titles", "showStats:Show stats" },
             field.Parts!.Select(p => $"{p.Key}:{p.Title}"));
-        Assert.Equal(new[] { "Row", "List" }, field.Parts!.Single(p => p.Key == "display").Options.Select(o => o.Label));
-        // The app greys Show titles out under the poster style, whose cards draw none.
-        Assert.Equal("imageStyle=cover", field.Parts!.Single(p => p.Key == "showTitles").DependsOn);
+        Assert.Equal(new[] { "Row", "List", "Grid" }, field.Parts!.Single(p => p.Key == "display").Options.Select(o => o.Label));
+        // The app greys Show titles out under the poster style, except in the grid.
+        Assert.Equal("imageStyle=cover|display=grid", field.Parts!.Single(p => p.Key == "showTitles").DependsOn);
     }
 
     /// <summary>

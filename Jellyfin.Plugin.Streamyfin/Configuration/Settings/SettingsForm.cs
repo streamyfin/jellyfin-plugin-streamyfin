@@ -313,14 +313,21 @@ public static class SettingsForm
                 Maximum: null,
                 Step: null,
                 Options: part.Enum is null ? _noOptions : Choices(part.Enum, false),
-                // "imageStyle=cover": a part that matters only while another holds a value.
-                DependsOn: part.Property.GetCustomAttribute<DependsOnAttribute>() is { } depends
-                    ? depends.Value is null ? depends.Key : $"{depends.Key}={depends.Value}"
-                    : null,
+                DependsOn: PartDependsOn(part.Property),
                 Integer: false,
                 Probe: null,
                 Address: false))
             .ToList();
+
+    // "imageStyle=cover|display=grid": a part that matters only while another holds a value,
+    // any one of them when it names several.
+    private static string? PartDependsOn(PropertyInfo part)
+    {
+        var parents = part.GetCustomAttributes<DependsOnAttribute>()
+            .Select(depends => depends.Value is null ? depends.Key : $"{depends.Key}={depends.Value}")
+            .ToList();
+        return parents.Count > 0 ? string.Join('|', parents) : null;
+    }
 
     // Whole numbers only. The form steps by one and refuses a fraction, which the
     // server would otherwise refuse with a message that points at no field.

@@ -930,6 +930,10 @@
         <value>App default</value>
         <comment>the settings, on the Application and Targeting tabs, choice in a list; the settings, on the Application and Targeting tabs, example in an empty field.</comment>
     </data>
+    <data name="OnlyMattersWhilePartIsValueOrOther" xml:space="preserve">
+        <value>Only matters while {part} is {value} or {otherPart} is {otherValue}</value>
+        <comment>the settings, on the Application and Targeting tabs, tooltip. Keep {part} {value} {otherPart} {otherValue} as written.</comment>
+    </data>
     <data name="OnlyMattersWhilePartIsValue" xml:space="preserve">
         <value>Only matters while {part} is {value}</value>
         <comment>the settings, on the Application and Targeting tabs, tooltip. Keep {part} {value} as written.</comment>

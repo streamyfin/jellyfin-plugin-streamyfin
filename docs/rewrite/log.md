@@ -8,6 +8,12 @@ three months can catch up without reading a pull request thread.
 Append an entry whenever something lands or a decision is taken. A decision that
 lives only in a comment thread is a decision nobody will find.
 
+## 2027-01-02, the Library page as a grid
+
+#438, with streamyfin/streamyfin#3068. The display choice gains `grid`. In the grid the app lets Show titles be switched
+under either image style, so `DependsOn` can be given more than once on a part of a shape: it matters while any one
+holds. An app that does not know `grid` draws the list.
+
 ## 2027-01-01, a TV keeps the text size it starts on
 
 #432. The app starts on a larger text on TV since streamyfin/streamyfin#3044, and a new server undid that: the plugin's

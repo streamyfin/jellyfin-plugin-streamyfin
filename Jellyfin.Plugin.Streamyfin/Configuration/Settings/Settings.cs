@@ -23,9 +23,11 @@ public class LibraryOptions
     [Display(Name = "Image style")]
     public ImageStyle imageStyle { get; set; } = ImageStyle.cover;
 
-    // The app's sheet greys it out under the poster style, whose cards draw no title.
+    // The app greys it out under the poster style, whose cards always draw the title, except
+    // in the grid, where it works under both styles.
     [Display(Name = "Show titles")]
     [DependsOn(nameof(imageStyle), Value = "cover")]
+    [DependsOn(nameof(display), Value = "grid")]
     public bool showTitles { get; set; } = true;
 
     [Display(Name = "Show stats")]
