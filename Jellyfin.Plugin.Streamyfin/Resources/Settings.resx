@@ -1058,6 +1058,10 @@
         <value>List</value>
         <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
     </data>
+    <data name="libraryOptions.display.option.grid" xml:space="preserve">
+        <value>Grid</value>
+        <comment>Application and Targeting tabs, choice of "Display" in "Library options".</comment>
+    </data>
     <data name="libraryOptions.imageStyle.title" xml:space="preserve">
         <value>Image style</value>
         <comment>Application and Targeting tabs, a part of "Library options".</comment>

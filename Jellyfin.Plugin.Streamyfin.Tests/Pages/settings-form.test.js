@@ -1032,9 +1032,9 @@ const LIBRARY = field("libraryOptions", "Fields", {
     group: null,
     title: "Library options",
     parts: [
-        field("display", "Select", { title: "Display", options: [{ value: "row", label: "Row" }, { value: "list", label: "List" }] }),
+        field("display", "Select", { title: "Display", options: [{ value: "row", label: "Row" }, { value: "list", label: "List" }, { value: "grid", label: "Grid" }] }),
         field("imageStyle", "Select", { title: "Image style", options: [{ value: "poster", label: "Poster" }, { value: "cover", label: "Cover" }] }),
-        field("showTitles", "Toggle", { title: "Show titles", dependsOn: "imageStyle=cover" }),
+        field("showTitles", "Toggle", { title: "Show titles", dependsOn: "imageStyle=cover|display=grid" }),
         field("showStats", "Toggle", { title: "Show stats" }),
     ],
 });
@@ -1058,13 +1058,13 @@ describe("a setting made of switches and choices", () => {
     // A value typed on the Yaml tab, or one the app has since dropped, would have left the
     // dropdown empty, and the next change to another part would have stored that empty.
     test("a stored choice the part does not offer is kept, under its own name", () => {
-        const { mount, form } = mountLibrary({ value: { ...STORED_LIBRARY, display: "grid" }, locked: true });
+        const { mount, form } = mountLibrary({ value: { ...STORED_LIBRARY, display: "tiles" }, locked: true });
 
-        expect(part(mount, "display").value).toBe("grid");
-        expect(part(mount, "display").selectedOptions[0].textContent).toBe("Other (grid)");
+        expect(part(mount, "display").value).toBe("tiles");
+        expect(part(mount, "display").selectedOptions[0].textContent).toBe("Other (tiles)");
 
         change(part(mount, "showStats"), (box) => { box.checked = false; });
-        expect(form.toSettings().libraryOptions.value.display).toBe("grid");
+        expect(form.toSettings().libraryOptions.value.display).toBe("tiles");
     });
 
     // A value with parts missing, or none, came out as the first choice and unticked
@@ -1079,8 +1079,8 @@ describe("a setting made of switches and choices", () => {
         expect(form.toSettings().libraryOptions.value).toEqual({ ...STORED_LIBRARY, imageStyle: "poster", showStats: false });
     });
 
-    // The app's own sheet disables Show titles under the poster style, where its cards
-    // draw no title. Greyed only, the box could still be ticked from the keyboard.
+    // The app disables Show titles under the poster style, whose cards always draw the
+    // title, except in the grid. Greyed only, the box could still be ticked from the keyboard.
     test("show titles is greyed out and disabled while the style is poster", () => {
         const { mount } = mountLibrary({ value: { ...STORED_LIBRARY, imageStyle: "poster" }, locked: true });
         const line = () => part(mount, "showTitles").closest("[data-depends]");
@@ -1090,6 +1090,17 @@ describe("a setting made of switches and choices", () => {
         change(part(mount, "imageStyle"), (select) => { select.value = "cover"; });
         expect(line().classList.contains("is-inert")).toBe(false);
         expect(part(mount, "showTitles").disabled).toBe(false);
+    });
+
+    test("show titles can be switched in the grid under either style", () => {
+        const { mount } = mountLibrary({ value: { ...STORED_LIBRARY, imageStyle: "poster" }, locked: true });
+
+        change(part(mount, "display"), (select) => { select.value = "grid"; });
+        expect(part(mount, "showTitles").disabled).toBe(false);
+        change(part(mount, "display"), (select) => { select.value = "list"; });
+        expect(part(mount, "showTitles").disabled).toBe(true);
+        expect(part(mount, "showTitles").closest("[data-depends]").title)
+            .toBe("Only matters while imageStyle is cover or display is grid");
     });
 
     test("writes every part back, and keeps the one it does not offer", () => {

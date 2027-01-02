@@ -236,7 +236,7 @@ settings:
   libraryOptions:
     locked: false
     value:
-      display: list  # Options: list, row
+      display: list  # Options: list, row, grid
       cardStyle: detailed  # Options: detailed, compact
       imageStyle: cover  # Options: cover, poster
       showTitles: true

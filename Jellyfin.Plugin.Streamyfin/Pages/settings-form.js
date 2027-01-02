@@ -432,10 +432,18 @@ const writeParts = (control, value) => {
         input.value = wanted;
     }
     for (const line of control.querySelectorAll("[data-depends]")) {
-        const [key, wanted] = line.dataset.depends.split("=");
-        const inert = control.querySelector(`[data-part="${key}"]`)?.value !== wanted;
+        // "imageStyle=cover|display=grid": any one of them is enough.
+        const parents = line.dataset.depends.split("|").map((parent) => parent.split("="));
+        const inert = parents.every(([key, wanted]) => control.querySelector(`[data-part="${key}"]`)?.value !== wanted);
+        const [[part, wanted], other] = parents;
         line.classList.toggle("is-inert", inert);
-        line.title = inert ? t("Only matters while {part} is {value}", { part: key, value: wanted }) : "";
+        line.title = !inert
+            ? ""
+            : other
+              ? t("Only matters while {part} is {value} or {otherPart} is {otherValue}", {
+                    part, value: wanted, otherPart: other[0], otherValue: other[1],
+                })
+              : t("Only matters while {part} is {value}", { part, value: wanted });
         // Disabled as well, as in the app's sheet: greyed only, it still took a keypress.
         // A part is a box or a choice, never a value that could be refused, so this cannot
         // leave the row stuck with a problem nobody can fix.

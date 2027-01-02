@@ -9,9 +9,10 @@ namespace Jellyfin.Plugin.Streamyfin.Configuration.Settings;
 /// The admin form greys a dependent setting when its toggle is locked off, and says so
 /// in its place, rather than hiding it the way the app hides it from its own users. A
 /// dependency is declared only where the app's code was read to confirm it: the tests
-/// name each pair and where it was found.
+/// name each pair and where it was found. A part of a shape may name more than one, and
+/// matters while any of them holds.
 /// </remarks>
-[AttributeUsage(AttributeTargets.Property)]
+[AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
 public sealed class DependsOnAttribute : Attribute
 {
     /// <summary>
